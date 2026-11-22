@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="m3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4a5a66"/>
+    </marker>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .pnl{ fill:#eef1f2; stroke:#8b959c; stroke-width:1.4; }
+      .cur{ fill:#e6f4ea; stroke:#2e7d32; stroke-width:1.8; }
+      .stp{ fill:#ffffff; stroke:#8b959c; stroke-width:1.3; }
+      .ar { stroke:#4a5a66; stroke-width:1.6; fill:none; marker-end:url(#m3); }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 3　操纵部位（BRIDGE / ECR / LOCAL）的转移</text>
+
+  <!-- 三个部位 -->
+  <rect x="24" y="50" width="300" height="116" class="cur" rx="5"/>
+  <text x="40" y="72" class="tb">驾驶台 BRIDGE</text>
+  <text x="40" y="94" class="t">车钟手柄、LEVER 显示</text>
+  <text x="40" y="114" class="t">Bridge / ECR / Local 三个位置键</text>
+  <text x="40" y="138" class="ts">当前控制权：状态条第 3 段绿色 Bridge</text>
+  <text x="40" y="156" class="ts">（本例起点）</text>
+
+  <rect x="366" y="50" width="300" height="116" class="pnl" rx="5"/>
+  <text x="382" y="72" class="tb">集控室 ECR</text>
+  <text x="382" y="94" class="t">车钟手柄、LEVER 显示</text>
+  <text x="382" y="114" class="t">ECR / Local 位置键</text>
+  <text x="382" y="138" class="ts">中途接管点：先对车钟，再按 ECR</text>
+  <text x="382" y="156" class="ts">左列 Cancel SHD／SLD／Limits 三键在此</text>
+
+  <rect x="708" y="50" width="308" height="116" class="pnl" rx="5"/>
+  <text x="724" y="72" class="tb">机旁 LOCAL</text>
+  <text x="724" y="94" class="t">按键式车钟 + 调速手柄</text>
+  <text x="724" y="114" class="t">#1／#2 滑油泵、盘车机、主起动阀</text>
+  <text x="724" y="138" class="ts">只能由机旁按 Local 交出，别人抢不走</text>
+  <text x="724" y="156" class="ts">紧急停车按钮也在这一块</text>
+
+  <!-- 四步 -->
+  <rect x="24" y="186" width="992" height="176" class="grp" rx="6"/>
+  <text x="40" y="208" class="tb" font-size="12">转移步骤（驾驶台 → 集控室 → 机旁）</text>
+
+  <rect x="40" y="220" width="220" height="80" class="stp" rx="4"/>
+  <text x="52" y="240" class="tb">① 驾驶台按 ECR</text>
+  <text x="52" y="258" class="t">发出交出请求</text>
+  <text x="52" y="276" class="ts">该键闪烁；状态条第 3 段</text>
+  <text x="52" y="292" class="ts">显示 Control Transfer；蜂鸣</text>
+
+  <rect x="280" y="220" width="220" height="80" class="stp" rx="4"/>
+  <text x="292" y="240" class="tb">② 集控室对车钟</text>
+  <text x="292" y="258" class="t">先把车钟推到一致</text>
+  <text x="292" y="276" class="ts">车令差 ≤ 1 rpm（无扰动）</text>
+  <text x="292" y="292" class="ts">再按 ECR → 接管成功</text>
+
+  <rect x="520" y="220" width="220" height="80" class="stp" rx="4"/>
+  <text x="532" y="240" class="tb">③ 集控室按 Local</text>
+  <text x="532" y="258" class="t">向机旁发出交出请求</text>
+  <text x="532" y="276" class="ts">机旁 Local 键闪烁</text>
+  <text x="532" y="292" class="ts">集控室仍在控制，直至机旁接管</text>
+
+  <rect x="760" y="220" width="240" height="80" class="stp" rx="4"/>
+  <text x="772" y="240" class="tb">④ 机旁接管</text>
+  <text x="772" y="258" class="t">按车钟对车令、拖手柄对转速</text>
+  <text x="772" y="276" class="ts">车令相容（见下方规则）</text>
+  <text x="772" y="292" class="ts">按 Local → 控制权到手</text>
+
+  <path class="ar" d="M264,260 H276"/>
+  <path class="ar" d="M504,260 H516"/>
+  <path class="ar" d="M744,260 H756"/>
+
+  <text x="40" y="330" class="ts">全程看三处反馈：位置键是否还在闪、状态条第 3 段是否还显示 Control Transfer、蜂鸣器是否已停。</text>
+  <text x="40" y="348" class="ts">蜂鸣不停＝车钟还没对上，接管无效（按了也不会换位置）。</text>
+
+  <!-- 条件 -->
+  <rect x="24" y="376" width="486" height="126" class="grp" rx="6"/>
+  <text x="40" y="398" class="tb" font-size="12">条件一：驾驶台 ↔ 集控室</text>
+  <rect x="40" y="410" width="140" height="34" rx="4" fill="#ffffff" stroke="#2e7d32" stroke-width="1.4"/>
+  <text x="110" y="432" class="t" text-anchor="middle">|车令差| ≤ 1 rpm</text>
+  <text x="196" y="424" class="t">两边车钟读数相差不超过 1 rpm</text>
+  <text x="196" y="442" class="ts">即可完成无扰动切换</text>
+  <text x="40" y="470" class="t">超过 1 rpm：接管无效，须先对车钟；</text>
+  <text x="40" y="490" class="ts">状态条继续显示 Control Transfer，蜂鸣不止。</text>
+
+  <rect x="530" y="376" width="486" height="126" class="grp" rx="6"/>
+  <text x="546" y="398" class="tb" font-size="12">条件二：集控室 → 机旁（车令相容）</text>
+  <text x="546" y="424" class="t">· 集控室在 STOP → 机旁也必须在 STOP；</text>
+  <text x="546" y="446" class="t">· 集控室不在 STOP → 两边档位差 ≤ 2 档即可。</text>
+  <text x="546" y="472" class="ts">机旁调速手柄还要拖到与当前转速一致，</text>
+  <text x="546" y="490" class="ts">否则按 Local 也不会交出控制权。</text>
+
+  <!-- 要点 -->
+  <rect x="24" y="516" width="992" height="122" class="grp" rx="6"/>
+  <text x="40" y="538" class="tb" font-size="12">四条要点</text>
+  <text x="40" y="562" class="t">① 同一时间只有一处有控制权；其它位置的按键只发“请求”，不会直接抢走。</text>
+  <text x="40" y="584" class="t">② 控制权在机旁时，驾驶台／集控室按自己的位置键无效，只能由机旁按目标位置键交出。</text>
+  <text x="40" y="606" class="t">③ 转移完成后 LEVER 不会跳变：系统把当前转速给定写进新位置的手柄，避免转速扰动。</text>
+  <text x="40" y="628" class="ts">④ 没有控制权的位置也可以扳手柄“预置”，预置到位后对方车钟上的闪烁提示会消失。</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="m1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4a5a66"/>
+    </marker>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .xh { font-size:10px; fill:#2b3134; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .cel{ fill:#eef1f2; stroke:#8b959c; stroke-width:1.1; }
+      .ar { stroke:#4a5a66; stroke-width:1.5; fill:none; marker-end:url(#m1); }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 1　Alarms 报警菜单的结构与报警行的三种状态</text>
+
+  <!-- 六个子菜单 -->
+  <rect x="24" y="48" width="992" height="196" class="grp" rx="6"/>
+  <text x="40" y="70" class="tb" font-size="12">按面板 Alarms → 菜单区切换为 6 个二级按钮</text>
+
+  <rect x="40" y="80" width="310" height="66" class="cel" rx="4"/>
+  <text x="52" y="100" class="tb">Sys. Critical</text>
+  <text x="52" y="120" class="t">系统级致命：ESU 主电源、车钟系统故障</text>
+  <text x="52" y="136" class="ts">最严重，通常伴停车／降速</text>
+
+  <rect x="366" y="80" width="310" height="66" class="cel" rx="4"/>
+  <text x="378" y="100" class="tb">Sys. Non-Crit.</text>
+  <text x="378" y="120" class="t">系统级非致命：起动失败／阻塞</text>
+  <text x="378" y="136" class="ts">含 SHUTDOWN／SLOWDOWN CANCELLED</text>
+
+  <rect x="692" y="80" width="308" height="66" class="cel" rx="4"/>
+  <text x="704" y="100" class="tb">ComErr Crit.</text>
+  <text x="704" y="120" class="t">通讯错误致命：ACP–ECR、DPU 中断</text>
+  <text x="704" y="136" class="ts">面板之间或与 DPU 失去联系</text>
+
+  <rect x="40" y="158" width="310" height="66" class="cel" rx="4"/>
+  <text x="52" y="178" class="tb">ComErr Non-Crit.</text>
+  <text x="52" y="198" class="t">通讯错误非致命</text>
+  <text x="52" y="214" class="ts">单路冗余通讯短时中断</text>
+
+  <rect x="366" y="158" width="310" height="66" class="cel" rx="4"/>
+  <text x="378" y="178" class="tb">I/O Fail</text>
+  <text x="378" y="198" class="t">I/O 故障：开路／短路、急停、转速探头</text>
+  <text x="378" y="214" class="ts">信号本身不可信，先查接线</text>
+
+  <rect x="692" y="158" width="308" height="66" class="cel" rx="4"/>
+  <text x="704" y="178" class="tb">Alarm History</text>
+  <text x="704" y="198" class="t">报警历史：红／黄／绿三级记录</text>
+  <text x="704" y="214" class="ts">唯一没有“全部／仅故障”两态的一页</text>
+
+  <!-- 两态切换 -->
+  <rect x="24" y="256" width="992" height="96" class="grp" rx="6"/>
+  <text x="40" y="278" class="tb" font-size="12">同一子菜单连点，在“全部条目”与“仅未复位条目”之间切换</text>
+  <rect x="40" y="290" width="150" height="34" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="115" y="312" class="t" text-anchor="middle">全部条目</text>
+  <path class="ar" d="M194,307 H246"/>
+  <rect x="250" y="290" width="170" height="34" rx="4" fill="#fff6e0" stroke="#b08a2c" stroke-width="1.2"/>
+  <text x="335" y="312" class="t" text-anchor="middle">仅未复位条目</text>
+  <path class="ar" d="M424,307 H476"/>
+  <rect x="480" y="290" width="150" height="34" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="555" y="312" class="t" text-anchor="middle">回到全部</text>
+  <text x="646" y="300" class="ts">点第一次＝全部；再点同一项＝只看尚未复位的；</text>
+  <text x="646" y="316" class="ts">第三次再回到全部；右侧上下三角可翻页</text>
+  <text x="40" y="340" class="ts">报警栏、Safety 页同样适用；Alarm History 恒显示全部记录。</text>
+
+  <!-- 三种状态 -->
+  <rect x="24" y="368" width="992" height="256" class="grp" rx="6"/>
+  <text x="40" y="390" class="tb" font-size="12">报警行的三种状态（颜色即状态）</text>
+
+  <rect x="40" y="400" width="120" height="26" fill="#dfe5e8" stroke="#8b959c" stroke-width="1"/>
+  <text x="48" y="418" class="xh">状态</text>
+  <rect x="160" y="400" width="500" height="26" fill="#dfe5e8" stroke="#8b959c" stroke-width="1"/>
+  <text x="168" y="418" class="xh">行显示</text>
+  <rect x="660" y="400" width="340" height="26" fill="#dfe5e8" stroke="#8b959c" stroke-width="1"/>
+  <text x="668" y="418" class="xh">含义</text>
+
+  <rect x="40" y="426" width="960" height="56" fill="#4d0f0f" stroke="#8b959c" stroke-width="1"/>
+  <text x="48" y="448" class="t" fill="#ffffff">未应答</text>
+  <rect x="168" y="440" width="16" height="14" fill="#ff4040" stroke="#7a0f0f" stroke-width="1"/>
+  <text x="192" y="452" class="t" fill="#ff4040">红字 + AL. CLOSE</text>
+  <text x="668" y="452" class="t" fill="#d8dde0">故障刚出现，值班人员还没确认</text>
+  <text x="48" y="472" class="ts" fill="#e8c0c0">整行深红底、报警声光</text>
+
+  <rect x="40" y="482" width="960" height="56" fill="#ffffff" stroke="#8b959c" stroke-width="1"/>
+  <text x="48" y="504" class="t">已应答</text>
+  <rect x="168" y="496" width="16" height="14" fill="#f0d040" stroke="#8a6a1f" stroke-width="1"/>
+  <text x="192" y="508" class="t" fill="#8a6a1f">黄字 + AL. CLOSE</text>
+  <text x="668" y="508" class="t">人已确认，但故障仍在（报警条保留）</text>
+  <text x="48" y="528" class="ts">声光停止，故障消失后该行自动消失</text>
+
+  <rect x="40" y="538" width="960" height="56" fill="#ffffff" stroke="#8b959c" stroke-width="1"/>
+  <text x="48" y="560" class="t">已恢复未应答</text>
+  <rect x="168" y="552" width="16" height="14" fill="#c62828" stroke="#7a0f0f" stroke-width="1"/>
+  <text x="192" y="564" class="t" fill="#c62828">红字 + Value 显示 NORMAL</text>
+  <text x="668" y="564" class="t">故障自己消失，但还没人确认</text>
+  <text x="48" y="584" class="ts">无 AL. CLOSE；此时按 ACK 才从列表消失并进历史</text>
+
+  <text x="24" y="628" class="ts">绿色行只出现在 Alarm History：确认后故障消失的记录，标 NORMAL，不再消失。</text>
+</svg>

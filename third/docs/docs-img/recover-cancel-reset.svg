@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .row{ fill:#eef1f2; stroke:#8b959c; stroke-width:1.1; }
+      .hl { fill:#fff6e0; stroke:#b08a2c; stroke-width:1.3; }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 4　越控（Cancel）与自动减速／自动停车的复位</text>
+
+  <!-- 左：越控 -->
+  <rect x="24" y="48" width="486" height="424" class="grp" rx="6"/>
+  <text x="40" y="72" class="tb" font-size="12">一、整体越控：面板左侧三键（切换型）</text>
+
+  <rect x="40" y="82" width="454" height="28" class="row" rx="3"/>
+  <text x="48" y="101" class="t">Cancel SHD　→　SHUTDOWN CANCELLED, ACTIVE</text>
+  <rect x="40" y="114" width="454" height="28" class="row" rx="3"/>
+  <text x="48" y="133" class="t">Cancel SLD　→　SLOWDOWN CANCELLED, ACTIVE</text>
+  <rect x="40" y="146" width="454" height="28" class="row" rx="3"/>
+  <text x="48" y="165" class="t">Cancel Limits　→　LIMITS CANCEL FROM ACP, ACTIVE</text>
+
+  <text x="40" y="192" class="t">· 按一次越控、按钮左上指示灯亮；再按一次复位、灯灭。</text>
+  <text x="40" y="212" class="t">· 灯是各面板独立的（在哪块按下只亮哪块），动作却作用于全船。</text>
+  <text x="40" y="232" class="t">· Cancel SLD 只对“尚未触发”的减速有效：预报警弹窗期间按下，</text>
+  <text x="40" y="250" class="ts">　本次减速取消、弹窗消失；已经触发的减速仍要靠降转速复位。</text>
+  <text x="40" y="270" class="ts">· Cancel Limits 生效后，转速给定直接跟随车钟，不再受加速速率、</text>
+  <text x="40" y="286" class="ts">　负荷率、临界转速等限制（限值表本身不变）。</text>
+
+  <text x="40" y="314" class="tb" font-size="12">二、单项越控：Safety → Shut Down／Slow Down 页逐项取消</text>
+  <text x="40" y="336" class="t">① 点某一故障行选中（再点取消选中）；</text>
+  <text x="40" y="356" class="t">② 行右侧出现蓝色 Cancel SHD／Cancel SLD 按钮；</text>
+  <text x="40" y="376" class="t">③ 按一次：Cancelled 灯红、行转橙、ALARM 清空——只取消这一项；</text>
+  <text x="40" y="396" class="t">④ 本页所有“可越控且正在动作”的项都取消后，系统级</text>
+  <text x="40" y="414" class="ts">　cancelSHD／cancelSLD 才置位（等效于按了整体按钮）。</text>
+  <text x="40" y="438" class="ts">⑤ 再点同一子菜单，可在“全部条目／仅故障条目”之间切换。</text>
+
+  <!-- 右：复位 -->
+  <rect x="530" y="48" width="486" height="424" class="grp" rx="6"/>
+  <text x="546" y="72" class="tb" font-size="12">三、自动减速 SLOWDOWN 的复位（两步）</text>
+
+  <rect x="546" y="82" width="454" height="52" class="hl" rx="3"/>
+  <text x="556" y="102" class="t">① 原因消失：温度回落到回差以内</text>
+  <text x="556" y="122" class="ts">报警栏里那条原因直接移除，历史留绿色 NORMAL 记录</text>
+
+  <rect x="546" y="140" width="454" height="52" class="hl" rx="3"/>
+  <text x="556" y="160" class="t">② 动作复位：把车钟（或机旁手柄）拉到 40 rpm 以下</text>
+  <text x="556" y="180" class="ts">SLOWDOWN ACTIVE 锁存解除，报警栏该行清除</text>
+
+  <text x="546" y="210" class="ts">只做①：主机仍被压在 40 rpm，加不上速（锁存未解）。</text>
+  <text x="546" y="228" class="ts">预报警阶段按 Cancel SLD 可整段取消，事后需再按一次释放。</text>
+
+  <text x="546" y="256" class="tb" font-size="12">四、自动停车 SHUTDOWN 的复位（两步）</text>
+
+  <rect x="546" y="266" width="454" height="52" class="hl" rx="3"/>
+  <text x="556" y="286" class="t">① 排除故障：把引起停车的量恢复到正常值</text>
+  <text x="556" y="306" class="ts">滑油低低压、缸套水进口低压、推力轴承高高温…</text>
+
+  <rect x="546" y="324" width="454" height="52" class="hl" rx="3"/>
+  <text x="556" y="344" class="t">② 车钟拉回 STOP：停车状态解除</text>
+  <text x="556" y="364" class="ts">shutDown 与低低压标志清除，状态条回到 Eng. Ready</text>
+
+  <text x="546" y="394" class="ts">只做②不恢复故障：开关仍闭合，下一次延时到照样再停车。</text>
+  <text x="546" y="412" class="ts">也可 Cancel SHD 越控后再起动，但故障仍在，仅宜应急。</text>
+
+  <text x="546" y="440" class="ts">A 级保护的安保延时默认 6 s，可在 Param. Change → Safety 改（0～120 s）。</text>
+
+  <!-- 底部 -->
+  <rect x="24" y="486" width="992" height="88" class="grp" rx="6"/>
+  <text x="40" y="510" class="tb" font-size="12">越控 ≠ 复位</text>
+  <text x="40" y="532" class="t">越控是让保护动作“不发生”，报警仍在（记 …CANCELLED, ACTIVE，须 ACK 后仍留记录）。</text>
+  <text x="40" y="554" class="t">复位是先让原因消失、再把动作解除：减速看车钟是否低于 40 rpm，停车看车钟是否回 STOP。</text>
+
+  <text x="24" y="600" class="ts">说明：Safety 菜单里的 RESET SLD 项在本仿真中不执行动作，减速复位以车钟降到 40 rpm 以下为准。</text>
+  <text x="24" y="622" class="ts">举例（第 10 页）：三通阀 cv3c 切到手摇泵 → 压力降到 0.14 MPa（低于 0.15）→ 6 s 后停车；升到 0.21 MPa（越过 0.20）再回车钟 STOP 才复位。</text>
+</svg>

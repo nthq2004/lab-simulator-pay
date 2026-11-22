@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="m2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4a5a66"/>
+    </marker>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .box{ fill:#ffffff; stroke:#8b959c; stroke-width:1.3; }
+      .un { fill:#fdecea; stroke:#c62828; stroke-width:1.5; }
+      .ak { fill:#fff6e0; stroke:#b08a2c; stroke-width:1.5; }
+      .gn { fill:#eef7ee; stroke:#2e7d32; stroke-width:1.3; }
+      .ar { stroke:#4a5a66; stroke-width:1.6; fill:none; marker-end:url(#m2); }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 2　两种处置顺序的差别（ACK 与故障排除的先后）</text>
+
+  <!-- 顺序一 -->
+  <rect x="24" y="48" width="992" height="248" class="grp" rx="6"/>
+  <text x="40" y="72" class="tb" font-size="12">顺序一：先按 ACK 复位，后排除故障（推荐）</text>
+
+  <rect x="40" y="86" width="186" height="72" class="un" rx="4"/>
+  <text x="52" y="108" class="tb">① 报警出现</text>
+  <text x="52" y="128" class="t">红字 + AL. CLOSE</text>
+  <text x="52" y="146" class="ts">深红底，声光报警</text>
+
+  <rect x="286" y="86" width="196" height="72" class="ak" rx="4"/>
+  <text x="298" y="108" class="tb">② 按 ACK（故障仍在）</text>
+  <text x="298" y="128" class="t">该行转黄，声光停止</text>
+  <text x="298" y="146" class="ts">报警条保留，AL. CLOSE 仍在</text>
+
+  <rect x="542" y="86" width="186" height="72" class="box" rx="4"/>
+  <text x="554" y="108" class="tb">③ 故障排除</text>
+  <text x="554" y="128" class="t">测量值越过回差</text>
+  <text x="554" y="146" class="ts">温度回落／触点复位</text>
+
+  <rect x="788" y="86" width="188" height="72" class="gn" rx="4"/>
+  <text x="800" y="108" class="tb">④ 行自动消失</text>
+  <text x="800" y="128" class="t">不需要再按 ACK</text>
+  <text x="800" y="146" class="ts">历史留一条绿色 NORMAL</text>
+
+  <path class="ar" d="M230,122 H282"/>
+  <path class="ar" d="M486,122 H538"/>
+  <path class="ar" d="M732,122 H784"/>
+
+  <text x="40" y="186" class="t">要点：确认发生在故障之前——人先“知道”，等故障真的消失，系统自己把这条记录收走。</text>
+  <text x="40" y="208" class="t">这一段里报警条一直保留：黄字表示“已确认但仍存在”，不会被误当成已处理完。</text>
+  <text x="40" y="234" class="ts">适用：正常值班；先停止声光骚扰，再从容处理故障。</text>
+
+  <!-- 顺序二 -->
+  <rect x="24" y="308" width="992" height="248" class="grp" rx="6"/>
+  <text x="40" y="332" class="tb" font-size="12">顺序二：先排除故障，后按 ACK 复位</text>
+
+  <rect x="40" y="346" width="186" height="72" class="un" rx="4"/>
+  <text x="52" y="368" class="tb">① 报警出现</text>
+  <text x="52" y="388" class="t">红字 + AL. CLOSE</text>
+  <text x="52" y="406" class="ts">深红底，声光报警</text>
+
+  <rect x="286" y="346" width="196" height="72" class="un" rx="4"/>
+  <text x="298" y="368" class="tb">② 故障先消失</text>
+  <text x="298" y="388" class="t">红字记忆：Value＝NORMAL</text>
+  <text x="298" y="406" class="ts">无 AL. CLOSE，行仍在列表</text>
+
+  <rect x="542" y="346" width="186" height="72" class="ak" rx="4"/>
+  <text x="554" y="368" class="tb">③ 再按 ACK</text>
+  <text x="554" y="388" class="t">必须再按一次</text>
+  <text x="554" y="406" class="ts">这一次才把该行移走</text>
+
+  <rect x="788" y="346" width="188" height="72" class="gn" rx="4"/>
+  <text x="800" y="368" class="tb">④ 移入历史</text>
+  <text x="800" y="388" class="t">历史记一条 NORMAL</text>
+  <text x="800" y="406" class="ts">时间、描述可追溯</text>
+
+  <path class="ar" d="M230,382 H282"/>
+  <path class="ar" d="M486,382 H538"/>
+  <path class="ar" d="M732,382 H784"/>
+
+  <text x="40" y="446" class="t">要点：故障先恢复时，那一行会变成红色记忆（NORMAL），不代表已经处理完——人还没确认。</text>
+  <text x="40" y="468" class="t">此时若不按 ACK，该行会一直留在列表里；转成“仅未复位”视图时也照样显示。</text>
+  <text x="40" y="494" class="ts">适用：故障是瞬时性的（起动冲击、触点抖动），先恢复、后统一点确认。</text>
+
+  <!-- 历史 -->
+  <rect x="24" y="568" width="992" height="56" class="grp" rx="6"/>
+  <text x="40" y="590" class="t">两种顺序都会进 Alarm History，只是颜色不同：</text>
+  <rect x="392" y="580" width="14" height="14" fill="#ff4040" stroke="#7a0f0f" stroke-width="1"/>
+  <text x="412" y="592" class="t">未应答（红）</text>
+  <rect x="530" y="580" width="14" height="14" fill="#f0d040" stroke="#8a6a1f" stroke-width="1"/>
+  <text x="550" y="592" class="t">已应答（黄）</text>
+  <rect x="668" y="580" width="14" height="14" fill="#2e7d32" stroke="#1b5e20" stroke-width="1"/>
+  <text x="688" y="592" class="t">已恢复（绿，显示 NORMAL）</text>
+  <text x="40" y="614" class="ts">绿色记录只作留档，不会再消失；查历史时按颜色就能看懂当时的处置顺序。</text>
+</svg>
