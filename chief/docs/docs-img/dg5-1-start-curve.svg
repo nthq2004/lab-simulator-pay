@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 2　起动功能试验：慢转 → 冲车 → 正/倒车试车的转速曲线</text>
+
+  <!-- 坐标轴 -->
+  <g stroke="#20303c" stroke-width="1.6" fill="none">
+    <path d="M80 470 L80 110"/>
+    <path d="M80 470 L1000 470"/>
+  </g>
+  <text x="40" y="104" class="t">rpm</text>
+  <text x="960" y="492" class="t">时间</text>
+
+  <!-- 零线与刻度 -->
+  <path d="M80 300 L1000 300" stroke="#9aa5ad" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <g stroke="#dbe3ea" stroke-width="1">
+    <path d="M80 132 L1000 132"/>
+    <path d="M80 188 L1000 188"/>
+    <path d="M80 244 L1000 244"/>
+    <path d="M80 356 L1000 356"/>
+    <path d="M80 412 L1000 412"/>
+    <path d="M80 468 L1000 468"/>
+  </g>
+  <g class="t" text-anchor="end">
+    <text x="72" y="136">+30</text>
+    <text x="72" y="192">+20</text>
+    <text x="72" y="248">+10</text>
+    <text x="72" y="304">0</text>
+    <text x="72" y="360">−10</text>
+    <text x="72" y="416">−20</text>
+    <text x="72" y="472">−30</text>
+  </g>
+
+  <!-- 曲线 -->
+  <polyline points="88,300 100,300 108,272 196,272 204,300 216,300 236,188 330,188 338,300 352,300 372,149 540,149 556,300 572,300 596,451 700,451 716,300 744,300 764,300"
+            fill="none" stroke="#2b5cb8" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 阶段标注 -->
+  <rect x="112" y="216" width="86" height="20" rx="3" fill="#eef4f8" stroke="#5a86a6" stroke-width="1"/>
+  <text x="155" y="230" class="t" text-anchor="middle">慢转 5 rpm</text>
+  <rect x="240" y="132" width="86" height="20" rx="3" fill="#eef4f8" stroke="#5a86a6" stroke-width="1"/>
+  <text x="283" y="146" class="t" text-anchor="middle">冲车 20 rpm</text>
+  <rect x="400" y="93" width="120" height="20" rx="3" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1"/>
+  <text x="460" y="107" class="t" text-anchor="middle">正向试车 27 rpm</text>
+  <rect x="586" y="420" width="130" height="20" rx="3" fill="#fff6e0" stroke="#b08a2c" stroke-width="1"/>
+  <text x="651" y="434" class="t" text-anchor="middle">反向试车 −27 rpm</text>
+
+  <!-- 关键点说明 -->
+          
+  <!-- 操作与观察 -->
+  <rect x="24" y="484" width="992" height="66" class="grp" rx="5"/>
+  <text x="40" y="504" class="t">操作：机旁起动旋钮「慢转」→ 观察 5 rpm → 回「自动」；「冲车」→ 观察 20 rpm → 回「自动」；再把调速手柄推正向慢速、回 STOP，推反向慢速、回 STOP。</text>
+  <text x="40" y="524" class="t">看点：慢转＝长时间停机后预润滑、检查有无卡阻；冲车＝吹除气缸内积油积水；试车＝确认转向与运转，回 STOP 后转速按惯性回落。</text>
+  <text x="40" y="542" class="ts">前提：五项起动联锁全部满足（盘车机脱开、空气分配器与主起动阀在工作位、控制空气导通、起动空气 ≥15 bar），且控制权在机旁。</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="q1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4a5a66"/>
+    </marker>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .box{ fill:#ffffff; stroke:#8b959c; stroke-width:1.4; }
+      .pos{ fill:#e6f4ea; stroke:#2e7d32; stroke-width:1.5; }
+      .lim{ fill:#eef4f8; stroke:#5a86a6; stroke-width:1.3; }
+      .saf{ fill:#fdecea; stroke:#c62828; stroke-width:1.4; }
+      .ar { stroke:#4a5a66; stroke-width:1.6; fill:none; marker-end:url(#q1); }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 1　主机遥控链路：控制位置 → 车钟 → 限制环节 → 调速器</text>
+
+  <!-- 第一行 -->
+  <rect x="24" y="52" width="200" height="78" class="pos" rx="5"/>
+  <text x="38" y="72" class="tb">控制位置（三处互斥）</text>
+  <text x="38" y="92" class="t">BRIDGE / ECR / LOCAL</text>
+  <text x="38" y="110" class="ts">只有持权位置能操车，其余只动手柄</text>
+  <text x="38" y="124" class="ts">转移：GIVE → TAKE，车钟差 ≤ 1 rpm</text>
+
+  <rect x="252" y="52" width="212" height="78" class="box" rx="5"/>
+  <text x="266" y="72" class="tb">车钟（11 档）</text>
+  <text x="266" y="92" class="t">NAV FULL 68 ／ FULL 57 ／ HALF 41</text>
+  <text x="266" y="108" class="t">SLOW 27 ／ DEAD SLOW 21 ／ STOP 0</text>
+  <text x="266" y="124" class="ts">倒车 −21 ／ −27 ／ −41 ／ −51 ／ −55</text>
+
+  <rect x="492" y="52" width="170" height="78" class="box" rx="5"/>
+  <text x="506" y="72" class="tb">车令 rpmCmd</text>
+  <text x="506" y="92" class="t">车钟档位对应的目标转速</text>
+  <text x="506" y="108" class="ts">三处手柄各自记忆</text>
+  <text x="506" y="124" class="ts">换位置时对齐当前给定</text>
+
+  <rect x="690" y="52" width="310" height="78" class="box" rx="5"/>
+  <text x="704" y="72" class="tb">限制环节（决定 SETP 爬升快慢）</text>
+  <text x="704" y="92" class="t">加速 2 rpm/s　减速 3 rpm/s</text>
+  <text x="704" y="108" class="t">57↔68 rpm 走 Load Up 3 min／Load Down 2 min</text>
+  <text x="704" y="124" class="ts">临界转速 30~37 rpm 自动避让；最低稳定 21 rpm</text>
+
+  <path class="ar" d="M228,91 H248"/>
+  <path class="ar" d="M468,91 H488"/>
+  <path class="ar" d="M666,91 H686"/>
+
+  <!-- 第二行：设定值与实际转速 -->
+  <rect x="24" y="158" width="230" height="72" class="lim" rx="5"/>
+  <text x="38" y="178" class="tb">调速器给定 SETP</text>
+  <text x="38" y="198" class="t">面板显示正在执行的限制名</text>
+  <text x="38" y="216" class="ts">限制名：Accel. Lim.／Load Up／Slow Down</text>
+
+  <rect x="282" y="158" width="230" height="72" class="lim" rx="5"/>
+  <text x="296" y="178" class="tb">调速器 → 燃油量</text>
+  <text x="296" y="198" class="t">SETP 与实际转速的偏差决定供油</text>
+  <text x="296" y="216" class="ts">负荷 = 22 % + 0.9 × rpm</text>
+
+  <rect x="540" y="158" width="230" height="72" class="lim" rx="5"/>
+  <text x="554" y="178" class="tb">实际转速 rpm</text>
+  <text x="554" y="198" class="t">惯性最大约 4.5 rpm/s</text>
+  <text x="554" y="216" class="ts">限制全部取消也不会瞬变</text>
+
+  <rect x="798" y="158" width="202" height="72" class="box" rx="5"/>
+  <text x="812" y="178" class="tb">扫气与辅助机械</text>
+  <text x="812" y="198" class="t">扫气 &lt;0.03 起鼓风机、&gt;0.08 停</text>
+  <text x="812" y="216" class="ts">20 rpm 以上机带泵建压 28 MPa</text>
+
+  <path class="ar" d="M258,194 H278"/>
+  <path class="ar" d="M516,194 H536"/>
+  <path class="ar" d="M774,194 H794"/>
+
+  <!-- 第三行：起动联锁 -->
+  <rect x="24" y="252" width="976" height="120" class="grp" rx="6"/>
+  <text x="40" y="274" class="tb" font-size="12">起动联锁（五项同时满足才允许起动），起动空气 ≥ 15 bar</text>
+  <rect x="40" y="284" width="176" height="40" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="128" y="309" class="t" text-anchor="middle">盘车机脱开</text>
+  <rect x="236" y="284" width="196" height="40" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="334" y="309" class="t" text-anchor="middle">空气分配器在工作位</text>
+  <rect x="452" y="284" width="196" height="40" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="550" y="309" class="t" text-anchor="middle">主起动阀在工作位</text>
+  <rect x="668" y="284" width="150" height="40" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="743" y="309" class="t" text-anchor="middle">控制空气导通</text>
+  <rect x="838" y="284" width="146" height="40" rx="4" fill="#ffffff" stroke="#8b959c" stroke-width="1.2"/>
+  <text x="911" y="309" class="t" text-anchor="middle">起动空气 ≥ 15 bar</text>
+  <text x="40" y="348" class="t">任一项不满足：状态条出现 Start Blocked 与 ENGINE NOT READY，按起动只给提示不动车。</text>
+  <text x="40" y="364" class="ts">机旁起动旋钮与调速手柄只在控制权位于机旁（LOCAL）时才输出信号。</text>
+
+  <!-- 第四行：安保 -->
+  <rect x="24" y="388" width="470" height="150" class="saf" rx="6"/>
+  <text x="40" y="410" class="tb">自动停车 SHUTDOWN（SHD）</text>
+  <text x="40" y="432" class="t">触发：超速（实际转速 &gt; Overspeed Level）、</text>
+  <text x="40" y="450" class="t">滑油低低压、缸套水进口低压、推力瓦高高温…</text>
+  <text x="40" y="472" class="t">动作：切断燃油 → 主机停车 → 锁存</text>
+  <text x="40" y="492" class="t">复位：排除故障 + 车钟回 STOP</text>
+  <text x="40" y="514" class="ts">报警：MAIN L.O. LOW-LOW PRESS, SHUTDN 等</text>
+  <text x="40" y="530" class="ts">延时默认 6 s（Param. Change → Safety 可改）</text>
+
+  <rect x="530" y="388" width="470" height="150" rx="6" fill="#fff6e0" stroke="#b08a2c" stroke-width="1.4"/>
+  <text x="546" y="410" class="tb">自动减速 SLOWDOWN（SLD）</text>
+  <text x="546" y="432" class="t">触发：曲轴箱油雾浓度高、滑油/缸套水温度高…</text>
+  <text x="546" y="450" class="t">动作：SETP 压到 40 rpm，按 3 rpm/s 降速</text>
+  <text x="546" y="472" class="t">预报警：SLOW DOWN ACTIVE / CANCELLABLE</text>
+  <text x="546" y="492" class="t">复位：车令降到 40 rpm 以下才解除锁存</text>
+  <text x="546" y="514" class="ts">延时内按 Cancel SLD 可取消本次减速</text>
+  <text x="546" y="530" class="ts">越控会产生 SLOWDOWN CANCELLED, ACTIVE</text>
+
+  <text x="24" y="566" class="ts">三块面板共享同一套主机模型：任一处操作即时反映到其余各处；K-Chief 侧只负责测点报警、延时判定与记录。</text>
+  <text x="24" y="588" class="ts">读图顺序：先看控制位置有没有权 → 再看车钟档位 → 再看面板上正在执行的限制名 → 最后看是报警还是已经进入 SHD/SLD。</text>
+</svg>

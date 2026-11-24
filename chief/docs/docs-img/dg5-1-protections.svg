@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .shd{ fill:#fdecea; stroke:#c62828; stroke-width:1.4; }
+      .sld{ fill:#fff6e0; stroke:#b08a2c; stroke-width:1.4; }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 4　三项安全保护实验：触发条件、报警与复位对照</text>
+
+  <!-- 超速 -->
+  <rect x="24" y="52" width="316" height="386" class="shd" rx="6"/>
+  <text x="40" y="76" class="tb" font-size="13">① 超速保护（自动停车 SHD）</text>
+  <text x="40" y="102" class="t">信号：双转速单元 SYS.1 / SYS.2 冗余</text>
+  <text x="40" y="126" class="t">动作值：Overspeed Level，默认 78 rpm</text>
+  <text x="40" y="146" class="ts">额定转速 68 rpm，动作值高于额定</text>
+  <text x="40" y="172" class="t">实验：把动作值改成 60 rpm</text>
+  <text x="40" y="192" class="ts">实际 68 &gt; 60 → 立即动作，不必等 6 s</text>
+  <text x="40" y="218" class="t">动作：切断燃油 → 停车 → 锁存</text>
+  <text x="40" y="242" class="t">报警：OVERSPEED SYS.1/2 -</text>
+  <text x="40" y="260" class="t">　　　SW BACKUP, SHUTDN</text>
+  <text x="40" y="286" class="t">确认：消音 + ACK → 转黄（故障仍在）</text>
+  <text x="40" y="312" class="t">复位：动作值改回 78（高于实际转速）</text>
+  <text x="40" y="332" class="ts">→ 停车解除、恢复备车，再 ACK 清除</text>
+  <text x="40" y="360" class="t">越控：Safety 页无逐项 Cancel 按钮</text>
+  <text x="40" y="384" class="ts">属不可逐项越控的保护</text>
+  <text x="40" y="412" class="t">要点：改设定值等价于让主机超速</text>
+
+  <!-- 滑油低压 -->
+  <rect x="360" y="52" width="316" height="386" class="shd" rx="6"/>
+  <text x="376" y="76" class="tb" font-size="13">② 滑油低压（自动停车 SHD）</text>
+  <text x="376" y="102" class="t">信号：YT1226 → ME-LO-PR-SW</text>
+  <text x="376" y="122" class="ts">A 级、SHD 安保、延时 6 s</text>
+  <text x="376" y="148" class="t">整定：下限 0.15 / 上限 0.20 MPa</text>
+  <text x="376" y="168" class="ts">给定值螺钉 30 %、幅差螺钉 30 %</text>
+  <text x="376" y="194" class="t">实验：第 11 页取压切手摇泵</text>
+  <text x="376" y="214" class="ts">降压到 0.14 MPa → NC 触点闭合</text>
+  <text x="376" y="240" class="t">动作：6 s 延时到 → 切断燃油停车</text>
+  <text x="376" y="264" class="t">报警：MAIN L.O. LOW-LOW PRESS,</text>
+  <text x="376" y="282" class="t">　　　SHUTDN</text>
+  <text x="376" y="308" class="t">复位①：升压到 0.21 → 触点断开</text>
+  <text x="376" y="328" class="ts">报警转“已恢复”，停车仍锁存</text>
+  <text x="376" y="354" class="t">复位②：车钟拉回 STOP → 解除停车</text>
+  <text x="376" y="380" class="t">延时内回升：计时撤销，不动作</text>
+  <text x="376" y="404" class="ts">这就是延时判定区分瞬时波动与真故障</text>
+  <text x="376" y="428" class="ts">　</text>
+
+  <!-- 油雾 -->
+  <rect x="696" y="52" width="320" height="386" class="sld" rx="6"/>
+  <text x="712" y="76" class="tb" font-size="13">③ 曲轴箱油雾浓度高（减速 SLD）</text>
+  <text x="712" y="102" class="t">信号：曲轴箱油雾浓度检测</text>
+  <text x="712" y="122" class="ts">可燃油雾爆炸的前兆，先减速后停车</text>
+  <text x="712" y="148" class="t">预报警：SLOW DOWN ACTIVE /</text>
+  <text x="712" y="166" class="t">　　　　CANCELLABLE（面板弹窗）</text>
+  <text x="712" y="192" class="t">实验：故障设置勾选「曲轴箱油雾浓度高」</text>
+  <text x="712" y="212" class="ts">6 s 延时（Param. Change → Safety）</text>
+  <text x="712" y="238" class="t">动作：SETP 压到 40 rpm，按 3 rpm/s 降速</text>
+  <text x="712" y="262" class="t">报警：… CRANKCASE, SLOWDN</text>
+  <text x="712" y="280" class="t">　　　+ SLOWDOWN ACTIVE</text>
+  <text x="712" y="306" class="t">越控：延时内按 Cancel SLD → 本次取消</text>
+  <text x="712" y="326" class="ts">已动作后再取消越控不会马上提速</text>
+  <text x="712" y="352" class="t">复位①：取消故障，减速原因清除</text>
+  <text x="712" y="378" class="t">复位②：车钟降到 40 rpm 以下解锁存</text>
+  <text x="712" y="404" class="ts">例：拉 SLOW（27 rpm &lt; 40）即可解除</text>
+  <text x="712" y="428" class="ts">　</text>
+
+  <!-- 共同点 -->
+  <rect x="24" y="450" width="992" height="150" class="grp" rx="6"/>
+  <text x="40" y="472" class="tb" font-size="12">三项实验的共同规律</text>
+  <text x="40" y="496" class="t">① 报警延时默认 6 s：越限须持续到点才动作；期间恢复则计时撤销。超速例外——实速高于动作值立即动作。</text>
+  <text x="40" y="518" class="t">② 动作一律锁存：消音只停响、ACK 只把报警转黄，都不等于复位；必须消除故障源再按规定复位。</text>
+  <text x="40" y="540" class="t">③ 复位分两步：先让原因消失（压力回升／动作值调回／取消故障），再做动作复位（车钟回 STOP 或降到 40 rpm 以下）。</text>
+  <text x="40" y="562" class="t">④ 越控只是临时手段：对尚未动作的减速有效，对已动作的 SHD/SLD 无效；越控期间主机失去该项保护，须记录。</text>
+  <text x="40" y="584" class="ts">⑤ 实验前先点「起动系统」把主机带到 68 rpm 全速运行，实验后再按「重置系统」恢复初始状态。</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="q3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#4a5a66"/>
+    </marker>
+    <style>
+      .tb { font-size:12.5px; font-weight:bold; fill:#1b3a4b; }
+      .t  { font-size:10.5px; fill:#22303a; }
+      .ts { font-size:10px; fill:#5b666d; }
+      .grp{ fill:#f7f9fa; stroke:#a8b0b5; stroke-width:1.2; }
+      .stp{ fill:#ffffff; stroke:#8b959c; stroke-width:1.3; }
+      .mode{ fill:#eef4f8; stroke:#5a86a6; stroke-width:1.3; }
+      .ar { stroke:#4a5a66; stroke-width:1.6; fill:none; marker-end:url(#q3); }
+    </style>
+  </defs>
+
+  <text x="24" y="30" class="tb" font-size="17">图 3　控制权转移与副车钟（航行工况）切换</text>
+
+  <text x="24" y="56" class="tb" font-size="12">一、控制权：LOCAL → ECR → BRIDGE，四步两移交</text>
+
+  <rect x="24" y="70" width="230" height="80" class="stp" rx="4"/>
+  <text x="36" y="90" class="tb">① 机旁按 ECR</text>
+  <text x="36" y="110" class="t">持权方发出 GIVE 请求</text>
+  <text x="36" y="128" class="ts">ECR 目标键闪烁、蜂鸣器响</text>
+  <text x="36" y="144" class="ts">此时控制权仍在机旁</text>
+
+  <rect x="286" y="70" width="230" height="80" class="stp" rx="4"/>
+  <text x="298" y="90" class="tb">② 集控台按 ECR</text>
+  <text x="298" y="110" class="t">TAKE：接过控制权</text>
+  <text x="298" y="128" class="ts">要求两侧车钟差 ≤ 1 rpm</text>
+  <text x="298" y="144" class="ts">接管后本处手柄对齐 rpmCmd</text>
+
+  <rect x="548" y="70" width="230" height="80" class="stp" rx="4"/>
+  <text x="560" y="90" class="tb">③ 集控台按 Bridge</text>
+  <text x="560" y="110" class="t">再发 GIVE 给驾驶台</text>
+  <text x="560" y="128" class="ts">Bridge 键闪烁</text>
+  <text x="560" y="144" class="ts">集控台交权前一直有效</text>
+
+  <rect x="810" y="70" width="206" height="80" class="stp" rx="4"/>
+  <text x="822" y="90" class="tb">④ 驾驶台按 Bridge</text>
+  <text x="822" y="110" class="t">TAKE 成功</text>
+  <text x="822" y="128" class="ts">车钟差 ≤ 1 rpm</text>
+  <text x="822" y="144" class="ts">链式转移完成</text>
+
+  <path class="ar" d="M258,110 H282"/>
+  <path class="ar" d="M520,110 H544"/>
+  <path class="ar" d="M782,110 H806"/>
+
+  <text x="24" y="172" class="t">车钟差超过 1 rpm 时接管无效：目标键继续闪、蜂鸣不停，须先把手柄对到一致（转机旁按档位差 ≤ 2 档，且集控室在 STOP 时机旁也须在 STOP）。</text>
+  <text x="24" y="190" class="ts">转移不会让 LEVER 跳变：系统把当前转速给定写进新位置手柄，避免转速扰动。</text>
+
+  <text x="24" y="222" class="tb" font-size="12">二、副车钟（航行工况）：驾驶台与集控室两步回令</text>
+
+  <rect x="24" y="236" width="320" height="104" class="mode" rx="5"/>
+  <text x="38" y="258" class="tb">At Sea（海上全速航行）</text>
+  <text x="38" y="280" class="t">前提：车钟必须已在 NAV FULL（68 rpm）</text>
+  <text x="38" y="300" class="t">发起方灯闪 → 对方按同键回令 → SEA 生效</text>
+  <text x="38" y="322" class="ts">工况条显示 At Sea</text>
+
+  <rect x="360" y="236" width="320" height="104" class="mode" rx="5"/>
+  <text x="374" y="258" class="tb">Stand By（机动备车）</text>
+  <text x="374" y="280" class="t">前提：主机需先停车</text>
+  <text x="374" y="300" class="t">两步回令同上，切换后为 STANDBY 工况</text>
+  <text x="374" y="322" class="ts">便于随时动车</text>
+
+  <rect x="696" y="236" width="320" height="104" class="mode" rx="5"/>
+  <text x="710" y="258" class="tb">FWE（完车）</text>
+  <text x="710" y="280" class="t">前提：主起动阀与空气分配器都关闭</text>
+  <text x="710" y="300" class="t">停机后进入完车状态，切断起动动力</text>
+  <text x="710" y="322" class="ts">再动车须重新备车（流程 1）</text>
+
+  <text x="24" y="360" class="t">两步回令的三种结果：对方回令 → 生效；发起方再按同一键 → 取消请求；条件不满足 → 拒绝并给出原因提示。</text>
+  <text x="24" y="378" class="ts">只有持控制权的一侧发起工况切换才有效；请求期间按键灯闪烁，回令后转常亮。</text>
+
+  <rect x="24" y="398" width="992" height="150" class="grp" rx="6"/>
+  <text x="40" y="420" class="tb" font-size="12">三、流程 2（11 步）在面板上的对应动作</text>
+  <text x="40" y="444" class="t">第 1 步：气动页把主起动阀、空气分配器、控制空气置工作位（与流程 1 第 2 步相同）。</text>
+  <text x="40" y="466" class="t">第 2～4 步：机旁按 ECR（GIVE）→ 集控台按 ECR（TAKE）→ 集控台按 Bridge（GIVE）→ 驾驶台按 Bridge（TAKE）。</text>
+  <text x="40" y="488" class="t">第 5～6 步：车钟推 SLOW（27 rpm）看加速 2 rpm/s；再推 FULL（57 rpm），面板限制名显示 Accel. Lim.。</text>
+  <text x="40" y="510" class="t">第 7～8 步：驾驶台按 Standby 发起 → 集控台按 Standby 回令 → 工况转 STANDBY。</text>
+  <text x="40" y="532" class="t">第 9～11 步：车钟推 NAV FULL（57→68 走 Load Up）→ 驾驶台按 At Sea 发起 → 集控台回令 → 转 SEA。</text>
+</svg>
