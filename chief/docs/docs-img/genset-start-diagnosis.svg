@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="612" viewBox="0 0 1040 612" font-family="Microsoft YaHei, sans-serif">
+  <rect width="1040" height="612" fill="#ffffff"/>
+  <text x="24" y="28" font-size="19" font-weight="bold" fill="#123">起动失败故障判定流程</text>
+
+  <!-- 开始 -->
+  <rect x="400" y="44" width="240" height="38" rx="19" fill="#2b6cb0"/>
+  <text x="520" y="69" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">按「起动」</text>
+  <line x1="520" y1="82" x2="520" y2="100" stroke="#555" stroke-width="2"/>
+  <polygon points="515,100 520,110 525,100" fill="#555"/>
+
+  <!-- 判断1 -->
+  <polygon points="520,110 740,158 520,206 300,158" fill="#fff8e1" stroke="#c8860d" stroke-width="1.8"/>
+  <text x="520" y="152" font-size="13.5" font-weight="bold" fill="#8a5a00" text-anchor="middle">8 项联锁条件全部满足？</text>
+  <text x="520" y="174" font-size="12" fill="#8a5a00" text-anchor="middle">（看「准备起动」灯是否亮）</text>
+
+  <line x1="300" y1="158" x2="286" y2="158" stroke="#c00" stroke-width="2"/>
+  <polygon points="286,153 276,158 286,163" fill="#c00"/>
+  <text x="288" y="148" font-size="11.5" fill="#c00" text-anchor="middle">否</text>
+  <rect x="24" y="110" width="248" height="96" rx="8" fill="#fdecec" stroke="#c00" stroke-width="1.6"/>
+  <text x="148" y="134" font-size="13" font-weight="bold" fill="#a11" text-anchor="middle">按起动无反应</text>
+  <text x="36" y="156" font-size="11.5" fill="#a11">· 进不了起动流程</text>
+  <text x="36" y="176" font-size="11.5" fill="#a11">· 不产生起动失败信号</text>
+  <text x="36" y="196" font-size="11.5" fill="#a11">· 逐项查 8 个联锁灯</text>
+
+  <line x1="520" y1="206" x2="520" y2="226" stroke="#555" stroke-width="2"/>
+  <polygon points="515,226 520,236 525,226" fill="#555"/>
+  <text x="530" y="222" font-size="11.5" fill="#1b6b2e">是</text>
+
+  <rect x="360" y="236" width="320" height="36" rx="6" fill="#f3fbf5" stroke="#2f855a" stroke-width="1.6"/>
+  <text x="520" y="259" font-size="13" font-weight="bold" fill="#1b6b2e" text-anchor="middle">进入起动流程：看时序灯 + 执行链灯</text>
+
+  <line x1="520" y1="272" x2="520" y2="290" stroke="#555" stroke-width="2"/>
+  <polygon points="515,290 520,300 525,290" fill="#555"/>
+
+  <!-- 判断2 -->
+  <polygon points="520,300 740,348 520,396 300,348" fill="#fff8e1" stroke="#c8860d" stroke-width="1.8"/>
+  <text x="520" y="342" font-size="13.5" font-weight="bold" fill="#8a5a00" text-anchor="middle">曲轴是否转动？</text>
+  <text x="520" y="364" font-size="12" fill="#8a5a00" text-anchor="middle">（时序灯：曲轴转动 / 转速 &gt; 30）</text>
+
+  <line x1="300" y1="348" x2="286" y2="348" stroke="#c00" stroke-width="2"/>
+  <polygon points="286,343 276,348 286,353" fill="#c00"/>
+  <text x="288" y="338" font-size="11.5" fill="#c00" text-anchor="middle">否</text>
+  <rect x="24" y="292" width="248" height="120" rx="8" fill="#fdecec" stroke="#c00" stroke-width="1.6"/>
+  <text x="148" y="316" font-size="13" font-weight="bold" fill="#a11" text-anchor="middle">起动空气侧故障</text>
+  <g font-size="11.5" fill="#a11">
+    <text x="36" y="338">· 起动电磁阀回路断线</text>
+    <text x="36" y="358">· 气动控制阀故障（阀不开）</text>
+    <text x="36" y="378">· 空气分配器不动作</text>
+    <text x="36" y="398">· 起动空气压力不足 / 截止</text>
+  </g>
+
+  <line x1="520" y1="396" x2="520" y2="414" stroke="#555" stroke-width="2"/>
+  <polygon points="515,414 520,424 525,414" fill="#555"/>
+  <text x="530" y="410" font-size="11.5" fill="#1b6b2e">是</text>
+
+  <!-- 判断3 -->
+  <polygon points="520,424 720,472 520,520 320,472" fill="#fff8e1" stroke="#c8860d" stroke-width="1.8"/>
+  <text x="520" y="466" font-size="13.5" font-weight="bold" fill="#8a5a00" text-anchor="middle">转速能否升到发火转速？</text>
+  <text x="520" y="488" font-size="12" fill="#8a5a00" text-anchor="middle">（120 r/min，过不了就不投油）</text>
+
+  <line x1="320" y1="472" x2="306" y2="472" stroke="#c00" stroke-width="2"/>
+  <polygon points="306,467 296,472 306,477" fill="#c00"/>
+  <text x="308" y="462" font-size="11.5" fill="#c00" text-anchor="middle">否</text>
+  <rect x="24" y="424" width="268" height="104" rx="8" fill="#fdecec" stroke="#c00" stroke-width="1.6"/>
+  <text x="158" y="448" font-size="13" font-weight="bold" fill="#a11" text-anchor="middle">起动空气不足 / 泄漏</text>
+  <g font-size="11.5" fill="#a11">
+    <text x="36" y="470">· 主起动阀阀后管路泄漏</text>
+    <text x="36" y="490">· 转速停在约 95 r/min，不投油</text>
+    <text x="36" y="510">· 起动超时 → 直接输出失败</text>
+  </g>
+
+  <line x1="720" y1="472" x2="734" y2="472" stroke="#1b6b2e" stroke-width="2"/>
+  <polygon points="734,467 744,472 734,477" fill="#1b6b2e"/>
+  <text x="738" y="462" font-size="11.5" fill="#1b6b2e">是</text>
+  <rect x="752" y="396" width="264" height="148" rx="8" fill="#fdecec" stroke="#c00" stroke-width="1.6"/>
+  <text x="884" y="420" font-size="13" font-weight="bold" fill="#a11" text-anchor="middle">燃油 / 调速侧故障</text>
+  <g font-size="11.5" fill="#a11">
+    <text x="764" y="442">· 燃油压力不足 / 滤器脏堵</text>
+    <text x="764" y="462">· 速闭阀、刺破阀动作</text>
+    <text x="764" y="482">· 调速器故障，喷油量上不去</text>
+    <text x="764" y="502">· 执行器 / 齿条失控</text>
+    <text x="764" y="524" font-size="11">多为自动重起 3 次后失败</text>
+  </g>
+
+  <line x1="24" y1="548" x2="1016" y2="548" stroke="#c3ccd3" stroke-width="1"/>
+  <text x="24" y="574" font-size="12.5" fill="#444">判定原则：先看"有没有进流程"→ 再看"卡在哪一段"→ 最后比对执行链指示灯与转速、燃油量读数，即可把故障锁定到单一环节。</text>
+  <text x="24" y="596" font-size="12.5" fill="#444">区分重起次数：发火后掉速类（燃油 / 调速）会连续自动重起 3 次；空气通路类（电磁阀断线、阀后泄漏）只起动 1 次即失败。</text>
+</svg>
