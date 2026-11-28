@@ -73,10 +73,10 @@
   <text x="24" y="378" class="ts">只有持控制权的一侧发起工况切换才有效；请求期间按键灯闪烁，回令后转常亮。</text>
 
   <rect x="24" y="398" width="992" height="150" class="grp" rx="6"/>
-  <text x="40" y="420" class="tb" font-size="12">三、流程 2（11 步）在面板上的对应动作</text>
+  <text x="40" y="420" class="tb" font-size="12">三、流程 2（9 步）在面板上的对应动作</text>
   <text x="40" y="444" class="t">第 1 步：气动页把主起动阀、空气分配器、控制空气置工作位（与流程 1 第 2 步相同）。</text>
-  <text x="40" y="466" class="t">第 2～4 步：机旁按 ECR（GIVE）→ 集控台按 ECR（TAKE）→ 集控台按 Bridge（GIVE）→ 驾驶台按 Bridge（TAKE）。</text>
-  <text x="40" y="488" class="t">第 5～6 步：车钟推 SLOW（27 rpm）看加速 2 rpm/s；再推 FULL（57 rpm），面板限制名显示 Accel. Lim.。</text>
-  <text x="40" y="510" class="t">第 7～8 步：驾驶台按 Standby 发起 → 集控台按 Standby 回令 → 工况转 STANDBY。</text>
-  <text x="40" y="532" class="t">第 9～11 步：车钟推 NAV FULL（57→68 走 Load Up）→ 驾驶台按 At Sea 发起 → 集控台回令 → 转 SEA。</text>
+  <text x="40" y="466" class="t">第 2 步：驾驶台按 Standby 发起 → 集控台按 Standby 回令 → 备车完成（FWE → STANDBY，Ready for Start 亮）。</text>
+  <text x="40" y="488" class="t">第 3～5 步：机旁按 ECR（GIVE）→ 集控台按 ECR（TAKE）→ 集控台按 Bridge（GIVE）→ 驾驶台按 Bridge（TAKE）。</text>
+  <text x="40" y="510" class="t">第 6～7 步：车钟推 SLOW（27 rpm）看加速 2 rpm/s；再推 FULL（57 rpm），面板限制名显示 Accel. Lim.。</text>
+  <text x="40" y="532" class="t">第 8～9 步：车钟推 NAV FULL（57→68 走 Load Up）→ 驾驶台按 At Sea 发起、集控台回令 → 转 SEA。</text>
 </svg>

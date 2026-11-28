@@ -24,11 +24,13 @@
   <text x="40" y="242" class="t">报警：OVERSPEED SYS.1/2 -</text>
   <text x="40" y="260" class="t">　　　SW BACKUP, SHUTDN</text>
   <text x="40" y="286" class="t">确认：消音 + ACK → 转黄（故障仍在）</text>
-  <text x="40" y="312" class="t">复位：动作值改回 78（高于实际转速）</text>
-  <text x="40" y="332" class="ts">→ 停车解除、恢复备车，再 ACK 清除</text>
-  <text x="40" y="360" class="t">越控：Safety 页无逐项 Cancel 按钮</text>
-  <text x="40" y="384" class="ts">属不可逐项越控的保护</text>
-  <text x="40" y="412" class="t">要点：改设定值等价于让主机超速</text>
+  <text x="40" y="306" class="t">复位①：动作值改回 78（超速条件消失）</text>
+  <text x="40" y="324" class="ts">此时停车仍锁存，Engine Tripped 仍在</text>
+  <text x="40" y="348" class="t">复位②：车钟拉回 STOP → 解除停车锁存</text>
+  <text x="40" y="366" class="ts">→ 恢复备车，再 ACK 清除报警</text>
+  <text x="40" y="390" class="t">越控：Safety 页无逐项 Cancel 按钮</text>
+  <text x="40" y="408" class="ts">属不可逐项越控的保护</text>
+  <text x="40" y="430" class="t">要点：条件消失 ≠ 停车复位</text>
 
   <!-- 滑油低压 -->
   <rect x="360" y="52" width="316" height="386" class="shd" rx="6"/>
