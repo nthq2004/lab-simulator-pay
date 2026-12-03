@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" width="1040" height="660" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect x="0" y="0" width="1040" height="660" fill="#ffffff"/>
+  <text x="20" y="32" font-size="19" font-weight="bold" fill="#12303f">图 1　AC 20 气动操纵系统的三条执行链路（停油 / 换向 / 起动）</text>
+
+  <!-- 左列：操纵地点 -->
+  <rect x="24" y="52" width="250" height="248" rx="10" fill="#eef4fa" stroke="#9db6c9" stroke-width="1.6"/>
+  <text x="38" y="78" font-size="14.5" font-weight="bold" fill="#12303f">操纵地点（谁的命令有效）</text>
+  <text x="38" y="106" font-size="12.5" fill="#22333c">驾控台 / 集控台 / 机旁</text>
+  <text x="38" y="132" font-size="12.5" fill="#22333c">100 号阀：机旁 ⇄ 遥控</text>
+  <text x="38" y="158" font-size="12.5" fill="#22333c">80 号阀：集控 ⇄ 驾控</text>
+  <text x="38" y="188" font-size="12" fill="#546e7a">100 打「机旁」⇒ 控制权落机旁，</text>
+  <text x="38" y="208" font-size="12" fill="#546e7a">集控/驾控车钟只显示不生效；</text>
+  <text x="38" y="228" font-size="12" fill="#546e7a">80 决定 84/86/88/90 的气源。</text>
+  <text x="38" y="256" font-size="12" fill="#1e5b8a">控制空气 0.7 MPa</text>
+  <text x="38" y="276" font-size="12" fill="#1e5b8a">起动空气 3.0 MPa</text>
+
+  <!-- 左列下：机旁操纵台 -->
+  <rect x="24" y="312" width="250" height="288" rx="10" fill="#f5f6f7" stroke="#b6c2cb" stroke-width="1.6"/>
+  <text x="38" y="338" font-size="14.5" font-weight="bold" fill="#12303f">机旁操纵台</text>
+  <text x="38" y="364" font-size="12.5" fill="#22333c">101 起动阀（按住断油）</text>
+  <text x="38" y="388" font-size="12.5" fill="#22333c">102 停车阀（自锁）</text>
+  <text x="38" y="412" font-size="12.5" fill="#22333c">105 换向阀（正/停/倒）</text>
+  <text x="38" y="436" font-size="12.5" fill="#22333c">B 调油手轮 0~100 %</text>
+  <text x="38" y="460" font-size="12.5" fill="#22333c">A 锁紧手柄 / 锁定臂 / P 压紧</text>
+  <text x="38" y="488" font-size="11.5" fill="#546e7a">A 松开 + 锁定臂「应急」+ P 压紧</text>
+  <text x="38" y="506" font-size="11.5" fill="#546e7a">⇒ 油门拉杆接手轮 B</text>
+  <text x="38" y="534" font-size="11.5" fill="#1e5b8a">101 按住：断油带转</text>
+  <text x="38" y="552" font-size="11.5" fill="#1e5b8a">松手：手轮给油、发火</text>
+  <text x="38" y="576" font-size="11.5" fill="#a5281c">机旁起动不需要换向车钟，</text>
+  <text x="38" y="594" font-size="11.5" fill="#a5281c">方向由 105 手柄给出</text>
+
+  <!-- ① 停油 -->
+  <rect x="290" y="52" width="726" height="174" rx="10" fill="#fdecea" stroke="#e6a6a0" stroke-width="1.6"/>
+  <text x="306" y="78" font-size="14.5" font-weight="bold" fill="#a5281c">① 停油链路（气动卸油，不是停泵、不是关阀）</text>
+  <text x="306" y="106" font-size="12.5" fill="#22333c">三个来源：64 停车阀在上位 ／ 84 停车电磁阀得电 ／ 127 安保停车电磁阀得电</text>
+  <text x="306" y="130" font-size="12.5" fill="#22333c">↓ 85（或门）→ 38 → 23 → 128（或门）→ 泵顶泄油阀控制口</text>
+  <text x="306" y="154" font-size="12.5" fill="#22333c">↓ 泄油阀有气 ⇒ 柱塞腔与回油接通，供油被旁通</text>
+  <text x="306" y="180" font-size="12.5" font-weight="bold" fill="#a5281c">结果：油门刻度再大，实际喷油量也是 0 —— 刻度 ≠ 喷油量</text>
+  <text x="306" y="206" font-size="11.5" fill="#8a3b32">执行机构：高压油泵齿条（0~100 %）＋泵顶泄油阀</text>
+
+  <!-- ② 换向 -->
+  <rect x="290" y="238" width="726" height="180" rx="10" fill="#eef7ee" stroke="#a9cfa9" stroke-width="1.6"/>
+  <text x="306" y="264" font-size="14.5" font-weight="bold" fill="#1e7e34">② 换向链路（燃油泵换向凸轮）</text>
+  <text x="306" y="292" font-size="12.5" fill="#22333c">换向车钟 正车／倒车 → 87 / 89（需车钟入口有气：64 在上位）</text>
+  <text x="306" y="316" font-size="12.5" fill="#22333c">↓ 29 / 30（双座止回阀，上端由 105 换向选择阀选通）</text>
+  <text x="306" y="340" font-size="12.5" fill="#22333c">↓ 10 / 11 → 凸轮执行气缸 → 凸轮转到正车／倒车位置</text>
+  <text x="306" y="364" font-size="12.5" fill="#22333c">↓ 空气分配器 55 / 56（方向指示）→ 50（或门）输出「换向到位」</text>
+  <text x="306" y="390" font-size="11.5" fill="#8a5a00">互锁：只有 |转速| &lt; 10 rpm 才允许换向，否则执行气缸两腔都不进气</text>
+  <text x="306" y="408" font-size="11.5" fill="#2e6b3a">执行机构：换向凸轮 行程 0（正车）↔ 1（倒车），位置决定喷油定时</text>
+
+  <!-- ③ 起动 -->
+  <rect x="290" y="430" width="726" height="180" rx="10" fill="#eef4fa" stroke="#9db6c9" stroke-width="1.6"/>
+  <text x="306" y="456" font-size="14.5" font-weight="bold" fill="#1e5b8a">③ 起动链路（起动空气带转 → 发火）</text>
+  <text x="306" y="484" font-size="12.5" fill="#22333c">起动指令 33 → 27 起动控制阀（换向）→ 主起动阀 ＋ 辅起动阀</text>
+  <text x="306" y="508" font-size="12.5" fill="#22333c">↓ 起动空气 → 空气分配器 26 / 118 → 1 号气缸起动阀 → 带转主机</text>
+  <text x="306" y="532" font-size="12.5" fill="#22333c">↓ 转速过发火转速 25 rpm 且确实在喷油 ⇒ 发火（起动空气带到约 35 rpm）</text>
+  <text x="306" y="558" font-size="11.5" fill="#1e5b8a">28 慢转电磁阀得电：控制气只经辅起动阀（小流量），主机低速转几转</text>
+  <text x="306" y="580" font-size="11.5" fill="#a5281c">起动许可：车钟离停车位、换向到位、盘车机脱开（115 不切断控制气）、</text>
+  <text x="306" y="598" font-size="11.5" fill="#a5281c">主起动阀在工作位、空气分配器在工作位、控制空气导通 —— 缺一项都起不来</text>
+
+  <text x="24" y="634" font-size="11.5" fill="#6b7c88">管路：细管＝控制空气 0.7 MPa　粗管＝起动空气 3.0 MPa；第 5 页为完整扫描原图，可滚轮放大对照阀号。</text>
+  <text x="24" y="652" font-size="11.5" fill="#6b7c88">入口：任何流程第一步都先确认 100（机旁／遥控）与 80（集控／驾控）——地点不对，后面的操作全部无效。</text>
+</svg>
