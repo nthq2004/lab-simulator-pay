@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#2b3a42"/>
+    </marker>
+  </defs>
+  <rect width="880" height="320" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" fill="#1a252f">
+
+    <!-- 顺序起动 -->
+    <text x="20" y="36" font-size="14" font-weight="bold" fill="#2e7d32">顺序起动（先风机，后空压机）</text>
+
+    <rect x="20" y="50" width="140" height="56" rx="8" fill="#eaf7ec" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="90" y="84" text-anchor="middle" font-size="13">合上 QF</text>
+
+    <rect x="180" y="50" width="140" height="56" rx="8" fill="#eaf7ec" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="250" y="74" text-anchor="middle" font-size="13">按 SB2</text>
+    <text x="250" y="92" text-anchor="middle" font-size="13">起动风机</text>
+
+    <rect x="340" y="50" width="140" height="56" rx="8" fill="#eaf7ec" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="410" y="74" text-anchor="middle" font-size="13">KM1 吸合</text>
+    <text x="410" y="92" text-anchor="middle" font-size="13">风机运行</text>
+
+    <rect x="500" y="50" width="140" height="56" rx="8" fill="#eaf7ec" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="570" y="74" text-anchor="middle" font-size="13">按 SB3</text>
+    <text x="570" y="92" text-anchor="middle" font-size="13">起动空压机</text>
+
+    <rect x="660" y="50" width="140" height="56" rx="8" fill="#eaf7ec" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="730" y="74" text-anchor="middle" font-size="13">KM2 吸合</text>
+    <text x="730" y="92" text-anchor="middle" font-size="13">空压机运行</text>
+
+    <line x1="160" y1="78" x2="178" y2="78" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="320" y1="78" x2="338" y2="78" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="480" y1="78" x2="498" y2="78" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="640" y1="78" x2="658" y2="78" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- 顺序停止 -->
+    <text x="20" y="166" font-size="14" font-weight="bold" fill="#1565c0">顺序停止（先空压机，后风机）</text>
+
+    <rect x="20" y="180" width="140" height="56" rx="8" fill="#ffecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="90" y="204" text-anchor="middle" font-size="13" fill="#c0392b">按 SB1</text>
+    <text x="90" y="222" text-anchor="middle" font-size="12" fill="#c0392b">风机停不下来</text>
+
+    <rect x="180" y="180" width="140" height="56" rx="8" fill="#eaf1fb" stroke="#1565c0" stroke-width="1.8"/>
+    <text x="250" y="204" text-anchor="middle" font-size="13">按 SB4</text>
+    <text x="250" y="222" text-anchor="middle" font-size="13">停空压机</text>
+
+    <rect x="340" y="180" width="140" height="56" rx="8" fill="#eaf1fb" stroke="#1565c0" stroke-width="1.8"/>
+    <text x="410" y="204" text-anchor="middle" font-size="13">KM2 释放</text>
+    <text x="410" y="222" text-anchor="middle" font-size="13">空压机停车</text>
+
+    <rect x="500" y="180" width="140" height="56" rx="8" fill="#eaf1fb" stroke="#1565c0" stroke-width="1.8"/>
+    <text x="570" y="204" text-anchor="middle" font-size="13">按 SB1</text>
+    <text x="570" y="222" text-anchor="middle" font-size="12">（此时有效）</text>
+
+    <rect x="660" y="180" width="140" height="56" rx="8" fill="#eaf1fb" stroke="#1565c0" stroke-width="1.8"/>
+    <text x="730" y="204" text-anchor="middle" font-size="13">KM1 释放</text>
+    <text x="730" y="222" text-anchor="middle" font-size="13">风机停车</text>
+
+    <line x1="160" y1="208" x2="178" y2="208" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="320" y1="208" x2="338" y2="208" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="480" y1="208" x2="498" y2="208" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="640" y1="208" x2="658" y2="208" stroke="#2b3a42" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- 说明 -->
+    <text x="20" y="276" font-size="12" fill="#666">起动：风机（KM1）未吸合时，KM2 线圈回路中的 KM1 常开触点断开，空压机无法起动。</text>
+    <text x="20" y="298" font-size="12" fill="#666">停止：空压机（KM2）运行时，KM2 常开触点把 SB1 短接，必须先按 SB4 停空压机，再按 SB1 停风机。</text>
+  </g>
+</svg>

@@ -461,18 +461,23 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lab-simulator-pay.pages.dev/motor/Motor-Con02</loc>
+    <loc>https://lab-simulator-pay.pages.dev/motor/MotorCon-01</loc>
     <lastmod>2026-09-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lab-simulator-pay.pages.dev/motor/MotorCon-01</loc>
+    <loc>https://lab-simulator-pay.pages.dev/motor/MotorCon-02</loc>
     <lastmod>2026-09-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lab-simulator-pay.pages.dev/motor/MotorCon-03</loc>
     <lastmod>2026-09-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lab-simulator-pay.pages.dev/motor/MotorCon-04</loc>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

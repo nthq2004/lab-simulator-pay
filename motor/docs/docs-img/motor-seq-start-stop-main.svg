@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520">
+  <rect width="720" height="520" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" fill="#1a252f" font-size="13">
+
+    <!-- 三相电源 -->
+    <text x="260" y="34" text-anchor="middle" font-size="15" font-weight="bold">三相电源 380 V · 50 Hz（L1 L2 L3）</text>
+    <line x1="260" y1="44" x2="260" y2="94" stroke="#2b3a42" stroke-width="2"/>
+
+    <!-- QF -->
+    <rect x="185" y="94" width="150" height="48" rx="8" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.6"/>
+    <text x="260" y="123" text-anchor="middle" font-weight="bold">QF 三相断路器</text>
+    <line x1="260" y1="142" x2="260" y2="176" stroke="#2b3a42" stroke-width="2"/>
+    <circle cx="260" cy="176" r="3.6" fill="#2b3a42"/>
+
+    <!-- 分两支路 -->
+    <line x1="150" y1="176" x2="470" y2="176" stroke="#2b3a42" stroke-width="2"/>
+
+    <!-- 支路 1：空压机（KM2） -->
+    <line x1="150" y1="176" x2="150" y2="206" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="80" y="206" width="140" height="48" rx="8" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.6"/>
+    <text x="150" y="226" text-anchor="middle" font-weight="bold">KM2 主触头</text>
+    <text x="150" y="243" text-anchor="middle" font-size="12" fill="#555">（空压机回路）</text>
+    <line x1="150" y1="254" x2="150" y2="292" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="80" y="292" width="140" height="48" rx="8" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.6"/>
+    <text x="150" y="312" text-anchor="middle" font-weight="bold">FR1 热元件</text>
+    <text x="150" y="329" text-anchor="middle" font-size="12" fill="#555">（过载保护）</text>
+    <line x1="150" y1="340" x2="150" y2="374" stroke="#2b3a42" stroke-width="2"/>
+    <circle cx="150" cy="405" r="31" fill="#ffffff" stroke="#2b3a42" stroke-width="2"/>
+    <text x="150" y="402" text-anchor="middle" font-size="16" font-weight="bold">M</text>
+    <text x="150" y="420" text-anchor="middle" font-size="12">3~</text>
+    <text x="192" y="400" font-size="13" font-weight="bold">M1 空压机</text>
+    <text x="192" y="418" font-size="12" fill="#555">10 kW</text>
+
+    <!-- 支路 2：风机（KM1） -->
+    <line x1="470" y1="176" x2="470" y2="206" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="400" y="206" width="140" height="48" rx="8" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.6"/>
+    <text x="470" y="226" text-anchor="middle" font-weight="bold">KM1 主触头</text>
+    <text x="470" y="243" text-anchor="middle" font-size="12" fill="#555">（风机回路）</text>
+    <line x1="470" y1="254" x2="470" y2="342" stroke="#2b3a42" stroke-width="2"/>
+    <circle cx="470" cy="372" r="21" fill="#ffffff" stroke="#2b3a42" stroke-width="2"/>
+    <text x="470" y="370" text-anchor="middle" font-size="14" font-weight="bold">M</text>
+    <text x="470" y="384" text-anchor="middle" font-size="10">3~</text>
+    <text x="502" y="366" font-size="13" font-weight="bold">M2 风机</text>
+    <text x="502" y="384" font-size="12" fill="#555">7.5 kW</text>
+    <text x="502" y="402" font-size="11" fill="#888">（图形按 2/3 缩小）</text>
+
+    <!-- 说明 -->
+    <text x="40" y="480" font-size="12" fill="#666">两台电动机均为星形（Y）接法；本图为单线图，实际 L1、L2、L3 三相同接。</text>
+    <text x="40" y="502" font-size="12" fill="#666">KM1 控制风机 M2，KM2 控制空压机 M1；热继电器 FR1 保护空压机。</text>
+  </g>
+</svg>

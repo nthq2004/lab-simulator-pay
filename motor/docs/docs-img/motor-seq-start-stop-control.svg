@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" fill="#1a252f" font-size="13">
+
+    <!-- 电源轨 -->
+    <line x1="70" y1="60" x2="70" y2="440" stroke="#2b3a42" stroke-width="2.4"/>
+    <line x1="850" y1="60" x2="850" y2="440" stroke="#2b3a42" stroke-width="2.4"/>
+    <text x="70" y="50" text-anchor="middle" font-size="12" font-weight="bold">TC 副边 s2</text>
+    <text x="850" y="50" text-anchor="middle" font-size="12" font-weight="bold">s1</text>
+
+    <!-- Rung A：SB1 风机停止（常闭）+ KM2 常开并联 -->
+    <line x1="70" y1="105" x2="112" y2="105" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="112" y="87" width="150" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5"/>
+    <text x="187" y="103" text-anchor="middle" font-weight="bold">SB1</text>
+    <text x="187" y="117" text-anchor="middle" font-size="11" fill="#444">风机停止（常闭）</text>
+    <line x1="262" y1="105" x2="300" y2="105" stroke="#2b3a42" stroke-width="2"/>
+    <circle cx="96" cy="105" r="3.4" fill="#2b3a42"/>
+    <circle cx="278" cy="105" r="3.4" fill="#2b3a42"/>
+    <line x1="96" y1="105" x2="96" y2="164" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="96" y1="164" x2="112" y2="164" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="112" y="146" width="150" height="36" rx="6" fill="#ffe9e9" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="187" y="162" text-anchor="middle" font-weight="bold" fill="#c0392b">KM2 常开</text>
+    <text x="187" y="176" text-anchor="middle" font-size="11" fill="#c0392b">（空压机运行时闭合）</text>
+    <line x1="262" y1="164" x2="278" y2="164" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="278" y1="164" x2="278" y2="105" stroke="#2b3a42" stroke-width="2"/>
+    <text x="290" y="186" font-size="15" font-weight="bold" fill="#c0392b">①</text>
+
+    <!-- 节点 P -->
+    <circle cx="300" cy="105" r="3.6" fill="#2b3a42"/>
+    <line x1="300" y1="105" x2="300" y2="380" stroke="#2b3a42" stroke-width="2"/>
+
+    <!-- Rung B：风机支路 SB2 ∥ KM1 常开 → KM1 线圈 -->
+    <circle cx="300" cy="225" r="3.6" fill="#2b3a42"/>
+    <line x1="300" y1="225" x2="340" y2="225" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="340" y="207" width="140" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5"/>
+    <text x="410" y="223" text-anchor="middle" font-weight="bold">SB2</text>
+    <text x="410" y="237" text-anchor="middle" font-size="11" fill="#444">风机起动（常开）</text>
+    <line x1="480" y1="225" x2="510" y2="225" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="510" y="203" width="120" height="44" rx="6" fill="#eef3f7" stroke="#2b3a42" stroke-width="1.6"/>
+    <text x="570" y="222" text-anchor="middle" font-weight="bold">KM1 线圈</text>
+    <text x="570" y="237" text-anchor="middle" font-size="11" fill="#444">（风机）</text>
+    <line x1="630" y1="225" x2="850" y2="225" stroke="#2b3a42" stroke-width="2"/>
+    <!-- 自锁 -->
+    <circle cx="320" cy="225" r="3.4" fill="#2b3a42"/>
+    <circle cx="500" cy="225" r="3.4" fill="#2b3a42"/>
+    <line x1="320" y1="225" x2="320" y2="287" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="320" y1="287" x2="340" y2="287" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="340" y="269" width="140" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="410" y="285" text-anchor="middle" font-weight="bold">KM1 常开</text>
+    <text x="410" y="299" text-anchor="middle" font-size="11" fill="#444">（自锁）</text>
+    <line x1="480" y1="287" x2="500" y2="287" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="500" y1="287" x2="500" y2="225" stroke="#2b3a42" stroke-width="2"/>
+
+    <!-- Rung C：空压机支路 SB4 → SB3 ∥ KM2 常开 → KM1 常开 → KM2 线圈 -->
+    <circle cx="300" cy="400" r="3.6" fill="#2b3a42"/>
+    <line x1="300" y1="400" x2="325" y2="400" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="325" y="382" width="150" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5"/>
+    <text x="400" y="398" text-anchor="middle" font-weight="bold">SB4</text>
+    <text x="400" y="412" text-anchor="middle" font-size="11" fill="#444">空压机停止（常闭）</text>
+    <line x1="475" y1="400" x2="500" y2="400" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="500" y="382" width="150" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5"/>
+    <text x="575" y="398" text-anchor="middle" font-weight="bold">SB3</text>
+    <text x="575" y="412" text-anchor="middle" font-size="11" fill="#444">空压机起动（常开）</text>
+    <line x1="650" y1="400" x2="672" y2="400" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="672" y="382" width="150" height="36" rx="6" fill="#ffe9e9" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="747" y="397" text-anchor="middle" font-weight="bold" fill="#c0392b">KM1 常开</text>
+    <text x="747" y="411" text-anchor="middle" font-size="11" fill="#c0392b">（顺序起动联锁）</text>
+    <line x1="822" y1="400" x2="850" y2="400" stroke="#2b3a42" stroke-width="2"/>
+    <text x="668" y="372" font-size="15" font-weight="bold" fill="#c0392b">②</text>
+    <!-- 自锁 -->
+    <circle cx="487" cy="400" r="3.4" fill="#2b3a42"/>
+    <circle cx="662" cy="400" r="3.4" fill="#2b3a42"/>
+    <line x1="487" y1="400" x2="487" y2="462" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="487" y1="462" x2="500" y2="462" stroke="#2b3a42" stroke-width="2"/>
+    <rect x="500" y="444" width="150" height="36" rx="6" fill="#f7f9fa" stroke="#2b3a42" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="575" y="460" text-anchor="middle" font-weight="bold">KM2 常开</text>
+    <text x="575" y="474" text-anchor="middle" font-size="11" fill="#444">（自锁）</text>
+    <line x1="650" y1="462" x2="662" y2="462" stroke="#2b3a42" stroke-width="2"/>
+    <line x1="662" y1="462" x2="662" y2="400" stroke="#2b3a42" stroke-width="2"/>
+
+    <!-- 说明 -->
+    <text x="40" y="504" font-size="12" fill="#666">红框为顺序联锁触点，虚线框为自锁触点；线圈回路经 FR1 常闭触点、FU5 回到控制变压器副边 s1。</text>
+    <text x="40" y="524" font-size="12" fill="#c0392b">① KM2 常开与 SB1 并联：空压机运行时 SB1 被短接，风机停不下来（顺序停止）。</text>
+    <text x="40" y="544" font-size="12" fill="#c0392b">② KM1 常开串入 KM2 线圈回路：风机不运行时空压机不能起动（顺序起动）。</text>
+  </g>
+</svg>
