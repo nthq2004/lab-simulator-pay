@@ -87,7 +87,11 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for rel in pages:
-        loc = BASE if rel == "index.html" else BASE + rel
+        # Cloudflare Pages 走"干净 URL"：/x.html 会 308 跳到 /x，故 sitemap 直接给无扩展名的规范地址
+        if rel == "index.html":
+            loc = BASE
+        else:
+            loc = BASE + (rel[:-5] if rel.endswith(".html") else rel)
         last = git_date(rel) or mtime_date(os.path.join(ROOT, rel))
         prio = "1.0" if rel == "index.html" else "0.8"
         lines += [
@@ -116,7 +120,7 @@ def main():
     print("sitemap.xml: %d 个页面" % len(pages))
     print("robots.txt: Sitemap -> %ssitemap.xml" % BASE)
     for p in pages[:5]:
-        print("  " + (BASE if p == "index.html" else BASE + p))
+        print("  " + (BASE if p == "index.html" else BASE + (p[:-5] if p.endswith(".html") else p)))
 
 
 if __name__ == "__main__":
