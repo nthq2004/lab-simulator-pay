@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arrP" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#7b8f9e"/>
+    </marker>
+    <marker id="arrE" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .box{fill:#eef3f7;stroke:#3f5566;stroke-width:2}
+      .pipe{fill:none;stroke:#7b8f9e;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+      .wire{fill:none;stroke:#c0392b;stroke-width:2.5;stroke-dasharray:9 7}
+      .tb{fill:#12303f;font-size:16px;font-weight:bold}
+      .ts{fill:#5a6b78;font-size:13px}
+      .tr{fill:#c0392b;font-size:13.5px}
+      .tg{fill:#1e7a34;font-size:13.5px}
+    </style>
+  </defs>
+
+  <text x="450" y="28" text-anchor="middle" class="tb" font-size="19">空气压缩机双位控制系统组成</text>
+
+  <!-- 电气控制回路（画在最上层之前的空白区） -->
+  <polyline points="666,352 850,352 850,64 115,64 115,170" class="wire" marker-end="url(#arrE)"/>
+  <text x="196" y="52" class="tr">NC–COM 触点 → 压缩机遥控接口（压力低时闭合 = 起动）</text>
+
+  <!-- 压缩机 -->
+  <rect x="40" y="170" width="150" height="110" rx="8" class="box"/>
+  <text x="115" y="203" text-anchor="middle" class="tb">空气压缩机</text>
+  <text x="115" y="226" text-anchor="middle" class="ts">LOC / REM 模式旋钮</text>
+  <text x="115" y="246" text-anchor="middle" class="ts">ON / OFF 按钮</text>
+  <text x="115" y="266" text-anchor="middle" class="ts">遥控电气接口</text>
+
+  <!-- 空气瓶 -->
+  <rect x="250" y="170" width="110" height="110" rx="26" class="box"/>
+  <text x="305" y="212" text-anchor="middle" class="tb">空气瓶</text>
+  <text x="305" y="236" text-anchor="middle" class="ts">50 L</text>
+  <text x="305" y="258" text-anchor="middle" class="ts">被控对象</text>
+
+  <!-- 三通 -->
+  <circle cx="410" cy="225" r="7" fill="#eef3f7" stroke="#3f5566" stroke-width="2"/>
+  <text x="430" y="205" class="ts">三通</text>
+
+  <!-- 截止阀 -->
+  <rect x="500" y="110" width="86" height="44" rx="6" class="box"/>
+  <text x="543" y="138" text-anchor="middle" class="tb">截止阀</text>
+
+  <!-- 压力表 -->
+  <circle cx="674" cy="132" r="42" class="box"/>
+  <line x1="674" y1="132" x2="700" y2="110" stroke="#c0392b" stroke-width="2.5"/>
+  <circle cx="674" cy="132" r="3" fill="#c0392b"/>
+  <text x="674" y="198" text-anchor="middle" class="tb">压力表</text>
+  <text x="674" y="217" text-anchor="middle" class="ts">就地显示瓶压</text>
+
+  <!-- 压力开关 -->
+  <rect x="470" y="320" width="196" height="110" rx="8" class="box"/>
+  <text x="568" y="350" text-anchor="middle" class="tb">压力开关</text>
+  <text x="568" y="374" text-anchor="middle" class="ts">下限 1.0 MPa / 上限 2.5 MPa</text>
+  <text x="568" y="396" text-anchor="middle" class="ts">NC–COM 触点输出（低压闭合）</text>
+  <text x="568" y="418" text-anchor="middle" class="ts">切换差 1.5 MPa</text>
+
+  <!-- 气路 -->
+  <line x1="190" y1="225" x2="250" y2="225" class="pipe" marker-end="url(#arrP)"/>
+  <line x1="360" y1="225" x2="403" y2="225" class="pipe" marker-end="url(#arrP)"/>
+  <polyline points="410,218 410,132 500,132" class="pipe" marker-end="url(#arrP)"/>
+  <line x1="586" y1="132" x2="632" y2="132" class="pipe" marker-end="url(#arrP)"/>
+  <polyline points="417,225 417,375 470,375" class="pipe" marker-end="url(#arrP)"/>
+
+  <!-- 图例 -->
+  <line x1="900" y1="0" x2="900" y2="0" stroke="none"/>
+  <line x1="40" y1="508" x2="90" y2="508" class="pipe"/>
+  <text x="100" y="513" class="ts">气路</text>
+  <line x1="200" y1="508" x2="250" y2="508" class="wire"/>
+  <text x="260" y="513" class="ts">电气控制回路（开关量）</text>
+  <text x="500" y="513" class="tg">瓶压 &lt; 1.0 MPa → 起动；&gt; 2.5 MPa → 停止</text>
+</svg>

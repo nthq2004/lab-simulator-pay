@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#5a6b78"/>
+    </marker>
+    <style>
+      .axis{stroke:#3f5566;stroke-width:2}
+      .grid{stroke:#9cc3a4;stroke-width:1.4;stroke-dasharray:7 5}
+      .curve{fill:none;stroke:#1f6fb2;stroke-width:3.5;stroke-linejoin:round}
+      .lbl{fill:#12303f;font-size:14px}
+      .lblb{fill:#12303f;font-size:15px;font-weight:bold}
+      .lbls{fill:#5a6b78;font-size:13px}
+      .up{fill:#1e7a34;font-size:13.5px;font-weight:bold}
+      .dn{fill:#c0392b;font-size:13.5px;font-weight:bold}
+    </style>
+  </defs>
+
+  <text x="400" y="26" text-anchor="middle" class="lblb" font-size="18">双位控制的压力—时间特性（切换差 1.5 MPa）</text>
+
+  <!-- 坐标轴 -->
+  <line x1="95" y1="55" x2="95" y2="330" class="axis"/>
+  <line x1="95" y1="330" x2="730" y2="330" class="axis"/>
+  <text x="30" y="195" transform="rotate(-90 30 195)" text-anchor="middle" class="lbl">瓶压 p / MPa</text>
+  <text x="720" y="356" text-anchor="end" class="lbl">时间 t</text>
+
+  <!-- 切换差带（1.0 ~ 2.5 MPa） -->
+  <rect x="95" y="112" width="635" height="156" fill="#e8f4ea"/>
+
+  <!-- 上下限虚线 -->
+  <line x1="95" y1="112" x2="730" y2="112" class="grid"/>
+  <line x1="95" y1="268" x2="730" y2="268" class="grid"/>
+  <text x="88" y="117" text-anchor="end" class="lblb">2.5</text>
+  <text x="88" y="273" text-anchor="end" class="lblb">1.0</text>
+  <text x="88" y="328" text-anchor="end" class="lbls">0.5</text>
+
+  <!-- 压力曲线（0.85 起 → 2.5 停 → 1.0 起 → …） -->
+  <polyline class="curve" points="125,285 270,112 425,268 580,112 720,268"/>
+
+  <!-- 起动 / 停止点标记 -->
+  <circle cx="270" cy="112" r="5" fill="#c0392b"/>
+  <text x="282" y="99" class="dn">▼ 2.5 MPa 触点断开 → 压缩机停止</text>
+  <circle cx="425" cy="268" r="5" fill="#1e7a34"/>
+  <text x="437" y="305" class="up">▲ 1.0 MPa 触点闭合 → 压缩机起动</text>
+  <circle cx="580" cy="112" r="5" fill="#c0392b"/>
+  <circle cx="720" cy="268" r="5" fill="#1e7a34"/>
+
+  <!-- 说明 -->
+  <text x="130" y="90" class="lbls">压缩机运行（充气）</text>
+  <line x1="150" y1="190" x2="205" y2="150" stroke="#5a6b78" stroke-width="1.6" marker-end="url(#a2)"/>
+  <text x="330" y="315" class="lbls">用气（放气）</text>
+  <line x1="365" y1="306" x2="392" y2="276" stroke="#5a6b78" stroke-width="1.6" marker-end="url(#a2)"/>
+  <text x="700" y="300" class="lbls">循环往复</text>
+
+  <text x="400" y="392" text-anchor="middle" class="lbls">绿色区为切换差：瓶压落在 1.0 ~ 2.5 MPa 之间时，触点保持原状态，压缩机既不频繁起动也不频繁停止</text>
+</svg>

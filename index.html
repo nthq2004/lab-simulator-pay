@@ -1038,11 +1038,8 @@ footer{
 3.1 <span class="hl hl-r">气动薄膜调节阀</span>的测试
 </a>
 
-<a href="control/air_compressor.html" class="card">
-4.1 空气瓶压力<span class="hl hl-o">双位控制</span>
-</a>
-<a href="control/cooling_system.html" class="card">
-4.2 柴油机<span class="hl hl-p">冷却水温度</span>控制
+<a href="control/auto_sys41.html" class="card">
+4.1 <span class="hl hl-o">空气压缩机双位控制</span>
 </a>
 </div>
 </div>
@@ -1343,10 +1340,10 @@ if(!url)return
 if(url.includes("/transmitter/")&&!Auth.isLoggedIn()){
 e.preventDefault();showLoginModal();return
 }
-if(url.includes("/auto/")&&!Auth.isLoggedIn()){
+if(url.includes("/control/")&&!Auth.isLoggedIn()){
 e.preventDefault();showLoginModal();return
 }
-if(url.includes("/auto/")&&!Auth.isPaid()){
+if(url.includes("/control/")&&!Auth.isPaid()){
 e.preventDefault();showPaymentModal();return
 }
 })
