@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+  <rect width="900" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2">
+
+    <rect x="40" y="60" width="200" height="66" fill="#fafafa"/>
+    <text x="58" y="88" stroke="none" font-size="14">小车向右（KM1 吸合，</text>
+    <text x="58" y="110" stroke="none" font-size="14">电动机正转）</text>
+
+    <rect x="290" y="60" width="210" height="66" fill="#fafafa"/>
+    <text x="306" y="88" stroke="none" font-size="14">撞到 B：B 常闭触头断开</text>
+    <text x="306" y="110" stroke="none" font-size="14">→ KM1 释放、电动机停转</text>
+
+    <rect x="550" y="60" width="210" height="66" fill="#fafafa" stroke-dasharray="6 4"/>
+    <text x="566" y="88" stroke="none" font-size="14">B 常开触头闭合</text>
+    <text x="566" y="110" stroke="none" font-size="14">→ KM2 吸合（自动换向）</text>
+
+    <rect x="550" y="240" width="210" height="66" fill="#fafafa"/>
+    <text x="566" y="268" stroke="none" font-size="14">小车向左（KM2 吸合，</text>
+    <text x="566" y="290" stroke="none" font-size="14">电动机反转）</text>
+
+    <rect x="290" y="240" width="210" height="66" fill="#fafafa"/>
+    <text x="306" y="268" stroke="none" font-size="14">撞到 A：A 常闭触头断开</text>
+    <text x="306" y="290" stroke="none" font-size="14">→ KM2 释放、电动机停转</text>
+
+    <rect x="40" y="240" width="200" height="66" fill="#fafafa" stroke-dasharray="6 4"/>
+    <text x="58" y="268" stroke="none" font-size="14">A 常开触头闭合</text>
+    <text x="58" y="290" stroke="none" font-size="14">→ KM1 吸合 → 再向右</text>
+
+    <!-- 箭头 -->
+    <g fill="none" marker-end="url(#ar)">
+      <line x1="240" y1="93" x2="286" y2="93"/>
+      <line x1="500" y1="93" x2="546" y2="93"/>
+      <polyline points="655,126 655,200 500,200 500,236"/>
+      <line x1="550" y1="273" x2="504" y2="273"/>
+      <line x1="290" y1="273" x2="244" y2="273"/>
+      <polyline points="140,240 140,180 40,180 40,126"/>
+    </g>
+
+    <text x="170" y="196" stroke="none" font-size="13">如此往复：每到一个极限位置就自动换向</text>
+    <text x="470" y="352" stroke="none" font-size="13">虚线框：需把限位开关的常开触头并联到自锁触头两端（流程 2）</text>
+  </g>
+</svg>

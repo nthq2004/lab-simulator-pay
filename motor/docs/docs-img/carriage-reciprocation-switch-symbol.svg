@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560">
+  <rect width="880" height="560" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2">
+
+    <!-- ========== 面板 1：常开，未动作（断开） ========== -->
+    <g>
+      <line x1="60" y1="150" x2="180" y2="150"/>
+      <circle cx="180" cy="150" r="5" fill="#1a1a1a"/>
+      <line x1="280" y1="150" x2="400" y2="150"/>
+      <line x1="280" y1="150" x2="187.6" y2="188.3" stroke-width="3"/>
+      <circle cx="187.6" cy="188.3" r="5" fill="#fafafa"/>
+      <polygon points="280,150 228.4,167.2 235.3,183.8" fill="none"/>
+      <text x="80" y="250" stroke="none" font-size="15">常开触头：未动作（断开）</text>
+    </g>
+
+    <!-- ========== 面板 2：常开，动作后（闭合） ========== -->
+    <g transform="translate(450,0)">
+      <line x1="60" y1="150" x2="180" y2="150"/>
+      <circle cx="180" cy="150" r="5" fill="#1a1a1a"/>
+      <line x1="280" y1="150" x2="400" y2="150"/>
+      <line x1="280" y1="150" x2="180" y2="150" stroke-width="3"/>
+      <polygon points="280,150 235,150 235,168" fill="none"/>
+      <text x="70" y="250" stroke="none" font-size="15">常开触头：动作后（闭合）</text>
+    </g>
+
+    <!-- ========== 面板 3：常闭，未动作（闭合） ========== -->
+    <g transform="translate(0,240)">
+      <line x1="60" y1="150" x2="180" y2="150"/>
+      <circle cx="180" cy="150" r="5" fill="#1a1a1a"/>
+      <line x1="280" y1="150" x2="400" y2="150"/>
+      <line x1="280" y1="150" x2="180" y2="150" stroke-width="3"/>
+      <polygon points="280,150 235,150 235,168" fill="none"/>
+      <text x="70" y="250" stroke="none" font-size="15">常闭触头：未动作（闭合）</text>
+    </g>
+
+    <!-- ========== 面板 4：常闭，动作后（断开） ========== -->
+    <g transform="translate(450,240)">
+      <line x1="60" y1="150" x2="180" y2="150"/>
+      <circle cx="180" cy="150" r="5" fill="#1a1a1a"/>
+      <line x1="280" y1="150" x2="400" y2="150"/>
+      <line x1="280" y1="150" x2="187.6" y2="111.7" stroke-width="3"/>
+      <circle cx="187.6" cy="111.7" r="5" fill="#fafafa"/>
+      <polygon points="280,150 231.5,149.4 235.3,116.2" fill="none"/>
+      <text x="70" y="250" stroke="none" font-size="15">常闭触头：动作后（断开）</text>
+    </g>
+
+    <text x="60" y="32" stroke="none" font-size="15" font-weight="bold">动触臂上的小三角：一条边与动触臂重合，另一条边垂直于动触臂</text>
+  </g>
+</svg>

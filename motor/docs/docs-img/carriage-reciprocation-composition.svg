@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="Microsoft YaHei, SimSun, sans-serif">
+  <rect width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#1a3a5a">组成原理：小车 × 行程开关 × 正反转控制</text>
+
+  <!-- 机械部分 -->
+  <rect x="24" y="52" width="600" height="252" rx="10" fill="#f6f9fb" stroke="#9db6c9" stroke-width="1.6"/>
+  <text x="40" y="76" font-size="14" font-weight="bold" fill="#12303f">机械部分（小车控制组件）</text>
+
+  <!-- 左墙 + SQA -->
+  <text x="40" y="106" font-size="12" fill="#2c5a7a">左墙 · 限位开关 A</text>
+  <rect x="40" y="140" width="16" height="126" fill="#c9d3da" stroke="#2c5a7a" stroke-width="1.6"/>
+  <rect x="40" y="176" width="86" height="36" rx="4" fill="#fff" stroke="#2c5a7a" stroke-width="1.5"/>
+  <text x="83" y="199" font-size="13" font-weight="bold" text-anchor="middle">SQA</text>
+  <polygon points="126,188 138,176 138,200" fill="#2c5a7a"/>
+
+  <!-- 右墙 + SQB -->
+  <text x="470" y="106" font-size="12" fill="#2c5a7a">右墙 · 限位开关 B</text>
+  <rect x="583" y="140" width="16" height="126" fill="#c9d3da" stroke="#2c5a7a" stroke-width="1.6"/>
+  <rect x="478" y="176" width="86" height="36" rx="4" fill="#fff" stroke="#2c5a7a" stroke-width="1.5"/>
+  <text x="521" y="199" font-size="13" font-weight="bold" text-anchor="middle">SQB</text>
+  <polygon points="478,188 466,176 466,200" fill="#2c5a7a"/>
+
+  <!-- 地面与小车 -->
+  <line x1="40" y1="266" x2="608" y2="266" stroke="#2b3a42" stroke-width="3"/>
+  <rect x="252" y="196" width="150" height="50" rx="4" fill="#eef3f7" stroke="#2c5a7a" stroke-width="1.8"/>
+  <text x="327" y="227" font-size="14" font-weight="bold" text-anchor="middle">小车</text>
+  <circle cx="294" cy="252" r="14" fill="#dfe6ea" stroke="#2c5a7a" stroke-width="1.6"/>
+  <circle cx="360" cy="252" r="14" fill="#dfe6ea" stroke="#2c5a7a" stroke-width="1.6"/>
+
+  <text x="40" y="292" font-size="11.5" fill="#5a6b78">小车向右＝KM1 正转（U-V-W）；向左＝KM2 反转（调换两相）。小车由电动机经传动机构拖动，车轮随位移滚动。</text>
+
+  <!-- 主回路 -->
+  <rect x="648" y="52" width="368" height="252" rx="10" fill="#fdf8f3" stroke="#c47a1c" stroke-width="1.6"/>
+  <text x="664" y="76" font-size="14" font-weight="bold" fill="#8a4d05">主回路（三相 380 V）</text>
+  <text x="664" y="94" font-size="10.5" fill="#8a4d05">KM1/KM2 主触头并联接定子，严禁同时闭合</text>
+
+  <rect x="770" y="104" width="120" height="34" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.5"/>
+  <text x="830" y="126" font-size="13" text-anchor="middle">QF</text>
+
+  <rect x="744" y="152" width="172" height="32" rx="4" fill="#eaf5ea" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="830" y="173" font-size="12" text-anchor="middle">KM1 正转（U-V-W）</text>
+  <rect x="744" y="190" width="172" height="32" rx="4" fill="#fdf6e8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="830" y="211" font-size="12" text-anchor="middle">KM2 反转（换两相）</text>
+
+  <rect x="770" y="232" width="120" height="32" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.5"/>
+  <text x="830" y="253" font-size="12" text-anchor="middle">FR 热继电器</text>
+
+  <circle cx="830" cy="290" r="0" fill="none"/>
+  <line x1="830" y1="138" x2="830" y2="152" stroke="#5a6b78" stroke-width="1.8"/>
+  <line x1="830" y1="222" x2="830" y2="232" stroke="#5a6b78" stroke-width="1.8"/>
+  <text x="664" y="290" font-size="11.5" fill="#8a4d05">电动机 M：三相异步电动机，正/反转由两只接触器换相决定</text>
+
+  <!-- 控制回路（框图） -->
+  <rect x="24" y="330" width="992" height="150" rx="10" fill="#f4f7fa" stroke="#4a7ab5" stroke-width="1.6"/>
+  <text x="40" y="354" font-size="14" font-weight="bold" fill="#1c4a7e">控制回路（TC 220 V 二次侧，详见图 2）</text>
+  <text x="40" y="380" font-size="12" fill="#22333c">① 正转支路：SB1 →（SB2 ∥ KM1 自锁 ∥ SQA 常开）→ KM2 互锁 → SQB 常闭 → KM1 线圈</text>
+  <text x="40" y="402" font-size="12" fill="#22333c">② 反转支路：SB1 →（SB3 ∥ KM2 自锁 ∥ SQB 常开）→ KM1 互锁 → SQA 常闭 → KM2 线圈</text>
+  <text x="40" y="424" font-size="12" fill="#22333c">③ 公共回路：两只线圈另一端汇合 → FR 常闭 → 熔断器 → 回变压器；FR 动作即切断两只线圈</text>
+
+  <text x="40" y="452" font-size="11" fill="#8a4d05">元件：QF 电源开关 · KM1/KM2 正反转接触器 · FR 热继电器 · M 三相电动机 · SB1 停止 · SB2 正转起动 · SB3 反转起动 · SQA/SQB 行程（限位）开关（每只一对常开＋一对常闭）</text>
+
+  <text x="24" y="508" font-size="11.5" fill="#444">限位开关触头信号送控制回路：小车压住挡块时舌片缩短，同一开关的常开、常闭触头同时动作——常闭切断本方向线圈，常开起动反方向。</text>
+  <text x="24" y="530" font-size="11.5" fill="#666">流程 1 只接常闭触头（到端即停）；流程 2 再把两只常开触头并到 KM1、KM2 自锁触头两端，才能自动往返。</text>
+</svg>

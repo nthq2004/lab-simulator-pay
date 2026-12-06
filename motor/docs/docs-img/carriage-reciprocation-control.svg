@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="800" viewBox="0 0 1040 800" font-family="Microsoft YaHei, SimSun, sans-serif">
+  <rect width="1040" height="800" fill="#ffffff"/>
+  <text x="520" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#1a3a5a">控制回路：正转 / 反转两条并联支路（自锁、互锁、限位）</text>
+
+  <!-- 电源轨（顶轨在 SB1 处断开） -->
+  <line x1="60" y1="80" x2="152" y2="80" stroke="#b03a3a" stroke-width="2"/>
+  <line x1="272" y1="80" x2="980" y2="80" stroke="#b03a3a" stroke-width="2"/>
+  <text x="64" y="72" font-size="12" fill="#b03a3a">s2（经熔断器）</text>
+  <line x1="60" y1="700" x2="980" y2="700" stroke="#b03a3a" stroke-width="2"/>
+  <text x="64" y="722" font-size="12" fill="#b03a3a">s1（回路线）</text>
+
+  <!-- 停止按钮 SB1（串在顶轨上，两路公用） -->
+  <rect x="152" y="62" width="120" height="36" rx="4" fill="#fff" stroke="#3a3a3a" stroke-width="1.6"/>
+  <text x="212" y="85" font-size="12.5" font-weight="bold" text-anchor="middle">SB1 停止（常闭）</text>
+
+  <!-- 公用母线 -->
+  <line x1="300" y1="80" x2="300" y2="520" stroke="#2b3a42" stroke-width="2"/>
+
+  <!-- ① 正转支路 -->
+  <text x="300" y="132" font-size="13" font-weight="bold" fill="#1a6b2a">① 正转支路：KM1 吸合 → 电动机正转 → 小车向右</text>
+
+  <rect x="330" y="150" width="120" height="40" rx="4" fill="#eaf5ea" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="390" y="175" font-size="11.5" font-weight="bold" text-anchor="middle">SB2 正转起动</text>
+  <rect x="330" y="210" width="120" height="40" rx="4" fill="#eaf5ea" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="390" y="235" font-size="11.5" text-anchor="middle">KM1 自锁</text>
+  <rect x="330" y="270" width="120" height="40" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="390" y="295" font-size="11.5" text-anchor="middle">SQA 常开</text>
+
+  <line x1="300" y1="150" x2="330" y2="150" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="230" x2="330" y2="230" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="290" x2="330" y2="290" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="150" x2="480" y2="150" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="230" x2="480" y2="230" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="290" x2="480" y2="290" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="150" x2="300" y2="290" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="480" y1="150" x2="480" y2="290" stroke="#2b3a42" stroke-width="1.8"/>
+
+  <line x1="480" y1="230" x2="510" y2="230" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="510" y="210" width="120" height="40" rx="4" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="570" y="235" font-size="11.5" text-anchor="middle" fill="#a5281c">KM2 互锁（常闭）</text>
+  <line x1="630" y1="230" x2="660" y2="230" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="660" y="210" width="120" height="40" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="720" y="235" font-size="11.5" text-anchor="middle">SQB 限位（常闭）</text>
+  <line x1="780" y1="230" x2="810" y2="230" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="810" y="210" width="120" height="40" rx="4" fill="#eef3f7" stroke="#2c5a7a" stroke-width="1.6"/>
+  <text x="870" y="235" font-size="12" font-weight="bold" text-anchor="middle">KM1 线圈</text>
+  <line x1="930" y1="230" x2="960" y2="230" stroke="#2b3a42" stroke-width="2"/>
+
+  <!-- ② 反转支路 -->
+  <text x="300" y="424" font-size="13" font-weight="bold" fill="#8a4b00">② 反转支路：KM2 吸合 → 电动机反转 → 小车向左</text>
+
+  <rect x="330" y="442" width="120" height="40" rx="4" fill="#fdf6e8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="390" y="467" font-size="11.5" font-weight="bold" text-anchor="middle">SB3 反转起动</text>
+  <rect x="330" y="502" width="120" height="40" rx="4" fill="#fdf6e8" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="390" y="527" font-size="11.5" text-anchor="middle">KM2 自锁</text>
+  <rect x="330" y="562" width="120" height="40" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="390" y="587" font-size="11.5" text-anchor="middle">SQB 常开</text>
+
+  <line x1="300" y1="442" x2="330" y2="442" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="522" x2="330" y2="522" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="582" x2="330" y2="582" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="442" x2="480" y2="442" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="522" x2="480" y2="522" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="450" y1="582" x2="480" y2="582" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="300" y1="442" x2="300" y2="582" stroke="#2b3a42" stroke-width="1.8"/>
+  <line x1="480" y1="442" x2="480" y2="582" stroke="#2b3a42" stroke-width="1.8"/>
+
+  <line x1="480" y1="522" x2="510" y2="522" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="510" y="502" width="120" height="40" rx="4" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="570" y="527" font-size="11.5" text-anchor="middle" fill="#a5281c">KM1 互锁（常闭）</text>
+  <line x1="630" y1="522" x2="660" y2="522" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="660" y="502" width="120" height="40" rx="4" fill="#fff" stroke="#8a8578" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="720" y="527" font-size="11.5" text-anchor="middle">SQA 限位（常闭）</text>
+  <line x1="780" y1="522" x2="810" y2="522" stroke="#2b3a42" stroke-width="2"/>
+  <rect x="810" y="502" width="120" height="40" rx="4" fill="#eef3f7" stroke="#2c5a7a" stroke-width="1.6"/>
+  <text x="870" y="527" font-size="12" font-weight="bold" text-anchor="middle">KM2 线圈</text>
+  <line x1="930" y1="522" x2="960" y2="522" stroke="#2b3a42" stroke-width="2"/>
+
+  <!-- 汇流回线 + FR -->
+  <line x1="960" y1="230" x2="960" y2="700" stroke="#2b3a42" stroke-width="2"/>
+
+  <rect x="470" y="668" width="240" height="64" rx="4" fill="#fff" stroke="#3a3a3a" stroke-width="1.6"/>
+  <text x="590" y="692" font-size="12.5" font-weight="bold" text-anchor="middle">FR 常闭（过载保护）</text>
+  <text x="590" y="712" font-size="10.5" text-anchor="middle" fill="#555">串在两线圈公共回路，动作即全停</text>
+
+  <!-- 说明 -->
+  <text x="60" y="762" font-size="11.5" fill="#444">实线框为按钮与接触器触头，虚线框为行程（限位）开关触头。自锁：KM1、KM2 常开触头各自并在起动按钮两端。</text>
+  <text x="60" y="782" font-size="11.5" fill="#444">互锁：正转支路串 KM2 常闭、反转支路串 KM1 常闭。限位：SQB 常闭串在 KM1 回路、SQA 常闭串在 KM2 回路；两只常开触头分别并在自锁触头两端，用于自动换向。</text>
+</svg>
