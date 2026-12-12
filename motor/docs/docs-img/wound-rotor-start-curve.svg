@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520">
+  <rect width="860" height="520" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" fill="#1a252f" stroke-linecap="round">
+
+    <!-- 坐标轴 -->
+    <g stroke="#333" stroke-width="2" fill="none">
+      <line x1="90" y1="60" x2="90" y2="420"/>
+      <line x1="90" y1="420" x2="800" y2="420"/>
+      <line x1="770" y1="420" x2="800" y2="420"/>
+    </g>
+    <text x="60" y="70" font-size="14" font-weight="bold">n</text>
+    <text x="66" y="90" font-size="12" fill="#55606b">r/min</text>
+    <text x="806" y="424" font-size="14" font-weight="bold">t</text>
+
+    <!-- 刻度 -->
+    <g stroke="#333" stroke-width="1.5" fill="none">
+      <line x1="84" y1="110" x2="90" y2="110"/>
+      <line x1="84" y1="200" x2="90" y2="200"/>
+      <line x1="84" y1="300" x2="90" y2="300"/>
+      <line x1="190" y1="420" x2="190" y2="414"/>
+      <line x1="330" y1="420" x2="330" y2="414"/>
+      <line x1="470" y1="420" x2="470" y2="414"/>
+      <line x1="610" y1="420" x2="610" y2="414"/>
+    </g>
+    <text x="60" y="114" text-anchor="end">1500</text>
+    <text x="60" y="204" text-anchor="end">1000</text>
+    <text x="60" y="304" text-anchor="end">500</text>
+    <text x="60" y="436" text-anchor="end">0</text>
+    <text x="190" y="440" text-anchor="middle">4 s</text>
+    <text x="330" y="440" text-anchor="middle">7 s</text>
+    <text x="470" y="440" text-anchor="middle">10 s</text>
+    <text x="610" y="440" text-anchor="middle">13 s</text>
+
+    <!-- 转速阶梯曲线（端点连线：1314/1394/1451/1482 r/min） -->
+    <g stroke="#1f6fb2" stroke-width="3" fill="none">
+      <path d="M90,420 C120,330 140,300 160,282 C172,272 182,266 190,262"/>
+      <path d="M190,262 C210,248 240,238 300,232 C316,230 324,230 330,230"/>
+      <path d="M330,230 C350,224 380,220 430,217 C448,216 462,215 470,215"/>
+      <path d="M470,215 C500,211 540,209 590,207 C602,207 606,206 610,206"/>
+    </g>
+
+    <!-- 标记线 -->
+    <g stroke="#999" stroke-width="1.2" stroke-dasharray="5 4" fill="none">
+      <line x1="90" y1="262" x2="190" y2="262"/>
+      <line x1="90" y1="230" x2="330" y2="230"/>
+      <line x1="90" y1="215" x2="470" y2="215"/>
+      <line x1="90" y1="206" x2="610" y2="206"/>
+    </g>
+    <g font-size="12" fill="#1f6fb2">
+      <text x="196" y="244">≈1314</text>
+      <text x="336" y="213">≈1394</text>
+      <text x="476" y="198">≈1451</text>
+      <text x="616" y="189">≈1482</text>
+    </g>
+
+    <!-- 转子外串电阻阶梯 -->
+    <g stroke="#e07a20" stroke-width="2.4" fill="none">
+      <path d="M90,300 L190,300 L190,340 L330,340 L330,368 L470,368 L470,390 L610,390 L610,402 L790,402"/>
+    </g>
+    <text x="250" y="294" font-size="12" fill="#e07a20">外串电阻 5.30 Ω</text>
+    <text x="340" y="334" font-size="12" fill="#e07a20">2.30 Ω</text>
+    <text x="480" y="362" font-size="12" fill="#e07a20">0.80 Ω</text>
+    <text x="620" y="398" font-size="12" fill="#e07a20">0 Ω（自然特性）</text>
+
+    <!-- 动作点标注 -->
+    <g font-size="12" fill="#333">
+      <text x="150" y="176">KM2 吸合（短接 1R）</text>
+      <text x="330" y="168">KM3 吸合（短接 2R）</text>
+      <text x="500" y="160">KM4 吸合（短接 3R）</text>
+    </g>
+    <g stroke="#333" stroke-width="1.4" fill="none">
+      <line x1="190" y1="184" x2="190" y2="262"/>
+      <line x1="330" y1="176" x2="330" y2="230"/>
+      <line x1="470" y1="168" x2="470" y2="215"/>
+    </g>
+
+    <!-- 说明 -->
+    <g font-size="12.5" fill="#44505c">
+      <text x="300" y="480">蓝线：转速分级上升（每切除一级电阻，机械特性向右上移动，转速再上一个台阶）</text>
+      <text x="300" y="502">橙线：转子外串电阻分级减小，全部切除后电机运行于自然特性</text>
+    </g>
+  </g>
+</svg>
