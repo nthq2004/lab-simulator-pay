@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成站点地图 sitemap.xml（以及 robots.txt）。
+"""生成站点地图 sitemap.xml、robots.txt，并同步各页面的 canonical 链接。
 
 用法：
-    python tools/gen_sitemap.py                 # 用默认站点地址
+    python tools/gen_sitemap.py                 # 用默认站点地址（https://wangaijun.click/）
     python tools/gen_sitemap.py https://xxx/    # 指定站点地址
+    python tools/gen_sitemap.py --no-canonical  # 只出 sitemap/robots，不动页面
 
 规则：
     * 收录仓库内全部 *.html 页面，排除 *_bak.html（注入脚本的备份）、admin.html（管理后台）
       以及 .agents / workers / lib / tools / node_modules 等非站点目录；
     * <lastmod> 取该文件最后一次 git 提交日期，取不到时用文件修改时间；
-    * 首页 priority=1.0，其余 0.8；不写 changefreq（搜索引擎已忽略，避免给出不实信息）。
+    * 首页 priority=1.0，其余 0.8；不写 changefreq（搜索引擎已忽略，避免给出不实信息）；
+    * 规范地址用 Cloudflare Pages 的干净 URL：index.html → /，其它 x.html → /x；
+    * canonical 与 sitemap 的 <loc> 保持完全一致（同一脚本生成，避免两边漂移）；
+      页面若已有 canonical 则就地改写，没有则插到 </head> 前。
 """
 
 import io
@@ -19,9 +23,13 @@ import re
 import subprocess
 import sys
 
-BASE = (
-    sys.argv[1] if len(sys.argv) > 1 else "https://lab-simulator-pay.pages.dev/"
-).rstrip("/") + "/"
+DEFAULT_BASE = "https://wangaijun.click/"
+
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+_flags = {a for a in sys.argv[1:] if a.startswith("--")}
+WRITE_CANONICAL = "--no-canonical" not in _flags
+
+BASE = (_args[0] if _args else DEFAULT_BASE).rstrip("/") + "/"
 
 SKIP_DIRS = {
     ".git",
@@ -39,6 +47,8 @@ SKIP_DIRS = {
 SKIP_FILES = {"admin.html"}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+CANON_RE = re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>[ \t]*', re.I)
 
 
 def git_date(path):
@@ -59,6 +69,37 @@ def mtime_date(path):
     import datetime
 
     return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
+
+
+def canonical_for(rel):
+    """页面相对路径 → 规范 URL（与 sitemap <loc> 完全一致）。"""
+    if rel == "index.html":
+        return BASE
+    return BASE + (rel[:-5] if rel.endswith(".html") else rel)
+
+
+def sync_canonical(rel, url):
+    """就地写入/更新 canonical，保留原文件换行与编码。"""
+    path = os.path.join(ROOT, rel)
+    try:
+        raw = io.open(path, "r", encoding="utf-8", newline="").read()
+    except Exception as e:
+        return "read-error: %s" % e
+
+    tag = '<link rel="canonical" href="%s">' % url
+    if CANON_RE.search(raw):
+        new = CANON_RE.sub(tag, raw, count=1)
+    else:
+        m = re.search(r"([ \t]*)</head>", raw, re.I)
+        if not m:
+            return "no-head"
+        indent = m.group(1) or ""
+        new = raw[: m.start()] + indent + tag + "\n" + raw[m.start() :]
+
+    if new == raw:
+        return "unchanged"
+    io.open(path, "w", encoding="utf-8", newline="").write(new)
+    return "written"
 
 
 def main():
@@ -87,11 +128,7 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for rel in pages:
-        # Cloudflare Pages 走"干净 URL"：/x.html 会 308 跳到 /x，故 sitemap 直接给无扩展名的规范地址
-        if rel == "index.html":
-            loc = BASE
-        else:
-            loc = BASE + (rel[:-5] if rel.endswith(".html") else rel)
+        loc = canonical_for(rel)
         last = git_date(rel) or mtime_date(os.path.join(ROOT, rel))
         prio = "1.0" if rel == "index.html" else "0.8"
         lines += [
@@ -117,10 +154,20 @@ def main():
         os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n"
     ).write("\n".join(robots) + "\n")
 
-    print("sitemap.xml: %d 个页面" % len(pages))
+    print("sitemap.xml: %d 个页面（%s）" % (len(pages), BASE))
     print("robots.txt: Sitemap -> %ssitemap.xml" % BASE)
+
+    if WRITE_CANONICAL:
+        stats = {}
+        for rel in pages:
+            st = sync_canonical(rel, canonical_for(rel))
+            stats[st] = stats.get(st, 0) + 1
+        print(
+            "canonical:", ", ".join("%s=%d" % (k, v) for k, v in sorted(stats.items()))
+        )
+
     for p in pages[:5]:
-        print("  " + (BASE if p == "index.html" else BASE + (p[:-5] if p.endswith(".html") else p)))
+        print("  " + canonical_for(p))
 
 
 if __name__ == "__main__":

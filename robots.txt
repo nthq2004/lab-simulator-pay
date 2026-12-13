@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://lab-simulator-pay.pages.dev/sitemap.xml
+Sitemap: https://wangaijun.click/sitemap.xml
