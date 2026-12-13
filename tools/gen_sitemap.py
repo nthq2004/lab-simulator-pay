@@ -129,7 +129,10 @@ def main():
     ]
     for rel in pages:
         loc = canonical_for(rel)
-        last = git_date(rel) or mtime_date(os.path.join(ROOT, rel))
+        # 取 git 提交日期与文件修改日期中较晚者：页面刚改、尚未提交时也能给出准确 lastmod
+        last = max(
+            [d for d in (git_date(rel), mtime_date(os.path.join(ROOT, rel))) if d]
+        )
         prio = "1.0" if rel == "index.html" else "0.8"
         lines += [
             "  <url>",
