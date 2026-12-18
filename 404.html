@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>页面未找到（404） — 自动控制仿真系统</title>
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ height:100%; }
+
+body{
+    font-family:"Microsoft YaHei", Arial, sans-serif;
+    background:
+        radial-gradient(900px 500px at 15% 0%, rgba(0,180,255,0.16), transparent 60%),
+        radial-gradient(700px 420px at 90% 100%, rgba(0,180,255,0.10), transparent 60%),
+        #0f2027;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+}
+
+.wrap{
+    width:100%;
+    max-width:640px;
+    text-align:center;
+}
+
+.code{
+    font-size:96px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:6px;
+    color:#00b4ff;
+    text-shadow:0 0 30px rgba(0,180,255,0.35);
+}
+
+h1{
+    margin-top:14px;
+    font-size:26px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.desc{
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.9;
+    color:rgba(255,255,255,0.65);
+    word-break:break-all;
+}
+
+.path{
+    display:inline-block;
+    margin-top:10px;
+    padding:2px 10px;
+    border-radius:6px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(0,180,255,0.25);
+    font-family:Consolas, Menlo, monospace;
+    font-size:13px;
+    color:rgba(255,255,255,0.8);
+    word-break:break-all;
+}
+
+.actions{
+    margin-top:26px;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 26px;
+    border-radius:22px;
+    font-size:14px;
+    color:#dff4ff;
+    text-decoration:none;
+    background:rgba(0,180,255,0.16);
+    border:1px solid rgba(0,180,255,0.5);
+    cursor:pointer;
+    transition:background .25s, border-color .25s;
+}
+
+.btn:hover{
+    background:rgba(0,180,255,0.35);
+    border-color:#00b4ff;
+}
+
+.btn.primary{
+    background:rgba(0,180,255,0.55);
+    border-color:rgba(0,180,255,0.9);
+    color:#fff;
+}
+
+.btn.primary:hover{
+    background:rgba(0,180,255,0.8);
+}
+
+.links{
+    margin-top:36px;
+    padding:21px 24px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(0,180,255,0.22);
+    text-align:left;
+}
+
+.links h2{
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:rgba(255,255,255,0.85);
+    margin-bottom:12px;
+}
+
+.links ul{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:8px 20px;
+}
+
+.links a{
+    display:block;
+    font-size:14px;
+    line-height:1.8;
+    color:#58c9ff;
+    text-decoration:none;
+}
+
+.links a:hover{
+    color:#fff;
+    text-decoration:underline;
+}
+
+@media (max-width:520px){
+    .code{ font-size:72px; }
+    h1{ font-size:21px; }
+    .links ul{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="code">404</div>
+  <h1>页面未找到</h1>
+  <p class="desc">
+    您访问的页面不存在，可能已被移动或删除。
+    <span id="path" class="path" style="display:none;"></span>
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="/">返回首页</a>
+    <button class="btn" type="button" onclick="if (history.length > 1) history.back();">返回上一页</button>
+  </div>
+
+  <div class="links">
+    <h2>推荐入口</h2>
+    <ul>
+      <li><a href="/topics/chief">大管轮评估项目</a></li>
+      <li><a href="/topics/third">三管轮评估项目</a></li>
+      <li><a href="/topics/ethird">电子员评估项目</a></li>
+      <li><a href="/topics/automation">自动化技能库</a></li>
+      <li><a href="/topics/electrical">电子电气技能库</a></li>
+      <li><a href="/sitemap.xml">站点地图</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+    try {
+        var p = location.pathname + location.search;
+        var el = document.getElementById('path');
+        if (el && p && p !== '/') {
+            el.textContent = decodeURI(p).slice(0, 140);
+            el.style.display = 'inline-block';
+        }
+    } catch (e) {
+        /* 忽略：路径包含非法转义序列时仅不显示访问地址 */
+    }
+})();
+</script>
+
+</body>
+</html>

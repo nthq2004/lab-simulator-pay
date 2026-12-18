@@ -31,7 +31,7 @@ SKIP_DIRS = {
     "assets",
     "temp",
 }
-SKIP_FILES = {"admin.html"}
+SKIP_FILES = {"admin.html", "404.html"}
 
 TOPIC = {
     "chief": ("chief", "大管轮评估项目"),

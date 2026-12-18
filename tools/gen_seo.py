@@ -12,7 +12,7 @@
     * 生成内容包在 <!-- seo:start --> … <!-- seo:end --> 之间，重跑时整块替换，幂等；
     * 页面 head 里已有人工写的 <meta name="description"> 时，不带 --force 就不覆盖，
       Open Graph / Twitter 的 description 直接复用该原文；
-    * admin.html 不参与 SEO，改为写入 <meta name="robots" content="noindex,nofollow">；
+    * admin.html、404.html 不参与 SEO，改为写入 <meta name="robots" content="noindex,nofollow">；
     * 保留原文件的换行风格与编码。
 """
 
@@ -40,7 +40,8 @@ SKIP_DIRS = {
     "assets",
     "temp",
 }
-SKIP_FILES = {"admin.html"}
+SKIP_FILES = {"admin.html", "404.html"}
+NOINDEX_FILES = ("admin.html", "404.html")
 
 # 分区 → (分区名, 分区描述, 关键词)
 ZONES = {
@@ -205,20 +206,44 @@ def ld_for(rel, title, desc, url):
         data = {
             "@context": "https://schema.org",
             "@graph": [
-                {"@type": "WebSite", "@id": base + "/#website", "name": SITE_NAME,
-                 "url": base + "/", "description": desc, "inLanguage": "zh-CN"},
-                {"@type": "Organization", "@id": base + "/#org", "name": SITE_NAME, "url": base + "/"},
+                {
+                    "@type": "WebSite",
+                    "@id": base + "/#website",
+                    "name": SITE_NAME,
+                    "url": base + "/",
+                    "description": desc,
+                    "inLanguage": "zh-CN",
+                },
+                {
+                    "@type": "Organization",
+                    "@id": base + "/#org",
+                    "name": SITE_NAME,
+                    "url": base + "/",
+                },
             ],
         }
         return _json_script(data)
 
     zone = zone_of(rel)
-    items = [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": base + "/"}]
+    items = [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "自动控制仿真系统",
+            "item": base + "/",
+        }
+    ]
     pos = 2
     if zone and rel.split("/")[0] in TOPIC_BY_ZONE:
         tname, tfile = TOPIC_BY_ZONE[rel.split("/")[0]]
-        items.append({"@type": "ListItem", "position": pos, "name": tname,
-                      "item": base + "/topics/" + tfile + ".html"})
+        items.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": tname,
+                "item": base + "/topics/" + tfile + ".html",
+            }
+        )
         pos += 1
     items.append({"@type": "ListItem", "position": pos, "name": title, "item": url})
     bc = {"@type": "BreadcrumbList", "itemListElement": items}
@@ -226,20 +251,43 @@ def ld_for(rel, title, desc, url):
     is_doc = "/docs/" in rel
     is_topic = rel.startswith("topics/")
     if is_doc:
-        main = {"@type": "Article", "headline": title, "description": desc, "url": url,
-                "inLanguage": "zh-CN",
-                "articleSection": (zone[0] if zone else "实验文档"),
-                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"}}
+        main = {
+            "@type": "Article",
+            "headline": title,
+            "description": desc,
+            "url": url,
+            "inLanguage": "zh-CN",
+            "articleSection": (zone[0] if zone else "实验文档"),
+            "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"},
+        }
     elif is_topic:
-        main = {"@type": "CollectionPage", "name": title, "description": desc, "url": url, "inLanguage": "zh-CN"}
+        main = {
+            "@type": "CollectionPage",
+            "name": title,
+            "description": desc,
+            "url": url,
+            "inLanguage": "zh-CN",
+        }
     elif zone:
-        main = {"@type": "LearningResource", "name": title, "description": desc, "url": url,
-                "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验",
-                "educationalLevel": "职业教育",
-                "teaches": title,
-                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"}}
+        main = {
+            "@type": "LearningResource",
+            "name": title,
+            "description": desc,
+            "url": url,
+            "inLanguage": "zh-CN",
+            "learningResourceType": "交互式仿真实验",
+            "educationalLevel": "职业教育",
+            "teaches": title,
+            "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"},
+        }
     else:
-        main = {"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": "zh-CN"}
+        main = {
+            "@type": "WebPage",
+            "name": title,
+            "description": desc,
+            "url": url,
+            "inLanguage": "zh-CN",
+        }
 
     return _json_script({"@context": "https://schema.org", "@graph": [bc, main]})
 
@@ -287,7 +335,14 @@ def process(rel, dry_run=False, force=False):
         desc = describe(title, rel)
         include_desc = True
 
-    block = build_block(title, desc, keywords_for(title, rel), url, include_desc, ld_for(rel, title, desc, url))
+    block = build_block(
+        title,
+        desc,
+        keywords_for(title, rel),
+        url,
+        include_desc,
+        ld_for(rel, title, desc, url),
+    )
     head_end = HEAD_END_RE.search(stripped)
     if not head_end:
         return ("skip-no-head", raw)
@@ -336,9 +391,10 @@ def main():
         if st.startswith("skip"):
             no_desc.append(rel)
 
-    if os.path.exists(os.path.join(ROOT, "admin.html")):
-        st, _ = process_noindex("admin.html", dry_run)
-        stats["admin:" + st] = stats.get("admin:" + st, 0) + 1
+    for _name in NOINDEX_FILES:
+        if os.path.exists(os.path.join(ROOT, _name)):
+            st, _ = process_noindex(_name, dry_run)
+            stats["%s:%s" % (_name, st)] = stats.get("%s:%s" % (_name, st), 0) + 1
 
     print("页面数: %d%s" % (len(pages), "（dry-run，未写入）" if dry_run else ""))
     for k in sorted(stats):

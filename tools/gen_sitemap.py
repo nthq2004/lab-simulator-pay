@@ -8,7 +8,8 @@
     python tools/gen_sitemap.py --no-canonical  # 只出 sitemap/robots，不动页面
 
 规则：
-    * 收录仓库内全部 *.html 页面，排除 *_bak.html（注入脚本的备份）、admin.html（管理后台）
+    * 收录仓库内全部 *.html 页面，排除 *_bak.html（注入脚本的备份）、admin.html（管理后台）、
+      404.html（错误页，带 noindex）
       以及 .agents / workers / lib / tools / node_modules 等非站点目录；
     * <lastmod> 取该文件最后一次 git 提交日期，取不到时用文件修改时间；
     * 首页 priority=1.0，其余 0.8；不写 changefreq（搜索引擎已忽略，避免给出不实信息）；
@@ -44,7 +45,7 @@ SKIP_DIRS = {
     "assets",
     "temp",
 }
-SKIP_FILES = {"admin.html"}
+SKIP_FILES = {"admin.html", "404.html"}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
