@@ -116,11 +116,12 @@ def page_list():
 
 
 def url_for(rel):
-    return (
-        BASE
-        if rel == "index.html"
-        else BASE + (rel[:-5] if rel.endswith(".html") else rel)
-    )
+    """与 gen_sitemap.canonical_for 保持同一规则：xxx/index.html → /x/。"""
+    if rel == "index.html":
+        return BASE
+    if rel.endswith("/index.html"):
+        return BASE + rel[: -len("index.html")]
+    return BASE + (rel[:-5] if rel.endswith(".html") else rel)
 
 
 def zone_of(rel):

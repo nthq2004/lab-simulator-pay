@@ -72,9 +72,15 @@ def mtime_date(path):
 
 
 def canonical_for(rel):
-    """页面相对路径 → 规范 URL（与 sitemap <loc> 完全一致）。"""
+    """页面相对路径 → 规范 URL（与 sitemap <loc> 完全一致）。
+
+    Cloudflare Pages 对目录首页会把 /x/index 308 重定向到 /x/，
+    所以 xxx/index.html 统一写成目录形式 /x/。
+    """
     if rel == "index.html":
         return BASE
+    if rel.endswith("/index.html"):
+        return BASE + rel[: -len("index.html")]
     return BASE + (rel[:-5] if rel.endswith(".html") else rel)
 
 
