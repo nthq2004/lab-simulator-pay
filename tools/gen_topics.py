@@ -188,7 +188,7 @@ def main():
         print("topics/%s.html" % fname, len(items), "项")
 
     # 2) 首页：删除旧的 section-more 段落，然后在每个分区 .links（第一排卡片）之前插入
-    #    链接样式写在 index.html 的 CSS 里（.section-more），与 .links 等宽右对齐。
+    #    链接样式写在 index.html 的 CSS 里（.section-more），与 .links 等宽左对齐。
     import re as _re
 
     idx = _re.sub(r'\n?<p class="section-more"[\s\S]*?</p>\n?', "", idx)
