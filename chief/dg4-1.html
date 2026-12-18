@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="压力变送器功能测试">
 <meta name="twitter:description" content="压力变送器功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "压力变送器功能测试", "item": "https://wangaijun.click/chief/dg4-1"}]}, {"@type": "LearningResource", "name": "压力变送器功能测试", "description": "压力变送器功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/chief/dg4-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "压力变送器功能测试", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/chief.html">大管轮评估项目</a> › <span>压力变送器功能测试</span></div><p style="margin:6px 0 0">压力变送器功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/压力变送器功能测试.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,228 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>压力变送器功能测试</h1>
+<blockquote>
+<p>适用对象：两线制压力变送器（4～20mA 标准电流信号）
+配套仿真平台（本工程）含三个自动演示流程，本文所述操作均可在软件中逐一演示：
+① 压力变送器的功能测试　② 回路断路故障排除　③ 气路漏气故障排除</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>压力变送器是过程控制中最常用的检测仪表，它把被测<strong>压力</strong>线性转换为<strong>标准电流信号</strong>，送往电流表、显示仪或控制器。工程上普遍采用 <strong>4～20mA 两线制</strong>：供电与信号共用两根导线，4mA 对应量程下限（零点）、20mA 对应量程上限（满度）。</p>
+<p>本实验的目标是：<strong>① 认识气路与电气回路 → ② 完成全部接线 → ③ 测出 4/8/12/16/20mA 五个电流点 → ④ 设置并排除回路断路故障 → ⑤ 设置并排除气路漏气故障</strong>。</p>
+<h3>1.1 基本原理</h3>
+<p>两线制变送器只输出电流，回路电流由变送器内部按压力调节：</p>
+<pre><code>I = 4mA + 16mA × ( p / 量程 )
+</code></pre>
+<p>因此<strong>测出回路电流即可反推压力</strong>：<code>p = (I − 4) / 16 × 量程</code>。例如 0.5 倍量程对应 12mA。电流越小（&lt;3.8mA）或越大（&gt;20.5mA）时，变送器 LCD 会显示 <code>LLLL</code> / <code>HHHH</code> 提示超量程或断线。</p>
+<h3>1.2 安全提示</h3>
+<ul>
+<li>接线、拆装前先<strong>断开 24V 电源</strong>；本仿真为低压直流，但仍应养成先断电、后操作的习惯；</li>
+<li>气路加压前确认各接口已接牢，避免高压气体冲出；</li>
+<li>检修时先<strong>泄压、关气源</strong>，再拆检漏点。</li>
+</ul>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs/docs-img/pt-composition.svg" alt="图1 压力变送器测试系统组成与原理"></p>
+<p>系统由<strong>气路</strong>和<strong>电气回路</strong>两部分组成，两者通过<strong>同一台两线制变送器</strong>联系。</p>
+<h3>2.1 气路（产生并传递压力）</h3>
+<p>气瓶（<code>cab</code>）提供气源 → 截止阀（<code>stopv</code>）通断气源 → 调节阀（<code>preg</code>）设定送入压力 → 三通（<code>tconn</code>）分为两路 → 压力表（<code>pmeter</code>）就地显示、压力变送器（<code>ptrans</code>）取样测量。</p>
+<blockquote>
+<p>要点：调节阀输出 = min(气瓶压力, 设定压力)。截止阀关闭时无气压，变送器输出 4mA。</p>
+</blockquote>
+<h3>2.2 电气回路（4～20mA 电流回路）</h3>
+<p>DC 24V 电源（<code>dcpower</code>）正端 → 可变电阻（<code>varires</code>，限流负载）→ 变送器 <strong>P(+)</strong> → 变送器 <strong>N(−)</strong> → 电流表（<code>ampmeter</code>）→ 电源负端。</p>
+<blockquote>
+<p>要点：变送器串在回路中，电流表串联测电流；回路断路则电流为 0。</p>
+</blockquote>
+<hr>
+<h2>三、接线</h2>
+<p><img src="docs/docs-img/pt-wiring.svg" alt="图2 接线与端口对照"></p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>接线内容</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>①</td>
+<td>24V 电源 (+) → 可变电阻左端</td>
+<td>电气</td>
+</tr>
+<tr>
+<td>②</td>
+<td>可变电阻右端 → 变送器 P(+)</td>
+<td>电气</td>
+</tr>
+<tr>
+<td>③</td>
+<td>变送器 N(−) → 电流表 P(+)</td>
+<td>电气</td>
+</tr>
+<tr>
+<td>④</td>
+<td>电流表 N(−) → 24V 电源 (−)</td>
+<td>电气</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>气瓶出口 → 截止阀右端</td>
+<td>气路</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>截止阀左端 → 调节阀入口</td>
+<td>气路</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td>调节阀出口 → 三通右端</td>
+<td>气路</td>
+</tr>
+<tr>
+<td>⑧</td>
+<td>三通上端 → 压力表进气口</td>
+<td>气路</td>
+</tr>
+<tr>
+<td>⑨</td>
+<td>三通左端 → 变送器气压口</td>
+<td>气路</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>也可点击工具栏【自动接线】一键完成全部 9 根连线。演示时每接一根线前，都会先用箭头圈出对应端口，再逐根动画接线。</p>
+</blockquote>
+<hr>
+<h2>四、压力变送器的功能测试（流程 1）</h2>
+<p><img src="docs/docs-img/pt-characteristic.svg" alt="图3 4～20mA 传输特性"></p>
+<p>流程步骤：</p>
+<ol>
+<li>识别压力变送器、调节阀等关键元件；</li>
+<li>接好电气回路（①②③④）与气路（⑤⑥⑦⑧⑨）；</li>
+<li>按下【电源键】接通 DC 24V；</li>
+<li>合上截止阀送气，输入气压为 0 时电流应为 <strong>4mA</strong>；</li>
+<li>通过<strong>参数设置界面</strong>把调节阀设定压力依次改为 <strong>0.25 / 0.5 / 0.75 / 1.0 倍量程</strong>，观察电流依次为 <strong>8 / 12 / 16 / 20mA</strong>；</li>
+<li>完成电流与压力关系的知识考核。</li>
+</ol>
+<blockquote>
+<p>说明：设定压力在“右键 → 参数设置”对话框中修改，演示会完整展示“弹出对话框 → 改参数 → 点击保存”的过程。工具栏【5点步进】可快速在 0.25/0.5/0.75/1.0/0 五点上切换。</p>
+</blockquote>
+<hr>
+<h2>五、回路断路故障排除（流程 2）</h2>
+<p><img src="docs/docs-img/pt-faults.svg" alt="图4 两类典型故障与排查"></p>
+<p><strong>故障现象</strong>：回路断路后电流表指示 0mA，变送器无输出。</p>
+<p><strong>排查步骤</strong>：</p>
+<ol>
+<li>接好气路、电路，在【故障设置】中勾选“压力变送器回路断路”并应用（电源断线或变送器内部断线，随机产生）；</li>
+<li>合上电源和截止阀，确认电流表为 0mA；</li>
+<li>关闭气源，通过【选择仪表】调出数字万用表，置于 <strong>DC 200V</strong> 档；</li>
+<li>先测<strong>电源两端</strong>电压：有 24V 说明电源正常，断点在别处；把红、黑表笔移到<strong>变送器 P(+)/N(−)</strong> 两端，若测得接近电源电压，则断点在<strong>变送器内部</strong>；</li>
+<li>关闭电源，在【故障设置】中取消勾选并应用以修复故障；</li>
+<li>重新接通电源，确认电流恢复为 4mA。</li>
+</ol>
+<blockquote>
+<p>注意：判断断点用<strong>电压档</strong>，不可带电用电阻档测量。</p>
+</blockquote>
+<hr>
+<h2>六、气路漏气故障排除（流程 3）</h2>
+<p><strong>故障现象</strong>：气路漏气使压力沿程损失，<strong>压力表与变送器读数不一致</strong>，输出电流偏离理论值。</p>
+<p><strong>排查步骤</strong>：</p>
+<ol>
+<li>接好气路、电路，在【故障设置】中勾选“压力变送器气路漏气”并应用（变送器接口或压力表接口漏气，随机产生）；</li>
+<li>合上电源和截止阀，未加压时电流约 4mA；</li>
+<li>把调节阀设定压力调到 <strong>0.5 倍量程</strong>，观察两表读数出现偏差；</li>
+<li>用**检漏瓶（肥皂水）**瓶口依次靠近各接口，<strong>冒泡处即为漏点</strong>；</li>
+<li>关闭电源和气源；</li>
+<li>在【故障设置】中取消勾选并应用，修复漏点；</li>
+<li>重新合上电源与气源，确认压力表与变送器读数接近相等、电流恢复约 12mA。</li>
+</ol>
+<hr>
+<h2>七、常见现象与处理</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电流始终为 0mA</td>
+<td>回路断路（电源或变送器断线）</td>
+<td>用万用表 DC 电压档逐段测量，定位并修复断点</td>
+</tr>
+<tr>
+<td>电流始终为 4mA 不变</td>
+<td>未送气/截止阀未开；调节阀设定为 0</td>
+<td>合上截止阀；在参数界面增大设定压力</td>
+</tr>
+<tr>
+<td>电流与实际压力不符</td>
+<td>气路漏气导致取压偏低</td>
+<td>用肥皂水检漏，修复后重新加压核对</td>
+</tr>
+<tr>
+<td>变送器显示 <code>LLLL</code></td>
+<td>输入低于量程下限/断线</td>
+<td>检查气路与回路接线</td>
+</tr>
+<tr>
+<td>变送器显示 <code>HHHH</code></td>
+<td>输入超量程</td>
+<td>减小调节阀设定压力</td>
+</tr>
+<tr>
+<td>压力表与变送器读数不同</td>
+<td>气路漏气或仪表未校准</td>
+<td>检漏修复；必要时重新校准</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、三个流程速查</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>内容</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 功能测试</strong></td>
+<td>接线后测 4～20mA</td>
+<td>接线 → 通电源 → 合阀（4mA）→ 改设定压力 0.25/0.5/0.75/1.0（8/12/16/20mA）</td>
+</tr>
+<tr>
+<td><strong>② 回路断路</strong></td>
+<td>判断并排除断路</td>
+<td>设故障 → 电流 0 → 万用表测电压定点 → 断电修复 → 恢复 4mA</td>
+</tr>
+<tr>
+<td><strong>③ 气路漏气</strong></td>
+<td>判断并排除漏气</td>
+<td>设故障 → 加压 0.5 量程 → 肥皂水检漏 → 关气修复 → 两表读数一致</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>九、思考与练习</h2>
+<ol>
+<li>两线制变送器为什么用 4mA 而不是 0mA 作为零点？</li>
+<li>若量程为 0～1MPa，测得回路电流为 16mA，输入压力是多少？</li>
+<li>回路断路时，为什么在变送器两端能测到接近电源的电压？</li>
+<li>气路漏气为什么会使电流表读数与理论值不符？漏点靠近变送器与靠近压力表，现象有何不同？</li>
+<li>若上限改为 0～2MPa，0.5MPa 对应的输出电流是多少？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的三个操作流程编写，与自动演示一一对应，可作为压力变送器接线、功能测试与故障排除的实训参考资料。</em></p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/压力变送器功能测试.html">本文网页版（实验文档全文）</a> · <a href="../topics/chief.html">大管轮评估项目</a> · <a href="dg1-1-3.html">dg1-1-3</a> · <a href="dg1-1-4.html">dg1-1-4</a> · <a href="dg10-2.html">dg10-2</a></p>
+</div>
     </div>
   </div>
 </div>

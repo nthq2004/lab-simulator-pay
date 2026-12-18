@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温度传感器的测试</title>
+<meta name="description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.1 温度传感器的测试 配套仿真含两条流程：流程 1 PT100 温度传感器的测试（9 步）、流程 2 K 型热电偶的测试（6 步）， 与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,温度传感器的测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="温度传感器的测试">
+<meta property="og:description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.1 温度传感器的测试 配套仿真含两条流程：流程 1 PT100 温度传感器的测试（9 步）、流程 2 K 型热电偶的测试（6 步）， 与平台&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式一一对应，…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="温度传感器的测试">
+<meta name="twitter:description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.1 温度传感器的测试 配套仿真含两条流程：流程 1 PT100 温度传感器的测试（9 步）、流程 2 K 型热电偶的测试（6 步）， 与平台&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式一一对应，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "温度传感器的测试", "item": "https://wangaijun.click/third/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "温度传感器的测试", "description": "适用对象：船舶电气 / 自动化专业 项目 7.1.1 温度传感器的测试 配套仿真含两条流程：流程 1 PT100 温度传感器的测试（9 步）、流程 2 K 型热电偶的测试（6 步）， 与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，…", "url": "https://wangaijun.click/third/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>温度传感器的测试</span></nav>
+  <a class="to-sim" href="../dq7-1-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>温度传感器的测试</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 7.1.1　温度传感器的测试
+配套仿真含两条流程：<strong>流程 1　PT100 温度传感器的测试（9 步）</strong>、<strong>流程 2　K 型热电偶的测试（6 步）</strong>，
+与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，可先看演示、再动手演练。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>温度是船舶机舱最基本的运行参数之一。温度传感器把温度转换成电参量后送仪表或监控系统，因此<strong>传感器的好坏直接决定测温是否可信</strong>。本项目的任务是用数字万用表对两种最常用的温度传感器做&quot;体检&quot;：</p>
+<ul>
+<li><strong>PT100 铂热电阻</strong>：把温度转换为<strong>电阻</strong>，用万用表电阻档测量；</li>
+<li><strong>K 型热电偶</strong>：把温差转换为<strong>毫伏电动势</strong>，用通断档和直流毫伏档测量。</li>
+</ul>
+<p>通过两条流程，掌握&quot;<strong>先看结构（三线制）→ 再测通断 → 最后测特征值 → 用已知温度复核</strong>&quot;的检测方法，并能区分<strong>正常 / 断路 / 短路</strong>三种典型状态。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs-img/temp-sensor-system.svg" alt="图 1　温度传感器测试系统的组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>恒温水浴</td>
+<td><code>temptest</code></td>
+<td>提供已知温度场（20～100℃）。旋钮设定温度、电源开关控制加热，LCD 显示实时槽温</td>
+</tr>
+<tr>
+<td>PT100 铂电阻</td>
+<td><code>pt</code></td>
+<td>三线制，L 为红色引线，T、R 为两根蓝色引线（同一端引出）</td>
+</tr>
+<tr>
+<td>K 型热电偶</td>
+<td><code>tc</code></td>
+<td>两线：R 为正极、L 为负极；热端为测量端，冷端接仪表</td>
+</tr>
+<tr>
+<td>数字万用表</td>
+<td><code>multimeter</code></td>
+<td>200Ω 电阻档测阻值、通断（二极管）档测通断、200mV 直流档测热电势</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>温度场是判断读数是否正常的<strong>唯一基准</strong>，所以每一步都要记录当时的槽温。</p>
+</blockquote>
+<hr>
+<h2>三、流程 1：PT100 温度传感器的测试（9 步）</h2>
+<p><img src="docs-img/temp-sensor-pt100.svg" alt="图 2　PT100 三线制测量与阻温关系"></p>
+<h3>3.1 测量原理</h3>
+<p>PT100 的阻值随温度线性增大：<strong>R = 100 + 0.385 t</strong>，0℃ 为 100Ω、20℃ 约 107.7Ω、50℃ 约 119.3Ω、100℃ 约 138.5Ω。三线制把同一端引出两根同色线（T、R）：仪表测 L—R 时，两根引线的电阻在回路中相互抵消，避免叠加到热电阻上造成正误差。因此：</p>
+<ul>
+<li>测 <strong>T—R（同色两端）≈ 0Ω</strong>，这是三线制的结构特征，不是阻值；</li>
+<li>测 <strong>L—R（异色两端）= 当时温度对应的真实阻值</strong>。</li>
+</ul>
+<h3>3.2 操作步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>正常现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>从「选择仪表」调出万用表，旋钮拨到 200Ω 档</td>
+<td>表笔未接显示 O.L</td>
+</tr>
+<tr>
+<td>2</td>
+<td>红表笔接 T 端、黑表笔接 R 端，测同色两端</td>
+<td>约 0.00Ω</td>
+</tr>
+<tr>
+<td>3</td>
+<td>红表笔改接 L 端，测不同色两端（20℃）</td>
+<td>约 107.7Ω</td>
+</tr>
+<tr>
+<td>4</td>
+<td>在「故障设置」中勾选「PT100 断路」并应用</td>
+<td>读数溢出，显示 O.L</td>
+</tr>
+<tr>
+<td>5</td>
+<td>取消勾选并应用，修复故障</td>
+<td>恢复到约 107.7Ω</td>
+</tr>
+<tr>
+<td>6</td>
+<td>勾选「PT100 短路」并应用</td>
+<td>读数约 0.01Ω</td>
+</tr>
+<tr>
+<td>7</td>
+<td>取消勾选并应用，修复故障</td>
+<td>恢复到约 107.7Ω</td>
+</tr>
+<tr>
+<td>8</td>
+<td>把探头插入恒温水槽</td>
+<td>探头浸入水中</td>
+</tr>
+<tr>
+<td>9</td>
+<td>旋钮设定 50℃、合上电源加热</td>
+<td>槽温升到 50℃，读数升至约 119.3Ω</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>第 8、9 步是本项目的重点：<strong>同一只传感器，温度变了阻值就变</strong>。读数不随温度变化，说明探头没有真正浸入水中或传感器已损坏。</p>
+</blockquote>
+<hr>
+<h2>四、流程 2：K 型热电偶的测试（6 步）</h2>
+<p><img src="docs-img/temp-sensor-tc.svg" alt="图 3　K 型热电偶的热电效应与热电势读数"></p>
+<h3>4.1 测量原理</h3>
+<p>两种不同金属焊接成闭合回路，当<strong>热端（测量端）与冷端（接线端）存在温差</strong>时产生热电动势，这一现象称为<strong>塞贝克效应</strong>。K 型热电偶的灵敏度约 <strong>0.041 mV/℃</strong>，热电势只与材料和温差有关，与导线长短粗细无关。因此：</p>
+<ul>
+<li>冷热端同温时热电势为 <strong>0mV</strong>；</li>
+<li>热端插入 50℃ 水中（冷端约 20℃），温差 30℃ → 约 <strong>1.2mV</strong>；</li>
+<li>升温到 70℃（温差 50℃）→ 约 <strong>2.0mV</strong>。</li>
+</ul>
+<p>由于热电势只反映温差，仪表必须做<strong>冷端温度补偿</strong>才能显示出真实温度。</p>
+<h3>4.2 操作步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>正常现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>万用表旋钮拨到通断（二极管/蜂鸣）档</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>红表笔接 R、黑表笔接 L，测热偶丝通断</td>
+<td>阻值 &lt;5Ω、蜂鸣器响</td>
+</tr>
+<tr>
+<td>3</td>
+<td>旋钮拨到 200mV 直流档</td>
+<td>冷热端同温，约 0.0mV</td>
+</tr>
+<tr>
+<td>4</td>
+<td>把热电偶探头插入恒温水槽</td>
+<td>热端浸入水中</td>
+</tr>
+<tr>
+<td>5</td>
+<td>旋钮设定 50℃、合上电源加热</td>
+<td>槽温 50℃，热电势约 1.2mV</td>
+</tr>
+<tr>
+<td>6</td>
+<td>继续升温到 70℃</td>
+<td>热电势增至约 2.0mV</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>通断检查必须放在加温之前：热偶丝一旦断路，热电势恒为 0，容易误判成&quot;没有温差&quot;。</p>
+</blockquote>
+<hr>
+<h2>五、读数判读与故障处理</h2>
+<p><img src="docs-img/temp-sensor-diagnosis.svg" alt="图 4　温度传感器读数判读与故障排查流程"></p>
+<table>
+<thead>
+<tr>
+<th>读数</th>
+<th>判断</th>
+<th>原因与处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>与槽温对应的阻值（107.7Ω / 119.3Ω）</td>
+<td>正常</td>
+<td>可继续升温复核线性</td>
+</tr>
+<tr>
+<td><strong>O.L</strong>（溢出）</td>
+<td>断路</td>
+<td>元件断路、引线折断或端子松脱；修复/更换后复测</td>
+</tr>
+<tr>
+<td><strong>≈0Ω</strong>（远小于正常值）</td>
+<td>短路</td>
+<td>元件内部短接或引线互短；修复/更换后复测</td>
+</tr>
+<tr>
+<td>热偶读数恒为 0mV 且通断正常</td>
+<td>热端未浸入</td>
+<td>检查插入深度，确认热端在水中</td>
+</tr>
+<tr>
+<td>热偶电压不随温差变化</td>
+<td>冷端补偿异常</td>
+<td>检查仪表冷端补偿设置</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>提示：万用表表笔悬空时电阻档显示 O.L 属于正常现象，判断前务必确认表笔已接稳。</p>
+</blockquote>
+<hr>
+<h2>六、操作要点</h2>
+<ol>
+<li><strong>先断电源、后拆接线</strong>，测电阻必须断开加热电源，禁止带电插拔表笔；</li>
+<li><strong>先通断、后测值</strong>：先确认回路完整，再测阻值或热电势；</li>
+<li><strong>三线制不接错</strong>：T、R 是同一端的同色线，接错会引入引线电阻误差；</li>
+<li><strong>读数要与温度对应</strong>：测阻值时同时记录槽温，否则无法判断正常与否；</li>
+<li><strong>换件后要复核</strong>：修复后复测阻值，再升温 50℃ 验证读数变化；</li>
+<li><strong>热电阻与热电偶原理不同</strong>：前者测自身温度（电阻），后者测温差（毫伏），不可混用判断标准。</li>
+</ol>
+<hr>
+<h2>七、思考与练习</h2>
+<ol>
+<li>PT100 在 0℃、20℃、50℃ 时的阻值各是多少？为什么测量时要同时记录水温？</li>
+<li>三线制中 T、R 两根同色线之间为什么会测量出约 0Ω？它对减小测量误差有什么作用？</li>
+<li>万用表电阻档测 PT100 显示 O.L 与显示 0.01Ω，分别说明什么故障？应如何处理？</li>
+<li>热电偶热端插入 50℃ 水中，冷端为 20℃，热电势约为多少毫伏？若插入深度不够会出现什么现象？</li>
+<li>为什么热电偶必须做冷端补偿，而 PT100 不需要？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的两条操作流程编写，与「自动演示」步骤一一对应，可作为温度传感器检测与故障判断的实训参考。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq7-1-1.html">温度传感器的测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：温度传感器的测试</footer>
+</body>
+</html>

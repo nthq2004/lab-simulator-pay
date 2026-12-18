@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="灯光旋转法手动准同步并车">
 <meta name="twitter:description" content="灯光旋转法手动准同步并车。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "灯光旋转法手动准同步并车", "item": "https://wangaijun.click/ethird/dz2-2"}]}, {"@type": "LearningResource", "name": "灯光旋转法手动准同步并车", "description": "灯光旋转法手动准同步并车。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dz2-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "灯光旋转法手动准同步并车", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>灯光旋转法手动准同步并车</span></div><p style="margin:6px 0 0">灯光旋转法手动准同步并车。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/灯光旋转法手动准同步并车.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,92 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>灯光旋转法手动准同步并车</h1>
+<h2>一、并车的基本条件</h2>
+<p>待并发电机投入电网（并车）必须同时满足三个条件：<strong>电压相等</strong>（差值不超过 ±10%Un）、<strong>频率接近</strong>（差值不超过 ±0.5Hz）、<strong>相位一致</strong>（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，甚至引起全船失电。</p>
+<p>同步指示灯就是帮助操作者直观判断&quot;相位是否一致、频差多大、待并机偏快还是偏慢&quot;的工具。按接线方式分为两种：<strong>灯光明暗法</strong>与<strong>灯光旋转法</strong>。</p>
+<h2>二、灯光明暗法（三灯直连）</h2>
+<p><img src="docs/docs-img/lamp-dark-wiring.svg" alt="图1 灯光明暗法接线图"></p>
+<p>三盏灯分别接在汇流排与待并机的<strong>对应相</strong>之间：灯1 接 L1—A、灯2 接 L2—B、灯3 接 L3—C，如图 1。</p>
+<ul>
+<li>两侧频率相同时，三灯亮度恒定不变；</li>
+<li>频率不同时，每盏灯两端的电压差按差频周期变化，<strong>三灯同时变亮、同时变暗</strong>——&quot;明暗法&quot;由此得名；</li>
+<li>合闸判据：<strong>三灯全部熄灭</strong>＝两侧电压同相，即可合闸。</li>
+</ul>
+<p>明暗法的缺点：三灯步调完全一致，<strong>无法判断待并机偏快还是偏慢</strong>，不能指导调速方向；且接近同相时灯光长时间停留在暗区，合闸时机难以精确把握。</p>
+<h2>三、灯光旋转法（两相交叉）</h2>
+<p><img src="docs/docs-img/lamp-rotation-wiring.svg" alt="图2 灯光旋转法接线图"></p>
+<p>第 1 盏灯仍直连 L1—A，另两盏<strong>交叉</strong>接线：灯2 接 L2—C、灯3 接 L3—B，如图 2。由于 B、C 两相交叉，三盏灯两端的相位差各不相同，三灯<strong>轮流熄灭</strong>：相位差每转过 120°，熄灭位置就移动一盏灯，明暗沿灯位圆周&quot;旋转&quot;起来——&quot;旋转法&quot;由此得名。</p>
+<p><img src="docs/docs-img/lamp-rotation-brightness.svg" alt="图3 旋转法三灯亮度随相位差的变化"></p>
+<p>如图 3，每盏灯的<strong>熄灭点与最亮点严格相差 180°</strong>：灯1 熄灭于 0°、最亮于 180°；灯2 熄灭于 120°、最亮于 300°；灯3 熄灭于 240°、最亮于 60°。亮度在熄灭点与最亮点之间线性渐变。</p>
+<p>由此得到两条判据：</p>
+<ul>
+<li><strong>旋转方向指示频差方向</strong>：待并机偏快（正频差）时，熄灭点按 灯1→灯2→灯3 顺时针旋转；偏慢（负频差）时反向旋转。据此调整调速器：顺时针转→降速，逆时针转→升速；</li>
+<li><strong>合闸判据</strong>：直连 A 相的灯（12 点位置）熄灭、另两灯呈中等亮度时，说明待并机与电网同相，立即合闸。</li>
+</ul>
+<h2>四、明暗法与旋转法对比</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>灯光明暗法</th>
+<th>灯光旋转法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>接线</td>
+<td>三灯对应相直连（L1—A、L2—B、L3—C）</td>
+<td>A 相直连，B/C 两相交叉（L1—A、L2—C、L3—B）</td>
+</tr>
+<tr>
+<td>现象</td>
+<td>三灯同时明暗</td>
+<td>三灯轮流熄灭，明暗沿圆周旋转</td>
+</tr>
+<tr>
+<td>频差方向</td>
+<td>无法判断</td>
+<td>旋转方向指示待并机快/慢</td>
+</tr>
+<tr>
+<td>合闸判据</td>
+<td>三灯全部熄灭</td>
+<td>直连相的灯熄灭、另两灯中等亮度</td>
+</tr>
+<tr>
+<td>合闸时机</td>
+<td>灯暗区停留时间长，难把握</td>
+<td>熄灭点沿圆周移动，时机明确</td>
+</tr>
+<tr>
+<td>接线错误影响</td>
+<td>三灯明暗不同步，判据失效</td>
+<td>熄灭次序改变：接成直连时三灯同步明暗</td>
+</tr>
+</tbody></table>
+<h2>五、仿真平台组件实现</h2>
+<p>本工程&quot;灯光旋转法并车&quot;组件按上述原理仿真：</p>
+<ul>
+<li>三盏灯沿表盘圆周均布（12/4/8 点），灯与端子按相序对应：12 点灯接上边第 1 相与右边第 1 相之间，4 点、8 点灯类推；</li>
+<li>上端三相接汇流排 L1/L2/L3，右侧第 1/2/3 相端子接待并机，默认<strong>第 2 相接发电机 L3、第 3 相接 L2</strong>（交叉）；</li>
+<li>灯亮度随相位差线性渐变，熄灭点与最亮点相差 180°；正频差顺时针旋转（待并机快），负频差逆时针旋转（待并机慢）；</li>
+<li>频差 Δf 与相位差 Δφ 直接读取数字同步表，两表显示一致；</li>
+<li>使能受同步表选择开关控制；任一灯一端断线该灯熄灭并提示&quot;接线断开&quot;；第 2/3 相接成直连时三灯同步明暗并提示&quot;接线错误&quot;；</li>
+<li>并车保护：合闸瞬间频差超过 ±0.5Hz 或相位差处于 60°～300° 区间内，全船主开关立即跳闸。</li>
+</ul>
+<h2>六、操作要点</h2>
+<ol>
+<li>起动待并机组，将同步表选择开关切至本机档位（灯光旋转组件投入，三灯开始变化）；</li>
+<li>观察灯光旋转方向：顺时针说明待并机偏快，应降速；逆时针说明偏慢，应升速；</li>
+<li>待灯光旋转缓慢（频差小于 0.5Hz）后继续微调，直至 12 点位置灯接近熄灭；</li>
+<li>在 12 点位置灯熄灭、另两灯中等亮度的瞬间果断合闸；</li>
+<li>并车成功后进行负荷转移，将原机组解列。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/灯光旋转法手动准同步并车.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

@@ -222,11 +222,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="船舶高压系统操作和绝缘监测">
 <meta name="twitter:description" content="船舶高压系统操作和绝缘监测。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "船舶高压系统操作和绝缘监测", "item": "https://wangaijun.click/third/dq6-2"}]}, {"@type": "LearningResource", "name": "船舶高压系统操作和绝缘监测", "description": "船舶高压系统操作和绝缘监测。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq6-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "船舶高压系统操作和绝缘监测", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>船舶高压系统操作和绝缘监测</span></div><p style="margin:6px 0 0">船舶高压系统操作和绝缘监测。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/船舶高压系统操作和绝缘监测.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -286,7 +288,102 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>船舶高压系统操作和绝缘监测</h1>
+<h2>一、系统构成</h2>
+<p>本工程按船舶 6.6 kV 高压配电装置的典型结构搭建（图 1）：</p>
+<ul>
+<li><strong>1# 高压发电机</strong>（6600 V / 50 Hz / 2000 kW）三相出线经 <strong>10 kV 真空断路器 qf1</strong> 送入<strong>左段汇流排 HBBA</strong>；
+发电机中性点经 500 Ω 电阻接地，单相接地时接地电流被限制在允许范围内。</li>
+<li><strong>真空断路器</strong>具备储能电机、合闸/分励/失压线圈与完整的手动操作面板：合分闸按钮及防护盖、工作位转换旋钮
+（连接位 / 试验位 / 检修位）、接地开关摇柄孔与电磁锁、柜门，构成&quot;五防&quot;闭锁。</li>
+<li><strong>微机综合保护装置 prot1</strong> 经 CT（出口、入口、中性点）与 PT 采样，实现差动、速断、过载、接地、欠压、逆功率保护。</li>
+<li><strong>高压接地监视仪</strong>接汇流排第 4 口，连续监测三相对地绝缘；第 5 口经 <strong>10 MΩ 绝缘支路</strong>接地，作为绝缘基准。</li>
+<li>左段经<strong>母联断路器 vcbs2</strong> 与<strong>右段汇流排</strong>并联；右段带高压负载、2# 简化机组，并经两台 6600/440 V
+变压器 <code>tf1</code>/<code>tf2</code> 与空气开关 <code>aq1</code>/<code>aq2</code>/<code>aq3</code> 向两段 440 V 低压母线供电（白炽灯作馈出指示）。</li>
+</ul>
+<p><img src="docs/docs-img/hv-insulation-system.svg" alt="图 1 系统组成与绝缘监测接入点"></p>
+<h2>二、起动与并网供电</h2>
+<ol>
+<li><strong>自动接线</strong>：接好主回路、24 V 控制回路（储能电机、合闸、分闸、失压线圈）、遥控面板与保护装置采样线。</li>
+<li><strong>起动建压</strong>：按住遥控面板「起动」，机组升速建压，观察电压升至额定（约 6600 V 线电压）、频率稳定在 50 Hz。</li>
+<li><strong>合闸供电</strong>：待断路器储能到位后按住「合闸」，主触头闭合，汇流排带电。</li>
+<li><strong>并联供电</strong>：合上母联 <code>vcbs2</code>，两段汇流排并联，右段负载具备投运条件。</li>
+</ol>
+<p><strong>并网条件</strong>：电压幅值相等、频率相等、相位（相序）一致，且断路器已储能。任一条件不满足，合闸瞬间将产生
+很大的冲击电流与机械应力，可能引发保护跳闸甚至损坏机组。</p>
+<h2>三、日用变压器的转换</h2>
+<p>转换使用&quot;<strong>先合后断</strong>&quot;（图 2）：</p>
+<ol>
+<li>合上 2# 变压器高压断路器 <code>vcbs4</code>、低压空气开关 <code>aq2</code>，与运行中的 1# 变压器形成<strong>短时并联</strong>；</li>
+<li>确认负荷已转移后，<strong>先断低压侧 <code>aq1</code>、后断高压侧 <code>vcbs3</code></strong>，退出 1# 变压器；</li>
+<li>全程 440 V 母线不失电，白炽灯保持点亮。</li>
+</ol>
+<p>并联运行必须满足：变比相等、联结组别相同、短路阻抗百分比相等、相位一致，否则会产生环流或负荷分配不均。
+退出顺序&quot;先低压、后高压&quot;可避免高压侧带负荷分闸引弧；投入顺序则相反。</p>
+<p><img src="docs/docs-img/hv-insulation-changeover.svg" alt="图 2 变压器「先合后断」转换时序"></p>
+<h2>四、停电与绝缘电阻测量</h2>
+<p>高压设备测绝缘必须严格执行&quot;<strong>停电—验电—放电—测量—再放电</strong>&quot;（图 3）：</p>
+<ol>
+<li>遥控「分闸」并「停机」，使汇流排停电；</li>
+<li>把工作位由<strong>连接位</strong>摇到<strong>试验位</strong>（合闸状态时机械闭锁，摇不动——防带负荷拉合隔离）；</li>
+<li>点电磁锁解锁，插入摇柄顺时针摇动，<strong>合上接地开关</strong>：泄放电缆与设备电容上的剩余电荷，同时防止误送电、反送电；</li>
+<li>逆时针摇脱扣<strong>断开接地开关</strong>（否则测得的是接地电阻）；</li>
+<li>调出 2500 V 手摇兆欧表，<strong>E 端接地、L 端接被测相</strong>，逐相测量 A/B/C 对地绝缘并记录；</li>
+<li>测毕充分放电，恢复接地开关、拔出摇柄、摇回连接位，再送电。</li>
+</ol>
+<p>本台架汇流排经 10 MΩ 支路接地，正常读数约 <strong>10 MΩ</strong>；相间不接地时读数为 ∞（显示&quot;--&quot;）；读数低于 <strong>1 MΩ</strong>
+判为绝缘不合格，须查明接地相后处理。</p>
+<p><img src="docs/docs-img/hv-insulation-measure.svg" alt="图 3 停电与绝缘电阻测量流程"></p>
+<h2>五、绝缘监测与单相接地判别</h2>
+<p>高压系统发生单相接地时，三相线电压几乎不变，故障特征体现在<strong>对地绝缘电阻下降、中性点位移电压与零序电流上升</strong>，
+因此靠接地监视仪（绝缘监视装置）连续监视，而不是看电压表（图 4）。</p>
+<ul>
+<li><strong>正常</strong>：三相绝缘读数处于 MΩ 级，无报警；</li>
+<li><strong>接地</strong>：受影响相绝缘降至阈值以下（&lt; 1 MΩ），红灯闪烁 + 蜂鸣器鸣叫，并<strong>锁存</strong>故障记忆；</li>
+<li><strong>确认</strong>：消音消闪，灯转常亮，保留故障记忆便于排查；</li>
+<li><strong>复位</strong>：仅当故障消失后有效，熄灭报警灯；</li>
+<li><strong>判别接地区段</strong>：断开母联后报警仍保持 → 故障在左段；报警消失 → 故障在右段。</li>
+</ul>
+<p><img src="docs/docs-img/hv-insulation-monitor.svg" alt="图 4 接地监视仪原理与报警处置"></p>
+<h2>六、仿真操作项目（工具栏任务下拉框）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>训练要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 高压发电机起动与并网供电操作</td>
+<td>遥控起停与合分闸、储能、建压判据、母联并联、并网条件</td>
+</tr>
+<tr>
+<td>2. 日用变压器的转换操作</td>
+<td>先合后断、并联条件、先低压后高压退出</td>
+</tr>
+<tr>
+<td>3. 高压汇流排停电与绝缘电阻测量</td>
+<td>工作位转换、接地开关五防、兆欧表接线与读数判定</td>
+</tr>
+<tr>
+<td>4. 汇流排绝缘监测与单相接地判别</td>
+<td>监视仪读数、报警确认与复位、故障界面设置/修复</td>
+</tr>
+</tbody></table>
+<p>全部步骤在自动演示中逐个&quot;箭头指向目标 → 立即执行 → 停留观察&quot;，按钮、旋钮、摇柄均为模拟真实点击；
+故障设置走故障界面、兆欧表走「选择仪表」界面，避免跳过操作过程。</p>
+<h2>七、思考题</h2>
+<ol>
+<li>为什么高压系统单相接地时三相线电压变化很小，却必须立即处理？</li>
+<li>变压器转换时若不满足并联条件而强行并联，会出现什么现象？</li>
+<li>测绝缘前合接地开关、测前又必须断开接地开关，两者是否矛盾？为什么？</li>
+<li>接地监视仪报警被&quot;确认&quot;后灯转常亮，此时能否认为故障已消除？</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/船舶高压系统操作和绝缘监测.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

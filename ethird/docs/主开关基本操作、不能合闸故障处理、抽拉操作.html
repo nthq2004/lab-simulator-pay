@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主开关基本操作、不能合闸故障处理、抽拉操作</title>
+<meta name="description" content="适用对象：船舶/工业低压配电系统运维人员、相关专业学生。本文档结合仿真平台，系统讲解框架式空气断路器（主开关／发电机主开关）的部件构成、基本操作、不能合闸故障排查与可抽拉式主开关的切换操作。 --- 一、概述 框架式空气断路器（ACB，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E3%80%81%E4%B8%8D%E8%83%BD%E5%90%88%E9%97%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E3%80%81%E6%8A%BD%E6%8B%89%E6%93%8D%E4%BD%9C">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主开关基本操作 不能合闸故障处理 抽拉操作">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主开关基本操作、不能合闸故障处理、抽拉操作">
+<meta property="og:description" content="适用对象：船舶/工业低压配电系统运维人员、相关专业学生。本文档结合仿真平台，系统讲解框架式空气断路器（主开关／发电机主开关）的部件构成、基本操作、不能合闸故障排查与可抽拉式主开关的切换操作。 --- 一、概述 框架式空气断路器（ACB，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E3%80%81%E4%B8%8D%E8%83%BD%E5%90%88%E9%97%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E3%80%81%E6%8A%BD%E6%8B%89%E6%93%8D%E4%BD%9C">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主开关基本操作、不能合闸故障处理、抽拉操作">
+<meta name="twitter:description" content="适用对象：船舶/工业低压配电系统运维人员、相关专业学生。本文档结合仿真平台，系统讲解框架式空气断路器（主开关／发电机主开关）的部件构成、基本操作、不能合闸故障排查与可抽拉式主开关的切换操作。 --- 一、概述 框架式空气断路器（ACB，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主开关基本操作、不能合闸故障处理、抽拉操作", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E3%80%81%E4%B8%8D%E8%83%BD%E5%90%88%E9%97%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E3%80%81%E6%8A%BD%E6%8B%89%E6%93%8D%E4%BD%9C"}]}, {"@type": "Article", "headline": "主开关基本操作、不能合闸故障处理、抽拉操作", "description": "适用对象：船舶/工业低压配电系统运维人员、相关专业学生。本文档结合仿真平台，系统讲解框架式空气断路器（主开关／发电机主开关）的部件构成、基本操作、不能合闸故障排查与可抽拉式主开关的切换操作。 --- 一、概述 框架式空气断路器（ACB，…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E3%80%81%E4%B8%8D%E8%83%BD%E5%90%88%E9%97%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E3%80%81%E6%8A%BD%E6%8B%89%E6%93%8D%E4%BD%9C", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主开关基本操作、不能合闸故障处理、抽拉操作</span></nav>
+  <a class="to-sim" href="../dz3-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主开关基本操作、不能合闸故障处理、抽拉操作</h1>
+<blockquote>
+<p>适用对象：船舶/工业低压配电系统运维人员、相关专业学生。本文档结合仿真平台，系统讲解框架式空气断路器（主开关／发电机主开关）的部件构成、基本操作、不能合闸故障排查与可抽拉式主开关的切换操作。</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>框架式空气断路器（ACB，Air Circuit Breaker）常用于发电机主开关及大容量馈电回路，具有分断能力强、可维修性好、保护功能完善等优点。在仿真系统中，以一台完整的**框架式空气断路器（主开关 qf1）**为核心，配合 1# 同步发电机（gen1）、24V 失压脱扣电源（dc_uv）、汇流排（bus1）、负载馈线（QF2/QF3）等构成一条从发电到配电的完整回路。</p>
+<p>框架式空气断路器由<strong>主触头系统、储能机构、合闸机构、脱扣系统、操作与指示面板</strong>等部分组成，其结构示意如下图所示。</p>
+<p><img src="docs-img/acb-structure.svg" alt="图 1 框架式空气断路器组成结构示意图"></p>
+<p>仿真平台共设计了 <strong>4 个操作流程</strong>，由浅入深覆盖「认识部件 → 基本操作 → 故障排查 → 抽拉操作」四个层次：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>流程名称</th>
+<th>英文标识</th>
+<th>教学重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>空气断路器的部件及其功能</td>
+<td>acb-parts</td>
+<td>识别各部件并掌握作用</td>
+</tr>
+<tr>
+<td>2</td>
+<td>主开关储能、合闸、分闸</td>
+<td>acb-ops</td>
+<td>手动/电动储能、遥控与手动合闸分闸</td>
+</tr>
+<tr>
+<td>3</td>
+<td>主开关不能合闸故障判断和排除</td>
+<td>acb-no-close</td>
+<td>故障现象、排查顺序与复位</td>
+</tr>
+<tr>
+<td>4</td>
+<td>可抽拉式主开关的操作</td>
+<td>acb-drawer-ops</td>
+<td>连接位→测试位→脱开位切换</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>二、部件及其功能（流程一 · acb-parts）</h2>
+<p>本流程通过「点击部件 + 测试题」的方式，让学员逐一认识主开关的关键部件并掌握其作用。主要部件及功能如下表所示：</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>面板/结构位置</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>储能弹簧</td>
+<td>主开关上部弹簧机构</td>
+<td>储能后合闸时释放能量，快速推动主触头闭合</td>
+</tr>
+<tr>
+<td>储能手柄</td>
+<td>操作面板</td>
+<td>手动储能，连续按压为储能弹簧储能</td>
+</tr>
+<tr>
+<td>合闸线圈</td>
+<td>储能弹簧旁</td>
+<td>得电释放储能弹簧锁扣，触发合闸</td>
+</tr>
+<tr>
+<td>失压脱扣器</td>
+<td>主开关中部</td>
+<td>电压过低/失压时自动分闸，防欠压运行</td>
+</tr>
+<tr>
+<td>分励线圈</td>
+<td>主开关下部</td>
+<td>远方电动分闸（配合分闸按钮 SS）</td>
+</tr>
+<tr>
+<td>电子脱扣器（ET）</td>
+<td>独立模块</td>
+<td>实时检测电流/电压，短路、过载、欠压、逆功率等保护</td>
+</tr>
+<tr>
+<td>主触头</td>
+<td>三极触点</td>
+<td>主回路通断</td>
+</tr>
+<tr>
+<td>辅助触头</td>
+<td>联动触头</td>
+<td>提供信号、联锁与状态指示</td>
+</tr>
+<tr>
+<td>分闸弹簧</td>
+<td>主开关下部</td>
+<td>分闸时拉动主轴使动/静触头分离</td>
+</tr>
+</tbody></table>
+<p><strong>要点</strong></p>
+<ul>
+<li><strong>储能弹簧</strong>储存的机械能在合闸瞬间释放，不依赖合闸瞬间的电源容量，确保主触头快速可靠闭合。</li>
+<li><strong>失压脱扣器</strong>线圈正常带电时闭锁脱扣轴，失压后失磁释放并联动分闸。</li>
+<li><strong>电子脱扣器</strong>是智能化保护核心，各类故障信号汇总于此发出脱扣指令。</li>
+</ul>
+<hr>
+<h2>三、储能、合闸、分闸操作（流程二 · acb-ops）</h2>
+<p>本流程演示主开关从储能到合闸再到分闸的完整操作，涵盖手动储能、电动储能、手动/遥控合闸、手动/遥控分闸等动作。</p>
+<h3>3.1 储能</h3>
+<ul>
+<li><strong>手动储能</strong>：点击储能手柄，连续按压 5 次，储能弹簧储能至满，储能指示牌显示&quot;已储能&quot;。</li>
+<li><strong>电动储能</strong>：单独接通储能电机供电（m1/m2 得电，动画接线），储能电机自动储能至满。</li>
+</ul>
+<h3>3.2 合闸</h3>
+<p>手动合闸与遥控合闸的前提相同：<strong>储能已满 + 失压线圈有电（脱扣轴处于正常位）</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>操作</th>
+<th>过程</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动合闸</td>
+<td>按主开关面板&quot;手动合闸&quot;按钮</td>
+<td>储能弹簧释放 → 主轴推动三对动触头闭合</td>
+</tr>
+<tr>
+<td>遥控合闸</td>
+<td>单独接通合闸线圈回路，按合闸按钮 SC</td>
+<td>合闸线圈得电 → 释放储能弹簧锁扣 → 合闸</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>合闸瞬间储能弹簧<strong>释放能量</strong>，储能指示牌由&quot;已储能&quot;恢复为&quot;未储能&quot;，这是判断储能是否投入正常的关键现象。</p>
+</blockquote>
+<h3>3.3 分闸</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>操作</th>
+<th>过程</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动分闸</td>
+<td>按住面板&quot;手动分闸&quot;按钮</td>
+<td>机械推动脱扣轴 → 分闸弹簧释放 → 动/静触头分离</td>
+</tr>
+<tr>
+<td>遥控分励分闸</td>
+<td>单独接通分励线圈，按分闸按钮 SS</td>
+<td>分励线圈得电 → 脱扣轴转动分闸</td>
+</tr>
+</tbody></table>
+<p>分闸后主触头分离、主回路断开，机构回到分闸状态，可再次储能重复合闸。</p>
+<hr>
+<h2>四、不能合闸故障判断和排除（流程三 · acb-no-close）</h2>
+<h3>4.1 故障现象与随机故障</h3>
+<p>在故障设置面板勾选并应用&quot;主开关合不上闸&quot;故障后，<strong>6 种故障随机触发 1 种</strong>。此时按下 SC 遥控合闸按钮，主开关无法合闸。</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>故障</th>
+<th>特征表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>失压线圈开路</td>
+<td>线圈阻值无穷大（O.L）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>失压脱扣器卡死</td>
+<td>按压动衔铁无法复位</td>
+</tr>
+<tr>
+<td>3</td>
+<td>复位弹簧弹力过大</td>
+<td>按压后脱扣器可复位</td>
+</tr>
+<tr>
+<td>4</td>
+<td>合闸线圈开路</td>
+<td>手动合闸成功，遥控失败</td>
+</tr>
+<tr>
+<td>5</td>
+<td>储能电机控制回路故障</td>
+<td>手动储能成功、电动储能不动作</td>
+</tr>
+<tr>
+<td>6</td>
+<td>储能弹簧故障</td>
+<td>手动转动手柄仍无法储能</td>
+</tr>
+</tbody></table>
+<h3>4.2 排查顺序</h3>
+<p>排查应遵循「<strong>先判断储能 → 再试遥控/手动合闸 → 最后查失压脱扣器</strong>」的顺序，逐步缩小故障范围，流程如下图所示。</p>
+<p><img src="docs-img/acb-no-close-flow.svg" alt="图 2 主开关不能合闸故障排查流程"></p>
+<h3>4.3 排查要点</h3>
+<ol>
+<li><strong>观察储能指示</strong>：已储能则试合闸；未储能则转动手柄手动储能。若手动储能<strong>失败</strong>→ 储能弹簧故障；若<strong>成功</strong>但电动储能不动作 → 储能电机控制回路故障。</li>
+<li><strong>试合闸</strong>：若手动合闸<strong>成功</strong>而遥控合闸失败 → 合闸线圈回路故障；若储能释放仍合不上 → 转入失压脱扣器检查。</li>
+<li><strong>检查失压脱扣器</strong>（调出万用表、切断电源后测线圈电阻）：<ul>
+<li>阻值 O.L → 失压线圈开路，更换线圈；</li>
+<li>通电后按压动衔铁<strong>无法复位</strong> → 脱扣器卡死，检修脱扣轴；</li>
+<li>按压后<strong>可复位</strong> → 复位（反作用）弹簧弹力过大，更换弹簧。</li>
+</ul>
+</li>
+</ol>
+<h3>4.4 复位与恢复</h3>
+<p>在故障设置面板<strong>取消勾选</strong>故障项并点击&quot;应用设置&quot;复位故障，确认失压脱扣器恢复正常后，再次按下 <strong>SC 遥控合闸按钮</strong>，主开关应能正常合闸。</p>
+<hr>
+<h2>五、可抽拉式主开关的操作（流程四 · acb-drawer-ops）</h2>
+<p>可抽拉式（抽屉式）主开关可在不停电检修主开关本体的同时保障人身安全，通过操作手柄摇动<strong>工作位圆盘</strong>实现三个位置的切换。</p>
+<p><img src="docs-img/acb-drawer-positions.svg" alt="图 3 可抽拉式主开关三个工作位置"></p>
+<h3>5.1 三个工作位置</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>主回路</th>
+<th>控制回路</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连接位 Connected</td>
+<td>接通母排</td>
+<td>通电</td>
+<td>正常投入运行</td>
+</tr>
+<tr>
+<td>测试位 Test</td>
+<td>与母排脱离</td>
+<td>通电</td>
+<td>分合闸试验、机构与保护校验</td>
+</tr>
+<tr>
+<td>脱开位 Disconnected</td>
+<td>断开</td>
+<td>全部断开</td>
+<td>抽出检修、更换触头</td>
+</tr>
+</tbody></table>
+<h3>5.2 切换操作</h3>
+<ul>
+<li>顺时针摇入：<strong>连接位 → 测试位 → 脱开位</strong>（每档点击圆盘 3 次）。</li>
+<li>逆时针摇回：<strong>脱开位 → 测试位 → 连接位</strong>（每档点击圆盘 3 次）。</li>
+</ul>
+<blockquote>
+<p>切换前须先分闸；测试位可通电试验而不影响供电，脱开位完全断电方可检修，这对船电/工控系统安全维护十分重要。</p>
+</blockquote>
+<hr>
+<h2>六、考核要点与安全提醒</h2>
+<ol>
+<li><strong>合闸三前提</strong>：储能已满、失压线圈有电、脱扣轴正常位，缺一不可。</li>
+<li><strong>储能释放现象</strong>：合闸瞬间储能指示牌由&quot;已储能&quot;变&quot;未储能&quot;，据此判断储能投入是否正常。</li>
+<li><strong>故障排查顺序</strong>：先储能后合闸再查失压脱扣器，避免盲目拆检。</li>
+<li><strong>抽拉安全</strong>：只有脱开位才允许抽出检修；测试位虽不带主电但控制回路带电，仍需注意。</li>
+<li><strong>复位操作</strong>：故障复位须在故障设置面板取消勾选并应用，不能只靠重启模拟。</li>
+</ol>
+<p>通过本平台的 4 个操作流程，学员可从&quot;认识部件&quot;到&quot;完整掌握主开关储能、合闸、分闸、故障排查与抽拉操作&quot;，形成系统化、规范化的作业能力。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz3-1.html">主开关基本操作、不能合闸故障处理、抽拉操作（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主开关基本操作、不能合闸故障处理、抽拉操作</footer>
+</body>
+</html>

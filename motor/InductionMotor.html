@@ -230,11 +230,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="三相异步电动机功能实验">
 <meta name="twitter:description" content="三相异步电动机功能实验。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "三相异步电动机功能实验", "item": "https://wangaijun.click/motor/InductionMotor"}]}, {"@type": "LearningResource", "name": "三相异步电动机功能实验", "description": "三相异步电动机功能实验。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/motor/InductionMotor", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "三相异步电动机功能实验", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/electrical.html">电子电气技能库</a> › <span>三相异步电动机功能实验</span></div><p style="margin:6px 0 0">三相异步电动机功能实验。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/三相异步电动机功能实验.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -294,7 +296,774 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>三相异步电动机功能实验</h1>
+<blockquote>
+<p>本教学文档基于<strong>三相异步电动机仿真教学平台</strong>（device03）编写，涵盖 9 大功能实验。每个实验均可在平台中选择对应项目（下拉框 1～9）并点击「自动演示 / 单步演示 / 演练」运行。文档结合各实验的具体操作步骤，系统阐述三相异步电动机的组成结构、工作原理、转差率概念、机械特性、起动方法、调速方法、制动方法以及缺相、欠压等常见故障。</p>
+</blockquote>
+<hr>
+<h2>目录</h2>
+<ol>
+<li><a href="#%E4%B8%80%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA%E7%9A%84%E7%BB%84%E6%88%90">三相异步电动机的组成</a></li>
+<li><a href="#%E4%BA%8C%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86%E4%B8%8E%E8%BD%AC%E5%B7%AE%E7%8E%87%E6%A6%82%E5%BF%B5">工作原理与转差率概念</a></li>
+<li><a href="#%E4%B8%89%E6%9C%BA%E6%A2%B0%E7%89%B9%E6%80%A7t-s-%E6%9B%B2%E7%BA%BF">机械特性（T-s 曲线）</a></li>
+<li><a href="#%E5%9B%9B%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C%E6%80%BB%E8%A7%889-%E5%A4%A7%E5%AE%9E%E9%AA%8C">功能实验总览（9 大实验）</a></li>
+<li><a href="#%E4%BA%94%E5%AE%9E%E9%AA%8C%E4%B8%80%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E8%BF%90%E8%A1%8C">实验一：三相异步电机运行</a></li>
+<li><a href="#%E5%85%AD%E5%AE%9E%E9%AA%8C%E4%BA%8C%E6%97%8B%E8%BD%AC%E7%A3%81%E5%9C%BA%E7%9A%84%E6%80%A7%E8%B4%A8">实验二：旋转磁场的性质</a></li>
+<li><a href="#%E4%B8%83%E5%AE%9E%E9%AA%8C%E4%B8%89%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E7%89%B9%E6%80%A7%E6%B5%8B%E8%AF%95">实验三：三相异步电机特性测试</a></li>
+<li><a href="#%E5%85%AB%E5%AE%9E%E9%AA%8C%E5%9B%9B%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E8%B5%B7%E5%8A%A8%E6%96%B9%E6%B3%95">实验四：三相异步电机起动方法</a></li>
+<li><a href="#%E4%B9%9D%E5%AE%9E%E9%AA%8C%E4%BA%94%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E8%B0%83%E9%80%9F%E6%96%B9%E6%B3%95">实验五：三相异步电机调速方法</a></li>
+<li><a href="#%E5%8D%81%E5%AE%9E%E9%AA%8C%E5%85%AD%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E5%88%B6%E5%8A%A8%E6%96%B9%E6%B3%95">实验六：三相异步电机制动方法</a></li>
+<li><a href="#%E5%8D%81%E4%B8%80%E5%AE%9E%E9%AA%8C%E4%B8%83%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E8%BD%AC%E5%B7%AE%E7%8E%87%E7%89%B9%E6%80%A7">实验七：三相异步电机转差率特性</a></li>
+<li><a href="#%E5%8D%81%E4%BA%8C%E5%AE%9E%E9%AA%8C%E5%85%AB%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90">实验八：三相异步电机常见故障分析</a></li>
+<li><a href="#%E5%8D%81%E4%B8%89%E5%AE%9E%E9%AA%8C%E4%B9%9D%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E6%9C%BA-t-s-%E7%89%B9%E6%80%A7%E6%9B%B2%E7%BA%BF%E5%88%86%E6%9E%90">实验九：三相异步电机 T-s 特性曲线分析</a></li>
+<li><a href="#%E5%8D%81%E5%9B%9B%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E7%BC%BA%E7%9B%B8%E4%B8%8E%E6%AC%A0%E5%8E%8B">常见故障：缺相与欠压</a></li>
+</ol>
+<hr>
+<h2>一、三相异步电动机的组成</h2>
+<p>三相异步电动机主要由<strong>定子</strong>（静止部分）和<strong>转子</strong>（旋转部分）两大部分构成，两者之间留有一定气隙。此外还包括机座、端盖、轴承、风扇等辅助部件。</p>
+<p><strong>定子</strong> 由定子铁芯和定子绕组组成：</p>
+<ul>
+<li><strong>定子铁芯</strong>：由硅钢片叠压而成，内圆开有槽，用于嵌放三相绕组，是磁路的主要组成部分。</li>
+<li><strong>定子绕组</strong>：三相绕组（A、B、C 三相）在空间互差 120° 电角度分布，通入三相对称交流电后即可产生旋转磁场。</li>
+</ul>
+<p><strong>转子</strong>（按结构分为两种基本类型）：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>结构特点</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>鼠笼式转子</strong></td>
+<td>转子铁芯槽内插入铝条或铜条（笼条），两端用短路环（端环）短接，自成闭合回路，无需引出接线</td>
+<td>结构简单、坚固耐用、成本低，应用最广（小中型电机）</td>
+</tr>
+<tr>
+<td><strong>绕线式转子</strong></td>
+<td>绕组与定子绕组相似的三相绕组，尾端短接，首端经滑环（集电环）引出</td>
+<td>可外串电阻用于起动与调速，适用于大容量、起动转矩要求高的场合</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>平台对应：</strong> 实验四（起动方法）、实验五（调速方法）中&quot;增大转子电阻&quot;的操作，正是针对绕线式转子；仿真中该电机转子电阻参数为 <code>R₂</code>（默认 0.46Ω），可通过参数对话框调整。</p>
+</blockquote>
+<hr>
+<h2>二、工作原理与转差率概念</h2>
+<h3>2.1 工作原理</h3>
+<p>三相异步电动机的工作原理可概括为&quot;<strong>电生磁、磁生电、电磁生力</strong>&quot;：</p>
+<ol>
+<li><strong>产生旋转磁场</strong>：定子三相绕组通入三相对称交流电后，三相对称电流在空间互差 120° 合成一个幅值恒定、空间上以同步转速旋转的磁场。</li>
+<li><strong>转子感应电动势与电流</strong>：旋转磁场以同步转速旋转，转子导体相对磁场转动而切割磁力线，在转子导体中感应出电动势和电流（转子电流）。</li>
+<li><strong>产生电磁转矩</strong>：转子电流与旋转磁场相互作用产生电磁力，形成电磁转矩，驱动转子随着旋转磁场的旋转方向转动。</li>
+</ol>
+<blockquote>
+<p>异步电动机之所以&quot;异步&quot;，是因为<strong>转子转速永远不可能达到旋转磁场的同步转速</strong>。若转子转速等于同步转速，则转子与旋转磁场相对静止，不再切割磁力线，也就无法产生感应电流和电磁转矩。</p>
+</blockquote>
+<h3>2.2 同步转速</h3>
+<p>旋转磁场的转速称为<strong>同步转速</strong>，由电源频率 f 和电机极对数 p 决定：</p>
+<pre><code>n_sync = 60 · f / p   （r/min）
+</code></pre>
+<p>其中 f 为电源频率（Hz），p 为极对数（4 极电机 p=2）。常见的同步转速：p=2 时 f=50Hz 对应 n_sync=1500 r/min；p=4 时对应 750 r/min。</p>
+<p><strong>旋转方向</strong>取决于三相电源的相序。互换任意两根火线即可改变相序，从而使旋转磁场（电机）反转。</p>
+<h3>2.3 转差率概念</h3>
+<p>转差率 s 是异步电动机最核心的参数，定义为同步转速与转子转速之差对同步转速的比值：</p>
+<pre><code>s = (n_sync - n) / n_sync
+</code></pre>
+<p>不同 s 值对应完全不同的运行状态：</p>
+<table>
+<thead>
+<tr>
+<th>s 范围</th>
+<th>运行状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>s = 0</strong></td>
+<td>理想空载</td>
+<td>转子转速等于同步转速，无感应电流、无转矩</td>
+</tr>
+<tr>
+<td><strong>0 &lt; s &lt; 1</strong></td>
+<td>电动状态</td>
+<td>电机正常运行范围，s 越小转矩越小（近似线性）</td>
+</tr>
+<tr>
+<td><strong>s = 1</strong></td>
+<td>堵转 / 起动</td>
+<td>转子静止，转子感应电流最大，起动电流可达额定电流 4～7 倍</td>
+</tr>
+<tr>
+<td><strong>s &gt; 1</strong></td>
+<td>反接制动 / 反向起动</td>
+<td>转子逆磁场方向旋转，如反接制动的初始阶段</td>
+</tr>
+<tr>
+<td><strong>s &lt; 0</strong></td>
+<td>再生制动 / 发电状态</td>
+<td>转子转速超过同步转速，能量回馈电网</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>平台对应：</strong> 实验七（转差率特性）专门通过改变负载、相序和频率，系统观察 s 从 0→1→&gt;1→&lt;0 的全范围变化。</p>
+</blockquote>
+<hr>
+<h2>三、机械特性（T-s 曲线）</h2>
+<p>机械特性指<strong>电磁转矩 Te 与转差率 s（或转速 n）之间的关系曲线</strong>，是分析电机运行、起动、调速与制动的核心工具。</p>
+<h3>3.1 转矩公式</h3>
+<p>在定子电压 V、频率 f、转子电阻 R₂ 一定时，电磁转矩近似为：</p>
+<pre><code>Te = 3·V²·(R₂/s) / [ ω_sync · ( (R₁ + R₂/s)² + X² ) ]
+</code></pre>
+<ul>
+<li>ω_sync 为同步角速度，R₁、R₂ 为定子、转子电阻，X 为漏抗。</li>
+<li><strong>起动点（s=1）</strong>：对应起动转矩 T_st</li>
+<li><strong>临界点（s=s_m）</strong>：对应最大转矩（颠覆转矩）T_max</li>
+<li><strong>额定点</strong>：额定负载对应的转矩与转差率</li>
+<li><strong>同步点（s=0）</strong>：Te=0</li>
+</ul>
+<h3>3.2 电压变化对机械特性的影响</h3>
+<p>电磁转矩与电压的<strong>平方成正比（T ∝ V²）</strong>。降压后机械特性整体下移、变&quot;矮&quot;，最大转矩与起动转矩均大幅下降，而临界转差率 s_m 不变：</p>
+<p><img src="docs/docs-img/zhendi_mech_voltage.png" alt="电压变化对机械特性的影响"></p>
+<blockquote>
+<p>这正是<strong>降压起动</strong>与<strong>欠压运行</strong>的理论基础：降压可降低起动电流与起动转矩；而运行中电压过低会使最大转矩严重下降，导致电机过载堵转、电流增大过热。</p>
+</blockquote>
+<h3>3.3 转子电阻变化对机械特性的影响</h3>
+<p>增大转子电阻 R₂ 使 T-s 曲线<strong>临界转差率 s_m 向 s 增大（低速）方向移动</strong>，但<strong>最大转矩 T_max 保持不变</strong>。因此适当增大 R₂ 可显著<strong>增大起动转矩</strong>、同时<strong>减小起动电流</strong>：</p>
+<p><img src="docs/docs-img/zhendi_mech_R2.png" alt="转子电阻变化对机械特性的影响"></p>
+<blockquote>
+<p>这是<strong>绕线式电机转子串电阻起动</strong>的依据——绕线式异步电机正是利用这一特性改善起动性能。</p>
+</blockquote>
+<h3>3.4 频率变化对机械特性的影响</h3>
+<p>变频调压时若保持 <strong>V/f 恒定</strong>，主磁通基本不变，T-s 曲线平行左移，最大转矩近似不变，只是整条曲线沿转差率轴平移（同步转速随 f 变化）：</p>
+<p><img src="docs/docs-img/zhendi_mech_freq.png" alt="频率变化对机械特性的影响"></p>
+<p>若单纯降低频率而不降压，V/f 增大将导致磁通过饱和；若频率升高而电压不变（V/f 减小），则进入<strong>弱磁调速区</strong>。</p>
+<blockquote>
+<p><strong>平台对应：</strong> 实验三（特性测试）通过堵转、空载、额定负载、过载试验实测 T-s 曲线上的关键点；实验九（T-s 特性曲线分析）则用 T-s 面板可视化完整曲线并与负载特性线求交，确定稳定工作点。</p>
+</blockquote>
+<hr>
+<h2>四、功能实验总览（9 大实验）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>平台项目</th>
+<th>核心对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>三相异步电机运行</td>
+<td>起动、加载、停机全过程</td>
+</tr>
+<tr>
+<td>2</td>
+<td>旋转磁场的性质</td>
+<td>旋转磁场方向、同步转速</td>
+</tr>
+<tr>
+<td>3</td>
+<td>三相异步电机特性测试</td>
+<td>堵转/空载/负载/过载试验</td>
+</tr>
+<tr>
+<td>4</td>
+<td>三相异步电机起动方法</td>
+<td>直接、降压、Y-Δ、变频、串电阻起动</td>
+</tr>
+<tr>
+<td>5</td>
+<td>三相异步电机调速方法</td>
+<td>调压、串电阻、变极、变频调速</td>
+</tr>
+<tr>
+<td>6</td>
+<td>三相异步电机制动方法</td>
+<td>反接、再生、能耗制动</td>
+</tr>
+<tr>
+<td>7</td>
+<td>三相异步电机转差率特性</td>
+<td>s 全范围变化与 T-s 关系</td>
+</tr>
+<tr>
+<td>8</td>
+<td>三相异步电机常见故障分析</td>
+<td>缺相、欠压运行</td>
+</tr>
+<tr>
+<td>9</td>
+<td>三相异步电机 T-s 特性曲线分析</td>
+<td>机械特性与稳定工作点</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>五、实验一：三相异步电机运行</h2>
+<p><strong>功能</strong>：演示电机在 Y 形接法下的起动、加载和停机全过程，观察起动电流、转速随负载变化的规律。</p>
+<p><strong>要点</strong></p>
+<ul>
+<li><strong>Y 形接法</strong>：将三相绕组的尾端（U2、V2、W2）短接，首端（U1、V1、W1）接三相电源。每相绕组承受电压为线电压的 <code>1/√3</code>。</li>
+<li><strong>起动电流</strong>：转子静止（s=1）时转子感应电流最大，定子电流可达额定电流的 4～7 倍。</li>
+</ul>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>将三相电源 U-V-W 分别连接至电机 U1-V1-W1 端子，并将电机接成 Y 形（U2、V2、W2 短接）</td>
+<td>连线正确性</td>
+</tr>
+<tr>
+<td>2</td>
+<td>开启三相电源（220V/50Hz），观察电机起动过程和面板显示的起动电流</td>
+<td>电源已开启</td>
+</tr>
+<tr>
+<td>3</td>
+<td>将负载转矩调至 60.0 N·m，观察转速下降和电流增大</td>
+<td>loadTorque ≈ 60</td>
+</tr>
+<tr>
+<td>4</td>
+<td>关闭三相电源，电机停机</td>
+<td>电源已关闭</td>
+</tr>
+<tr>
+<td>5</td>
+<td>知识问答：起动瞬间的起动电流通常为额定电流的多少倍？</td>
+<td><strong>4～7 倍</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>六、实验二：旋转磁场的性质</h2>
+<p><strong>功能</strong>：观察旋转磁场的产生条件、旋转方向决定因素及与频率、极对数的关系。</p>
+<p><strong>工作原理</strong></p>
+<pre><code>n_sync = 60f / p   （r/min）
+</code></pre>
+<ul>
+<li>旋转方向取决于<strong>相序</strong>，调换任意两根火线可反向。</li>
+<li>极对数 p 决定同步转速：p 加倍则同步转速减半。</li>
+</ul>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>接线并开启三相电源（正序 UVW），观察 N-S 磁极旋转方向</td>
+<td>电源开启，正序</td>
+</tr>
+<tr>
+<td>2</td>
+<td>调换 V 相与 W 相（V→W1、W→V1），重新开启电源，观察磁场反转</td>
+<td>连线已交换</td>
+</tr>
+<tr>
+<td>3</td>
+<td>恢复正常接线，频率调至 30Hz，观察同步转速下降</td>
+<td>频率 ≈ 30Hz</td>
+</tr>
+<tr>
+<td>4</td>
+<td>频率调至 60Hz，观察同步转速上升</td>
+<td>频率 ≈ 60Hz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>极对数由 2 改为 4，观察同步转速减半（1500→750 rpm）</td>
+<td>频率≈50Hz，polePairs=4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>知识问答：旋转磁场转速与什么因素有关？</td>
+<td><strong>电源频率与极对数</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>七、实验三：三相异步电机特性测试</h2>
+<p><strong>功能</strong>：通过堵转、空载、负载、过载试验测定电机关键参数。</p>
+<p><strong>试验方法</strong></p>
+<ul>
+<li><strong>堵转试验</strong>（s=1）：测量堵转电流与堵转转矩，反映起动性能。</li>
+<li><strong>空载试验</strong>（s≈0）：测量空载电流与空载转速，反映励磁特性与机械损耗。</li>
+<li><strong>额定负载试验</strong>：测量额定电流、额定转速与额定转矩。</li>
+<li><strong>过载能力</strong>：T_max 与 T_N 之比，反映短时过载承受能力。</li>
+</ul>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>调出数字功率计，电流线圈串入 U 相，电压线圈 U+ 接 I+、U- 接 U2，V/W 相直连</td>
+<td>功率计可见，连线正确</td>
+</tr>
+<tr>
+<td>2</td>
+<td>负载 200 N·m（堵转），接通 220V/50Hz，观察堵转电流与转矩</td>
+<td>loadTorque≥200，电源开启</td>
+</tr>
+<tr>
+<td>3</td>
+<td>空载：负载调至 0 N·m，记录空载电流与转速</td>
+<td>loadTorque ≈ 0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>额定负载 67 N·m，记录额定电流、转速与转矩</td>
+<td>loadTorque ≈ 67</td>
+</tr>
+<tr>
+<td>5</td>
+<td>过载 160 N·m（略小于 T_max），观察仍稳定运行</td>
+<td>loadTorque ≈ 160</td>
+</tr>
+<tr>
+<td>6</td>
+<td>负载加至 200 N·m（超过 T_max），观察转速迅速下降直至堵转</td>
+<td>loadTorque ≈ 198</td>
+</tr>
+<tr>
+<td>7</td>
+<td>知识问答：堵转电流约为额定电流的多少倍？</td>
+<td><strong>4～7 倍</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、实验四：三相异步电机起动方法</h2>
+<p><strong>功能</strong>：对比直接、降压、Y-Δ、变频（V/f 恒定）及增大转子电阻对起动电流和起动转矩的影响。</p>
+<p><strong>起动方法原理对照</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>直接起动</strong></td>
+<td>全压起动</td>
+<td>起动电流大（4～7 I_N），转矩为额定 1～2 倍</td>
+</tr>
+<tr>
+<td><strong>降压起动</strong></td>
+<td>降低定子电压</td>
+<td>电流与转矩按 V² 比例下降</td>
+</tr>
+<tr>
+<td><strong>Y-Δ 起动</strong></td>
+<td>先 Y 后 Δ</td>
+<td>Y 形每相 127V（220/√3），Y 形起动电流为 Δ 形的 1/3</td>
+</tr>
+<tr>
+<td><strong>变频起动</strong></td>
+<td>V/f 恒定</td>
+<td>降低频率同时等比例降压，磁通恒定，平滑起动</td>
+</tr>
+<tr>
+<td><strong>增大转子电阻</strong></td>
+<td>绕线式转子外串电阻</td>
+<td>减小起动电流、<strong>增大</strong>起动转矩</td>
+</tr>
+</tbody></table>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>调出数字功率计串入 U 相（ac_wire_u→I+→I-→im01_wire_u1），电压线圈 U+ 短接 I+、U- 接 U2，Y 形接法</td>
+<td>功率计可见，连线正确</td>
+</tr>
+<tr>
+<td>2</td>
+<td>负载 200 N·m（堵转），接通 220V/50Hz，观察起动电流与起动转矩</td>
+<td>loadTorque≥200，电源开启</td>
+</tr>
+<tr>
+<td>3</td>
+<td>电压降至 110V（50Hz），观察电流与转矩减小（降压起动）</td>
+<td>vRms ≈ 110</td>
+</tr>
+<tr>
+<td>4</td>
+<td>关闭电源，负载改为 400 N·m，接法由 Y 改 Δ（U1-W2、V1-U2、W1-V2），重新接通 220V/50Hz（Y-Δ）</td>
+<td>loadTorque≥400，Δ 接线</td>
+</tr>
+<tr>
+<td>5</td>
+<td>接法还原为 Y 形（U2-V2、U2-W2），频率降至 40Hz、电压等比例 176V（恒 V/f 变频）</td>
+<td>频率≈40Hz，电压≈176V</td>
+</tr>
+<tr>
+<td>6</td>
+<td>还原电压 220V、频率 50Hz，转子电阻 R₂ 由 0.46Ω 增大至 0.92Ω（串电阻起动）</td>
+<td>vRms≈220，freq≈50，R2≈0.92</td>
+</tr>
+<tr>
+<td>7</td>
+<td>知识问答：增大转子电阻对起动性能的影响？</td>
+<td><strong>起动电流减小，起动转矩增大</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>九、实验五：三相异步电机调速方法</h2>
+<p><strong>功能</strong>：演示调压、转子串电阻、变极、变频（含恒 V/f 与弱磁）四种调速方法。</p>
+<p><strong>调速原理</strong></p>
+<pre><code>n = 60f/p × (1 - s)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>调压调速</strong></td>
+<td>改变 V→改变 Te→改变 s</td>
+<td>范围窄，适用风机泵类</td>
+</tr>
+<tr>
+<td><strong>转子串电阻调速</strong></td>
+<td>增大 R₂→改变 T-s 曲线→改变 s</td>
+<td>有级，效率随电阻增大降低</td>
+</tr>
+<tr>
+<td><strong>变极调速</strong></td>
+<td>改变极对数 p→改变同步转速</td>
+<td>有级，需专用多速电机</td>
+</tr>
+<tr>
+<td><strong>变频调速</strong></td>
+<td>改变 f→改变同步转速</td>
+<td>无级、范围宽、效率高，V/f 恒定保证磁通不变</td>
+</tr>
+</tbody></table>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>接线（Y 形），风机型负载，起动 220V/50Hz，观察稳定转速</td>
+<td>电源开启，loadType=&#39;fan&#39;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>电压降至 160V（50Hz），观察转速下降（调压调速）</td>
+<td>vRms ≈ 160</td>
+</tr>
+<tr>
+<td>3</td>
+<td>恢复 220V，切恒转矩 60 N·m，R₂ 由 0.46Ω 增至 1.46Ω，观察转速下降（串电阻）</td>
+<td>loadTorque≈60，R2≈1.46</td>
+</tr>
+<tr>
+<td>4</td>
+<td>恢复 R₂=0.46Ω，极对数由 2 改 4，观察转速减半（变极调速）</td>
+<td>R2≈0.46，polePairs=4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>恢复极对数 2，频率 40Hz、电压 176V（恒 V/f 变频）</td>
+<td>频率≈40Hz，电压≈176V</td>
+</tr>
+<tr>
+<td>6</td>
+<td>频率 60Hz、电压 220V（V/f 减小，弱磁调速）</td>
+<td>频率≈60Hz，电压≈220V</td>
+</tr>
+<tr>
+<td>7</td>
+<td>知识问答：哪种调速方法属于改变同步转速的高效方式？</td>
+<td><strong>变频调速</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>十、实验六：三相异步电机制动方法</h2>
+<p><strong>功能</strong>：演示反接制动、再生制动、能耗制动三种电气制动方法。</p>
+<p><strong>原理对照</strong></p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>能量流向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>反接制动</strong></td>
+<td>对调任意两相→反向旋转磁场→产生反向电磁转矩</td>
+<td>电网电能+转子动能→热能</td>
+</tr>
+<tr>
+<td><strong>再生制动</strong></td>
+<td>降低频率（或转速超同步速）使 s&lt;0，转为发电状态回馈</td>
+<td>机械能→电能→回馈电网</td>
+</tr>
+<tr>
+<td><strong>能耗制动</strong></td>
+<td>断交流、通入直流→静止磁场→转子切割产生制动转矩</td>
+<td>机械能→热能</td>
+</tr>
+</tbody></table>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>接线（正序 UVW），起动电机达到稳定</td>
+<td>电源开启，正序</td>
+</tr>
+<tr>
+<td>2</td>
+<td>相序切换为负序（UWV），观察转速迅速下降（反接制动）</td>
+<td>_phaseSeq=-1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>恢复正序，频率降至 30Hz，观察再生制动（转速约 900 rpm）</td>
+<td>_phaseSeq=1，频率≈30Hz</td>
+</tr>
+<tr>
+<td>4</td>
+<td>恢复 50Hz，切断交流，DC 24V 正接 U1、负接 V1，打开直流电源（能耗制动停车）</td>
+<td>AC 关、DC 开，ω_m≈0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>知识问答：哪种制动可将机械能回馈电网？</td>
+<td><strong>再生制动</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>十一、实验七：三相异步电机转差率特性</h2>
+<p><strong>功能</strong>：通过改变负载、相序与频率，系统观察转差率 s 从 0→1→&gt;1→&lt;0 的全范围变化。</p>
+<p><strong>要点</strong></p>
+<ul>
+<li>s = (n_sync - n)/n_sync。</li>
+<li>s 很小时（&lt;0.05），电磁转矩与 s 近似成正比（T ∝ s）。</li>
+</ul>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>接线（Y 形），起动 220V/50Hz，观察 s 从 1 逐渐降至接近 0</td>
+<td>ω_m&gt;140 rad/s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>负载 200 N·m，观察转速降至停转，s 从 0 升至 1</td>
+<td>loadTorque&gt;190</td>
+</tr>
+<tr>
+<td>3</td>
+<td>卸负载，切负序（UWV），观察 s&gt;1</td>
+<td>_phaseSeq=-1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>恢复正序，频率 30Hz，观察再生制动（s&lt;0）</td>
+<td>_phaseSeq=1，频率≈30Hz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>恢复 50Hz，负载 19 N·m，记录 Te 与 s</td>
+<td>loadTorque≈19，ω_m&gt;140</td>
+</tr>
+<tr>
+<td>6</td>
+<td>负载 29 N·m，记录 Te 与 s</td>
+<td>loadTorque≈29，ω_m&gt;140</td>
+</tr>
+<tr>
+<td>7</td>
+<td>负载 39 N·m，验证 Te≈负载转矩，且 s 很小时 Te∝s</td>
+<td>loadTorque≈39，ω_m&gt;140</td>
+</tr>
+<tr>
+<td>8</td>
+<td>知识问答：s 很小时（&lt;0.06），Te 与 s 的关系？</td>
+<td><strong>Te ∝ s</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>十二、实验八：三相异步电机常见故障分析</h2>
+<p><strong>功能</strong>：模拟缺相运行与欠电压运行两种常见故障，观察电流、转速变化，理解危害。</p>
+<p><strong>故障机理</strong>（详见<a href="#%E5%8D%81%E5%9B%9B%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E7%BC%BA%E7%9B%B8%E4%B8%8E%E6%AC%A0%E5%8E%8B">第十四章</a>）</p>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Y 形接线，U 相串功率计，恒转矩 30 N·m，起动电机，观察正常电流</td>
+<td>电源开启，ω_m&gt;140</td>
+</tr>
+<tr>
+<td>2</td>
+<td>运行中断开 W 相，观察功率计电流增大、电机是否停转</td>
+<td>W 相断开，ω_m&gt;100</td>
+</tr>
+<tr>
+<td>3</td>
+<td>断开交流、等电机停止，重新接通电源，观察缺相下无法起动</td>
+<td>电源开启，ω_m&lt;5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>恢复 W 相，稳定后电压降至 160V，观察转速下降与电流增大（欠压）</td>
+<td>vRms≈160，ω_m&gt;100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>知识问答：缺相运行后的正确描述？</td>
+<td><strong>电机继续运行但电流增大，长时间会烧毁</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>十三、实验九：三相异步电机 T-s 特性曲线分析</h2>
+<p><strong>功能</strong>：通过 T-s 特性曲线面板直观展示 Te 与 s 的关系，观察电机在恒转矩负载与风机型负载下的起动与稳定工作点。</p>
+<p><strong>要点</strong></p>
+<ul>
+<li><strong>参考曲线</strong>（虚线）：蓝=220V/50Hz/R₂=0.46Ω（额定基准）；橙=110V/25Hz/R₂=0.46Ω；绿=220V/50Hz/R₂=1.38Ω。</li>
+<li><strong>负载特性线</strong>：恒转矩负载为水平直线（T_L=常数）；风机型负载为抛物线（T_L∝n²）。</li>
+<li><strong>稳定工作点</strong>：T-s 曲线与负载特性线的交点（Te=T_L）。</li>
+</ul>
+<p><strong>操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Y 形接线，恒转矩 30 N·m，T-s 面板显示蓝色与橙色虚线（未起动）</td>
+<td>loadTorque&gt;25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>起动电机（220V/50Hz），红色点（工作点）沿曲线移动、蓝色点（负载点）沿负载线移动，最后在交点稳定</td>
+<td>ω_m&gt;140 rad/s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>断开电源，切换风机型负载，负载线由水平变抛物线</td>
+<td>电源关闭，loadType=&#39;fan&#39;</td>
+</tr>
+<tr>
+<td>4</td>
+<td>重新接通电源，观察风机负载下起动，红蓝两点在新交点稳定</td>
+<td>电源开启，ω_m&gt;140</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>十四、常见故障：缺相与欠压</h2>
+<h3>14.1 缺相运行</h3>
+<p>三相电源中一相断开，电机变为单相供电，不产生旋转磁场而只产生<strong>脉振磁场</strong>。</p>
+<ul>
+<li><strong>运行中断相</strong>：电机仍可依靠惯性继续旋转，但电流显著增大，长时间运行会<strong>烧毁绕组</strong>。</li>
+<li><strong>起动中断相</strong>：电机无法自行起动，只有&quot;嗡嗡&quot;声，电流很大，极易过热损坏。</li>
+</ul>
+<h3>14.2 欠电压运行</h3>
+<p>电源电压低于额定值（如 160V vs 220V）。由于电磁转矩与电压平方成正比（<strong>T ∝ V²</strong>）：</p>
+<ul>
+<li>最大转矩大幅降低（160²/220² ≈ 53%）；</li>
+<li>相同负载下转差率增大、转速下降；</li>
+<li>定子电流增大（为维持转矩需更大电流）；</li>
+<li>长时间运行导致<strong>绕组过热</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>危害提醒</strong>：缺相与欠压都表现为电流异常增大与电机过热，是造成绝缘老化、烧毁电机的主要原因，运行中应配置相应的过流、欠压与缺相保护。</p>
+</blockquote>
+<hr>
+<h2>附：电机参数与公式速查</h2>
+<p>平台异步电动机（device03）默认参数：<code>R₁=0.50Ω</code>、<code>R₂=0.46Ω</code>、<code>Lσ₁=Lσ₂=0.00334H</code>、<code>极对数 p=2</code>、<code>额定功率 10kW</code>、<code>额定转速 1440 r/min</code>、额定相电压 <code>220V</code>、额定频率 <code>50Hz</code>。</p>
+<p><strong>核心公式</strong></p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同步转速</td>
+<td>n_sync = 60f/p</td>
+</tr>
+<tr>
+<td>转差率</td>
+<td>s = (n_sync − n)/n_sync</td>
+</tr>
+<tr>
+<td>转速</td>
+<td>n = 60f/p × (1 − s)</td>
+</tr>
+<tr>
+<td>电磁转矩</td>
+<td>Te = 3V²(R₂/s) / [ω_sync((R₁+R₂/s)²+X²)]</td>
+</tr>
+<tr>
+<td>转矩与电压</td>
+<td>T ∝ V²</td>
+</tr>
+</tbody></table>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/三相异步电动机功能实验.html">本文网页版（实验文档全文）</a> · <a href="../topics/electrical.html">电子电气技能库</a> · <a href="MotorCon-01.html">MotorCon-01</a> · <a href="MotorCon-02.html">MotorCon-02</a> · <a href="MotorCon-03.html">MotorCon-03</a></p>
+</div>
     </div>
   </div>
 </div>

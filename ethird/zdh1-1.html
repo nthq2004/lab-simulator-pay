@@ -223,11 +223,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="T568B网线制作仿真系统">
 <meta name="twitter:description" content="T568B网线制作仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "T568B网线制作仿真系统", "item": "https://wangaijun.click/ethird/zdh1-1"}]}, {"@type": "LearningResource", "name": "T568B网线制作仿真系统", "description": "T568B网线制作仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/zdh1-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "T568B网线制作仿真系统", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>T568B网线制作仿真系统</span></div><p style="margin:6px 0 0">T568B网线制作仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/T568B网线制作仿真系统.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -287,7 +289,158 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>T568B网线制作仿真系统</h1>
+<h2>一、系统概述</h2>
+<p>本仿真系统用于演示 <strong>T568B 直通网线</strong>的制作全过程，并对<strong>网线、光纤、同轴电缆</strong>三种常用线缆做对比认知，可供学员反复练习、判读与排错。</p>
+<p>网线制作工艺链：<strong>剥外皮 → 解绞排线 → 剪齐 → 插入水晶头 → 压接 → 测线仪检测</strong>。</p>
+<p><img src="docs/docs-img/T568B%E5%B7%A5%E4%BD%8D%E7%95%8C%E9%9D%A2.png" alt="图 1 T568B 网线制作工位"></p>
+<h2>二、T568B 线序</h2>
+<p>RJ45 水晶头（8P8C）卡扣朝下，从<strong>左到右</strong>为第 1～8 脚。T568B 直通线两端的线序相同：</p>
+<table>
+<thead>
+<tr>
+<th>脚位</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>颜色</td>
+<td>白橙</td>
+<td>橙</td>
+<td>白绿</td>
+<td>蓝</td>
+<td>白蓝</td>
+<td>绿</td>
+<td>白棕</td>
+<td>棕</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/T568B%E7%BA%BF%E5%BA%8F%E5%9B%BE.svg" alt="图 2 T568B / T568A 线序对照"></p>
+<p>需要注意：按线对聚拢时线序是「白绿、绿」相连，而 T568B 要求第 3、5、6 脚为「白绿、白蓝、绿」——蓝对夹在中间，绿线落在第 6 脚，这正是最容易排错的地方。若两端一端 T568B、一端 T568A，则构成<strong>交叉线</strong>。</p>
+<h2>三、网线制作工位</h2>
+<p>工位组件 <code>T568BCableBench</code> 分为五个区域：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>可识别部件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 电缆</td>
+<td>外皮、4 对双绞线</td>
+<td>剥皮后显示 8 根彩色线芯</td>
+</tr>
+<tr>
+<td>② 排列槽位</td>
+<td>1～8 号槽位</td>
+<td>按线序把线芯放入对应槽位</td>
+</tr>
+<tr>
+<td>③ 水晶头</td>
+<td>RJ45 本体、8 个金脚</td>
+<td>插入线芯后金脚按序显示颜色</td>
+</tr>
+<tr>
+<td>④ 工具</td>
+<td>剥线钳、剪线钳、网线钳、重新开始</td>
+<td>完成对应工艺动作</td>
+</tr>
+<tr>
+<td>⑤ 测线仪</td>
+<td>8 个指示灯</td>
+<td>压接后点击检测线序与通断</td>
+</tr>
+</tbody></table>
+<p>交互方式：<strong>点击线芯选中 → 点击槽位放入</strong>；每完成一步，顶部状态栏会提示当前进度。</p>
+<h2>四、三种常用线缆对比台</h2>
+<p>对比台组件 <code>CableTypesBench</code> 以 3D 立体效果平行摆放三种线缆，中段带<strong>剖面</strong>显示内部结构，点击线缆或连接件即在右侧显示其结构、特点、用途与测试结论。</p>
+<p><img src="docs/docs-img/%E4%B8%89%E7%A7%8D%E7%BA%BF%E7%BC%86%E5%AF%B9%E6%AF%94%E5%8F%B0.png" alt="图 3 三种常用线缆对比台"></p>
+<table>
+<thead>
+<tr>
+<th>线缆</th>
+<th>连接件</th>
+<th>结构要点</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>双绞线网线（UTP）</td>
+<td>RJ45 水晶头</td>
+<td>4 对相互绞合的导线，绞合抵消干扰</td>
+<td>局域网／以太网布线（100M/1000M/2.5G，单段 100m）</td>
+</tr>
+<tr>
+<td>光纤（光缆）</td>
+<td>SC 插接头</td>
+<td>纤芯＋包层＋涂覆层＋加强件＋护套</td>
+<td>骨干网、数据中心、长距离高带宽链路</td>
+</tr>
+<tr>
+<td>同轴电缆</td>
+<td>BNC 插接件</td>
+<td>内导体＋绝缘层＋外导体（编织网）＋护套</td>
+<td>有线电视、视频监控、射频与仪器信号</td>
+</tr>
+</tbody></table>
+<p>三种线缆的共同点是都以铜或玻璃纤维为传输介质，区别在于<strong>抗干扰能力、带宽、传输距离与接头工艺</strong>：网线最经济、可现场压接；光纤带宽最大、抗电磁干扰、距离最远；同轴屏蔽最好、特性阻抗稳定（视频 75Ω／射频 50Ω）。</p>
+<h2>五、仿真操作流程</h2>
+<p>系统内置四套流程，可在工具栏「操作项目」下拉框中切换：</p>
+<ol>
+<li><strong>认识网线与 T568B 线序</strong>：逐个识别外皮、双绞线对、水晶头 8 个金脚与线色、各工具与测线仪。</li>
+<li><strong>制作 T568B 直通线</strong>：按工艺顺序完成剥皮、8 根线芯依次入槽、剪齐、插头、压接、测线。每步均可在「演练／评估」模式下由系统自动判定是否完成。</li>
+<li><strong>测线判读与故障排查</strong>：先制备并检测合格网线，再经工具栏「故障设置」注入线序错误，观察测线仪报警，随后修复并复测；最后演示「线序标准改为 T568A」导致同一根网线判不合格。</li>
+<li><strong>认识三种线缆并测试其用途与特点</strong>：识别网线／光纤／同轴电缆及其连接件，逐个点击线缆「测试」，读取结构、特点、用途与测试结论，并完成配套测试题与填空题。</li>
+</ol>
+<p>制作完成并检测合格后，金脚按序着色、测线仪 8 个指示灯 <strong>1→8 依次点亮</strong>：</p>
+<p><img src="docs/docs-img/T568B%E6%88%90%E5%93%81%E6%B5%8B%E7%BA%BF.png" alt="图 4 制作完成并测线合格"></p>
+<h2>六、常见故障与测线判读</h2>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>现象</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线序错误</td>
+<td>仅个别脚（如第 4、6 脚）指示灯异常</td>
+<td>线芯位置放反，如把绿线误放第 4 脚</td>
+</tr>
+<tr>
+<td>断路</td>
+<td>某一脚指示灯不亮</td>
+<td>该芯未压接、接触不良或中途断芯</td>
+</tr>
+<tr>
+<td>短路</td>
+<td>相邻两脚同时异常</td>
+<td>芯线搭接、外皮破损导致互相导通</td>
+</tr>
+</tbody></table>
+<p>判读要点：若只有个别脚异常，多为线序或接点问题；若多脚甚至全部异常，应先检查水晶头是否压紧、外皮是否剥净。实际工程中，网线两端的线序必须一致（同为 T568B），否则即使单端「看起来正确」，整线仍可能无法通信。</p>
+<h2>七、教学要点</h2>
+<ul>
+<li>牢记 T568B 线序，尤其是第 4、5、6 脚的蓝／绿顺序。</li>
+<li>剥皮长度约 20mm、留芯长度约 12mm，外皮须压在卡扣内以保证抗拉强度。</li>
+<li>压接后必须用测线仪逐脚检测，确认线序与通断均正确。</li>
+<li>选型时要综合考虑带宽、距离、抗干扰与施工成本：网线经济、光纤远、同轴屏蔽好。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/T568B网线制作仿真系统.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

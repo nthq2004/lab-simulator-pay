@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>塑壳式断路器的测试</title>
+<meta name="description" content="一、实验目的 1. 认识塑壳式断路器（MCCB）的外观、操作手柄与内部结构。 2. 掌握合闸、分闸、跳闸后复位的正确操作顺序。 3. 理解三段保护：过载反时限热脱扣、短路瞬时电磁脱扣、分励（远控）脱扣。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E5%A1%91%E5%A3%B3%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,塑壳式断路器的测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="塑壳式断路器的测试">
+<meta property="og:description" content="一、实验目的 1. 认识塑壳式断路器（MCCB）的外观、操作手柄与内部结构。 2. 掌握合闸、分闸、跳闸后复位的正确操作顺序。 3. 理解三段保护：过载反时限热脱扣、短路瞬时电磁脱扣、分励（远控）脱扣。…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E5%A1%91%E5%A3%B3%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="塑壳式断路器的测试">
+<meta name="twitter:description" content="一、实验目的 1. 认识塑壳式断路器（MCCB）的外观、操作手柄与内部结构。 2. 掌握合闸、分闸、跳闸后复位的正确操作顺序。 3. 理解三段保护：过载反时限热脱扣、短路瞬时电磁脱扣、分励（远控）脱扣。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "塑壳式断路器的测试", "item": "https://wangaijun.click/chief/docs/%E5%A1%91%E5%A3%B3%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "塑壳式断路器的测试", "description": "一、实验目的 1. 认识塑壳式断路器（MCCB）的外观、操作手柄与内部结构。 2. 掌握合闸、分闸、跳闸后复位的正确操作顺序。 3. 理解三段保护：过载反时限热脱扣、短路瞬时电磁脱扣、分励（远控）脱扣。…", "url": "https://wangaijun.click/chief/docs/%E5%A1%91%E5%A3%B3%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>塑壳式断路器的测试</span></nav>
+  <a class="to-sim" href="../dg3-2-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>塑壳式断路器的测试</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识塑壳式断路器（MCCB）的外观、操作手柄与内部结构。</li>
+<li>掌握合闸、分闸、跳闸后复位的正确操作顺序。</li>
+<li>理解三段保护：过载反时限热脱扣、短路瞬时电磁脱扣、分励（远控）脱扣。</li>
+<li>通过测试电路验证合闸、分闸、过载脱扣、短路脱扣与分励脱扣功能。</li>
+</ol>
+<h2>二、认识塑壳式断路器</h2>
+<p><img src="docs-img/%E5%A1%91%E5%A3%B3%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84.svg" alt="塑壳式断路器内部结构"></p>
+<p>组件界面分左、右两区：<strong>左区为外观</strong>（壳体、滑槽与蓝色操作手柄、上下三颗接线端子螺丝）；<strong>右区为内部结构</strong>（随动作产生动画）。</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>操作手柄</strong></td>
+<td>手动合闸/分闸；跳闸后停在中间 TRIP 位</td>
+</tr>
+<tr>
+<td><strong>传动轴</strong></td>
+<td>由手柄经机构带动旋转，使三极可动触头同步开合</td>
+</tr>
+<tr>
+<td><strong>主触头</strong></td>
+<td>三极可动触头 + 静触头，接通/断开三相主回路</td>
+</tr>
+<tr>
+<td><strong>电磁脱扣器</strong></td>
+<td>每相 1 个线圈，短路大电流时衔铁瞬时吸合，推动脱扣轴</td>
+</tr>
+<tr>
+<td><strong>热脱扣器</strong></td>
+<td>每相 1 个双金属片，过载受热弯曲，延时推动脱扣轴</td>
+</tr>
+<tr>
+<td><strong>脱扣轴</strong></td>
+<td>汇集电磁/热/分励脱扣器的动作，拨动自由脱扣机构</td>
+</tr>
+<tr>
+<td><strong>自由脱扣机构</strong></td>
+<td>锁扣；跳闸时释放，传动轴在弹簧作用下迅速回弹分闸</td>
+</tr>
+<tr>
+<td><strong>分励脱扣器</strong></td>
+<td>1 个线圈（fla/flb），接 24V 电源即跳闸，用于远控/联锁</td>
+</tr>
+<tr>
+<td><strong>分断弹簧</strong></td>
+<td>合闸时被拉长储能，是跳闸（分断）的动力来源</td>
+</tr>
+</tbody></table>
+<p><strong>动作过程</strong></p>
+<ul>
+<li><strong>合闸</strong>：手柄上推 → 机构带动传动轴转动 → 三极触头闭合，分断弹簧储能。</li>
+<li><strong>分闸</strong>：手柄下扳 → 传动轴反转 → 三极触头断开。</li>
+<li><strong>跳闸</strong>：任一脱扣器动作 → 脱扣轴拨动锁扣释放 → 传动轴瞬间分闸，手柄停在 TRIP 位。</li>
+<li><strong>复位</strong>：跳闸后必须先把手柄<strong>下扳到 OFF 位</strong>（自由脱扣机构重新扣合），再上推才能合闸。</li>
+</ul>
+<h2>三、保护特性</h2>
+<p><img src="docs-img/%E4%BF%9D%E6%8A%A4%E7%89%B9%E6%80%A7%E6%9B%B2%E7%BA%BF.svg" alt="保护特性曲线"></p>
+<p>额定电流 <strong>In = 100A</strong>，动作特性如下（可在组件「参数设置」中修改）：</p>
+<table>
+<thead>
+<tr>
+<th>工况</th>
+<th>判据</th>
+<th>动作时间</th>
+<th>动作部件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常</td>
+<td>I ≤ 1.2×In</td>
+<td>不动作</td>
+<td>—</td>
+</tr>
+<tr>
+<td>过载</td>
+<td>1.2×In</td>
+<td>约 20s</td>
+<td>热脱扣器（双金属片）</td>
+</tr>
+<tr>
+<td>过载</td>
+<td>2×In</td>
+<td>约 0.4s</td>
+<td>热脱扣器（双金属片）</td>
+</tr>
+<tr>
+<td>短路</td>
+<td>≥5×In</td>
+<td>瞬时</td>
+<td>电磁脱扣器</td>
+</tr>
+<tr>
+<td>分励</td>
+<td>线圈接 24V</td>
+<td>瞬时</td>
+<td>分励脱扣器</td>
+</tr>
+</tbody></table>
+<p>1.2～5 倍之间按对数-对数反时限动作：电流越大，动作越快。</p>
+<h2>四、测试电路</h2>
+<p><img src="docs-img/%E6%B5%8B%E8%AF%95%E7%94%B5%E8%B7%AF.svg" alt="测试电路"></p>
+<ul>
+<li><strong>主回路 6 根</strong>：三相电源 U/V/W → 断路器 L1/L2/L3；断路器 T1/T2/T3 → 三相可调负载。</li>
+<li><strong>控制回路 3 根</strong>：DC 24V（+）→ 常开按钮 SB → 分励线圈 fla；flb → DC 24V（−）。</li>
+<li>负载为<strong>角形（Δ）联接、无中性点</strong>，cosφ = 1，初始 69kW，对应线电流约 100A（= In）。</li>
+<li>电气接口共 8 个：上排 <code>l1/l2/l3</code>、下排 <code>t1/t2/t3</code>、右缘 <code>fla/flb</code>。</li>
+</ul>
+<h2>五、实验步骤</h2>
+<h3>任务 1 · 塑壳式断路器结构的认识</h3>
+<ol>
+<li>点击左侧外观面板的<strong>操作手柄</strong>（蓝色手柄，位于壳体中央滑槽内）。</li>
+<li>点击右侧内部结构的<strong>电磁脱扣器</strong>（三组线圈）。</li>
+<li>点击<strong>热脱扣器</strong>（双金属片）。</li>
+<li>点击<strong>分励脱扣器</strong>（右侧线圈，接 fla/flb）。</li>
+<li>点击<strong>主触头</strong>（三极可动/静触头）。</li>
+<li>完成测试题：跳闸后先往下扳的作用。</li>
+</ol>
+<h3>任务 2 · 塑壳式断路器的功能测试</h3>
+<ol>
+<li>工具栏「自动接线」接好 9 根线，再合上三相电源开关。</li>
+<li>点击断路器手柄<strong>合闸</strong>。</li>
+<li>再次点击手柄<strong>分闸</strong>，验证合闸、分闸正常。</li>
+<li>再次合闸，点击三相可调负载的【加载】按钮接通负载（约 100A，1×In）。</li>
+<li>把负载调到 <strong>90kW</strong>（约 1.3×In）→ 观察双金属片受热弯曲、约十几秒后热脱扣跳闸；随后点击【卸载】。</li>
+<li>合闸后把负载调到 <strong>350kW</strong> 并加载 → 观察电磁脱扣器衔铁瞬时弹出、<strong>瞬时脱扣</strong>；随后点击【卸载】。</li>
+<li>合闸后按下<strong>分励脱扣按钮 SB</strong>（24V）→ 观察分励脱扣过程。</li>
+</ol>
+<h2>六、常见问题</h2>
+<p><strong>Q1：跳闸后为什么直接上推合不上闸？</strong>
+跳闸时自由脱扣机构已释放，手柄停在中间 TRIP 位，机构处于“脱扣”状态。必须先下扳到 OFF 位使其<strong>重新扣合（复位/再扣）</strong>，再上推才能合闸。</p>
+<p><strong>Q2：负载面板显示的电流与实际不符？</strong>
+负载面板的电流按铭牌公式 <code>I = S /(√3×400V)</code> 估算（如 350kW 显示 505A）；而仿真中电源有内阻，带载后端电压略低，实际线电流约 434A。两者均 ≥5×In，脱扣判据与现象一致。</p>
+<p><strong>Q3：为什么 350kW 是“短路”而不是“过载”？</strong>
+350kW 时电流已达 4～5 倍额定，瞬时值超过短路整定，电磁脱扣器动作（显示“短路脱扣”）；90kW 时电流约 1.3 倍额定，由热脱扣器反时限动作（显示“过载脱扣”）。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg3-2-1.html">塑壳式断路器的测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">制冷系统的自动控制、安全保护及故障处理</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：塑壳式断路器的测试</footer>
+</body>
+</html>

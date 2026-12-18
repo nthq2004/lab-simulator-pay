@@ -268,11 +268,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="简单组网仿真系统">
 <meta name="twitter:description" content="简单组网仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "简单组网仿真系统", "item": "https://wangaijun.click/ethird/zdh1-2"}]}, {"@type": "LearningResource", "name": "简单组网仿真系统", "description": "简单组网仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/zdh1-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "简单组网仿真系统", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>简单组网仿真系统</span></div><p style="margin:6px 0 0">简单组网仿真系统。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/简单组网仿真系统.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -332,7 +334,494 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>简单组网仿真系统</h1>
+<blockquote>
+<p>教学文档 · 配套仿真工程《简单组网仿真系统》</p>
+<p>学习目标：理解 IPv4 地址（32 位地址、网络号/主机号、子网与掩码）、默认网关、DNS 的含义；掌握 ping、ipconfig、tracert 等常用网络命令；初步认识交换机与路由器的工作原理，并能完成一次“双交换机 + 路由器”的跨网段组网与连通性测试。</p>
+</blockquote>
+<hr>
+<h2>前言：为什么要学“组网”</h2>
+<p>我们每天都在用网络：手机连 Wi‑Fi、电脑访问网页、机房里的服务器互相通信。把多台设备连接起来并能互相通信，就叫<strong>组网</strong>。组网离不开三块基石：</p>
+<ol>
+<li><strong>地址</strong>：每台设备都要有一个“门牌号”，也就是 <strong>IP 地址</strong>；</li>
+<li><strong>连接设备</strong>：把设备连起来的是 <strong>交换机</strong>，把不同网段连起来的是 <strong>路由器</strong>；</li>
+<li><strong>规则与工具</strong>：知道数据怎么走，并用 <strong>ping、ipconfig、tracert</strong> 等命令去验证。</li>
+</ol>
+<p>本仿真系统提供了一个完整的实验环境：4 台 PC、2 台交换机、1 台路由器，可以像真实网络一样配置 IP、掩码、网关、DNS，并通过命令行验证连通性。下面从最基础的概念讲起。</p>
+<hr>
+<h2>一、交换机与路由器简介</h2>
+<h3>1.1 交换机（Switch）</h3>
+<p>交换机工作在 OSI 模型的<strong>第二层（数据链路层）</strong>，它的核心任务是：<strong>在同一网段（同一广播域）内，把数据帧准确地转发给目标设备。</strong></p>
+<ul>
+<li>交换机内部维护一张 <strong>MAC 地址表</strong>：记录“哪个 MAC 地址在哪个端口上”；</li>
+<li>当它收到一个数据帧时，查看目的 MAC 地址，只从对应端口转发出去（而不是像集线器那样向所有端口广播）；</li>
+<li>交换机<strong>不关心 IP 地址</strong>，也不会修改数据包，因此它<strong>不能实现跨网段转发</strong>；</li>
+<li>通过划分 <strong>VLAN</strong>，交换机可以把一个物理交换机切成多个逻辑广播域，从而隔离流量、划分网段。</li>
+</ul>
+<p>在本仿真中，交换机支持 VLAN 划分、端口所属 VLAN 设置，以及配置 <strong>VLAN 管理地址</strong>（在 <code>Vlanif 1</code> 虚接口上配置），用于远程管理交换机。</p>
+<h3>1.2 路由器（Router）</h3>
+<p>路由器工作在<strong>第三层（网络层）</strong>，它的核心任务是：<strong>在不同网段之间转发数据。</strong></p>
+<ul>
+<li>路由器有多个接口，每个接口通常属于<strong>不同的网段</strong>，并配置各自的 IP 地址；</li>
+<li>路由器内部维护一张 <strong>路由表</strong>，记录“要到达某个网段，应该从哪个接口、经哪个下一跳转发”；</li>
+<li>路由器是每个网段的<strong>默认网关</strong>：当主机发现目标不在本网段时，就把数据交给网关，由路由器接力转发；</li>
+<li>路由器还能隔离广播（广播不会跨过路由器），因此它同时充当了网段的边界。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>交换机</th>
+<th>路由器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工作层次</td>
+<td>二层（数据链路层）</td>
+<td>三层（网络层）</td>
+</tr>
+<tr>
+<td>转发依据</td>
+<td>MAC 地址</td>
+<td>IP 地址 + 路由表</td>
+</tr>
+<tr>
+<td>作用范围</td>
+<td>同一网段内</td>
+<td>不同网段之间</td>
+</tr>
+<tr>
+<td>是否改 IP</td>
+<td>否</td>
+<td>是（逐跳转发）</td>
+</tr>
+<tr>
+<td>典型端口数</td>
+<td>8 / 24 口</td>
+<td>2～4 口</td>
+</tr>
+<tr>
+<td>是否可划 VLAN</td>
+<td>是</td>
+<td>通常通过子接口/VLANIF 配合</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/01-switch-router.svg" alt="图 1 交换机与路由器对比"></p>
+<blockquote>
+<p>一句话记忆：<strong>交换机“在同一网段内转发”，路由器“在不同网段之间转发”。</strong></p>
+</blockquote>
+<hr>
+<h2>二、IP 地址详解</h2>
+<h3>2.1 什么是 IPv4 地址</h3>
+<p><strong>IPv4 地址</strong>是给网络中每台设备分配的逻辑地址，它由 <strong>32 位二进制数</strong>组成，习惯上写成 <strong>点分十进制</strong>：把这 32 位分成 4 组，每组 8 位（1 字节），转成 0～255 的十进制数，中间用英文句点“.”连接。</p>
+<p>例如 <code>192.168.1.2</code>，它对应的二进制为：</p>
+<pre><code>11000000 . 10101000 . 00000001 . 00000010
+   192   .   168    .     1     .     2
+</code></pre>
+<p><img src="docs/docs-img/02-ipv4-bits.svg" alt="图 2 IPv4 地址结构"></p>
+<p>因此，每一组取值范围是 0～255，一个 IPv4 地址总共有 2³² ≈ 43 亿个。地址分为两部分：</p>
+<ul>
+<li><strong>网络号</strong>：标识设备所处的“网段”；</li>
+<li><strong>主机号</strong>：标识该网段内的“某一台主机”。</li>
+</ul>
+<p>那么如何知道哪部分是网络号、哪部分是主机号？答案就是<strong>子网掩码</strong>。</p>
+<h3>2.2 子网掩码：网络号与主机号的分界线</h3>
+<p><strong>子网掩码</strong>也是一串 32 位二进制数，规定为“前面连续的 1 + 后面连续的 0”：</p>
+<ul>
+<li>掩码中为 <strong>1</strong> 的位，对应 IP 地址的<strong>网络号</strong>；</li>
+<li>掩码中为 <strong>0</strong> 的位，对应 IP 地址的<strong>主机号</strong>。</li>
+</ul>
+<p>最常用的掩码是 <code>255.255.255.0</code>，写成二进制是 <code>11111111.11111111.11111111.00000000</code>，即前 24 位是网络号，后 8 位是主机号。它也可以简写为 <strong>/24</strong>。</p>
+<p>将 <strong>IP 地址</strong>与<strong>子网掩码</strong>按位做“与（AND）”运算，就得到<strong>网络地址</strong>：</p>
+<pre><code>IP  地址：192.168.1.2
+子网掩码：255.255.255.0
+按位相与：192.168.1.0        ← 网络地址
+</code></pre>
+<p><img src="docs/docs-img/03-subnet-mask.svg" alt="图 3 子网掩码与网络号"></p>
+<p>这个 <code>192.168.1.0</code> 就是该网段的名字。同一个网段内的所有主机，网络地址都相同。</p>
+<h3>2.3 如何判断两台主机是否在同一网段</h3>
+<p><strong>方法</strong>：分别用自己的 IP 与自己的掩码做 AND 运算，得到各自的网络地址，再比较是否相同。</p>
+<p><strong>例 1（同一网段）：</strong></p>
+<pre><code>PC1：192.168.1.2 AND 255.255.255.0 = 192.168.1.0
+PC2：192.168.1.3 AND 255.255.255.0 = 192.168.1.0   → 相同！同网段
+</code></pre>
+<p><strong>例 2（不同网段）：</strong></p>
+<pre><code>PC1：192.168.1.2 AND 255.255.255.0 = 192.168.1.0
+PC3：192.168.2.2 AND 255.255.255.0 = 192.168.2.0   → 不同！需经路由器
+</code></pre>
+<p><img src="docs/docs-img/04-same-subnet.svg" alt="图 4 同网段判断"></p>
+<blockquote>
+<p><strong>重要结论</strong>：同网段的通信由交换机转发即可；<strong>不同网段的通信必须经过路由器</strong>，且双方都要正确配置默认网关。</p>
+</blockquote>
+<h3>2.4 常见地址与私有地址</h3>
+<ul>
+<li><strong>私有地址</strong>：专门留给局域网内部使用，不能直接在公网上路由，常见的有：<ul>
+<li><code>10.0.0.0 ～ 10.255.255.255</code>（10.0.0.0/8）</li>
+<li><code>172.16.0.0 ～ 172.31.255.255</code>（172.16.0.0/12）</li>
+<li><code>192.168.0.0 ～ 192.168.255.255</code>（192.168.0.0/16）</li>
+</ul>
+</li>
+<li>本仿真采用 <code>192.168.1.0/24</code> 与 <code>192.168.2.0/24</code> 两个私有网段。</li>
+<li>此外还有<strong>回环地址</strong> <code>127.0.0.1</code>（代表“本机自己”），以及保留的<strong>网络地址</strong>（主机号全 0，如 192.168.1.0）和<strong>广播地址</strong>（主机号全 1，如 192.168.1.255），它们不能分配给主机。</li>
+</ul>
+<h3>2.5 子网划分举例（理解用）</h3>
+<p>如果掩码从 /24 改为 /26（<code>255.255.255.192</code>），主机号只剩 6 位，可容纳 2⁶−2 = 62 台主机。一个 /24 网段可以拆成 4 个 /26 子网：<code>192.168.1.0/26</code>、<code>192.168.1.64/26</code>、<code>192.168.1.128/26</code>、<code>192.168.1.192/26</code>。这就是<strong>子网划分</strong>——用更长的掩码把一个大网段切成多个小网段，便于管理与隔离。虽然本实验使用 /24，但理解掩码的位数含义非常重要。</p>
+<h3>2.6 IPv4 地址的分类（了解）</h3>
+<p>早期 IPv4 按第一组数值把地址分为 A、B、C、D、E 五类：</p>
+<ul>
+<li><strong>A 类</strong>：1～126，默认掩码 /8，用于超大型网络；</li>
+<li><strong>B 类</strong>：128～191，默认掩码 /16，用于中型网络；</li>
+<li><strong>C 类</strong>：192～223，默认掩码 /24，用于小型网络（本实验的 <code>192.168.x.x</code> 属于 C 类私有地址段）；</li>
+<li><strong>D 类</strong>：224～239，用于组播；<strong>E 类</strong>：240～255，保留实验。</li>
+</ul>
+<p>如今实际组网普遍采用<strong>无类域间路由（CIDR）</strong>，用“/掩码长度”灵活划分子网，不再严格拘泥于分类。掩码长度越长，网络越小、主机越少，但网段越多、隔离性越好。</p>
+<hr>
+<h2>三、默认网关</h2>
+<h3>3.1 网关是什么</h3>
+<p><strong>默认网关（Default Gateway）<strong>是主机所在网段的“出口”，通常就是</strong>路由器连在本网段的那个接口的 IP 地址</strong>。</p>
+<p>当一台主机会话时，它先用自己的掩码判断目标是否在本网段：</p>
+<ul>
+<li>若<strong>在同一网段</strong>：直接用 ARP 找到对方 MAC，把数据交给交换机转发，<strong>不需要网关</strong>；</li>
+<li>若<strong>不在同一网段</strong>：主机自己无法直接送达，于是把数据交给默认网关，由路由器查路由表后继续转发。</li>
+</ul>
+<p><img src="docs/docs-img/05-gateway-flow.svg" alt="图 5 跨网段通信流程"></p>
+<p>以本实验 PC1 访问 PC3 为例：</p>
+<ol>
+<li>PC1 发现目标 <code>192.168.2.2</code> 不在 <code>192.168.1.0/24</code> 内 → 交给网关 <code>192.168.1.1</code>；</li>
+<li>数据经 SW1 送到路由器接口 <code>GE0/0/0</code>；</li>
+<li>路由器查路由表，发现 <code>192.168.2.0/24</code> 从 <code>GE0/0/1</code> 出去；</li>
+<li>从 <code>GE0/0/1</code> 转发，经 SW2 送达 PC3，完成跨网段通信。</li>
+</ol>
+<h3>3.2 为什么网关错了就不通</h3>
+<ul>
+<li><strong>没配网关</strong>：跨网段时主机会提示“无法访问目标主机”或“传输失败”；</li>
+<li><strong>网关填错网段</strong>：例如把 <code>192.168.1.x</code> 网段的 PC 网关填成 <code>192.168.2.1</code>，主机算不出可达路径，同样不通；</li>
+<li><strong>网关地址配置正确但路由器接口未配置/被关闭</strong>：数据到了路由器却没有出口，表现为不通。</li>
+</ul>
+<p>所以<strong>跨网段的 PC，必须同时配好 IP、掩码和默认网关</strong>，三者缺一不可。</p>
+<hr>
+<h2>四、DNS（域名系统）</h2>
+<h3>4.1 DNS 的作用</h3>
+<p>人容易记住<strong>域名</strong>（如 <code>www.school.com</code>），但网络寻址使用的是 <strong>IP 地址</strong>。DNS（Domain Name System）就是负责把域名翻译成 IP 地址的系统，被称为“互联网的电话簿”。</p>
+<p><img src="docs/docs-img/06-dns-flow.svg" alt="图 6 DNS 解析流程"></p>
+<p>解析过程简述：</p>
+<ol>
+<li>PC 向配置好的 DNS 服务器发出查询：“<code>www.school.com</code> 的 IP 是多少？”；</li>
+<li>DNS 服务器查表后应答：“它的 IP 是 <code>192.168.2.2</code>”；</li>
+<li>PC 拿到 IP 后，再向该 IP 发送数据。</li>
+</ol>
+<h3>4.2 PC 上的 DNS 配置</h3>
+<p>在 PC 的“TCP/IP 设置”中，除了 IP、掩码、网关，还需要填写 <strong>DNS 服务器地址</strong>：</p>
+<ul>
+<li>可以是本地的 DNS 服务器；</li>
+<li>也可以是运营商或公共 DNS，例如 <code>114.114.114.114</code>、<code>8.8.8.8</code>；</li>
+<li>工程中常把网关地址作为 DNS 地址。</li>
+</ul>
+<p>配置了正确的 DNS，用域名访问服务才可能成功。在本仿真中，可以先用 <code>ping &lt;域名的IP地址&gt;</code> 验证连通性，再理解 DNS 的作用。</p>
+<blockquote>
+<p>小结：<strong>IP 负责“找人”，DNS 负责“把名字翻译成地址”，网关负责“跨网段出门”。</strong></p>
+</blockquote>
+<hr>
+<h2>五、常用网络命令</h2>
+<h3>5.1 ping —— 测试连通性</h3>
+<p><code>ping</code> 是最常用的网络测试命令，它利用 <strong>ICMP 协议</strong>向目标发送“回显请求（Echo Request）”，目标收到后回复“回显应答（Echo Reply）”。收到应答说明<strong>链路通畅、目标可达</strong>。</p>
+<p><img src="docs/docs-img/07-ping-icmp.svg" alt="图 7 ping 原理与 TTL"></p>
+<p>在 PC 命令行输入：</p>
+<pre><code>C:\&gt; ping 192.168.1.3
+</code></pre>
+<p>典型输出：</p>
+<pre><code>正在 Ping 192.168.1.3 具有 32 字节的数据:
+来自 192.168.1.3 的回复: 字节=32 时间=1ms TTL=128
+来自 192.168.1.3 的回复: 字节=32 时间=1ms TTL=128
+来自 192.168.1.3 的回复: 字节=32 时间=1ms TTL=128
+来自 192.168.1.3 的回复: 字节=32 时间=1ms TTL=128
+
+192.168.1.3 的 Ping 统计信息:
+    数据包: 已发送 = 4，已接收 = 4，丢失 = 0 (0% 丢失)，
+往返行程的估计时间(以毫秒为单位):
+    最短 = 1ms，最长 = 1ms，平均 = 1ms
+</code></pre>
+<p><strong>结果解读：</strong></p>
+<ul>
+<li><strong>来自 … 的回复</strong>：正常，说明通；<code>时间</code> 越小越快；</li>
+<li><strong>TTL</strong>：每经过一台路由器减 1。初始 128，收到 <code>TTL=127</code> 说明中间经过了 <strong>1 台路由器</strong>；同网段则 <code>TTL=128</code>；</li>
+<li><strong>请求超时</strong>：同网段但物理不通（网线没接、VLAN 不同、对端未启动等）；</li>
+<li><strong>无法访问目标主机 / 传输失败</strong>：跨网段但网关未配置或网络不可达；</li>
+<li><strong>丢失率</strong>：正常为 0%。</li>
+</ul>
+<p>常用参数：<code>ping -n 2 192.168.2.2</code> 表示只发送 2 个包。</p>
+<h3>5.2 ipconfig —— 查看本机 IP 配置</h3>
+<p><code>ipconfig</code> 用于查看本机的网络配置信息。</p>
+<pre><code>C:\&gt; ipconfig
+</code></pre>
+<p>显示本机 IP 地址、子网掩码、默认网关。加上 <code>/all</code> 参数可显示更完整的信息（含主机名、物理地址 MAC、DHCP 状态、DNS 服务器等）：</p>
+<pre><code>C:\&gt; ipconfig /all
+</code></pre>
+<p>典型片段：</p>
+<pre><code>以太网适配器 本地连接:
+
+   主机名  . . . . . . . . . . . . . : PC1
+   物理地址. . . . . . . . . . . . . : 00-1A-2B-50-54-CF
+   DHCP 已启用 . . . . . . . . . . . : 否
+   IPv4 地址 . . . . . . . . . . . . : 192.168.1.2(首选)
+   子网掩码  . . . . . . . . . . . . : 255.255.255.0
+   默认网关. . . . . . . . . . . . . : 192.168.1.1
+   DNS 服务器  . . . . . . . . . . . : 192.168.1.1
+</code></pre>
+<p>此外还有：</p>
+<ul>
+<li><code>ipconfig /renew</code>：向 DHCP 服务器<strong>续租/重新获取</strong> IP；</li>
+<li><code>ipconfig /release</code>：<strong>释放</strong>当前 DHCP 租约。</li>
+</ul>
+<h3>5.3 tracert —— 查看数据经过的路径</h3>
+<p><code>tracert</code>（Trace Route，路由追踪）用来显示数据包从本机到目标<strong>逐跳经过的路由器</strong>。</p>
+<p><img src="docs/docs-img/08-tracert-hops.svg" alt="图 8 tracert 逐跳"></p>
+<pre><code>C:\&gt; tracert 192.168.2.2
+
+通过最多 8 个跃点跟踪到 192.168.2.2 的路由
+
+  1    &lt;1ms    192.168.2.1    R1（GigabitEthernet0/0/1）
+  2    &lt;1ms    192.168.2.2    PC3（目标）
+
+跟踪完成。
+</code></pre>
+<p><strong>每一行代表一跳</strong>：第 1 跳是路由器接口，第 2 跳到达目标主机。</p>
+<p><strong>原理</strong>：先发送 <code>TTL=1</code> 的报文，第 1 台路由器把 TTL 减到 0 后丢弃并回送“超时”消息，从而暴露自己的地址；再发 <code>TTL=2</code>……逐跳逼近目标，最终得到完整路径。它常用来定位“在哪一跳开始不通”。</p>
+<h3>5.4 arp -a —— 查看 ARP 缓存</h3>
+<p>主机在同一网段通信前，需要先用 <strong>ARP 协议</strong>把对方的 IP 地址解析成 MAC 地址。<code>arp -a</code> 可以查看本机学到的“IP ↔ MAC”对照表：</p>
+<pre><code>C:\&gt; arp -a
+  Internet 地址        物理地址              类型
+  192.168.1.1          00-1A-2B-7A-09-F1     动态
+</code></pre>
+<h3>5.5 交换机 / 路由器常用命令</h3>
+<p>在交换机与路由器的命令行中，常用 <code>display</code>（华为风格）查看状态：</p>
+<ul>
+<li>交换机：<code>display version</code>、<code>display interface brief</code>（端口状态）、<code>display mac-address</code>（MAC 地址表）、<code>display vlan</code>、<code>display port vlan</code>、<code>display ip interface brief</code>（管理地址）；</li>
+<li>路由器：<code>display ip interface brief</code>（接口地址）、<code>display ip routing-table</code>（路由表）、<code>display arp</code>、<code>display current-configuration</code>（当前配置）；</li>
+<li>配置类：交换机 <code>vlan 10</code>、<code>interface Ethernet0/0/2</code> + <code>port default vlan 10</code>、<code>interface Vlanif 1</code> + <code>ip address …</code>；路由器 <code>interface GigabitEthernet0/0/0</code> + <code>ip address …</code>、<code>ip route-static …</code>、<code>dhcp enable</code>。</li>
+</ul>
+<hr>
+<h2>六、组网实例：双交换机 + 路由器</h2>
+<p><img src="docs/docs-img/09-topology.svg" alt="图 9 组网拓扑"></p>
+<h3>6.1 拓扑与地址规划</h3>
+<ul>
+<li><strong>LAN1（192.168.1.0/24）</strong>：PC1 = <code>.2</code>、PC2 = <code>.3</code>，交换机 SW1，路由器接口 GE0/0/0 = <code>.1</code>（网关）；</li>
+<li><strong>LAN2（192.168.2.0/24）</strong>：PC3 = <code>.2</code>、PC4 = <code>.3</code>，交换机 SW2，路由器接口 GE0/0/1 = <code>.1</code>（网关）；</li>
+<li>PC1/PC2 接入 SW1，PC3/PC4 接入 SW2，SW1、SW2 分别上连路由器的两个接口。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>接口</th>
+<th>IP 地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC1</td>
+<td>网卡</td>
+<td>192.168.1.2/24</td>
+<td>网关 192.168.1.1</td>
+</tr>
+<tr>
+<td>PC2</td>
+<td>网卡</td>
+<td>192.168.1.3/24</td>
+<td>网关 192.168.1.1</td>
+</tr>
+<tr>
+<td>PC3</td>
+<td>网卡</td>
+<td>192.168.2.2/24</td>
+<td>网关 192.168.2.1</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>网卡</td>
+<td>192.168.2.3/24</td>
+<td>网关 192.168.2.1</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0/0/0</td>
+<td>192.168.1.1/24</td>
+<td>LAN1 网关</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>GE0/0/1</td>
+<td>192.168.2.1/24</td>
+<td>LAN2 网关</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>Vlanif1</td>
+<td>192.168.1.254/24</td>
+<td>管理地址（可选）</td>
+</tr>
+<tr>
+<td>SW2</td>
+<td>Vlanif1</td>
+<td>192.168.2.254/24</td>
+<td>管理地址（可选）</td>
+</tr>
+</tbody></table>
+<h3>6.2 配置步骤</h3>
+<ol>
+<li><strong>配置 PC 的 TCP/IP</strong>（双击 PC → “TCP/IP 设置”）：填写 IP、子网掩码、默认网关、（可选）DNS；</li>
+<li><strong>连接网线</strong>：右键交换机“生成到选中 PC 的网线”，右键路由器“连接到选中的交换机”；</li>
+<li><strong>配置路由器接口</strong>（双击路由器 → “接口配置”）：GE0/0/0 = <code>192.168.1.1/24</code>，GE0/0/1 = <code>192.168.2.1/24</code>；</li>
+<li><strong>验证</strong>：在路由器上 <code>display ip routing-table</code> 应看到两条直连路由；在 PC1 上 <code>ping 192.168.1.3</code>（通）、<code>ping 192.168.2.2</code>（应通，TTL=127）、<code>tracert 192.168.2.2</code>（两跳）。</li>
+</ol>
+<h3>6.3 完整验证示例</h3>
+<pre><code>C:\&gt; ipconfig
+   IPv4 地址 . . . . . . . . . . . . : 192.168.1.2
+   子网掩码  . . . . . . . . . . . . : 255.255.255.0
+   默认网关. . . . . . . . . . . . . : 192.168.1.1
+
+C:\&gt; ping 192.168.1.3
+来自 192.168.1.3 的回复: 字节=32 时间=1ms TTL=128     ← 同网段，TTL=128
+
+C:\&gt; ping 192.168.2.2
+来自 192.168.2.2 的回复: 字节=32 时间=1ms TTL=127     ← 跨网段，TTL=127
+
+C:\&gt; tracert 192.168.2.2
+  1    &lt;1ms    192.168.2.1    R1（GigabitEthernet0/0/1）
+  2    &lt;1ms    192.168.2.2    PC3（目标）
+</code></pre>
+<h3>6.4 常用配置命令速查</h3>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>目的</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PC</td>
+<td>查看配置</td>
+<td><code>ipconfig</code> / <code>ipconfig /all</code></td>
+</tr>
+<tr>
+<td>PC</td>
+<td>测试连通</td>
+<td><code>ping &lt;IP&gt;</code> / <code>ping -n 2 &lt;IP&gt;</code></td>
+</tr>
+<tr>
+<td>PC</td>
+<td>查看路径</td>
+<td><code>tracert &lt;IP&gt;</code></td>
+</tr>
+<tr>
+<td>PC</td>
+<td>查看 ARP</td>
+<td><code>arp -a</code></td>
+</tr>
+<tr>
+<td>交换机</td>
+<td>创建 VLAN</td>
+<td><code>system-view</code> → <code>vlan 10</code></td>
+</tr>
+<tr>
+<td>交换机</td>
+<td>端口划 VLAN</td>
+<td><code>interface Ethernet0/0/2</code> → <code>port default vlan 10</code></td>
+</tr>
+<tr>
+<td>交换机</td>
+<td>配置管理地址</td>
+<td><code>interface Vlanif 1</code> → <code>ip address 192.168.1.254 24</code></td>
+</tr>
+<tr>
+<td>交换机</td>
+<td>查看端口 / MAC</td>
+<td><code>display interface brief</code> / <code>display mac-address</code></td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>配置接口</td>
+<td><code>interface GigabitEthernet0/0/0</code> → <code>ip address 192.168.1.1 24</code></td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>查看路由表</td>
+<td><code>display ip routing-table</code></td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>添加静态路由</td>
+<td><code>ip route-static 192.168.9.0 255.255.255.0 192.168.2.2</code></td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>启用 DHCP</td>
+<td><code>system-view</code> → <code>dhcp enable</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>七、常见故障与排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ping 同网段提示“请求超时”</td>
+<td>网线未接、端口/VLAN 不通、对端未启动</td>
+<td>查看交换机 <code>display interface brief</code>；检查连接</td>
+</tr>
+<tr>
+<td>ping 跨网段提示“无法访问/传输失败”</td>
+<td>未配默认网关、网关不在本网段</td>
+<td><code>ipconfig /all</code> 检查网关；<code>display ip routing-table</code> 看路由</td>
+</tr>
+<tr>
+<td>路由器 ping 通但 PC 不通</td>
+<td>PC 网关配置错误</td>
+<td>核对 PC 网关是否为路由器接口地址</td>
+</tr>
+<tr>
+<td>通了但域名访问失败</td>
+<td>未配置或配置错误的 DNS</td>
+<td>用 <code>ping &lt;IP&gt;</code> 验证；检查 DNS 服务器地址</td>
+</tr>
+<tr>
+<td>两台 PC 同网段却不通</td>
+<td>被划分到不同 VLAN</td>
+<td><code>display port vlan</code> 检查端口 VLAN 归属</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、小结与思考题</h2>
+<h3>8.1 知识小结</h3>
+<ul>
+<li><strong>IPv4 地址</strong>是 32 位地址，分网络号与主机号，用<strong>子网掩码</strong>区分；</li>
+<li>判断是否同网段：IP 与掩码 AND 得到网络地址，相同即同网段；</li>
+<li><strong>同网段</strong>通信靠<strong>交换机</strong>；<strong>跨网段</strong>通信须经<strong>默认网关 + 路由器</strong>；</li>
+<li><strong>DNS</strong> 负责域名与 IP 的相互转换；</li>
+<li>常用命令：<strong>ping</strong>（测连通、看 TTL）、<strong>ipconfig</strong>（看本机配置）、<strong>tracert</strong>（看路径）、<strong>arp -a</strong>（看 MAC 对照）。</li>
+</ul>
+<h3>8.2 思考题</h3>
+<ol>
+<li>若把 PC1 的掩码从 <code>255.255.255.0</code> 改为 <code>255.255.0.0</code>，它与 PC3（<code>192.168.2.2/24</code>）会被判为同网段吗？此时还需要网关吗？会有什么问题？</li>
+<li>为什么“同一网段”的两台 PC 即使 IP 正确，也可能因为 VLAN 不同而 ping 不通？</li>
+<li><code>ping</code> 同一个跨网段目标，返回 <code>TTL=127</code> 与 <code>TTL=126</code> 分别说明经过了什么？</li>
+<li>交换机为什么不能实现跨网段通信？路由器又是靠什么决定“从哪个接口转发”？</li>
+<li>一台 PC 没有配置 DNS，但能 ping 通 IP，它还能通过域名访问网站吗？为什么？</li>
+</ol>
+<blockquote>
+<p>建议对照本仿真工程逐条验证：在 PC、交换机、路由器上分别执行上述命令，观察输出与拓扑的对应关系，把“地址—掩码—网关—路由—DNS”这条主线真正串起来。</p>
+</blockquote>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/简单组网仿真系统.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

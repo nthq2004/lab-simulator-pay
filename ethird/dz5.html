@@ -224,11 +224,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="船舶主配电板的认识和操作">
 <meta name="twitter:description" content="船舶主配电板的认识和操作。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "船舶主配电板的认识和操作", "item": "https://wangaijun.click/ethird/dz5"}]}, {"@type": "LearningResource", "name": "船舶主配电板的认识和操作", "description": "船舶主配电板的认识和操作。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dz5", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "船舶主配电板的认识和操作", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>船舶主配电板的认识和操作</span></div><p style="margin:6px 0 0">船舶主配电板的认识和操作。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/船舶主配电板的认识和操作.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -288,7 +290,150 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>船舶主配电板的认识和操作</h1>
+<p>主配电板是船舶电力系统的中枢，本仿真平台以一块 8 屏主配电板（左/右组合起动屏、左/右动力负载屏、三台发电机控制屏、并车屏）为核心，配合「重要配电装置」（应急发电机机旁控制箱、应急配电板、岸电箱、重载问询面板、应急风油切断控制屏）完成电站的认识与操作训练。下面按八个关键环节说明其组成、原理与操作要点。</p>
+<h2>一、自动顺序起动</h2>
+<p>汇流排恢复供电后，组合起动屏上的重要辅机不允许多台同时起动，必须按<strong>顺序起动</strong>依次投入，以限制起动电流对电网的冲击。带 <code>SQ</code> 铭牌的机组按延时依次自动起动：</p>
+<table>
+<thead>
+<tr>
+<th>铭牌</th>
+<th>设备</th>
+<th>起动延时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SQ1</td>
+<td>燃油供给泵</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td>SQ2</td>
+<td>主滑油泵</td>
+<td>5 s</td>
+</tr>
+<tr>
+<td>SQ3</td>
+<td>高温淡水泵</td>
+<td>10 s</td>
+</tr>
+<tr>
+<td>SQ4</td>
+<td>主海水泵</td>
+<td>15 s</td>
+</tr>
+</tbody></table>
+<p>操作要点：① 组合屏「模式」开关必须在<strong>自动</strong>位；② 「电源开关」合闸；③ 汇流排必须有电（任一发电机运行且主开关合闸），顺序起动仅在汇流排<strong>恢复供电的上升沿</strong>触发一次。稳定供电（≥3 min）后转入常规备用逻辑：本机备用时若主用机组故障，备用机立即自动起动。</p>
+<h2>二、应急停止（应急风油切断）</h2>
+<p>重要配电装置的「应急风油切断控制屏」设有 4 个<strong>自锁式方形按钮</strong>：机舱风机、机舱油泵、住舱风机、泵房风机应急切断。</p>
+<ul>
+<li>按钮<strong>按下自锁</strong>：其触点接通对应铭牌断路器（<code>ESS-1F</code> 机舱风机、<code>ESS-1P</code> 机舱油泵）的<strong>分励脱扣器</strong>，脱扣器线圈带电，断路器立即跳闸，手柄停在 <strong>TRIP</strong> 位；同时触发脱扣指示。</li>
+<li>按钮<strong>未弹出期间</strong>分励脱扣器一直带电，这些断路器<strong>合上即脱扣、无法合闸</strong>。</li>
+<li>按钮<strong>再按一次弹出</strong>复位后，脱扣器失电，断路器才能按 <strong>TRIP → OFF → ON</strong> 的顺序恢复合闸。</li>
+</ul>
+<h2>三、优先脱扣（过载分级卸载）</h2>
+<p>发电机过载时按&quot;先卸次要负载、再跳主开关&quot;的原则分级处理，保护发电机组：</p>
+<table>
+<thead>
+<tr>
+<th>判据</th>
+<th>延时</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P &gt; 120% 额定（1200 kW）</td>
+<td>5 s</td>
+<td><strong>一级卸载</strong>：全部 <code>PT-1</code> 铭牌负载分励脱扣（手柄 TRIP 位）</td>
+</tr>
+<tr>
+<td>仍 &gt; 110%（1100 kW）</td>
+<td>5 s</td>
+<td><strong>二级卸载</strong>：全部 <code>PT-2</code> 铭牌负载分励脱扣</td>
+</tr>
+<tr>
+<td>仍过载（&gt; 额定）</td>
+<td>5 s</td>
+<td><strong>主开关跳闸</strong>，机组退出运行</td>
+</tr>
+</tbody></table>
+<p>一级/二级卸载即&quot;优先脱扣&quot;，同时点亮并车屏上的「<strong>优先脱扣</strong>」报警灯并鸣响蜂鸣器。任一发电机主开关跳闸后脱扣条件自动消失，此时按「消音」→ 按「报警确认」即可复位报警灯。</p>
+<h2>四、应急配电板负荷开关</h2>
+<p>主配电板右动力负载屏的「<strong>应急配电板</strong>」开关（QF19）是主电网向应急配电板送电的唯一通道，其分合状态直接决定应急配电板的供电来源：</p>
+<ul>
+<li><strong>合上</strong>：主电网经该开关送至应急配电板联络开关 → 应急配电板由主电网供电。</li>
+<li><strong>断开</strong>：应急配电板失去主电源 → 联络开关自动断开 → 应急发电机自动起动（3 s）、建压（5 s）、延时 10 s 应急主开关合闸，转入<strong>应发供电</strong>。</li>
+<li>主电网恢复后：应发主开关<strong>立即跳闸</strong> → 延时 3 s 合联络开关 → 延时 10 s 应发自动停机。</li>
+</ul>
+<h2>五、岸电开关</h2>
+<p>岸电开关（右动力负载屏 QF20）用于接用岸电，具有完整的<strong>联锁与保护</strong>：</p>
+<ol>
+<li><strong>与发电机主开关互锁</strong>：任一主发电机或应急发电机处于合闸状态时，岸电开关<strong>无法合闸</strong>，按合闸会立即跳回 <strong>TRIP</strong> 位。</li>
+<li><strong>相序联锁</strong>：岸电箱相序开关在<strong>负序</strong>档时同样无法合闸（相序1/相序2 必为一正一负，换到正确档位即可）。</li>
+<li><strong>失压保护</strong>：岸电开关合闸但<strong>下端失电</strong>（岸电箱分闸、相序开关在 OFF 位）时自动跳闸。</li>
+<li><strong>带电指示</strong>：岸电箱合闸且相序正确 → 岸电开关下端显示<strong>亮绿点</strong>；相序为负序 → <strong>亮红点</strong>；下端无电则无指示。</li>
+</ol>
+<p>操作顺序：岸电箱相序开关打到相序1或相序2（液晶显示 450 V/60 Hz）→ 岸电箱合闸 → 确认主配电板岸电开关下端带绿点 → 合上岸电开关。</p>
+<h2>六、PPU（发电机参数显示单元）</h2>
+<p>每台发电机控制屏中部设一台 PPU，液晶显示：</p>
+<ul>
+<li>第 1 行：<strong>电站运行模式</strong>（手动 / 半自动 / 自动；自动模式被汇流排短路故障阻塞时显示 <code>BLOCKED</code>）；</li>
+<li>第 2～5 行：<strong>U（V）、f（Hz）、I（A）、P（kW）</strong>，并车时可直接比较各机的电压与频率，判断是否满足并车条件。</li>
+</ul>
+<h2>七、PLC（电站自动化核心）</h2>
+<p>PLC 是电站自动化的&quot;大脑&quot;，其工作可概括为&quot;<strong>采集 → 逻辑 → 输出</strong>&quot;：</p>
+<ul>
+<li><strong>采集</strong>：各发电机主开关位置、汇流排电压/频率、机组功率、故障与保护信号、控制模式与备用顺序开关档位；</li>
+<li><strong>逻辑</strong>：判断是否满足并车条件、是否需要增机/减机、是否发生失压或过载、是否应执行应急切断与优先脱扣；</li>
+<li><strong>输出</strong>：起动机组、合分主开关、调频调载、分级卸载、报警输出。</li>
+</ul>
+<p>本仿真中以「控制模式＝自动」时并车屏与发电机屏的自动状态机体现 PLC 逻辑：电站失电自动起机并网、单机功率 &gt;750 kW 自动并车、总负荷 &lt;350 kW 自动解列、频率自动整定至 60 Hz，以及 I 级故障时&quot;先并备用机、再解列故障机&quot;的换机操作。</p>
+<h2>八、控制模式与备用顺序</h2>
+<p><strong>控制模式</strong>（并车屏「模式选择」开关）：手动 → 半自动 → 自动。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>手动起停/合分闸</th>
+<th>自动同步/解列</th>
+<th>自动起机并网</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动</td>
+<td>允许</td>
+<td>禁止</td>
+<td>否</td>
+</tr>
+<tr>
+<td>半自动</td>
+<td>禁止</td>
+<td>允许</td>
+<td>否</td>
+</tr>
+<tr>
+<td>自动</td>
+<td>禁止</td>
+<td>由 PLC 自动完成</td>
+<td>是</td>
+</tr>
+</tbody></table>
+<p><strong>备用顺序</strong>（并车屏「顺序选择」开关）：<code>123</code> → <code>231</code> → <code>312</code>，决定自动模式下<strong>优先选择哪台机组作为备用投入</strong>。例如切到 <code>231</code> 时，自动增机优先选 2# 机、其次 3# 机、最后 1# 机。</p>
+<p><strong>退出备用的条件</strong>：机组打「机旁」（准备好灯不亮）、存在故障/I 级故障/原动机保护动作、或跳闸后未按「故障复位」，都会被自动排除在备用机组之外，直至故障排除并复位。</p>
+<h2>操作流程速查</h2>
+<ol>
+<li>选择控制模式（并车屏）与备用顺序；</li>
+<li>起动发电机组 → 观察 PPU 电压/频率建立 → 合闸供电；</li>
+<li>需要并车时用「同步表选择」选机、调整调速开关（右转升频、左转降频）使指针接近 12 点，再合闸；</li>
+<li>组合屏置自动，检查 SQ1～SQ4 顺序起动；</li>
+<li>重要辅机与应急切断、岸电按本章联锁要求操作；</li>
+<li>过载时观察优先脱扣分级卸载与报警，故障后按「消音 → 报警确认 → 故障复位」复位。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/船舶主配电板的认识和操作.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

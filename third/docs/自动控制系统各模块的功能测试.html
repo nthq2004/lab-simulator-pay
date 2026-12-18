@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动控制系统各模块的功能测试</title>
+<meta name="description" content="适用对象：船舶电气 / 自动化专业 项目 8.2（8.2.1 / 8.2.2 / 8.2.3） 配套仿真含三条流程：传感器、变送器的功能及测试（9 步）、PID 调节器的功能及测试（9 步）、 执行器的功能及测试（9 步），…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%90%84%E6%A8%A1%E5%9D%97%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,自动控制系统各模块的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="自动控制系统各模块的功能测试">
+<meta property="og:description" content="适用对象：船舶电气 / 自动化专业 项目 8.2（8.2.1 / 8.2.2 / 8.2.3） 配套仿真含三条流程：传感器、变送器的功能及测试（9 步）、PID 调节器的功能及测试（9 步）、 执行器的功能及测试（9 步），…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%90%84%E6%A8%A1%E5%9D%97%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自动控制系统各模块的功能测试">
+<meta name="twitter:description" content="适用对象：船舶电气 / 自动化专业 项目 8.2（8.2.1 / 8.2.2 / 8.2.3） 配套仿真含三条流程：传感器、变送器的功能及测试（9 步）、PID 调节器的功能及测试（9 步）、 执行器的功能及测试（9 步），…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "自动控制系统各模块的功能测试", "item": "https://wangaijun.click/third/docs/%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%90%84%E6%A8%A1%E5%9D%97%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "自动控制系统各模块的功能测试", "description": "适用对象：船舶电气 / 自动化专业 项目 8.2（8.2.1 / 8.2.2 / 8.2.3） 配套仿真含三条流程：传感器、变送器的功能及测试（9 步）、PID 调节器的功能及测试（9 步）、 执行器的功能及测试（9 步），…", "url": "https://wangaijun.click/third/docs/%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%90%84%E6%A8%A1%E5%9D%97%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>自动控制系统各模块的功能测试</span></nav>
+  <a class="to-sim" href="../dq8-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>自动控制系统各模块的功能测试</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 8.2（8.2.1 / 8.2.2 / 8.2.3）
+配套仿真含三条流程：<strong>传感器、变送器的功能及测试（9 步）</strong>、<strong>PID 调节器的功能及测试（9 步）</strong>、
+<strong>执行器的功能及测试（9 步）</strong>，对应平台的「自动演示 / 单步演示 / 演练 / 评估」四种模式。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>一个自动控制系统由<strong>传感器、变送器、调节器、执行器</strong>四个环节串成闭环：传感器检测被控量，
+变送器把检测结果变成标准信号，调节器把测量值与设定值比较后输出控制信号，执行器按控制信号动作，
+从而把被控量拉回目标值。</p>
+<p>本仿真用<strong>一套台架</strong>完成三组功能测试：用可调电阻模拟 PT100 热电阻模拟温度变化，经温度变送器
+变成 4～20mA，送进 PID 数字调节器；调节器的输出经另一只电流表驱动电动调节阀。三个项目只改变
+<strong>接线范围</strong>与 <strong>PID 运行模式</strong>，因此可以把&quot;信号在每一段是否准确、线性&quot;逐段量出来。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs-img/auto-control-module-system.svg" alt="图 1　自动控制系统各模块的功能测试：系统组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可调电阻</td>
+<td><code>varires</code></td>
+<td>模拟 PT100：R＝100＋0.3851·T（Ω），100Ω＝0℃、138.51Ω＝100℃</td>
+</tr>
+<tr>
+<td>温度变送器</td>
+<td><code>temptr</code></td>
+<td>PT100 三线制输入 l/m/r，二线制 4～20mA 输出 p/n，量程 0～100℃</td>
+</tr>
+<tr>
+<td>测量电流表 A1</td>
+<td><code>ampmeter</code></td>
+<td>串在测量回路（PV），量程 0～20mA</td>
+</tr>
+<tr>
+<td>PID 数字调节器</td>
+<td><code>pid</code></td>
+<td>PV/SV 双显示，A/M、SET、▲、▼ 面板按键；输入 pi1/ni1，输出 po1/no1；P＝4，SV＝60℃</td>
+</tr>
+<tr>
+<td>输出电流表 A2</td>
+<td><code>ampmeter2</code></td>
+<td>串在输出回路（MV），量程 0～20mA</td>
+</tr>
+<tr>
+<td>电动调节阀</td>
+<td><code>valve</code></td>
+<td>REMOTE 模式接收 4～20mA，开度 0～100%（4mA 全关、20mA 全开）</td>
+</tr>
+<tr>
+<td>24V 直流电源</td>
+<td><code>dcpower</code></td>
+<td>给 PID 供电，再由 PID 内部配电给两线制变送器</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>三、接线：四条回路、11 根导线</h2>
+<p><img src="docs-img/auto-control-module-wiring.svg" alt="图 2　台架接线：4 条回路、11 根导线"></p>
+<table>
+<thead>
+<tr>
+<th>回路</th>
+<th>从</th>
+<th>到</th>
+<th>根数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 工作电源</td>
+<td>24V p(+) / n(−)</td>
+<td>PID vcc / gnd</td>
+<td>2</td>
+</tr>
+<tr>
+<td>② PT100 输入</td>
+<td>可调电阻 l、r、r</td>
+<td>变送器 l、m、r</td>
+<td>3</td>
+</tr>
+<tr>
+<td>③ 测量回路</td>
+<td>PID pi1 → A1 → 变送器 p/n → PID ni1</td>
+<td>—</td>
+<td>3</td>
+</tr>
+<tr>
+<td>④ 输出回路</td>
+<td>PID po1 → A2 → 阀 l/r → PID no1</td>
+<td>—</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>要点：<strong>电流表必须串联</strong>在回路中（不能并联）；变送器 m、r 在变送器端短接，构成三线制引线补偿；
+变送器 p/n 任一悬空则不显示（两线制靠回路供电）；输出回路断开则阀门不动。</p>
+<hr>
+<h2>四、信号换算</h2>
+<p><img src="docs-img/auto-control-module-signal.svg" alt="图 3　信号链换算：温度 T → 电阻 R → 电流 I → 测量值 PV"></p>
+<ul>
+<li>热电阻：$R = 100 + 0.3851 T$（25℃→109.62Ω，50℃→119.25Ω，75℃→128.88Ω，100℃→138.51Ω）。</li>
+<li>变送器：$I = 4 + 16\times\frac{T}{100}$（mA），即 8 / 12 / 16 / 20mA。</li>
+<li>调节器测量：$PV = \frac{I-4}{16}\times(100-0)$（℃），与热电阻温度一致。</li>
+<li>调节器输出：$OUT = 50 + P e + \frac{1}{T_i}\int e dt + T_d\frac{de}{dt}$，限幅 0～100%；
+再换算 $I_{out} = 4 + 16\times\frac{OUT}{100}$（mA）。</li>
+</ul>
+<p>注意区分两个&quot;12mA&quot;：<strong>测量电流</strong> 12mA 表示 50℃，<strong>输出电流</strong> 12mA 表示 OUT＝50%，含义完全不同。</p>
+<hr>
+<h2>五、三个测试项目</h2>
+<h3>5.1 传感器、变送器的功能及测试（9 步）</h3>
+<p>接好①②③三条回路后，在 <strong>AUTO</strong> 模式下依次把阻值改为四个点，读变送器 LCD 与测量电流：</p>
+<table>
+<thead>
+<tr>
+<th>温度</th>
+<th>阻值</th>
+<th>变送器显示</th>
+<th>测量电流</th>
+<th>PV</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25℃</td>
+<td>109.62Ω</td>
+<td>25.0℃</td>
+<td>8.00mA</td>
+<td>25.0</td>
+</tr>
+<tr>
+<td>50℃</td>
+<td>119.25Ω</td>
+<td>50.0℃</td>
+<td>12.00mA</td>
+<td>50.0</td>
+</tr>
+<tr>
+<td>75℃</td>
+<td>128.88Ω</td>
+<td>75.0℃</td>
+<td>16.00mA</td>
+<td>75.0</td>
+</tr>
+<tr>
+<td>100℃</td>
+<td>138.51Ω</td>
+<td>100.0℃</td>
+<td>20.00mA</td>
+<td>100.0</td>
+</tr>
+</tbody></table>
+<p>四点落在一条直线上，说明传感器—变送器环节的<strong>量程与线性度</strong>合格，且没有零点/量程漂移。</p>
+<h3>5.2 PID 调节器的功能及测试（9 步）</h3>
+<p>再接④输出回路，AUTO 模式下先看&quot;失衡&quot;，再看&quot;平衡&quot;与&quot;双向偏差&quot;：</p>
+<ol>
+<li>0℃ 时 PV≪SV，输出升到上限 100%（20mA），阀门全开；</li>
+<li>阻值 123.11Ω→60℃，PV＝SV，偏差为零，OUT 回 50%（12mA，阀 50%）；</li>
+<li>119.25Ω→50℃，偏差＋10℃，OUT＝50＋4×10＝90%（18.4mA，阀 90%）；</li>
+<li>126.96Ω→70℃，偏差−10℃，OUT＝50−4×10＝10%（5.6mA，阀 10%）。</li>
+</ol>
+<p>结论：调节器按<strong>偏差的方向和大小</strong>成比例地改变输出，P 越大，同样偏差引起的输出变化越大。</p>
+<h3>5.3 执行器的功能及测试（9 步）</h3>
+<p>只接①④两条回路，PID 置 <strong>MAN</strong>（手动），用 ▲/▼ 手动改变输出，观察&quot;输出电流—阀位&quot;的对应：</p>
+<p><img src="docs-img/auto-control-module-actuator.svg" alt="图 4　执行器环节：输出电流 → 阀门开度"></p>
+<table>
+<thead>
+<tr>
+<th>OUT</th>
+<th>输出电流</th>
+<th>阀门开度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25%</td>
+<td>8.00mA</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>12.00mA</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>16.00mA</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>100%</td>
+<td>20.00mA</td>
+<td>100%</td>
+</tr>
+</tbody></table>
+<p>阀位与输入电流严格成正比，说明<strong>电气阀门定位器 + 气动执行器</strong>的组合把电信号准确转换成了机械位移；
+手动模式下手动给定不随测量值变化，是标定执行器最方便的状态。</p>
+<hr>
+<h2>六、操作要点</h2>
+<ul>
+<li><strong>先接线、后通电</strong>：拆线前先断电，避免带电插拔造成读数跳变。</li>
+<li>改阻值、改 P/I/D 一律走组件右键菜单里的**「参数设置」界面**，改完点<strong>保存</strong>；
+面板上的 A/M 键只切换手动/自动，▲/▼ 在自动模式改 SV、在手动模式改 OUT。</li>
+<li>AUTO 模式下 OUT 由偏差自动决定，不能直接手动&quot;拧&quot;；要观察固定的输出点必须先切 MAN。</li>
+<li>变送器 LCD 显示的是<strong>输入电阻对应的真实温度</strong>，不受输出钳位影响；回路断开时会显示 <code>HHHH</code>/<code>LLLL</code>。</li>
+<li>工具栏「自动接线」一次接好 11 根线；「起动系统」复位台架、接线并通电；「5点步进」按
+25/50/75/100/0 五点循环——手动模式依次给出 25%、50%、75%、100%、0% 的输出，自动模式依次给出
+109.62、119.25、128.88、138.51、100Ω（对应 25、50、75、100、0℃）的阻值，便于快速比对。</li>
+</ul>
+<hr>
+<h2>七、思考题（对应流程中的 4 道题）</h2>
+<ol>
+<li><strong>传感器与变送器</strong>：传感器检测物理量，变送器把它转换成 4～20mA 标准信号，二者缺一不可。</li>
+<li><strong>调节器</strong>：把 SV 与 PV 比较，按 PID 规律运算并输出控制信号去驱动执行机构。</li>
+<li><strong>气动执行器</strong>：把气压信号转换成机械位移，推动阀杆动作，属执行机构。</li>
+<li><strong>电气阀门定位器</strong>：按 4～20mA 输入精确控制阀位并引入阀位反馈，提高精度与响应速度。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq8-2.html">自动控制系统各模块的功能测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：自动控制系统各模块的功能测试</footer>
+</body>
+</html>

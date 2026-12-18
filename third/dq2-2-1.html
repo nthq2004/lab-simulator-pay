@@ -217,11 +217,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电源电路仿真">
 <meta name="twitter:description" content="电源电路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电源电路仿真", "item": "https://wangaijun.click/third/dq2-2-1"}]}, {"@type": "LearningResource", "name": "电源电路仿真", "description": "电源电路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq2-2-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电源电路仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>电源电路仿真</span></div><p style="margin:6px 0 0">电源电路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电源电路仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -281,7 +283,135 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电源电路仿真</h1>
+<p>本工程仿真一台<strong>单相直流稳压电源</strong>：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 <strong>+5 V</strong> 直流输出。
+画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），
+工具栏「选择仪表」可调出三路示波器、数字万用表等仪表——先接探头看波形，再接表笔读电压，
+&quot;四级环节 + 四个测点&quot;就是本工程的全部训练内容。全部内容同屏显示，不需要翻页。</p>
+<h2>一、电源电路的四个环节</h2>
+<p><img src="docs/docs-img/power-supply-circuit.svg" alt="图 1 单相直流稳压电源的组成"></p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>元件</th>
+<th>作用</th>
+<th>本工程数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压</td>
+<td>控制变压器 T</td>
+<td>把 220 V 降到安全低电压</td>
+<td>220 V → 12 V</td>
+</tr>
+<tr>
+<td>整流</td>
+<td>整流桥 VD1～VD4</td>
+<td>利用单向导电性把交流变成单向脉动直流</td>
+<td>峰约 17 V 的脉动波</td>
+</tr>
+<tr>
+<td>滤波</td>
+<td>C1 47 µF、C2 22 µF</td>
+<td>充电储能，平滑脉动电压</td>
+<td>≈17 V 接近平滑</td>
+</tr>
+<tr>
+<td>稳压</td>
+<td>7805</td>
+<td>输入、负载变化时把输出钉住</td>
+<td>5.0 V</td>
+</tr>
+</tbody></table>
+<p>C2 紧靠 7805 输出端，负责滤除高频纹波；RL（200 Ω）是负载。四只二极管的接法决定了整流方式：
+<strong>两两轮流导通</strong>才是桥式整流，接错一只就变成半波整流，输出脉动立刻变粗。</p>
+<h2>二、逐级看波形</h2>
+<p><img src="docs/docs-img/power-supply-flow.svg" alt="图 2 四个环节与对应波形"></p>
+<p>沿电流方向逐级比较波形，是排查电源故障最快的方法：</p>
+<ul>
+<li><strong>变压器副边应是正弦波</strong>（12 V 有效值，峰约 17 V）；不是正弦，说明变压器或电源本身有问题。</li>
+<li><strong>整流桥输出应是单方向的脉动波</strong>，频率是输入的两倍；出现半波，说明桥中有一只二极管开路。</li>
+<li><strong>电容两端应被&quot;填平&quot;</strong>（峰约 17 V），只剩很小的纹波；纹波和整流后一样粗，说明电容失效或容量不足。</li>
+<li><strong>7805 输出应是平直的 5 V</strong>；若只有十几伏或随负载抖动，说明稳压环节失效。</li>
+</ul>
+<h2>三、用示波器与数字万用表检测</h2>
+<p><img src="docs/docs-img/power-supply-measure.svg" alt="图 3 三路示波器与数字万用表的接法"></p>
+<p>演示与练习都按真实操作顺序进行：<strong>「选择仪表」勾选仪表 → 逐根接探头/表笔（动画接线）→ 按 CHx 档调档位 → 等读数稳定 → 记录</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>测点</th>
+<th>仪表与档位</th>
+<th>正常读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压器原边 p1–p2</td>
+<td>示波器 CH1，100 V/格</td>
+<td>220 V 正弦，峰约 311 V</td>
+</tr>
+<tr>
+<td>变压器副边 s1–s2</td>
+<td>示波器 CH2，5 V/格</td>
+<td>12 V 同相正弦，峰约 17 V</td>
+</tr>
+<tr>
+<td>滤波电容 C1 两端</td>
+<td>示波器 CH3，5 V/格</td>
+<td>≈17 V 平滑直流</td>
+</tr>
+<tr>
+<td>负载 RL 两端</td>
+<td>数字万用表 DCV 20 档</td>
+<td>5.04 V</td>
+</tr>
+</tbody></table>
+<p>档位选择的口诀是&quot;<strong>峰约占 3～4 格</strong>&quot;：档位选大了波形挤成一条线，选小了波形顶到边框被切掉。
+本工程自动演示时会先采样峰值，再自动按「CHx 档」挑到合适档位，学员可对着屏幕上的档位标注复核。
+示波器的地夹必须接在被测点的公共端（本电路为 GND），否则波形会叠加共模电压而失真。</p>
+<h2>四、验证&quot;稳压&quot;</h2>
+<p><img src="docs/docs-img/power-supply-regulate.svg" alt="图 4 输入与负载变化，输出仍为 5 V"></p>
+<p>改参数一律走<strong>参数配置界面</strong>（右键元件 →「参数设置」→ 改值 → 点「保存」），修改后重新观察读数：</p>
+<ul>
+<li>电源电压 220 V → <strong>240 V</strong>：整流滤波电压跟着升高，万用表读数仍是 <strong>5.04 V</strong>。</li>
+<li>负载电阻 200 Ω → <strong>300 Ω</strong>：输出电流由 25 mA 降到 17 mA，读数仍是 <strong>5.04 V</strong>。</li>
+</ul>
+<p>这就是稳压的含义：7805 自动调整自身的管压降，把输入侧多出来的电压&quot;吃掉&quot;。
+只有当输入跌破 7 V 左右（例如滤波电容失效、变压器副边电压过低）时，输出才会跟着跌落——
+这条界线，正是判断故障在稳压器之前还是之后的分界点。</p>
+<h2>五、两个操作项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+<th>考核点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 识别电源电路中的元器件</td>
+<td>依次点出控制变压器、整流二极管、三端稳压器、滤波电容、负载电阻，并完成两道测试题</td>
+<td>能否按外形与符号认出各元件、说出四个环节</td>
+</tr>
+<tr>
+<td>2. 电源电路工作过程分析</td>
+<td>自动接线 → 合闸 → 示波器看三级波形 → 万用表读输出 → 填 5 V → 改电压 240 V → 改负载 300 Ω → 测试题</td>
+<td>会不会接探头与选档、能不能用读数证明&quot;输出稳定&quot;</td>
+</tr>
+</tbody></table>
+<h2>六、注意事项</h2>
+<ol>
+<li><strong>先接线后上电</strong>：电源键在交流电源面板上，合闸前先确认主电路已按图接好。</li>
+<li><strong>测量前先选档</strong>：数字表测直流输出用 DCV 20 档；用电阻档去测带电电路，读数必然不准。</li>
+<li><strong>换测点先收线</strong>：探头/表笔移到别的元件前，先把原来的线撤掉，避免多点并联。</li>
+<li><strong>读数要等稳定</strong>：滤波电容充电需要时间，波形与读数稳定后再记录数值。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电源电路仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

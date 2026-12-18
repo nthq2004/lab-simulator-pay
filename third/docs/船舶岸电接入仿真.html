@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>船舶岸电接入仿真</title>
+<meta name="description" content="适用于船舶电气 / 轮机专业的&quot;船舶岸电接入与双电源切换&quot;实训。 学习目标：① 说清岸电接入系统的组成与相序监视环节；② 会用失压线圈联锁解释&quot;岸电与船电只能有一台合闸&quot;； ③ 会按&quot;先断后合&quot;的顺序完成船电 ⇄ 岸电两次切换；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E8%88%B9%E8%88%B6%E5%B2%B8%E7%94%B5%E6%8E%A5%E5%85%A5%E4%BB%BF%E7%9C%9F">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,船舶岸电接入仿真">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="船舶岸电接入仿真">
+<meta property="og:description" content="适用于船舶电气 / 轮机专业的&amp;quot;船舶岸电接入与双电源切换&amp;quot;实训。 学习目标：① 说清岸电接入系统的组成与相序监视环节；② 会用失压线圈联锁解释&amp;quot;岸电与船电只能有一台合闸&amp;quot;； ③ 会按&amp;quot;先断后合&amp;quot;的顺序完成船电 ⇄ 岸电两次切换；…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E8%88%B9%E8%88%B6%E5%B2%B8%E7%94%B5%E6%8E%A5%E5%85%A5%E4%BB%BF%E7%9C%9F">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="船舶岸电接入仿真">
+<meta name="twitter:description" content="适用于船舶电气 / 轮机专业的&amp;quot;船舶岸电接入与双电源切换&amp;quot;实训。 学习目标：① 说清岸电接入系统的组成与相序监视环节；② 会用失压线圈联锁解释&amp;quot;岸电与船电只能有一台合闸&amp;quot;； ③ 会按&amp;quot;先断后合&amp;quot;的顺序完成船电 ⇄ 岸电两次切换；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "船舶岸电接入仿真", "item": "https://wangaijun.click/third/docs/%E8%88%B9%E8%88%B6%E5%B2%B8%E7%94%B5%E6%8E%A5%E5%85%A5%E4%BB%BF%E7%9C%9F"}]}, {"@type": "Article", "headline": "船舶岸电接入仿真", "description": "适用于船舶电气 / 轮机专业的&quot;船舶岸电接入与双电源切换&quot;实训。 学习目标：① 说清岸电接入系统的组成与相序监视环节；② 会用失压线圈联锁解释&quot;岸电与船电只能有一台合闸&quot;； ③ 会按&quot;先断后合&quot;的顺序完成船电 ⇄ 岸电两次切换；…", "url": "https://wangaijun.click/third/docs/%E8%88%B9%E8%88%B6%E5%B2%B8%E7%94%B5%E6%8E%A5%E5%85%A5%E4%BB%BF%E7%9C%9F", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>船舶岸电接入仿真</span></nav>
+  <a class="to-sim" href="../dq5-4.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>船舶岸电接入仿真</h1>
+<blockquote>
+<p>适用于船舶电气 / 轮机专业的&quot;船舶岸电接入与双电源切换&quot;实训。
+学习目标：① 说清岸电接入系统的组成与相序监视环节；② 会用失压线圈联锁解释&quot;岸电与船电只能有一台合闸&quot;；
+③ 会按&quot;先断后合&quot;的顺序完成船电 ⇄ 岸电两次切换；④ 会判断岸电相序接反（负序）时的现象与处理。</p>
+</blockquote>
+<h2>一、装置组成</h2>
+<p><img src="docs-img/shore-power-circuit.svg" alt="图 1 系统组成"></p>
+<p>台架是一套&quot;船电 + 岸电&quot;双电源系统。船电侧由 1# 同步发电机 <code>gen1</code>（80 kW / 400 V / 50 Hz）
+经船电主开关 <code>qf1</code>（船用框架式空气断路器：储能弹簧、合闸/分励/失压线圈、常闭辅助触头）
+送入汇流排 <code>bus1</code>；汇流排第 10 口带三盏<strong>星形连接</strong>的白炽灯 <code>bl1</code>/<code>bl2</code>/<code>bl3</code>（冷态 48.4 Ω）
+作为负载，中性点不接地——这就是船舶&quot;船体作为接地参考&quot;的电网特点。</p>
+<p>岸电侧由三相四线电源 <code>shore_in</code>（220 V）经<strong>岸电箱 <code>shorebox1</code></strong> 送入<strong>岸电主开关 <code>pdb1</code></strong>
+（塑壳断路器），再上汇流排第 6 口。岸电箱里依次是：</p>
+<ul>
+<li><strong>相序指示灯</strong>：正序灯（绿）/ 负序灯（红），由进线线电压实时判定；</li>
+<li><strong>相序转换开关</strong>：「相序1 / OFF / 相序2」三档，可在箱内对调两相，用于把负序纠正为正序；</li>
+<li><strong>出口空气开关</strong>（刀片式断路器）：箱内的总开关，分闸后输出失电；</li>
+<li><strong>中线接线柱</strong>：岸电电源 N 接船体，使岸电中性点与船电中性点等电位。</li>
+</ul>
+<p><strong>负序继电器 <code>neg1</code></strong> 的进线取自岸电箱输出 t1/t2/t3，其常闭触点串入岸电主开关的失压线圈
+回路——相序正确才允许岸电投入，这是本系统&quot;防错相&quot;的关键。</p>
+<h2>二、电气联锁（核心）</h2>
+<p><img src="docs-img/shore-power-interlock.svg" alt="图 2 联锁与切换顺序"></p>
+<p>两台主开关的<strong>失压脱扣线圈由对方主开关的常闭辅助触头供电</strong>，再加一道负序继电器常闭触点：</p>
+<table>
+<thead>
+<tr>
+<th>线圈</th>
+<th>供电路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>船电主开关失压线圈</td>
+<td><code>dc_uv</code>+ → 岸电主开关常闭 <code>nc2→nc1</code> → <code>qf1 uv1→uv2</code> → 接地</td>
+</tr>
+<tr>
+<td>岸电主开关失压线圈</td>
+<td><code>dc_uv</code>+ → 负序继电器常闭 <code>nc2→nc1</code> → 船电主开关常闭 <code>nc1→nc2</code> → <code>pdb1 sw1_uv1→uv2</code> → 接地</td>
+</tr>
+</tbody></table>
+<p>由此得到三条结论：</p>
+<ol>
+<li>任一台主开关<strong>合闸到位</strong>，其常闭触头即断开 → 对方失压线圈失电 → 对方<strong>失压脱扣</strong>，
+合不上或合上即跳；因此两路电源<strong>只能有一路投入</strong>，从电气上杜绝非同期并列。</li>
+<li>岸电相序为<strong>负序或缺相</strong>时，负序继电器常闭触点断开 → 岸电主开关同样合不上，
+与船电侧无关，属于&quot;岸电自身不能接入&quot;。</li>
+<li>该联锁是<strong>电气联锁</strong>而非机械联锁：先分闸的一方才把自己的常闭触头重新闭合，
+另一方才有条件合闸——这正是&quot;先断后合&quot;顺序的由来。</li>
+</ol>
+<blockquote>
+<p>注意：船电主开关的<strong>储能电机</strong>由 24 V 直接供电，不受联锁影响；合闸失败后只需重新储能，
+待对方分闸、失压线圈重新得电，即可正常合闸。</p>
+</blockquote>
+<h2>三、切换顺序</h2>
+<p><strong>船电 → 岸电</strong>：起动系统（船电供电）→ 接岸电四线（U/V/W 接 in1～in3、N 接船体）→
+合岸电电源 → 相序开关打「相序1」并确认正序灯亮 → 合岸电箱空气开关 → <strong>先分船电主开关</strong> →
+<strong>再合岸电主开关</strong>。整个过程中负载灯短时熄灭，随后由岸电重新点亮。</p>
+<p><strong>岸电 → 船电</strong>：分闸岸电主开关 → 起动 1# 机组并建压 → 合船电主开关。
+若岸电尚未退出就试图合船电主开关，会因联锁<strong>合不上（合上即失压跳闸）</strong>，这不是故障，
+而是设计好的保护。</p>
+<h2>四、操作要点与常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>岸电箱负序灯亮、正序灯灭</td>
+<td>岸电进线相序接反</td>
+<td>用相序转换开关切到另一档（相序1 ⇄ 相序2），或对调任两根进线</td>
+</tr>
+<tr>
+<td>岸电主开关合不上 / 合上即跳</td>
+<td>岸电相序负序、负序继电器常闭断开；或箱内空开未合、电源未接通</td>
+<td>先确认正序灯亮、空开已合，再合闸</td>
+</tr>
+<tr>
+<td>船电主开关合不上</td>
+<td>岸电主开关还在合闸位（联锁）</td>
+<td>先分岸电主开关，待 24 V 失压线圈得电后再合</td>
+</tr>
+<tr>
+<td>合闸无反应</td>
+<td>储能未到位</td>
+<td>等储能电机把弹簧储满（约数秒）后重新按「合闸」</td>
+</tr>
+<tr>
+<td>箱内空开合上又跳</td>
+<td>进线失电或相序开关在 OFF 位</td>
+<td>检查岸电电源与相序开关位置</td>
+</tr>
+</tbody></table>
+<p><strong>操作提示</strong>：岸电箱两个旋钮/开关都是&quot;点一次一个动作&quot;——相序开关点左/上/右三个方向分别
+对应「相序1 / OFF / 相序2」，合闸、分闸是两个独立按钮；岸电主开关点击手柄即可合/分，
+跳闸位先点一下复位再合闸。</p>
+<h2>五、小结</h2>
+<p>岸电接入的关键不是&quot;能不能送电&quot;，而是&quot;<strong>敢不敢让它和船电碰面</strong>&quot;：相序监视（负序继电器）
+解决&quot;岸电能不能进&quot;，失压线圈联锁解决&quot;两路会不会同时进&quot;。把这两条记住，
+切换顺序（先断后合、先分后合）自然就推得出来，也就能解释现场&quot;为什么合不上、为什么灯不亮&quot;。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq5-4.html">船舶岸电接入仿真（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：船舶岸电接入仿真</footer>
+</body>
+</html>

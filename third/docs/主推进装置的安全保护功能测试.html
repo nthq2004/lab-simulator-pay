@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主推进装置的安全保护功能测试</title>
+<meta name="description" content="船舶主推进装置（主机）一旦出现超速、滑油低压、冷却水断流等危及机器本身的故障，必须在运行人员来不及处置的极短时间内自动使主机降速甚至停车。本仿真以 MAN B&amp;W AutoChief 600 主机遥控系统与 K-Chief 600 报警系统为原型，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,主推进装置的安全保护功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主推进装置的安全保护功能测试">
+<meta property="og:description" content="船舶主推进装置（主机）一旦出现超速、滑油低压、冷却水断流等危及机器本身的故障，必须在运行人员来不及处置的极短时间内自动使主机降速甚至停车。本仿真以 MAN B&amp;amp;W AutoChief 600 主机遥控系统与 K-Chief 600 报警系统为原型，…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主推进装置的安全保护功能测试">
+<meta name="twitter:description" content="船舶主推进装置（主机）一旦出现超速、滑油低压、冷却水断流等危及机器本身的故障，必须在运行人员来不及处置的极短时间内自动使主机降速甚至停车。本仿真以 MAN B&amp;amp;W AutoChief 600 主机遥控系统与 K-Chief 600 报警系统为原型，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "主推进装置的安全保护功能测试", "item": "https://wangaijun.click/third/docs/%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "主推进装置的安全保护功能测试", "description": "船舶主推进装置（主机）一旦出现超速、滑油低压、冷却水断流等危及机器本身的故障，必须在运行人员来不及处置的极短时间内自动使主机降速甚至停车。本仿真以 MAN B&amp;W AutoChief 600 主机遥控系统与 K-Chief 600 报警系统为原型，…", "url": "https://wangaijun.click/third/docs/%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>主推进装置的安全保护功能测试</span></nav>
+  <a class="to-sim" href="../dq8-4.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主推进装置的安全保护功能测试</h1>
+<p>船舶主推进装置（主机）一旦出现超速、滑油低压、冷却水断流等危及机器本身的故障，必须在运行人员来不及处置的极短时间内自动使主机降速甚至停车。本仿真以 MAN B&amp;W AutoChief 600 主机遥控系统与 K-Chief 600 报警系统为原型，用于训练学员<strong>安全保护装置的操作、越控与复位</strong>，以及超速、滑油低压两项保护功能实验。</p>
+<p>操作站在驾控台与集控台上均设有 Safety System 菜单，二级菜单包括 <strong>Shut Down（自动停车项目）</strong>、<strong>Slow Down（自动减速项目）</strong>、<strong>Emg. Stop（应急停车）</strong> 与 <strong>RPM Detector（转速检测）</strong>；面板左侧为总越控按钮 Cancel SHD / Cancel SLD / Cancel Limits，底部为消音按钮与 ACK 确认按钮。</p>
+<h2>一、主机安全保护功能介绍</h2>
+<p><img src="docs-img/main-engine-safety-protection-composition.svg" alt="图 1 主推进装置安全保护系统组成"></p>
+<h3>1. 系统组成与等级</h3>
+<p>安全保护分为三级，按危害程度递进：<strong>报警 → 自动减速 → 自动停车</strong>。检测信号来自双测速单元、滑油压力继电器、冷却水温度与压力、推力瓦温度等；主机安全单元（ESU）负责动作与锁存，报警系统（K-Chief 600）负责测点报警、延时判定与记录；二者共同驱动燃油切断电磁阀与调速器给定，任何一处动作，操作站上均同步显示。</p>
+<p>按可否越控又分为两类：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>典型项目</th>
+<th>能否越控</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不可越控停车</td>
+<td>超速（RPM UNIT、SYS.1/SYS.2）、EICU 不可越控停车、应急停车开关</td>
+<td>没有逐项 Cancel 按钮，<strong>不能逐项越控</strong></td>
+</tr>
+<tr>
+<td>可越控停车/减速</td>
+<td>Shut Down 页：EICU 可越控停车、推力瓦高高温、增压器滑油低低压、缸套水进口低压；Slow Down 页：滑油／缸套水温度高、排气温度、振动、油雾浓度等</td>
+<td>有 Cancelled 灯，<strong>可以逐项或整页越控</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>例外：<code>MAIN L.O. LOW-LOW PRESS</code>（滑油低低压）在本仿真里没有逐项 Cancel 按钮；超速项虽然也没有逐项按钮，但按面板左侧的<strong>总越控</strong> <code>Cancel SHD</code> 会连带清掉超速锁存（实训便于快速复位，真实 ESU 不允许），规范做法仍见第二节要点。</p>
+</blockquote>
+<h3>2. 自动停车（Shut Down）</h3>
+<p>项目动作时：燃油切断电磁阀失电断油 → 主机停车 → 状态条显示 Eng. Not Ready、起动受阻（Start Blocked）→ 报警栏出现 <code>SHUTDN</code> 信息，Shut Down 页对应行 Active 灯亮红。<strong>停车动作是锁存的</strong>：即使故障恢复，也须在确保故障已排除后，由拥有控制权的操作位置把车钟手柄拉回 STOP，并配合 Cancel SHD（越控时）才复位、恢复备车。</p>
+<h3>3. 自动减速（Slow Down）</h3>
+<p>项目动作时：调速器给定 SETP 被限制到 40 rpm，主机按减速度限制（3 rpm/s）降速，主页显示限制名 <code>Slow Down</code>。减速动作同样锁存，<strong>只有把车令拉回到 40 rpm 以下才解除</strong>，不会自行恢复。越控 Cancel SLD 只对&quot;尚未真正减速&quot;的情况有效（取消本次减速与预报警）；已经减速成功后取消越控不能马上提速。</p>
+<h3>4. 越控（Cancel）与复位</h3>
+<ul>
+<li><strong>逐项越控</strong>：在 Safety 页点选某一行，该行右侧出现 <code>Cancel SHD / Cancel SLD</code> 按钮，按一次越控该故障（Cancelled 灯变红、行转橙色），再按一次还原。</li>
+<li><strong>总越控</strong>：按面板左侧 Cancel SHD / Cancel SLD，把本页<strong>所有可越控项</strong>一次性越控；再按一次全部还原。越控本身会产生报警 <code>SHUTDOWN/SLOWDOWN CANCELLED, ACTIVE</code>，需要应答。</li>
+<li><strong>消音与确认</strong>：消音只停止声响；ACK 让报警由&quot;未确认（红）&quot;转&quot;已确认（黄）&quot;；故障消失后已确认的报警自动清除，未确认的转为恢复正常（RTN），仍须 ACK 才清除。</li>
+</ul>
+<h2>二、超速保护功能实验</h2>
+<p><img src="docs-img/main-engine-safety-protection-overspeed.svg" alt="图 2 超速保护功能实验流程"></p>
+<p><strong>实验条件</strong>：主机必须处于<strong>停机</strong>状态（试验开关在运行中会被拒绝）。先在驾控台把车钟拉回 STOP，等转速降到 0；在气动操纵系统页确认主起动阀关闭；在滑油系统页确认滑油泵运行。</p>
+<p><strong>操作步骤</strong>（在集控台完成）：</p>
+<ol>
+<li>Safety System → <strong>RPM Detector</strong>，进入转速检测页。白底数值框可双击编辑、回车确认。</li>
+<li><code>Rpm Simulate</code> 设为 <strong>65.0 rpm</strong>，<code>Overspeed Test Level</code> 设为 <strong>78.0 rpm</strong>，此时模拟转速低于试验值，属&quot;已武装、不动作&quot;。</li>
+<li>把 <code>Rpm Simulate</code> 与 <code>Overspeed Test</code> 两个开关都打到 <strong>ON</strong>（绿灯亮）。</li>
+<li>把 <code>Rpm Simulate</code> 改为 <strong>85.0 rpm</strong>（高于 78），满足&quot;两开关 ON 且模拟转速 &gt; 试验值&quot;，安全单元立即执行<strong>超速停车</strong>。</li>
+<li>回驾控台观察：报警栏两条 <code>OVERSPEED SYS.1／SYS.2 - SW BACKUP, SHUTDN</code>；Shut Down 页只有 4 项点亮（ENGINE TRIPPED、OVERSPEED FROM RPM UNIT、SYS.1、SYS.2），报警列统一 <code>AL. CLOSE</code>，状态条显示 Eng. Not Ready。先<strong>消音</strong>再按 <strong>ACK</strong>，因故障仍在，报警转黄。</li>
+<li>回集控台把 <code>Rpm Simulate</code> 调回 <strong>65.0 rpm</strong>（低于试验值），超速故障随之消失：停车解除、恢复备车；再消音 + ACK，报警全部清除。</li>
+</ol>
+<p><strong>要点</strong>：超速项在 Safety 页<strong>没有逐项越控按钮</strong>——实验中的正确复位办法是让模拟转速回落到试验值以下（或断开任一试验开关），故障随即消失、停车解除。注意本仿真中面板左侧的<strong>总越控</strong> <code>Cancel SHD</code> 会连带清掉超速锁存（真实 ESU 不允许，这里只是便于快速复位，演示时应按规范做法操作）。试验开关只在停机时允许接通，主机一起动试验自动结束。</p>
+<h2>三、主机滑油低压保护实验</h2>
+<p><img src="docs-img/main-engine-safety-protection-lubeoil.svg" alt="图 3 滑油低压保护信号链与触点特性"></p>
+<p><strong>信号链</strong>：滑油压力 → 三通取压阀 → 压力继电器 YT1226 → NC 触点 → K-Chief 测点 <code>ME-LO-PR-SW</code>（A 级，安保延时 6 s）→ 自动停车。</p>
+<p>压力继电器的<strong>下限（动作值）</strong> 由给定值螺钉设定（30 % → 0.15 MPa），<strong>上限（复位值）</strong> 由幅差螺钉设定（30 % → 0.20 MPa）。压力低于下限时 NC 触点<strong>闭合</strong>（输出 1，报警）；压力升到上限以上才重新<strong>断开</strong>（输出 0）。两者之间为报警保持区，避免压力在设定点附近抖动反复报警。</p>
+<p><strong>操作步骤</strong>：</p>
+<ol>
+<li>在主机滑油系统页把压力开关的三通取压阀切到<strong>手摇泵</strong>输出（模拟滑油压力下降）。</li>
+<li>按 ▼ 把手摇泵压力逐次降到 <strong>0.14 MPa</strong>：压力低于下限 0.15 MPa，NC 触点闭合，测点报警。</li>
+<li>回到驾控台：6 s 安保延时到点后主机<strong>自动停车</strong>，报警 <code>MAIN L.O. LOW-LOW PRESS, SHUTDN</code>，Shut Down 页出现 <code>MAIN L.O. LOW-LOW PRESS</code> 行，状态条 Eng. Not Ready；消音 + ACK 确认。</li>
+<li>回到滑油页把压力升到 <strong>0.21 MPa</strong>（越过复位上限 0.20 MPa）：触点断开、报警转为恢复正常；把三通阀切回滑油管路。</li>
+<li>回驾控台把车钟手柄拉回 <strong>STOP</strong>，自动停车复位：报警清除、备车恢复（Eng. Ready），主机可重新起动。</li>
+</ol>
+<p><strong>要点</strong>：若压力在<strong>延时 6 s 内</strong>回升到上限以上，计时立即撤销，报警转恢复正常，<strong>不会</strong>触发停车——这体现了&quot;延时判定&quot;对瞬时波动与真实故障的区分；压力开关的上下限与幅差直接决定保护动作点，实验中可通过螺钉调节进行验证。</p>
+<h2>四、实验注意事项</h2>
+<ol>
+<li>安全保护动作一律<strong>锁存</strong>，任何&quot;确认/消音&quot;都不会让故障消失，必须消除故障源并按规定复位。</li>
+<li>越控是<strong>临时管理手段</strong>，不是修复手段；越控期间主机失去该项保护，须在轮机长指令下进行并记录。</li>
+<li>报警状态机遵循&quot;未确认 → 已确认 → 恢复正常&quot;：先应答后恢复的报警自动清除，先恢复未应答的报警仍须确认。</li>
+<li>所有实验应先在停机状态完成，确认备车条件（车钟 STOP、主起动阀关闭、滑油泵运行）后再动车钟。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq8-4.html">主推进装置的安全保护功能测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+      <li><a href="./%E5%86%B7%E5%8D%B4%E6%B0%B4%E6%B8%A9%E5%BA%A6%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">冷却水温度控制系统的功能测试</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主推进装置的安全保护功能测试</footer>
+</body>
+</html>

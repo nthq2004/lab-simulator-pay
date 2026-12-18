@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="荧光灯接线及故障排除">
 <meta name="twitter:description" content="荧光灯接线及故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "荧光灯接线及故障排除", "item": "https://wangaijun.click/ethird/dg7"}]}, {"@type": "LearningResource", "name": "荧光灯接线及故障排除", "description": "荧光灯接线及故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg7", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "荧光灯接线及故障排除", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>荧光灯接线及故障排除</span></div><p style="margin:6px 0 0">荧光灯接线及故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/荧光灯接线及故障排除.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,111 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>荧光灯接线及故障排除</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识日光灯电路组成（灯管、启辉器、镇流器、开关、AC 220V），掌握正确接线。</li>
+<li>观察启辉器辉光—预热—断开—高压点灯全过程，理解镇流器双重作用。</li>
+<li>用功率计测量并联电容前后的功率因数，理解无功补偿。</li>
+<li>掌握触点粘连、镇流器开路等故障的现象、断电电阻检测与排除方法。</li>
+</ol>
+<h2>二、电路组成与原理</h2>
+<p><img src="docs/docs-img/%E6%97%A5%E5%85%89%E7%81%AF%E7%94%B5%E8%B7%AF%E7%BB%84%E6%88%90.svg" alt="日光灯电路组成"></p>
+<p>主回路六根线：</p>
+<p><code>ac_p → sw_l</code>；<code>sw_r → bal_l</code>；<code>bal_r → lamp_right_b</code>；<code>lamp_left_a → st_l</code>；<code>st_r → lamp_right_a</code>；<code>lamp_left_b → ac_n</code></p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>灯管</strong></td>
+<td>两端灯丝预热发射电子；击穿电压约 420V，导通后约 220Ω</td>
+</tr>
+<tr>
+<td><strong>启辉器</strong></td>
+<td>辉光加热双金属片→触点闭合预热→冷却断开</td>
+</tr>
+<tr>
+<td><strong>镇流器</strong></td>
+<td>断开瞬间产生高压脉冲击穿灯管；正常工作限流</td>
+</tr>
+<tr>
+<td><strong>补偿电容</strong></td>
+<td>并联补偿感性无功，提高功率因数（本工程默认水平放置）</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/%E5%90%AF%E8%BE%89%E5%99%A8%E5%90%AF%E5%8A%A8%E6%97%B6%E5%BA%8F.svg" alt="启辉器启动时序"></p>
+<p><strong>启动时序</strong>：辉光放电 → 触点闭合（灯丝发红）→ 触点断开 → 镇流器高压 → 灯管发光，启辉器随后退出。</p>
+<h2>三、实验步骤（对应 4 条工作流）</h2>
+<h3>任务 1 · 接线和功能实验</h3>
+<ol>
+<li>工具栏「自动接线」完成主回路（≤8 根为动画接线；默认无预接线）。</li>
+<li>右键启辉器「参数设置」：辉光 8.5s、接通 5.5s，便于观察完整周期。</li>
+<li>接通电源面板「电源」→ 闭合开关，观察点灯过程。</li>
+<li>断电后将参数恢复默认（1s / 0.5s），重新点亮。</li>
+<li>仪表勾选数字万用表 → 交流 200V，红黑表笔接启辉器两端读电压。</li>
+<li>完成测试题：镇流器的作用。</li>
+</ol>
+<h3>任务 2 · 启辉器作用测试</h3>
+<ol>
+<li>接线点亮后，<strong>拆除启辉器两端线</strong>——灯仍亮（灯管已导通不依赖启辉器）；再断电熄灭。</li>
+<li>用开关 <code>sw2</code> 代替启辉器接入 <code>left_a / right_a</code>，闭合后灯丝预热发红。</li>
+<li>断开 <code>sw2</code>；若未亮则反复闭合约 1s 再断开，直至高压点亮。</li>
+<li>测试题：启辉器工作原理。</li>
+</ol>
+<h3>任务 3 · 功率因数测量</h3>
+<p><img src="docs/docs-img/%E5%8A%9F%E7%8E%87%E5%9B%A0%E6%95%B0%E8%A1%A5%E5%81%BF.svg" alt="功率因数补偿"></p>
+<ol>
+<li>勾选数字功率计，串入电流线圈、并联电压线圈（共 9 根，＞8 用瞬时接线）。</li>
+<li>点亮后读稳定值：I、P、PF。</li>
+<li>万用表 AC 200V 测灯管两端、再改接测镇流器两端。</li>
+<li>电容两端接 <code>bal_l</code> 与 <code>lamp_left_b</code>，观察 <strong>I 减小、PF 提高</strong>。</li>
+<li>测试题：并联电容的作用。</li>
+</ol>
+<h3>任务 4 · 线路故障检测</h3>
+<p><img src="docs/docs-img/%E6%95%85%E9%9A%9C%E6%A3%80%E6%B5%8B%E6%B5%81%E7%A8%8B.svg" alt="故障检测流程"></p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>现象</th>
+<th>断电测量</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启辉器触点粘连</td>
+<td>灯丝持续发红不亮</td>
+<td>两端 ≈ 0Ω</td>
+<td>取消故障/更换</td>
+</tr>
+<tr>
+<td>镇流器开路</td>
+<td>整灯无反应</td>
+<td>两端 ≈ ∞（正常几十 Ω）</td>
+<td>更换镇流器</td>
+</tr>
+</tbody></table>
+<p>流程：故障设置 → 上电观察 → <strong>断电</strong> → 电阻档（200Ω/2kΩ）接可疑件 → 排除故障 → 通电验证。</p>
+<h2>四、注意事项</h2>
+<ol>
+<li>测量电阻必须先断开开关并关闭交流电源。</li>
+<li>参数调整一律经组件「参数设置」对话框保存，勿改内部属性。</li>
+<li>通电观察时等待读数/状态稳定后再进入下一步。</li>
+</ol>
+<h2>五、思考题</h2>
+<ol>
+<li>拆掉启辉器后灯为何仍能亮？再次合闸为何难启动？</li>
+<li>镇流器断开瞬间高压从何而来？并联电容如何提高 PF？</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/荧光灯接线及故障排除.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

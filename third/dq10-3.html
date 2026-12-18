@@ -242,11 +242,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new B.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="掌握船舶机舱监视报警系统的信息查找">
 <meta name="twitter:description" content="掌握船舶机舱监视报警系统的信息查找。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "掌握船舶机舱监视报警系统的信息查找", "item": "https://wangaijun.click/third/dq10-3"}]}, {"@type": "LearningResource", "name": "掌握船舶机舱监视报警系统的信息查找", "description": "掌握船舶机舱监视报警系统的信息查找。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq10-3", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "掌握船舶机舱监视报警系统的信息查找", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>掌握船舶机舱监视报警系统的信息查找</span></div><p style="margin:6px 0 0">掌握船舶机舱监视报警系统的信息查找。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/掌握船舶机舱监视报警系统的信息查找.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -306,7 +308,298 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new B.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>掌握船舶机舱监视报警系统的信息查找</h1>
+<blockquote>
+<p>对象：Kongsberg <strong>K-Chief 600</strong> 机舱监视报警系统，操作站（OS）Home 菜单下的表格视图（Tabular views）。
+载体：本仿真工程共 5 页 —— ①报警系统主界面（OS）②延伸报警单元 ③现场总线型系统结构 ④轮机员安全系统 ⑤主机滑油系统 MIMIC。
+目标：分清模拟量与开关量两类报警，掌握信息条各列含义、参数界面各项作用与报警的处理流程。</p>
+</blockquote>
+<p>机舱报警按信号的类型分两种：<strong>模拟量报警</strong>（温度、压力、液位、流量等连续量越过限值）与
+<strong>开关量报警</strong>（压力开关、液位开关、泵故障跳闸触点等只有&quot;动作/正常&quot;两种状态的信号）。
+两者的信息条格式、参数界面项与恢复方式不同，判读报警时必须先分清类型。</p>
+<hr>
+<h2>一、模拟量报警</h2>
+<h3>1. 软件中报警信息的分布</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>显示内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顶部<strong>最新警报横幅</strong>（两行，最新在上）</td>
+<td>优先级块 <code>A/B/C</code> ｜ <code>HIGH</code>/<code>LOW</code> ｜ 报警时刻 ｜ 报警组 ｜ 英文报警描述</td>
+</tr>
+<tr>
+<td>横幅右侧红色数字块</td>
+<td>未确认报警条数，点击直接进入「当前报警」页</td>
+</tr>
+<tr>
+<td>左列 <strong>UnDock</strong> 报警组计数</td>
+<td>有未确认报警＝亮红/深红闪烁，数字为未确认数；全部已确认但故障未排除＝深红常亮，数字为该组报警条数；无报警＝灰</td>
+</tr>
+<tr>
+<td><strong>当前报警 Active alarms</strong> 信息条</td>
+<td>一行一条报警，最新在最上（见下表）</td>
+</tr>
+<tr>
+<td><strong>报警历史 Alarm history</strong></td>
+<td>报警消失后的记录：<code>✓</code>＝确认后故障消失，<code>⏎</code>＝故障先恢复、之后才确认</td>
+</tr>
+</tbody></table>
+<p>「当前报警」信息条各列含义：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Status</td>
+<td><code>✓</code> 已确认 ／ <code>⏎</code> 已恢复正常但尚未确认</td>
+</tr>
+<tr>
+<td>Pri</td>
+<td>优先级块 <code>A</code>（红）/<code>B</code>（橙）/<code>C</code>（黄）；未确认时 A 块在亮红与深红间闪烁</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>报警发生的时刻</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>报警序号（越大越新）</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>测点位号，如 <code>ME-LO-P</code>（主机滑油进机压力）</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>英文报警描述，如 <code>M/E LO INLET PRESS LOW</code></td>
+</tr>
+<tr>
+<td>Function</td>
+<td>报警功能号，由测量类型（压力 <code>P</code>／流量 <code>Q</code>／液位 <code>L</code>／温度 <code>T</code>／其余 <code>X</code>）＋ <code>I</code> ＋ 报警方向（<code>AH</code> 高限／<code>AL</code> 低限）组成，如 <code>PIAL</code>＝压力低报警、<code>TIAH</code>＝温度高报警</td>
+</tr>
+<tr>
+<td>Alarm state</td>
+<td>未确认显示 <code>HIGH</code>／<code>LOW</code>，已确认显示 <code>ACK</code>，已恢复未确认显示 <code>Returned(HIGH/LOW)</code>；被越控的加 <code>· OVR</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td>该测点<strong>实测值</strong></td>
+</tr>
+<tr>
+<td>Eng unit</td>
+<td>工程单位（MPa、℃、%…）</td>
+</tr>
+<tr>
+<td>设定值</td>
+<td>该报警的<strong>动作限值</strong>（高限或低限）</td>
+</tr>
+<tr>
+<td>Alarm group</td>
+<td>所属报警组，如 <code>M/E LO SYSTEM</code></td>
+</tr>
+</tbody></table>
+<p><strong>双击任意一行</strong>弹出 Tag properties 参数界面（标题栏为「编号 — 英文描述」，页签为 Summary / Trend / Alarm parameters / Other parameters / Help），
+左侧 <code>Acknowledge</code> 单独确认该测点。Alarm parameters 页的模拟量参数项：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Is Alarm</td>
+<td>该测点是否投入报警（No＝不报警）</td>
+</tr>
+<tr>
+<td>Is Inhibit</td>
+<td>是否闭锁该报警：闭锁后报警立即清除且不再产生，但实测值照常显示，随时可解除</td>
+</tr>
+<tr>
+<td>High Limit / Low Limit</td>
+<td>高限／低限设定值，实测值越过它才可能报警。界面按测点方向只显示其中一个：低限测点显示 <code>Low Limit</code>，高限测点显示 <code>High Limit</code></td>
+</tr>
+<tr>
+<td>Deadband</td>
+<td>回差（死区）。低限 0.25 + 回差 0.02：低于 0.25 报警，回升到 0.27 以上才消警；高限 88 ℃ + 回差 1 ℃：高于 88 ℃ 报警，降到 87 ℃ 以下才消警</td>
+</tr>
+<tr>
+<td>Delay Time</td>
+<td>越限须<strong>持续</strong>超过该时间才报警，防止参数瞬时波动误报</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/info-alarm-layout.svg" alt="图 1 报警信息在操作站界面上的五处分布"></p>
+<h3>2. 报警状态与处理流程</h3>
+<ol>
+<li>实测值越过限值并持续超过 <strong>Delay Time</strong> → 产生报警，状态<strong>未确认</strong>（Priority 块与横幅闪烁、蜂鸣器鸣响、报警组计数闪红）。</li>
+<li>按工具栏「确认 ACK」（或参数界面的 Acknowledge）→ 状态<strong>已确认</strong>：闪烁停止、显示 <code>✓</code>（该条报警<strong>仍然存在</strong>，只是人已知晓）。</li>
+<li>故障排除、实测值回升并越过回差 → 已确认的报警<strong>自动消失</strong>并进入报警历史；
+若故障先恢复而未确认，则显示黄色 <code>⏎ Returned(…)</code>，待确认后才进历史。</li>
+</ol>
+<blockquote>
+<p>要点：<strong>确认 ≠ 消除</strong>。确认只停止声光提示，报警要等参数真正恢复正常才消失。</p>
+</blockquote>
+<p><img src="docs/docs-img/info-alarm-flow.svg" alt="图 2 模拟量报警的状态流转与处理流程"></p>
+<h3>3. HH、H、L、LL 四种情况</h3>
+<p>真实机舱监视系统中，每个模拟量测点通常设两道限值、上下各一组，共四级报警：</p>
+<table>
+<thead>
+<tr>
+<th>代号</th>
+<th>名称</th>
+<th>含义与处理</th>
+<th>本仿真中的体现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HH</strong></td>
+<td>高高限（超上限）</td>
+<td>参数已危及设备安全，属<strong>保护</strong>范畴：立即联锁动作（主机自动停车 SHD 或自动减速 SLD），并须人工确认、排除故障后复位</td>
+<td>高限测点设 A 级即带安保动作：报警 5 s 后记「主机自动减速」，可在延时内 <code>Cancel Slow Down</code> 越控；实时系统功能号后缀用 <code>AHH</code>（本仿真只显示 <code>AH</code>）</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>高限</td>
+<td>超过正常上限，属<strong>报警</strong>范畴：声光提示，值班人员调整（开大冷却水、切换备用泵、降低负荷），一般不停机</td>
+<td>高限测点如 <code>ME-CW-T</code> 缸套水出口温度（88 ℃、A 级，带减速）、<code>ME-LO-T</code> 滑油进机温度（55 ℃、B 级，只报警），功能号 <code>TIAH</code></td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>低限</td>
+<td>低于正常下限，属<strong>报警</strong>范畴：提示参数偏低（如滑油进机压力低、空气瓶压力低）</td>
+<td>低限测点如 <code>PIAL</code> <code>ME-LO-P</code>，限值 0.25 MPa、延时 3 s</td>
+</tr>
+<tr>
+<td><strong>LL</strong></td>
+<td>低低限（超下限）</td>
+<td>已不能维持设备安全运行，属<strong>保护</strong>范畴：直接安保动作（主机自动停车）</td>
+<td>低限测点设 A 级即带停车：报警 5 s 后记「主机自动停车」，可 <code>Cancel Shut Down</code> 越控；功能号后缀用 <code>ALL</code>（本仿真只显示 <code>AL</code>）</td>
+</tr>
+</tbody></table>
+<p>四级共用同一套判定：<strong>越限 + 持续超过延时 → 报警；越过回差 → 消警</strong>。
+区别在于后果——<code>H</code>／<code>L</code> 只报警提醒，<code>HH</code>／<code>LL</code> 参与保护联锁（停车/减速），
+这也是教学中&quot;报警值&quot;与&quot;保护动作值&quot;必须分开整定的原因。</p>
+<p><img src="docs/docs-img/info-alarm-four-levels.svg" alt="图 3 HH、H、L、LL 四级报警及其后果"></p>
+<hr>
+<h2>二、开关量报警</h2>
+<h3>1. 信号特点</h3>
+<p>开关量测点接的是<strong>触点</strong>：压力开关、液位开关、温度开关、泵运行/故障触点、安全保护触点等，
+只有两种状态——<strong>动作（1）＝报警</strong>、<strong>正常（0）</strong>。它没有&quot;设定值&quot;和&quot;死区&quot;这两个概念，
+因为动作值由现场的开关本身整定好了。</p>
+<h3>2. 软件中显示的信息</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>开关量的表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>信息条 Tag</td>
+<td>测点位号，如 <code>ME-LO-PUMP-F</code>（主滑油泵故障）</td>
+</tr>
+<tr>
+<td>信息条 Function</td>
+<td>固定为 <strong><code>XA</code></strong>，表示接受外来开关信号</td>
+</tr>
+<tr>
+<td>信息条 Value</td>
+<td><strong><code>1</code></strong>＝触点已动作（即报警）／<strong><code>0</code></strong>＝正常</td>
+</tr>
+<tr>
+<td>信息条「设定值」「Eng unit」</td>
+<td><strong>空白</strong>（开关量没有限值与单位）</td>
+</tr>
+<tr>
+<td>信息条 Alarm state</td>
+<td>未确认显示 <code>ALARM</code>，已确认显示 <code>ACK</code></td>
+</tr>
+<tr>
+<td>参数界面</td>
+<td>只有 <strong>Is Alarm</strong>、<strong>Is Inhibit</strong>、<strong>Delay Time</strong> 三项，<strong>没有</strong> High/Low Limit 与 Deadband</td>
+</tr>
+<tr>
+<td>报警历史</td>
+<td>保留发生/消失时刻，Value 已回到 <code>0</code>，状态记 <code>ACK</code></td>
+</tr>
+</tbody></table>
+<h3>3. 判定与处理流程</h3>
+<ol>
+<li>触点动作（1）并<strong>持续超过 Delay Time</strong>（示教用 2 s；滑油低压开关 1 s）→ 产生报警（未确认，闪＋鸣）。</li>
+<li>确认（Acknowledge 或「确认 ACK」）→ 状态 <code>ACK</code>，报警条仍在。</li>
+<li>触点复位（0）→ 已确认的报警自动消失并进入报警历史；未确认的显示 <code>Returned(ALARM)</code>。</li>
+</ol>
+<p><strong>示教例：主滑油泵故障跳闸（<code>ME-LO-PUMP-F</code>，A 级，延时 2 s）</strong></p>
+<ul>
+<li>故障设置后触点动作，2 s 后报警条出现 <code>ME-LO-PUMP-F ／ XA ／ Value 1 ／ ALARM</code>；</li>
+<li>主机滑油系统 MIMIC（第 5 页）联动：运行泵置过载跳闸，<strong>备用泵自动投入</strong>；</li>
+<li>确认并复位故障后，过载标志清除、备泵继续运行，报警条从「当前报警」消失，
+到「报警历史」中可见该记录 <code>Value = 0</code>、<code>Alarm state = ACK</code>。</li>
+</ul>
+<h3>4. 与模拟量报警的对照</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>模拟量报警</th>
+<th>开关量报警</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>信号</td>
+<td>连续量（压力、温度、液位、流量）</td>
+<td>触点通断（开关、跳闸、保护触点）</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>类型前缀 + <code>I</code> + <code>AH</code>/<code>AL</code>（如 <code>PIAL</code>）</td>
+<td>固定 <code>XA</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td>实测工程值（如 0.15 MPa）</td>
+<td><code>1</code> 动作 / <code>0</code> 正常</td>
+</tr>
+<tr>
+<td>设定值、死区</td>
+<td>有（Limit、Deadband，可在参数界面改）</td>
+<td>无（由现场开关整定）</td>
+</tr>
+<tr>
+<td>参数界面</td>
+<td>Is Alarm、Is Inhibit、Limit、Deadband、Delay Time</td>
+<td>Is Alarm、Is Inhibit、Delay Time</td>
+</tr>
+<tr>
+<td>报警文字</td>
+<td><code>HIGH</code> / <code>LOW</code></td>
+<td><code>ALARM</code></td>
+</tr>
+<tr>
+<td>相同点</td>
+<td>未确认闪烁鸣响 → 确认后常亮 → 故障真正消失才进历史；都可闭锁、都可设延时</td>
+<td>同左</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/info-alarm-analog-vs-digital.svg" alt="图 4 模拟量报警与开关量报警的对照"></p>
+<hr>
+<h2>结语</h2>
+<p>查报警的顺序是固定的：<strong>横幅看最新两条 → 计数块看有没有漏 → 左列定位系统 → 表格逐列读值 → 双击看参数与趋势</strong>。
+判读时只要抓住三件事——<strong>什么测点（Tag）、越了哪一边（Function / Alarm state）、偏离多少（Value 对比设定值）</strong>，
+就能判断该先通知谁、要不要切备用泵、是否已在安保动作倒计时里。
+记住两条底线：<strong>确认不等于消除</strong>，<strong>消音不等于确认</strong>。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/掌握船舶机舱监视报警系统的信息查找.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

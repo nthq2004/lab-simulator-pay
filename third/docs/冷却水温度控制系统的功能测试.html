@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冷却水温度控制系统的功能测试</title>
+<meta name="description" content="工程：船用主机缸套冷却水温度控制仿真（内部工程编号 lab10 / syy51ljzdh83） 画面上有两台设备：左侧 MIMIC 系统图（mimic）与右侧 LDCL 温度 PID 调节器（ldcl）。 主机约 30 % 的热量由缸套淡水（高温冷却水）带走。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E6%B8%A9%E5%BA%A6%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,冷却水温度控制系统的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="冷却水温度控制系统的功能测试">
+<meta property="og:description" content="工程：船用主机缸套冷却水温度控制仿真（内部工程编号 lab10 / syy51ljzdh83） 画面上有两台设备：左侧 MIMIC 系统图（mimic）与右侧 LDCL 温度 PID 调节器（ldcl）。 主机约 30 % 的热量由缸套淡水（高温冷却水）带走。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E6%B8%A9%E5%BA%A6%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="冷却水温度控制系统的功能测试">
+<meta name="twitter:description" content="工程：船用主机缸套冷却水温度控制仿真（内部工程编号 lab10 / syy51ljzdh83） 画面上有两台设备：左侧 MIMIC 系统图（mimic）与右侧 LDCL 温度 PID 调节器（ldcl）。 主机约 30 % 的热量由缸套淡水（高温冷却水）带走。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "冷却水温度控制系统的功能测试", "item": "https://wangaijun.click/third/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E6%B8%A9%E5%BA%A6%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "冷却水温度控制系统的功能测试", "description": "工程：船用主机缸套冷却水温度控制仿真（内部工程编号 lab10 / syy51ljzdh83） 画面上有两台设备：左侧 MIMIC 系统图（mimic）与右侧 LDCL 温度 PID 调节器（ldcl）。 主机约 30 % 的热量由缸套淡水（高温冷却水）带走。…", "url": "https://wangaijun.click/third/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E6%B8%A9%E5%BA%A6%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>冷却水温度控制系统的功能测试</span></nav>
+  <a class="to-sim" href="../dq8-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>冷却水温度控制系统的功能测试</h1>
+<blockquote>
+<p>工程：船用主机缸套冷却水温度控制仿真（内部工程编号 lab_10 / syy51_ljzdh83）
+画面上有两台设备：左侧 MIMIC 系统图（<code>mimic</code>）与右侧 LDCL 温度 PID 调节器（<code>ldcl</code>）。</p>
+</blockquote>
+<p>主机约 30 % 的热量由**缸套淡水（高温冷却水）**带走。温度过高会使缸套、缸头热应力增大、滑油膜变薄；过低则产生低温腐蚀、热效率下降。因此必须把缸套水出口温度稳定在设定值（默认 <strong>85 ℃</strong>）附近，本系统就是完成这一任务的“检测—比较—执行”闭环。</p>
+<p><img src="docs-img/cooling-water-mimic.png" alt="图 1 主机缸套冷却水温度控制系统 MIMIC"></p>
+<h2>一、系统组成与各组件作用</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>图中标识</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主机（柴油机）</td>
+<td>左下角机体</td>
+<td>热源。机体内部曲轴转动、缸内火焰闪烁表示运转；顶部控制盒有<strong>起停开关</strong>（停车/运转，默认停车）与<strong>负荷旋钮</strong>（0～110 %，每档 10 %，起动默认 50 %）</td>
+</tr>
+<tr>
+<td>TT 温度变送器</td>
+<td><code>TT</code> 圆标</td>
+<td>测缸套水出口温度，作为调节器的测量值 PV；故障时读数变成 <code>***</code>，自动调节被切除</td>
+</tr>
+<tr>
+<td>1#、2# 高温冷却淡水泵</td>
+<td>右下两只泵</td>
+<td>提供循环动力，一用一备。每台有<strong>方式旋钮</strong>（手动/自动）、起动/停止按钮与运行指示灯（运行=亮绿）</td>
+</tr>
+<tr>
+<td>PS 水流开关</td>
+<td><code>PS</code> 圆标</td>
+<td>监视冷却水是否建立。压力正常闭合时<strong>圆内填绿</strong>，压力低断开时不填充</td>
+</tr>
+<tr>
+<td>高温淡水冷却器</td>
+<td><code>HTFW Cooler</code></td>
+<td>壳管式换热器，缸套水在此被低温淡水（LTFW，右上进、左上出）冷却</td>
+</tr>
+<tr>
+<td>三通调节阀</td>
+<td>管路上三三角阀</td>
+<td>控制手段。<strong>左=旁通口、上=冷却口、右=合流口</strong>（合流口始终 100 %）。三角按开度由阀芯向外填充</td>
+</tr>
+<tr>
+<td>除气柜 / 膨胀水柜</td>
+<td><code>Deaerating Chamber</code> / <code>膨胀水柜</code></td>
+<td>分离缸套水中的空气与蒸汽；容纳膨胀量、补水与放气，玻璃液位计动态显示液位</td>
+</tr>
+<tr>
+<td>缸套水预热器</td>
+<td>粉色筒体</td>
+<td>冷机起动前用蒸汽预热、低负荷时保温</td>
+</tr>
+<tr>
+<td>造水机</td>
+<td>绿色 <code>M</code> 圆标</td>
+<td>用缸套水余热加热海水制淡，同时带走部分热量</td>
+</tr>
+<tr>
+<td>LDCL 温度 PID 调节器</td>
+<td>右侧面板</td>
+<td>核心控制器：采集 TT、按设定值调节三通阀冷却口开度</td>
+</tr>
+<tr>
+<td>TEMP / Ctrl 显示窗</td>
+<td>MIMIC 中部</td>
+<td>与调节器联动：TEMP 行显示 TT 实测值（AUTO 绿底＝调节器在自动），Ctrl 行显示调节器输出百分比</td>
+</tr>
+</tbody></table>
+<p><img src="docs-img/cooling-water-ldcl.png" alt="图 2 LDCL 冷却水温度 PID 调节器"></p>
+<p>调节器面板（5 个按键）：<strong>A/M</strong>（自动⇄手动，整键切换，底色绿=自动、琥珀=手动）、<strong>SET</strong>、<strong>▲</strong>、<strong>▼</strong>、<strong>RESET</strong>；下方三只指示灯 <code>AUTO</code> / <code>MAN</code> / <code>ALARM</code>；液晶屏显示 PV（测量）、SV（设定）、OUT（输出）与<strong>底部报警信息行</strong>（亮绿色）。</p>
+<h2>二、控制原理</h2>
+<p><strong>调节手段</strong>：三通阀的冷却口开度 = 调节器输出 OUT（限幅 2～98 %，即冷却口最多开到 98 %）。</p>
+<ul>
+<li>冷却口开度 ↑ → 更多缸套水经冷却器 → 出口温度 ↓；</li>
+<li>冷却口开度 ↓ → 更多水走旁通 → 出口温度 ↑。</li>
+</ul>
+<p>负荷与所需开度的对应关系（设计标定）：50 % 负荷约需 <strong>32 %</strong>，64 % 约 <strong>49 %</strong>，<strong>80 % 约 70 %</strong>，100 % 约 <strong>98 %</strong>（刚好用满可调上限）；<strong>超过 100 % 负荷时即使冷却口全开，温度仍会继续上升</strong>。</p>
+<p><strong>水泵自动逻辑</strong>：方式旋钮打到“自动”后，PS 检测到压力低 → 延时 3 s 发出自动起动信号 → 起动一台、另一台备用；运行泵故障或吸入阀关闭 → 压力跌落 → PS 断开 → 再延时 3 s 把信号转给备用泵。</p>
+<p><strong>主机联锁</strong>：PS 未闭合时，起停开关即使转到“运转”，柴油机也不起动（开关可正常搬动）；压力建立后自动起动。冷却水压力低持续 <strong>20 s</strong> 才触发主机保护停车，柴油机停机状态下不触发。</p>
+<h2>三、PID 参数变化对调节过程的影响</h2>
+<p>长按 <strong>SET</strong> 进入三级菜单：<code>L0 主界面 →（长按 SET）L1 参数组 →（短按 SET）L2 参数 → ▲/▼ 改值 → 短按 SET 保存 → 长按 SET 返回</code>。参数组依次为 <code>P-I-D</code>、<code>ALARM</code>、<code>RANGE</code>、<code>SYS</code>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认</th>
+<th>可调</th>
+<th>对调节过程的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>P</strong> 比例带</td>
+<td>6.0 ℃</td>
+<td>1～30 ℃</td>
+<td>增大 → 同样偏差下输出变化小，动作迟缓、<strong>余差大、恢复慢</strong>；减小 → 输出变化剧烈，出现<strong>超调与振荡</strong>，过小会等幅摆动</td>
+</tr>
+<tr>
+<td><strong>I</strong> 积分时间</td>
+<td>40 s</td>
+<td>5～300 s</td>
+<td>增大 → 消除余差慢、过程平稳；减小 → 消差快但<strong>易超调/振荡</strong></td>
+</tr>
+<tr>
+<td><strong>DB</strong> 死区</td>
+<td>0.4 ℃</td>
+<td>0～5 ℃</td>
+<td>偏差在死区内不动作，减少执行机构频繁动作，但会留下小静差。本仿真的死区在程序中按固定 0.25 ℃ 处理，改 DB 曲线变化不明显，演示整定效果以调 P、I 为主</td>
+</tr>
+<tr>
+<td><strong>SV</strong> 设定值</td>
+<td>85.0 ℃</td>
+<td>60～95 ℃</td>
+<td>▲/▼ 每次 ±0.5 ℃；设定值改变后温度按新值重新稳定</td>
+</tr>
+<tr>
+<td><strong>L / H / HH</strong> 报警限</td>
+<td>55 / 95 / 98 ℃</td>
+<td>L：0～120 ℃；H / HH：0～130 ℃</td>
+<td>报警门限，可用于报警功能试验</td>
+</tr>
+</tbody></table>
+<p>主界面（L0）里 ▲/▼ 在 <strong>AUTO</strong> 时改设定值 SV，在 <strong>MANU</strong> 时直接改冷却口开度（手动给定，每按一次 ±2 %）。</p>
+<p><strong>典型试验</strong>：80 % 负荷、温度稳定 85 ℃ 时，把 P 由 6 改到 12 —— 温度回到设定值的过程变慢、波动减小；改到 2 —— 输出大幅摆动、温度出现明显等幅振荡。把 I 由 40 s 改到 5 s，消差加快但超调增大。</p>
+<h2>四、报警与联锁</h2>
+<table>
+<thead>
+<tr>
+<th>编码</th>
+<th>名称</th>
+<th>条件</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 10</td>
+<td>缸套水温度<strong>高高</strong></td>
+<td>实测 &gt; HH（98 ℃）</td>
+<td>立即减负荷，检查冷却水泵、冷却器与调节阀</td>
+</tr>
+<tr>
+<td>A 11</td>
+<td>缸套水温度<strong>高</strong></td>
+<td>实测 &gt; H（95 ℃）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>A 12</td>
+<td>缸套水温度<strong>低</strong></td>
+<td>实测 &lt; L（55 ℃）</td>
+<td>关小冷却口或投预热器</td>
+</tr>
+<tr>
+<td>A 21</td>
+<td>冷却水泵出口压力低</td>
+<td>有泵运行且压力 &lt; 1.8 bar</td>
+<td>切备用泵，查吸入阀</td>
+</tr>
+<tr>
+<td>A 31</td>
+<td>膨胀水柜液位低</td>
+<td>液位 &lt; 20 %</td>
+<td>查漏、补水</td>
+</tr>
+</tbody></table>
+<p>所有报警 3 s 确认、条件消失自动复位；<code>RESET</code> 只做“确认”（消音），不消除报警本身。</p>
+<h2>五、功能测试项目</h2>
+<ol>
+<li><strong>系统的组成与认识</strong>（19 步）：依次识别 MIMIC 各设备、三通调节阀、PS、泵面板、调节器面板与 A/M 键、报警复位。</li>
+<li><strong>手动操作</strong>（4 步）：手动起动 1 号泵 → 起动柴油机观察温度上升 → 手动把冷却口开到 <strong>70 %</strong> 观察温度下降 → 关到 <strong>50 %</strong> 观察温度回升。</li>
+<li><strong>自动控制</strong>（7 步）：两台泵置“自动”观察 1 号泵自动起动 → 起动柴油机 → 调节器打“自动”观察调节过程 → 负荷加到 <strong>80 %</strong> 观察温度上升、PID 调节、重新稳定 → 设定值改到 <strong>80 ℃</strong> 观察跟随 → 长按 SET 把 P 改为 7 → 进入 ALARM 组依次查看 L、H、HH 报警值。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq8-3.html">冷却水温度控制系统的功能测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：冷却水温度控制系统的功能测试</footer>
+</body>
+</html>

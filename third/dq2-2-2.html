@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电池充电回路仿真">
 <meta name="twitter:description" content="电池充电回路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电池充电回路仿真", "item": "https://wangaijun.click/third/dq2-2-2"}]}, {"@type": "LearningResource", "name": "电池充电回路仿真", "description": "电池充电回路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq2-2-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电池充电回路仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>电池充电回路仿真</span></div><p style="margin:6px 0 0">电池充电回路仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电池充电回路仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,161 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电池充电回路仿真</h1>
+<p>本工程仿真一台<strong>镍氢电池恒流充电器</strong>：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准，
+最后用三极管接成恒流源，以 <strong>100 mA（T1 档）/ 50 mA（T2 档）</strong> 的恒定电流给镍氢电池充电。
+画布上是一条可以真实接线、真实读数的充电回路（左起交流电源、控制变压器、整流二极管、滤波电容、
+稳压基准、电池、恒流三极管、档位开关与发射极电阻），工具栏「选择仪表」可调出数字万用表、三路示波器等仪表。
+全部内容同屏显示，不需要翻页。</p>
+<h2>一、回路由哪几部分组成</h2>
+<p><img src="docs/docs-img/nimh-charger-circuit.svg" alt="图 1 镍氢电池恒流充电回路的组成"></p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>元件</th>
+<th>作用</th>
+<th>本工程数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压</td>
+<td>控制变压器 T</td>
+<td>把 220 V 降到安全低电压</td>
+<td>220 V → 12 V</td>
+</tr>
+<tr>
+<td>整流</td>
+<td>整流二极管 D1</td>
+<td>单向导电，只让正半周通过</td>
+<td>半波整流</td>
+</tr>
+<tr>
+<td>滤波</td>
+<td>电容 C1</td>
+<td>充电储能，把脉动电压填平</td>
+<td>2200 µF，≈15 V</td>
+</tr>
+<tr>
+<td>稳压基准</td>
+<td>R1 + 稳压管 DZ</td>
+<td>给三极管基极一个不动的电压</td>
+<td>6.0 V</td>
+</tr>
+<tr>
+<td>恒流</td>
+<td>三极管 Q1 + 发射极电阻</td>
+<td>电流由发射极电阻决定，与电池电压无关</td>
+<td>R3 = 53 Ω / R4 = 106 Ω</td>
+</tr>
+<tr>
+<td>档位</td>
+<td>开关 SA</td>
+<td>切换发射极电阻，改变充电电流</td>
+<td>T1 = 100 mA，T2 = 50 mA</td>
+</tr>
+<tr>
+<td>指示</td>
+<td>R2 + LED</td>
+<td>有充电电流时点亮，指示正在充电</td>
+<td>约 1.6 mA</td>
+</tr>
+<tr>
+<td>负载</td>
+<td>镍氢电池 BT</td>
+<td>被充电对象</td>
+<td>100 mAh，SOC 50 % 起充</td>
+</tr>
+</tbody></table>
+<p>四只&quot;关键件&quot;要记牢：<strong>D1 管整流、C1 管滤波、DZ 管定基准、Q1 管恒流</strong>。接错其中任何一个，回路都不成立。</p>
+<h2>二、沿电流方向看电压</h2>
+<p><img src="docs/docs-img/nimh-charger-flow.svg" alt="图 2 每一级的电压与波形"></p>
+<p>逐级量电压是排查充电器故障最快的办法：</p>
+<ul>
+<li><strong>变压器副边</strong>应是 12 V 有效值正弦波（峰约 17 V）；</li>
+<li><strong>整流二极管之后</strong>只剩正半周，是&quot;脉动直流&quot;，频率与电网相同；</li>
+<li><strong>滤波电容两端</strong>被填平到约 15 V，只留约 1 V 的纹波；纹波过粗说明电容容量不足或失效；</li>
+<li><strong>稳压管两端</strong>必须是平直的 6.00 V，这是基极基准；</li>
+<li><strong>发射极对地</strong>应是 5.31 V（= 6 V − 0.7 V），与档位无关。</li>
+</ul>
+<h2>三、用数字万用表测量</h2>
+<p><img src="docs/docs-img/nimh-charger-measure.svg" alt="图 3 三个测点与表笔接法"></p>
+<p>演示与练习都按真实操作顺序进行：<strong>「选择仪表」勾选数字万用表 → 旋钮拨到 DCV 20 档 → 红表笔接被测点高端、黑表笔接低端 → 等读数稳定 → 记录</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>测点</th>
+<th>红表笔</th>
+<th>黑表笔</th>
+<th>正常读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>滤波电容 C1 两端</td>
+<td>C1 正端</td>
+<td>C1 负端</td>
+<td>≈ 15 V</td>
+</tr>
+<tr>
+<td>稳压管 DZ 两端</td>
+<td>DZ 阴极</td>
+<td>DZ 阳极</td>
+<td>6.00 V</td>
+</tr>
+<tr>
+<td>发射极对地</td>
+<td>三极管 e 极</td>
+<td>地</td>
+<td>5.31 V</td>
+</tr>
+</tbody></table>
+<p>换测点前<strong>先把两只表笔拔下来</strong>，否则两个测点会被表笔并联在一起，读数既不像 A 点也不像 B 点。
+用电阻档去测带电电路，读数必然不对；测直流电压一定要选 DCV 档。</p>
+<h2>四、&quot;恒流&quot;是怎么来的</h2>
+<p><img src="docs/docs-img/nimh-charger-constant.svg" alt="图 4 充电电流与电池电压的关系"></p>
+<p>基极被稳压管钉在 6 V，发射结压降约 0.7 V，于是发射极电位 Ve ≈ 5.3 V 基本不变，
+发射极电流由发射极电阻决定：<strong>I ≈ Ve / R</strong>。</p>
+<ul>
+<li>R3 = 53 Ω → I ≈ 5.3 / 53 ≈ <strong>0.100 A</strong></li>
+<li>R4 = 106 Ω → I ≈ 5.3 / 106 ≈ <strong>0.050 A</strong></li>
+</ul>
+<p>电池电压从 1.20 V 升到 1.25 V 时，多出来的电压由三极管的管压降 Uce 承担（Uce 自动减小），
+充电电流基本不变——这就是<strong>恒流充电</strong>，也是它与&quot;串一个电阻限流&quot;的本质区别。
+只有当 Uce 已经小到三极管饱和时，恒流才失效，电流才会随电池电压升高而变小。
+所以本电路要求整流滤波后的电压（≈15 V）远高于&quot;电池电压 + Ve&quot;，留足三极管的调节余量。</p>
+<h2>五、两个操作项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+<th>考核点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 识别电池充电回路的元器件</td>
+<td>依次点出变压器、整流二极管、滤波电容、稳压二极管、三极管、充电指示灯、镍氢电池，并完成两道测试题</td>
+<td>能否按外形与符号认出各元件、说出各自作用</td>
+</tr>
+<tr>
+<td>2. 电池恒流充电电路分析</td>
+<td>自动接线 → 合闸看指示灯与电池 → 万用表测滤波电压 → 测稳压管 6 V → 测发射极 5.31 V → 填 100 mA → SA 拨到 T2 → 填 50 mA → 电池 SOC 改 0.95 看电流不变 → 测试题</td>
+<td>会不会选档与接表笔、能不能用读数算出充电电流、能否解释&quot;恒流&quot;</td>
+</tr>
+</tbody></table>
+<h2>六、注意事项</h2>
+<ol>
+<li><strong>先接线后上电</strong>：电源键在交流电源面板上，合闸前先确认回路已按图接好。</li>
+<li><strong>测量前先选档</strong>：测直流电压用 DCV 20 档；档位选小了读数会溢出（O.L）。</li>
+<li><strong>换测点先收线</strong>：拔下旧表笔再移到新测点，避免多点并联。</li>
+<li><strong>读数要等稳定</strong>：滤波电容充电需要时间，波形与读数稳定后再记录。</li>
+<li><strong>电流是算出来的</strong>：本电路不拆线串表测电流，而是量出 Ve 后用 I = Ve / R 计算，这也是实际检修常用的办法。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电池充电回路仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

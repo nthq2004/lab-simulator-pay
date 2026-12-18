@@ -231,11 +231,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="船舶绝缘故障查找">
 <meta name="twitter:description" content="船舶绝缘故障查找。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "船舶绝缘故障查找", "item": "https://wangaijun.click/ethird/dz7"}]}, {"@type": "LearningResource", "name": "船舶绝缘故障查找", "description": "船舶绝缘故障查找。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dz7", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "船舶绝缘故障查找", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>船舶绝缘故障查找</span></div><p style="margin:6px 0 0">船舶绝缘故障查找。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/船舶绝缘故障查找.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -295,7 +297,138 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>船舶绝缘故障查找</h1>
+<blockquote>
+<p>面向船舶低压电力系统，讲解<strong>三灯绝缘指示灯（地气灯）<strong>与</strong>绝缘监视仪</strong>的工作原理，以及&quot;拉电查找法 + 兆欧表复核&quot;的绝缘故障查找方法与标准操作流程。本文与仿真工程 <code>sys11-iso</code> 对应。</p>
+</blockquote>
+<hr>
+<h2>一、为什么船舶电网必须监测绝缘</h2>
+<p>船舶低压电力系统通常采用<strong>中性点不接地系统</strong>（IT 系统），船体作为公共参考电位。相线对船体之间只隔着一层绝缘介质，正常状态下呈现为很高的绝缘电阻（几十至数百 MΩ）。一旦绝缘受潮、老化、机械损伤或被油污污染，绝缘电阻就会下降；严重时导线直接碰壳，形成<strong>单相接地</strong>。</p>
+<p>绝缘故障的危害是渐进而严重的：轻微绝缘下降若不及时发现，会发展为相间短路；单相接地后，非故障相对地电压会升高到线电压，进一步击穿绝缘；同时可能造成人员触电、设备外壳带电、保护误动或火灾。因此，船舶电网必须配置<strong>绝缘监测装置</strong>，做到&quot;早发现、早定位、早处理&quot;。</p>
+<p>船舶电网为何采用中性点不接地方式？因为发生单相接地时，故障电流只能经绝缘电阻与分布电容流通，数值很小，不会像中性点直接接地系统那样立即产生大短路电流，从而保证供电的连续性；但这也意味着故障初期具有很强的&quot;潜伏性&quot;——接地相不易被察觉，往往要等到绝缘进一步恶化、发展为多相短路才暴露。既不能靠大电流保护动作来发现，又必须尽早发现，这正是绝缘监测装置存在的意义。</p>
+<p>本仿真系统的主接线如图 1 所示：同步发电机经主开关送入汇流排，再由低压配电箱分三路供给三相感应电机（动力负载）、照明灯具（照明负载）和三相可调负载；绝缘指示灯与绝缘监视仪并联接于汇流排与船体地之间，共同构成绝缘监测环节。</p>
+<p><img src="docs/docs-img/insulation-system-composition.svg" alt="图 1 船舶低压电力系统与绝缘监测装置组成"></p>
+<hr>
+<h2>二、地气灯（三灯绝缘指示灯）工作原理</h2>
+<p>三灯绝缘指示灯俗称&quot;地气灯&quot;，是船舶上最直观的绝缘检查装置，其原理如图 2 所示。三只同规格指示灯接成<strong>星形</strong>，分别接 L1、L2、L3 三相，星点经一个<strong>常开试验按钮 SB</strong> 接船体地。平时按钮断开，三灯不构成回路；按下按钮后，三灯经星点与船体地形成检测回路。</p>
+<p><img src="docs/docs-img/earth-lamp.svg" alt="图 2 三灯绝缘指示灯（地气灯）工作原理"></p>
+<p>其核心在于<strong>三相对地阻抗的分压关系</strong>：</p>
+<ol>
+<li><strong>三相绝缘均良好</strong>——三相对地绝缘电阻基本相等且远大于灯丝电阻，星点接近地电位，三灯承受的电压相近，因此<strong>亮度相同</strong>。</li>
+<li><strong>某相绝缘下降（如 0.05 MΩ）</strong>——该相对地电阻显著变小，使星点电位偏移，该相灯两端分压减小、<strong>灯变暗</strong>，其余两相灯略亮。</li>
+<li><strong>某相直接接地（Rx = 0）</strong>——该相与地等电位，对应灯两端几乎无电压而<strong>完全熄灭</strong>，另外两相灯承受线电压而变亮。</li>
+</ol>
+<p>因此，<strong>最暗（或熄灭）的那一相就是故障相</strong>。需要强调的是：</p>
+<ul>
+<li>地气灯只能判断故障<strong>相</strong>，不能给出绝缘电阻的具体<strong>数值</strong>；</li>
+<li>由于是按压式检查，只能间断观察，无法连续监测；</li>
+<li>灯丝本身也是负载，会对测量产生一定影响，故它更多用于辅助判断而非精确测量。</li>
+</ul>
+<hr>
+<h2>三、绝缘监视仪工作原理</h2>
+<p>绝缘监视仪是能够<strong>连续、定量</strong>监测电网绝缘的仪表，与地气灯互补，其原理如图 3 所示。它不断向被测电网（经注入电容）注入一个<strong>低频测量脉冲信号</strong>，信号在仪表内部依次经过<strong>内部串联电阻 Rin</strong>、注入电容，再进入被测电网，最后经<strong>被测绝缘电阻 Rx</strong> 回到船体地，形成测量回路。</p>
+<p><img src="docs/docs-img/insulation-monitor.svg" alt="图 3 绝缘监视仪工作原理"></p>
+<p>在回路中，仪表内阻 Rin 与被测绝缘电阻 Rx 串联，回路电流即<strong>泄漏电流 I</strong>。由于注入电压 U 与内部电阻 Rin 已知，仪表通过检测泄漏电流，利用串联分压关系即可反算出绝缘电阻：</p>
+<blockquote>
+<p>Rx ≈ U / I − Rin</p>
+</blockquote>
+<p>由此可看出仪表的工作规律：</p>
+<ul>
+<li><strong>绝缘电阻越小 → 泄漏电流越大 → 显示读数越小</strong>；</li>
+<li>当绝缘电阻低于整定阈值（本模型为 <strong>0.1 MΩ</strong>）时，仪表发出<strong>声光报警</strong>；</li>
+<li>报警后可<strong>消音</strong>（关闭蜂鸣）、<strong>消闪</strong>（报警灯由闪烁转为常亮锁定），以确认故障已被人注意，但报警状态会保留；</li>
+<li>只有绝缘恢复正常（读数回升到阈值以上）后按下<strong>复位</strong>，才能解除锁存、熄灭报警灯。</li>
+</ul>
+<p>测量之所以采用<strong>低频脉冲</strong>而不是直流或工频，是为了排除电网对地<strong>分布电容</strong>的分流影响：直流会被电容隔离，无法真实反映泄漏电流；工频信号又容易被系统自身的电压干扰。低频脉冲既能穿透电容效应，又便于与工频量区分，从而稳定地反映绝缘电阻。报警阈值取 0.1 MΩ，则是兼顾安全裕度与误报率的工程折中——低于该值即认为绝缘已明显劣化，需要尽快查找处理。</p>
+<p>绝缘监视仪的优势是实时、定量、可远传；局限是它只给出&quot;绝缘电阻数值&quot;，若电网由多路负载组成，仍无法直接指出<strong>具体是哪一路</strong>，这就需要下一节的查找方法配合。</p>
+<hr>
+<h2>四、绝缘故障查找的方法与流程</h2>
+<p>当绝缘监视仪报警后，应按&quot;<strong>确认现象 → 缩小范围 → 精确定位 → 修复验证</strong>&quot;的思路处理，标准流程如图 4 所示。</p>
+<p><img src="docs/docs-img/fault-locate-flow.svg" alt="图 4 电网绝缘故障查找流程（拉电查找法 + 兆欧表复核）"></p>
+<h3>4.1 拉电查找法</h3>
+<p>电网往往由多路负载（如动力、照明、可调负载）组成，每路又可能再分支路。<strong>拉电查找法</strong>的做法是：依次断开某一支路的开关，观察绝缘监视仪读数是否恢复正常。</p>
+<ul>
+<li>若拉到某一路时<strong>读数恢复</strong>到阈值以上，说明<strong>该路即为绝缘故障所在的支路</strong>，因为故障点已随该路被隔离；</li>
+<li>若读数仍然偏低，则合回该路，继续排查下一路。</li>
+</ul>
+<p>这一方法安全、快速，能逐级缩小故障范围，是分路绝缘故障查找的常用手段。</p>
+<p>例如：三路负载中照明回路的 B 相绝缘下降，监视仪读数降至 0.05 MΩ。依次拉开照明、动力、可调三路开关观察读数——当拉开<strong>照明</strong>一路时，读数由 0.05 MΩ 回升到 100 MΩ 以上，而拉开其它路时读数几乎不变，即可判定故障在<strong>照明回路</strong>；随后再对照明回路的下级分支路继续拉电查找，逐步缩小到具体支路。</p>
+<h3>4.2 兆欧表复核</h3>
+<p>定位到故障支路后，用<strong>手摇兆欧表（绝缘电阻表）<strong>做最终确认。按规程应先</strong>断电并验电、放电</strong>，然后在配电箱上挂&quot;<strong>禁止合闸，有人工作</strong>&quot;检修牌，再：</p>
+<ol>
+<li>将兆欧表的 <strong>L 端</strong>接到被测负载的某一相端子；</li>
+<li>将 <strong>E 端</strong>接到船体地；</li>
+<li>以额定转速摇动手柄，读出绝缘电阻值。</li>
+</ol>
+<p>若某相读数约为 0.05 MΩ（明显低于正常值），即可确认该支路该相绝缘不良。兆欧表与被测设备间不应有其它并联通路，测量中不得触碰接线端子，测完应放电。</p>
+<h3>4.3 动力电网与照明电网查找的区别</h3>
+<ul>
+<li><strong>照明电网</strong>由多个照明支路开关供电，支路多而分散，可直接<strong>拉照明开关</strong>逐级断电查找；</li>
+<li><strong>动力电网</strong>负载为电动机等大功率设备，带载拉闸会产生较大工况变化甚至电弧，因此必须<strong>先停机（停电机）、使负载断电后</strong>再操作。</li>
+</ul>
+<p>两者手法相似（拉电/断电后观察读数），但动力回路强调&quot;<strong>先停机再操作</strong>&quot;。</p>
+<h3>4.4 标准操作流程（对应仿真流程 2）</h3>
+<ol>
+<li>自动接线，起动同步发电机，合上主开关，依次合上三路负载开关，为绝缘指示灯与监视仪供电；</li>
+<li>触发&quot;动力电网绝缘低&quot;故障，监视仪读数下降至约 0.05 MΩ，声光报警；</li>
+<li>按下&quot;消音&quot;&quot;消闪&quot;，报警灯转为常亮；</li>
+<li>采用拉电查找法逐路拉闸，当拉到某路时读数恢复正常，判定该路绝缘低；</li>
+<li>挂检修牌，调出手摇兆欧表，L 接故障相、E 接地，摇测复核（读数约 0.05 MΩ）；</li>
+<li>修复绝缘故障，合回负载开关，按下&quot;复位&quot;，报警解除、读数恢复正常。</li>
+</ol>
+<hr>
+<h2>五、绝缘低与接地故障对照</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>绝缘低（如 0.05 MΩ）</th>
+<th>直接接地（Rx = 0）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>监视仪读数</td>
+<td>明显下降，低于阈值</td>
+<td>降至 0 MΩ</td>
+</tr>
+<tr>
+<td>地气灯现象</td>
+<td>故障相灯变暗，其余略亮</td>
+<td>故障相灯熄灭，其余变亮</td>
+</tr>
+<tr>
+<td>报警表现</td>
+<td>越限后声光报警</td>
+<td>越限后声光报警，更严重</td>
+</tr>
+<tr>
+<td>危害程度</td>
+<td>需尽快处理，防止恶化</td>
+<td>非故障相电压升高，须立即处理</td>
+</tr>
+<tr>
+<td>查找方法</td>
+<td>拉电查找法 + 兆欧表复核</td>
+<td>拉电查找法 + 兆欧表复核</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>六、安全注意事项</h2>
+<ol>
+<li>拉闸前确认负载已停，动力回路先停电机，避免带载拉闸；</li>
+<li>挂&quot;禁止合闸，有人工作&quot;检修牌，防止他人误合闸；</li>
+<li>兆欧表测量前必须断电、验电并对地放电，测量中不得触碰端子；</li>
+<li>摇测时兆欧表输出高压，严禁在测量回路中作业；</li>
+<li>处理完毕后合闸前应再次确认绝缘已恢复，并复位报警、观察读数。</li>
+</ol>
+<hr>
+<h2>七、小结</h2>
+<p>船舶绝缘监测采用&quot;<strong>地气灯 + 绝缘监视仪</strong>&quot;双重手段：地气灯通过三灯亮度差异直观判断故障<strong>相</strong>，绝缘监视仪通过注入脉冲、测量泄漏电流定量给出绝缘<strong>电阻值</strong>并报警。故障发生后，先用<strong>拉电查找法</strong>逐路缩小范围、定位故障支路，再用<strong>兆欧表复核</strong>确认具体相与阻值，最后修复绝缘、合闸并复位报警。掌握这一&quot;<strong>目视判相—定量监测—拉电定位—摇表复核</strong>&quot;的完整链条，是船舶电气人员处理绝缘故障的基本功。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/船舶绝缘故障查找.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

@@ -202,11 +202,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="三相绕组接法和通电感应法测同名端">
 <meta name="twitter:description" content="三相绕组接法和通电感应法测同名端。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "三相绕组接法和通电感应法测同名端", "item": "https://wangaijun.click/ethird/dg5-1-2"}]}, {"@type": "LearningResource", "name": "三相绕组接法和通电感应法测同名端", "description": "三相绕组接法和通电感应法测同名端。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg5-1-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "三相绕组接法和通电感应法测同名端", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>三相绕组接法和通电感应法测同名端</span></div><p style="margin:6px 0 0">三相绕组接法和通电感应法测同名端。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/三相绕组接法和通电感应法测同名端.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -266,7 +268,158 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>三相绕组接法和通电感应法测同名端</h1>
+<h2>一、工程简介</h2>
+<p>本仿真以<strong>三相异步电动机定子绕组接线盒</strong>为对象，含 6 个接线端子（U1、U2、V1、V2、W1、W2），配套交流电源（AC 12V/50Hz）、直流电源（DC 12V）、数字万用表和指针式万用表（MF47）。支持拖拽连线，及&quot;自动演示、单步演示、演练、评估&quot;四种教学模式，完成三个实训项目：测量绕组电阻（Y/Δ 接法）、通电感应法测同名端、交流感应法测同名端。</p>
+<h2>二、项目一：测量三相绕组电阻</h2>
+<h3>工作原理</h3>
+<p>三相绕组可等效为三个电感线圈，每相直流电阻约 <strong>2.5Ω</strong>。用电阻档（RES200）分别测 U（U1-U2）、V（V1-V2）、W（W1-W2）三相，正常时<strong>三相电阻平衡</strong>。接线盒支持两种接法：</p>
+<ul>
+<li><strong>Y 接法</strong>：U2、V2、W2 尾端短接为星点，首端 U1、V1、W1 引出，线电压 = √3 × 相电压；</li>
+<li><strong>Δ 接法</strong>：U1-W2、V1-U2、W1-V2 首尾相接成闭环，线电压 = 相电压。</li>
+</ul>
+<p><img src="docs/docs-img/%E5%9B%BE1-%E4%B8%89%E7%9B%B8%E7%BB%95%E7%BB%84%E7%94%B5%E9%98%BB%E6%B5%8B%E9%87%8F%E4%B8%8E%E6%8E%A5%E6%B3%95.svg" alt="图 1 三相绕组电阻测量与接法"></p>
+<h3>操作步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>数字万用表切 <strong>RES200</strong> 电阻档</td>
+<td>档位正确</td>
+</tr>
+<tr>
+<td>2</td>
+<td>红表笔接 U1、黑表笔接 U2</td>
+<td>读数 ≈ 2.5Ω</td>
+</tr>
+<tr>
+<td>3</td>
+<td>依次测 V 相（V1-V2）、W 相（W1-W2）</td>
+<td>三相均 ≈ 2.5Ω</td>
+</tr>
+<tr>
+<td>4</td>
+<td>短接 U2-V2-W2 构成 Y 型；或首尾相接构成 Δ 型</td>
+<td>星点/闭环正确</td>
+</tr>
+<tr>
+<td>5</td>
+<td>知识问答：Y 接法线电压与相电压关系</td>
+<td>线电压 = √3 × 相电压</td>
+</tr>
+</tbody></table>
+<h2>三、项目二：通电感应法检测同名端</h2>
+<h3>工作原理</h3>
+<p>同名端即感应电动势极性相同的端子。给 U 相（<strong>U1 接正、U2 接负</strong>）通直流电，经<strong>互感</strong>在 V 相感应出电动势。MF47 置 <strong>DCV10</strong>，红表笔接 V1、黑表笔接 V2：</p>
+<ul>
+<li><strong>接通瞬间</strong>：U 相电流增大（di/dt &gt; 0），V 相感应<strong>反向电压</strong>，指针<strong>反向偏转</strong>；</li>
+<li><strong>断开瞬间</strong>：U 相电流减小（di/dt &lt; 0），V 相感应<strong>正向电压</strong>，指针<strong>正向偏转</strong>。</li>
+</ul>
+<p>接通瞬间指针反向偏转 ⇒ V1 极性与 U1 相反，即 <strong>U1 与 V1 为同名端</strong>。</p>
+<p><img src="docs/docs-img/%E5%9B%BE2-%E9%80%9A%E7%94%B5%E6%84%9F%E5%BA%94%E6%B3%95%E6%A3%80%E6%B5%8B%E5%90%8C%E5%90%8D%E7%AB%AF.svg" alt="图 2 通电感应法检测同名端"></p>
+<h3>操作步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>直流电源正极接 U1、负极接 U2</td>
+<td>极性正确</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MF47 切 <strong>DCV10</strong>，红表笔接 V1、黑表笔接 V2</td>
+<td>档位、接线正确</td>
+</tr>
+<tr>
+<td>3</td>
+<td>接通电源观察指针</td>
+<td>瞬间<strong>反向偏转</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>断开电源再观察</td>
+<td>瞬间<strong>正向偏转</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>由偏转方向判定同名端</td>
+<td>U1 与 V1 同名端</td>
+</tr>
+</tbody></table>
+<h2>四、项目三：交流感应法测量同名端</h2>
+<h3>工作原理</h3>
+<p>无需通断操作：交流电源（AC 12V/50Hz）接 U 相（L→U1、N→U2），<strong>V1-W1 短接</strong>使 V、W 两相反向串联，用 <strong>ACV200</strong> 档连续测量三次，比较感应电压：</p>
+<ul>
+<li><strong>第 1 次</strong>：V 相（V1-V2）≈ <strong>5.6V</strong>（互感感应电动势，约为相电压一半）；</li>
+<li><strong>第 2 次</strong>：W 相（W1-W2）≈ <strong>5.6V</strong>，与 V 相对称；</li>
+<li><strong>第 3 次</strong>：开口电压（V2-W2）≈ <strong>0V</strong> —— V、W 两相感应电压<strong>相位相反、相互抵消</strong>。</li>
+</ul>
+<p><img src="docs/docs-img/%E5%9B%BE3-%E4%BA%A4%E6%B5%81%E6%84%9F%E5%BA%94%E6%B3%95%E4%B8%89%E6%AC%A1%E6%B5%8B%E9%87%8F.svg" alt="图 3 交流感应法三次测量"></p>
+<h3>操作步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作说明</th>
+<th>检测要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>交流电源 L→U1、N→U2，接通电源</td>
+<td>电源开启</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>V1-W1 短接</strong>（反向串联）</td>
+<td>短接线正确</td>
+</tr>
+<tr>
+<td>3</td>
+<td>万用表切 <strong>ACV200</strong>，测 V1-V2</td>
+<td>≈ 5.6V</td>
+</tr>
+<tr>
+<td>4</td>
+<td>改测 W1-W2</td>
+<td>≈ 5.6V</td>
+</tr>
+<tr>
+<td>5</td>
+<td>测 V2-W2 开口电压</td>
+<td>≈ 0V（抵消）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>知识问答：V2-W2 间电压约为多少</td>
+<td>正确答案：0V</td>
+</tr>
+</tbody></table>
+<h2>五、注意事项</h2>
+<ol>
+<li>测量绕组电阻前<strong>先切断所有电源</strong>，防止带电测电阻损坏万用表。</li>
+<li>电压/电阻档切换后应确认档位指示正确再接线。</li>
+<li>通电感应法通断动作要干脆，便于观察瞬时偏转：<strong>反偏 ⇒ 同名端</strong>。</li>
+<li>两种方法（通断感应、交流感应）判定的同名端应互相印证一致。</li>
+<li>平台以 20fps 实时求解电路，接线后等待 1～2 秒读数稳定再记录。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/三相绕组接法和通电感应法测同名端.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

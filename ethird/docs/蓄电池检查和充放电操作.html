@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓄电池检查和充放电操作</title>
+<meta name="description" content="工业仪表与过程控制仿真教学平台 · 实验指导书 适用课程：船舶电气 / 电工电子技术 / 电气设备维护 --- 一、实验目的 1. 掌握铅酸蓄电池充放电电路的正确接线方法，能看懂&quot;交流电源—充放电板—蓄电池组—负载&quot;的主回路原理图；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E8%93%84%E7%94%B5%E6%B1%A0%E6%A3%80%E6%9F%A5%E5%92%8C%E5%85%85%E6%94%BE%E7%94%B5%E6%93%8D%E4%BD%9C">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,蓄电池检查和充放电操作">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="蓄电池检查和充放电操作">
+<meta property="og:description" content="工业仪表与过程控制仿真教学平台 · 实验指导书 适用课程：船舶电气 / 电工电子技术 / 电气设备维护 --- 一、实验目的 1. 掌握铅酸蓄电池充放电电路的正确接线方法，能看懂&amp;quot;交流电源—充放电板—蓄电池组—负载&amp;quot;的主回路原理图；…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E8%93%84%E7%94%B5%E6%B1%A0%E6%A3%80%E6%9F%A5%E5%92%8C%E5%85%85%E6%94%BE%E7%94%B5%E6%93%8D%E4%BD%9C">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="蓄电池检查和充放电操作">
+<meta name="twitter:description" content="工业仪表与过程控制仿真教学平台 · 实验指导书 适用课程：船舶电气 / 电工电子技术 / 电气设备维护 --- 一、实验目的 1. 掌握铅酸蓄电池充放电电路的正确接线方法，能看懂&amp;quot;交流电源—充放电板—蓄电池组—负载&amp;quot;的主回路原理图；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "蓄电池检查和充放电操作", "item": "https://wangaijun.click/ethird/docs/%E8%93%84%E7%94%B5%E6%B1%A0%E6%A3%80%E6%9F%A5%E5%92%8C%E5%85%85%E6%94%BE%E7%94%B5%E6%93%8D%E4%BD%9C"}]}, {"@type": "Article", "headline": "蓄电池检查和充放电操作", "description": "工业仪表与过程控制仿真教学平台 · 实验指导书 适用课程：船舶电气 / 电工电子技术 / 电气设备维护 --- 一、实验目的 1. 掌握铅酸蓄电池充放电电路的正确接线方法，能看懂&quot;交流电源—充放电板—蓄电池组—负载&quot;的主回路原理图；…", "url": "https://wangaijun.click/ethird/docs/%E8%93%84%E7%94%B5%E6%B1%A0%E6%A3%80%E6%9F%A5%E5%92%8C%E5%85%85%E6%94%BE%E7%94%B5%E6%93%8D%E4%BD%9C", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>蓄电池检查和充放电操作</span></nav>
+  <a class="to-sim" href="../dz9.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>蓄电池检查和充放电操作</h1>
+<blockquote>
+<p>工业仪表与过程控制仿真教学平台 · 实验指导书
+适用课程：船舶电气 / 电工电子技术 / 电气设备维护</p>
+</blockquote>
+<hr>
+<h2>一、实验目的</h2>
+<ol>
+<li>掌握铅酸蓄电池充放电电路的正确接线方法，能看懂&quot;交流电源—充放电板—蓄电池组—负载&quot;的主回路原理图；</li>
+<li>理解<strong>浮充</strong>与<strong>均充</strong>两种充电方式的区别、参数与适用场合；</li>
+<li>学会使用<strong>数字万用表</strong>测量蓄电池组端电压，并据此初步判断电池的荷电状态；</li>
+<li>学会使用<strong>比重计</strong>测量电解液比重，掌握&quot;端电压 + 电解液比重&quot;双重判据；</li>
+<li>通过&quot;亏电—满电&quot;两种状态的对比测量，建立荷电状态 SOC 与电压、比重之间的定量关系；</li>
+<li>树立规范操作与个人安全防护意识。</li>
+</ol>
+<hr>
+<h2>二、实验原理</h2>
+<h3>2.1 铅酸蓄电池的电动势与荷电状态</h3>
+<p>铅酸蓄电池由正极板（二氧化铅 PbO₂）、负极板（海绵状铅 Pb）和稀硫酸电解液组成。单体电池的标称电压为 2V，一个&quot;12V 蓄电池&quot;内部由 6 个单体串联构成，因此它的端电压在 12V 附近。本实验用两只 12V 蓄电池首尾串联，组成 24V 蓄电池组：<strong>第一只的负极接第二只的正极</strong>，整个电池组的正极取自第一只电池的正极，负极取自第二只电池的负极。</p>
+<p>电池的开路电压随荷电状态（State of Charge，SOC）变化：荷电越多，电解液浓度越高，单体电动势越高。工程上常用的一组近似数据见表 1。</p>
+<p><strong>表 1 单体电压与 SOC 的近似关系</strong></p>
+<table>
+<thead>
+<tr>
+<th>SOC</th>
+<th>0.00</th>
+<th>0.10</th>
+<th>0.25</th>
+<th>0.50</th>
+<th>0.75</th>
+<th>0.90</th>
+<th>1.00</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单体电压 / V</td>
+<td>1.75</td>
+<td>1.82</td>
+<td>1.90</td>
+<td>1.96</td>
+<td>2.02</td>
+<td>2.07</td>
+<td>2.10</td>
+</tr>
+</tbody></table>
+<p>按上表折算，24V 蓄电池组在亏电（SOC≈0.02）时端电压约为 21.2V，满电（SOC≈0.99）时约为 25.2V。端电压越低，说明电池越亏电；但端电压会受负载电流和内阻压降影响，所以单看电压并不够，需要与比重配合判断。</p>
+<p>电池容量以安时（Ah）表示，本实验所用电池为 56Ah，其含义是以 56A 电流放电可维持约 1 小时（或 5.6A 放电约 10 小时）。电池内部存在欧姆内阻与极化效应，放电电流越大，端电压相对开路电压下降越多；因此测量开路电压应在断开负载、静置一段时间后进行，读数才更接近真实的荷电状态。</p>
+<h3>2.2 电解液比重与荷电状态</h3>
+<p>电解液是稀硫酸，其密度（工程上称&quot;比重&quot;SG）随硫酸浓度变化。电池放电时硫酸被消耗、生成水，比重下降；充电时硫酸重新生成，比重回升。因此，<strong>比重是判断荷电状态最直接的指标之一</strong>。本仿真采用线性近似模型：</p>
+<pre><code>SG ≈ 1.15 + 0.15 × SOC
+</code></pre>
+<p>即亏电时 SG≈1.15，满电时 SG≈1.30。工程判定经验值为：</p>
+<ul>
+<li><strong>SG ≤ 1.19</strong>：电池严重亏电，需要充电；</li>
+<li><strong>1.20 ～ 1.27</strong>：电量中等，需补充充电；</li>
+<li><strong>SG ≥ 1.28</strong>：电池已充足电。</li>
+</ul>
+<p>比重计（密度计）就是利用浮力原理测量比重的仪器：管内浮子的吃水深度随液体密度变化，从浮子上的刻度即可读出比重值。</p>
+<h3>2.3 两种充电方式：浮充与均充</h3>
+<p>充放电板为蓄电池提供两种充电模式：</p>
+<ul>
+<li><strong>浮充（Float）</strong>：以恒定电压（本机约 <strong>27V</strong>）对电池长期涓流充电，用于电池充满后维持容量、补偿自放电，适合备用电源长期在线运行的场合。</li>
+<li><strong>均充（Equalize）</strong>：以较高电压（本机约 <strong>28.8V</strong>）进行快速充电，用于深度放电后的补充充电以及消除极板硫化，一般定期进行、不宜长期使用，否则会造成电解液失水和极板腐蚀。</li>
+</ul>
+<p>两种方式的主要区别可以概括为：<strong>均充电压高于浮充电压，用于快速充电和活化电池</strong>；浮充则用于充满后维持容量。充放电板上可通过&quot;浮充/均充&quot;切换开关选择模式，并通过电流调节旋钮设定充电电流大小。</p>
+<h3>2.4 放电回路与放电电流</h3>
+<p>为观察放电过程，在充放电板 CH1 输出端并联一条负载支路：<strong>CH1 正极 → 负荷开关 → 20Ω 电阻 → CH1 负极</strong>。断开交流电源、合上负荷开关后，蓄电池组通过电阻放电，放电电流近似为</p>
+<pre><code>I ≈ U / R ≈ 24V ÷ 20Ω ≈ 1.2A
+</code></pre>
+<p>放电时端电压会低于开路电压并逐渐下降，电流则基本稳定；这正体现了&quot;电压随 SOC 下降&quot;的规律。</p>
+<p><img src="docs-img/fig1-%E7%B3%BB%E7%BB%9F%E7%BB%84%E6%88%90%E4%B8%8E%E6%8E%A5%E7%BA%BF%E5%8E%9F%E7%90%86.svg" alt="图1 系统组成与接线原理"></p>
+<hr>
+<h2>三、实验系统的组成</h2>
+<p>仿真系统由以下部分组成，如图 1、图 2 所示：</p>
+<ol>
+<li><strong>交流电源</strong>：提供 AC 220V/50Hz，带电源开关，用于给充放电板供电；</li>
+<li><strong>充放电板（CH1/CH2）</strong>：核心设备，含交流指示灯、直流电压表、直流电流表、仪表切换开关、浮充/均充开关和电流调节旋钮；</li>
+<li><strong>蓄电池组</strong>：两只 12V/56Ah 铅酸蓄电池串联为 24V；</li>
+<li><strong>负载支路</strong>：负荷开关 + 20Ω 电阻，用于放电观察；</li>
+<li><strong>测量仪表</strong>：数字万用表（测电压）、比重计（测电解液比重）。</li>
+</ol>
+<p>充放电板面板上各控制部件的功能为：</p>
+<ul>
+<li><strong>仪表切换开关（I路 / 关 / II路）</strong>：选择电压表/电流表显示哪一路的数据。拨到&quot;I路&quot;时显示 CH1 的电压与电流；</li>
+<li><strong>CH1 浮充/均充开关</strong>：切换 CH1 的充电方式；</li>
+<li><strong>CH1 电流调节旋钮</strong>：设定均充模式下的充电电流（以最大电流的百分比表示）；</li>
+<li><strong>交流指示灯</strong>：交流输入正常（≥110V）时点亮。</li>
+</ul>
+<p><img src="docs-img/fig2-%E5%85%85%E6%94%BE%E7%94%B5%E6%9D%BF%E9%9D%A2%E6%9D%BF.svg" alt="图2 充放电板面板与控制部件"></p>
+<hr>
+<h2>四、实验内容与操作步骤</h2>
+<p>实验分为两个操作流程，可在软件的&quot;操作项目&quot;下拉框中分别选择。</p>
+<h3>4.1 流程一：铅酸蓄电池充电操作</h3>
+<p>操作流程如图 3 所示，具体步骤如下：</p>
+<p><strong>（1）接线。</strong> 按电路图连接主回路：交流电源 P、N → 充放电板交流输入；充放电板 CH1 正极 → 1# 蓄电池正极；1# 蓄电池负极 → 2# 蓄电池正极；2# 蓄电池负极 → CH1 负极；再接入负载支路（CH1 正极 → 开关 → 20Ω 电阻 → CH1 负极）。接线时注意<strong>正负极性</strong>和<strong>端子压接牢固</strong>。软件中可点击工具栏&quot;自动接线&quot;完成，演示模式下连线会以动画逐根绘制。</p>
+<p><strong>（2）闭合交流电源。</strong> 打开交流电源开关，充放电板&quot;交流指示灯&quot;应点亮，说明充电板已得电。</p>
+<p><strong>（3）选择显示通道。</strong> 将仪表切换开关拨到&quot;I路&quot;，观察 CH1 的电压和电流数值。此时默认处于<strong>浮充</strong>模式，电压表读数约为 27V。</p>
+<p><strong>（4）切换均充。</strong> 将 CH1 切换到&quot;均充&quot;模式，观察充电电压由约 27V 升高到约 28.8V、充电电流增大。</p>
+<p><strong>（5）调整充电电流。</strong> 旋转 CH1 电流调节旋钮，把充电电流调整到接近额定值的一半（约 30%），观察电流表读数的变化。</p>
+<p><strong>（6）停止充电、转为放电观察。</strong> 关闭交流电源（充电停止），合上负荷开关，接通 20Ω 负载。此时蓄电池组通过电阻放电，观察蓄电池端电压随放电逐渐下降、放电电流约为 1.2A。</p>
+<p><strong>（7）完成测试题</strong>：判断题——浮充与均充充电特性的主要区别。</p>
+<p><img src="docs-img/fig3-%E5%85%85%E7%94%B5%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B.svg" alt="图3 流程一：铅酸蓄电池充电操作流程"></p>
+<h3>4.2 流程二：电压与比重测量，判定电池状态</h3>
+<p>本流程模拟对亏电、满电两种状态分别测量并对比，操作步骤见表 2。</p>
+<p><strong>表 2 流程二操作步骤</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作内容</th>
+<th>观察/记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>仅将两只蓄电池串联（1# 负极 → 2# 正极）；通过&quot;参数设置&quot;界面把两只电池的初始 SOC 动态设为 0.02</td>
+<td>模拟电池电量用光</td>
+</tr>
+<tr>
+<td>2</td>
+<td>从&quot;选择仪表&quot;界面调出数字万用表，旋钮打到 <strong>DCV200 档</strong></td>
+<td>万用表显示进入测量状态</td>
+</tr>
+<tr>
+<td>3</td>
+<td>红表笔接 1# 正极、黑表笔接 2# 负极，测量电池组电压（软件中表笔连线以动画绘制）</td>
+<td>记录亏电端电压</td>
+</tr>
+<tr>
+<td>4</td>
+<td>测量完毕，断开表笔、关闭万用表</td>
+<td>保持台面整洁</td>
+</tr>
+<tr>
+<td>5</td>
+<td>打开一个注液孔，用比重计测量电解液比重：<strong>移动到位 → 捏住吸球 → 松开吸取 → 移开读数</strong></td>
+<td>记录亏电比重（应≤1.19）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>读数后排出比重计内电解液，关闭注液孔</td>
+<td>防止残液腐蚀、蒸发</td>
+</tr>
+<tr>
+<td>7</td>
+<td>将两只电池初始 SOC 设为 0.99，重复第 2～6 步测电压与比重</td>
+<td>记录满电数据</td>
+</tr>
+<tr>
+<td>8</td>
+<td>完成两道测试题：状态判断、安全防护</td>
+<td>巩固理论</td>
+</tr>
+</tbody></table>
+<p>数字万用表测量接线如图 4 所示：红表笔插入&quot;V/Ω&quot;孔接电池组正极，黑表笔插入&quot;COM&quot;孔接电池组负极；量程必须选择<strong>直流 200V 档（DCV200）</strong>，因为电池组电压最高约 25V，用 200V 档既有足够分辨率又不会过载。</p>
+<p>比重计的使用如图 5 所示，可归纳为&quot;<strong>一到、二捏、三松、四读、五排、六盖</strong>&quot;：先将吸管对准已打开的注液孔（一到），捏住吸球排出空气（二捏），松开吸球让电解液被吸入管中（三松），移开比重计读取浮子刻度（四读），读数后捏球排空残液（五排），最后盖回注液孔盖（六盖）。</p>
+<p><img src="docs-img/fig4-%E4%B8%87%E7%94%A8%E8%A1%A8%E6%B5%8B%E9%87%8F%E6%8E%A5%E7%BA%BF.svg" alt="图4 数字万用表测量接线"></p>
+<p><img src="docs-img/fig5-%E6%AF%94%E9%87%8D%E8%AE%A1%E4%BD%BF%E7%94%A8%E6%AD%A5%E9%AA%A4.svg" alt="图5 比重计测量电解液比重的操作步骤"></p>
+<hr>
+<h2>五、数据记录与状态判定</h2>
+<p>按上述步骤测量，将结果填入表 3（示例数据来自仿真模型）。</p>
+<p><strong>表 3 亏电与满电状态测量记录</strong></p>
+<table>
+<thead>
+<tr>
+<th>电池状态</th>
+<th>SOC</th>
+<th>组端电压 U</th>
+<th>电解液比重 SG</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>亏电（电量用光）</td>
+<td>0.02</td>
+<td>≈21.2V</td>
+<td>≈1.153</td>
+<td>电压偏低、比重低于 1.19 → <strong>亏电，需充电</strong></td>
+</tr>
+<tr>
+<td>满电（充满电）</td>
+<td>0.99</td>
+<td>≈25.2V</td>
+<td>≈1.299</td>
+<td>电压明显升高、比重不低于 1.28 → <strong>满电</strong></td>
+</tr>
+</tbody></table>
+<p>图 6 给出了端电压、电解液比重随 SOC 变化的曲线。可以看到两者都随 SOC 单调上升，且变化趋势一致，因此实际判断电池状态时应<strong>同时参考电压和比重</strong>：若电压与比重都偏低，则可判定电池亏电；若两者不一致（例如电压正常而比重偏低），则应进一步检查是否存在电解液缺失、极板硫化或测量误差。</p>
+<p><img src="docs-img/fig6-%E7%94%B5%E5%8E%8B%E6%AF%94%E9%87%8D%E4%B8%8ESOC%E5%85%B3%E7%B3%BB.svg" alt="图6 蓄电池组端电压、电解液比重随 SOC 的变化"></p>
+<hr>
+<h2>六、安全注意事项</h2>
+<p>铅酸蓄电池的电解液是稀硫酸，具有强腐蚀性；充电后期电解液可能沸腾，析出的氢气和氧气若积聚还有爆炸风险。操作时应做到（图 7）：</p>
+<ol>
+<li><strong>戴防护手套和护目镜</strong>。这是最基本的个人防护——防止电解液或酸雾溅到皮肤、眼睛造成化学灼伤；手套还兼有一定的绝缘作用。<strong>这也正是本实验测试题的核心考点。</strong></li>
+<li><strong>保持通风</strong>。充电过程会产生氢氧气体，作业场所必须通风良好，严禁明火和吸烟。</li>
+<li><strong>防止短路</strong>。金属工具不得同时搭在电池正负极上，接线、拆线时应先断开电源、后操作电池端子。</li>
+<li><strong>正确使用仪器</strong>。万用表量程要大于被测电压；比重计使用后应清洗并排空残液，避免腐蚀。</li>
+<li><strong>规范处置</strong>。若电解液溅到皮肤应立即用大量清水冲洗，溅入眼睛须立即冲洗并就医；废旧电池应交由专业回收，不得随意丢弃。</li>
+</ol>
+<p><img src="docs-img/fig7-%E8%93%84%E7%94%B5%E6%B1%A0%E5%AE%89%E5%85%A8%E9%98%B2%E6%8A%A4.svg" alt="图7 蓄电池操作的安全防护"></p>
+<hr>
+<h2>七、思考与练习</h2>
+<ol>
+<li>为什么判断蓄电池状态时，不能只看端电压，还要测电解液比重？</li>
+<li>浮充和均充分别适用于什么场合？长期使用均充会带来什么问题？</li>
+<li>本实验中放电电流约为多少？如果负载电阻改为 10Ω，放电电流将如何变化？</li>
+<li>结合图 4，说明当 SOC 从 0.5 降到 0.2 时，端电压和比重分别如何变化。</li>
+<li>操作蓄电池时为什么要戴防护手套和护目镜？</li>
+</ol>
+<hr>
+<p><em>说明：本文档中的元件符号、显示数值均来自仿真模型，仅用于教学演示，实际测量请以现场仪器和规程为准。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz9.html">蓄电池检查和充放电操作（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：蓄电池检查和充放电操作</footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>差压变送器的功能测试</title>
+<meta name="description" content="适用对象：船舶电气 / 自动化专业 项目 7.3 配套仿真含两条流程：电动差压变送器的结构、电路、气路连接（6 步） 与 零点和量程调整（12 步），对应平台的&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,差压变送器的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="差压变送器的功能测试">
+<meta property="og:description" content="适用对象：船舶电气 / 自动化专业 项目 7.3 配套仿真含两条流程：电动差压变送器的结构、电路、气路连接（6 步） 与 零点和量程调整（12 步），对应平台的&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="差压变送器的功能测试">
+<meta name="twitter:description" content="适用对象：船舶电气 / 自动化专业 项目 7.3 配套仿真含两条流程：电动差压变送器的结构、电路、气路连接（6 步） 与 零点和量程调整（12 步），对应平台的&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "差压变送器的功能测试", "item": "https://wangaijun.click/third/docs/%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "差压变送器的功能测试", "description": "适用对象：船舶电气 / 自动化专业 项目 7.3 配套仿真含两条流程：电动差压变送器的结构、电路、气路连接（6 步） 与 零点和量程调整（12 步），对应平台的&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式。…", "url": "https://wangaijun.click/third/docs/%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>差压变送器的功能测试</span></nav>
+  <a class="to-sim" href="../dq7-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>差压变送器的功能测试</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 7.3
+配套仿真含两条流程：<strong>电动差压变送器的结构、电路、气路连接（6 步）</strong> 与 <strong>零点和量程调整（12 步）</strong>，对应平台的&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>差压变送器把两个取压口的压力差 <strong>Δp = p(H) − p(L)</strong> 转换成标准 <strong>4～20mA</strong> 电流，供显示仪表、记录仪或控制系统使用。它比普通压力变送器多一个压力室：L（低压室）与 H（高压室）分居膜片两侧，膜片只感受两室之差，因此<strong>单侧受压再高也不会顶坏膜片</strong>——前提是投运、停运时按规程操作三阀组。</p>
+<p>本项目的任务分两步：先按图把气路与二线制电路接好，再把差压从 0.1MPa 加到 0.9MPa 逐点核对，用零点（Z）、量程（S）两只旋钮把 <strong>4mA 与 20mA</strong> 整定到位。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs-img/diff-transmitter-system.svg" alt="图 1　差压变送器功能测试系统的组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>差压变送器</td>
+<td><code>difftr</code></td>
+<td>被检对象；量程 0～1MPa，二线制 p(+) / n(−)；LCD 显示实测差压；面板 Z / S 微调旋钮</td>
+</tr>
+<tr>
+<td>三阀组</td>
+<td><code>3valve</code></td>
+<td>高压阀 vH、低压阀 vL、平衡阀 vE；用于投运、隔离与&quot;平衡&quot;两室压力</td>
+</tr>
+<tr>
+<td>调压阀1 / 2</td>
+<td><code>pressreg</code> / <code>pressreg2</code></td>
+<td>高压侧、低压侧取压压力源，输出 = min(输入, 设定压力)；设定压力在「参数设置」中修改</td>
+</tr>
+<tr>
+<td>三通接头</td>
+<td><code>tee</code></td>
+<td>把气瓶压力分成高、低压两条支路</td>
+</tr>
+<tr>
+<td>截止阀</td>
+<td><code>stopvalve</code></td>
+<td>点击手柄通断气源，接线时必须关闭</td>
+</tr>
+<tr>
+<td>气瓶</td>
+<td><code>cab</code></td>
+<td>气源 2MPa，远高于调压阀设定值</td>
+</tr>
+<tr>
+<td>24V 电源</td>
+<td><code>dcpower</code></td>
+<td>二线制回路供电（电源键开关）</td>
+</tr>
+<tr>
+<td>可调电阻</td>
+<td><code>varires</code></td>
+<td>250Ω 限流电阻，限制回路电流并取出电压</td>
+</tr>
+<tr>
+<td>电流表</td>
+<td><code>ampmeter</code></td>
+<td>0～20mA，直接读 4～20mA 输出</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>三、测量原理与输出信号</h2>
+<p><img src="docs-img/diff-transmitter-signal.svg" alt="图 2　差压—电流特性与零点 / 量程调整"></p>
+<p>二线制变送器把差压线性转换成回路电流：</p>
+<p>$$I = 4 + 16\times\frac{\Delta p - p_{min}}{p_{max}-p_{min}}\quad(\mathrm{mA})$$</p>
+<p>本工程量程 0～1MPa，所以未调校时 0.1MPa 对应 <strong>5.6mA</strong>、0.9MPa 对应 <strong>16.8mA</strong>。LCD 显示的是<strong>实测差压</strong>（由 H、L 两室压力算出），而电流表显示的是<strong>回路电流</strong>——两者是&quot;被测量&quot;与&quot;输出量&quot;的关系。</p>
+<hr>
+<h2>四、零点与量程为什么调两轮</h2>
+<ul>
+<li><strong>调零</strong>：差压保持在 0.1MPa 不动，旋转 Z 旋钮改变零点偏移，把电流拉回 <strong>4.00mA</strong>；</li>
+<li><strong>调量程</strong>：差压升到 0.9MPa，旋转 S 旋钮改变放大系数，把电流拉到 <strong>20.00mA</strong>；</li>
+<li><strong>相互影响</strong>：调量程会同时改变斜率与截距，满度对准后 0.1MPa 处又偏离 4mA；再调零又会轻微影响满度。因此必须按&quot;<strong>调零 → 调量程 → 再调零 → 再调量程</strong>&quot;迭代两轮，误差才收敛到允许范围。</li>
+</ul>
+<p>判断依据很直接：<strong>旋钮不改变 LCD 上的差压读数，只改变输出电流</strong>。差压没变而电流被拉回 4mA / 20mA，说明零点 / 量程修正确实生效了。</p>
+<hr>
+<h2>五、操作流程</h2>
+<h3>5.1 结构、气路与电路连接（项目 7.3-1，6 步）</h3>
+<ol>
+<li>气瓶 → 截止阀 → 三通接头右端；</li>
+<li>三通下端 → 调压阀2 → 三阀组低压端 inl；</li>
+<li>三通上端 → 调压阀1 → 三阀组高压端 inh；</li>
+<li>三阀组输出 outl / outh → 变送器 L / H 接口；</li>
+<li>24V 正极 → 可调电阻 → 变送器 p(+)；</li>
+<li>变送器 n(−) → 电流表 → 24V 负极。</li>
+</ol>
+<p>接线时截止阀必须关闭。<strong>投运顺序</strong>：开平衡阀 vE → 开高压阀 vH、低压阀 vL → 关平衡阀 vE；停运时反过来，先开平衡阀再关高、低压阀。</p>
+<h3>5.2 零点与量程调整（项目 7.3-2，12 步）</h3>
+<p><img src="docs-img/diff-transmitter-flow.svg" alt="图 3　零点与量程调整流程（12 步）"></p>
+<p>① 连线检查 → ② 通电、开截止阀（差压 0 → 4mA）→ ③ 开平衡阀 → ④ 开 vH、vL 并关 vE 投运 → ⑤ 高压 0.400、低压 0.300MPa（差压 0.1MPa，电流 5.60mA）→ ⑥ 调零至 4mA → ⑦ 高压 1.200MPa（差压 0.9MPa，电流 16.8mA）→ ⑧ 调量程至 20mA → ⑨ 回到 0.1MPa → ⑩ 再调零 → ⑪ 回到 0.9MPa → ⑫ 再调量程至 20mA。</p>
+<p>操作要点：调压阀设定压力一律「右键 → 参数设置 → 改值 → 保存」；调零 / 量程旋钮<strong>按住上半部增大、按住下半部减小</strong>，按住即连续微调，松开停止，边调边看电流表。</p>
+<hr>
+<h2>六、结果判断与常见问题</h2>
+<ol>
+<li><strong>通电后电流为 0</strong>：电源未开、回路未闭合，或 p / n 接反（二线制有极性）。</li>
+<li><strong>显示 LLLL / 电流低于 3.8mA</strong>：回路开路、接触不良，或 H、L 接反使差压为负。</li>
+<li><strong>加差压电流不涨</strong>：三阀组高、低压阀未开或平衡阀未关；调压阀设定压力没保存；支路管路未接通。</li>
+<li><strong>零点、量程互相跑</strong>：只调了一轮。按两轮以上迭代，直到 0.1MPa ↔ 4.00mA、0.9MPa ↔ 20.00mA 同时成立。</li>
+<li><strong>读数抖动</strong>：调压阀设定值刚改完，等电流表稳定（约 1s）再读。</li>
+</ol>
+<hr>
+<h2>七、小结</h2>
+<p>差压变送器的&quot;功能测试&quot;= <strong>接线 + 投运 + 两点调校</strong>：气路上用两只调压阀造出可控差压，电路上用电流表监视 4～20mA 输出；先以 0.1MPa 定零点、再以 0.9MPa 定满度，往复两轮把两点同时对准。掌握这套方法，换任何量程的差压（压力）变送器，都能按&quot;给标准压力 → 读输出电流 → 修零点/量程&quot;的同一套路完成校验。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq7-3.html">差压变送器的功能测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：差压变送器的功能测试</footer>
+</body>
+</html>

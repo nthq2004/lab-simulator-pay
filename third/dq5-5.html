@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="船舶自动化电站仿真">
 <meta name="twitter:description" content="船舶自动化电站仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "船舶自动化电站仿真", "item": "https://wangaijun.click/third/dq5-5"}]}, {"@type": "LearningResource", "name": "船舶自动化电站仿真", "description": "船舶自动化电站仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq5-5", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "船舶自动化电站仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>船舶自动化电站仿真</span></div><p style="margin:6px 0 0">船舶自动化电站仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/船舶自动化电站仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,179 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>船舶自动化电站仿真</h1>
+<blockquote>
+<p>适用于船舶电气 / 轮机专业的&quot;自动化电站与重载询问&quot;实训。
+学习目标：① 说清自动化电站的组成与信号通路；② 会用&quot;负荷—容量&quot;判据解释自动并车/自动解列；
+③ 会区分Ⅰ级故障（带电换机）与Ⅱ级故障（断电切换）并说明原因；
+④ 会用重载询问的&quot;等待—允许&quot;机制解释大负载为何不能直接起动。</p>
+</blockquote>
+<h2>一、装置组成</h2>
+<p><img src="docs/docs-img/auto-station-circuit.svg" alt="图 1 系统组成"></p>
+<p>台架是一套<strong>双机并联</strong>的船用电站。1#、2# 同步发电机组 <code>gen1</code>/<code>gen2</code>（各 80 kW / 400 V / 50 Hz）
+分别经<strong>船用框架式空气断路器</strong> <code>qf1</code>/<code>qf2</code> 送入汇流排 <code>bus1</code>（8 口/相）。每台机组配一块
+<strong>遥控面板</strong> <code>genpanel</code>/<code>genpanel2</code>（起、停、合闸、分闸、调速，以及通信口）。</p>
+<p><strong>船舶电站自动控制模块 <code>auto_ctl</code></strong> 是整套系统的&quot;大脑&quot;，它只有三组接口：</p>
+<ul>
+<li><strong>母线采集</strong>（<code>bus_a</code>/<code>bus_b</code>，取自汇流排第 4 口）：判断母线是否有电、电压频率是否正常；</li>
+<li><strong>24 V 电源</strong>（<code>p24_p</code>/<code>p24_n</code>）：模块自身工作电源；</li>
+<li><strong>通信</strong>（<code>comm1</code>↔1# 面板、<code>comm2</code>↔2# 面板）：把&quot;起动/停机/合闸/分闸/调速&quot;指令发给面板执行。</li>
+</ul>
+<p>负荷侧：汇流排第 6 口接<strong>三相可调负载</strong> <code>load3</code>；第 5 口接<strong>重载询问---侧推器</strong> <code>heavyload</code>
+（默认隐藏，勾选工具栏「重载询问面板」调出，并自动接好三相线与两根通信线）；第 8 口经 QF3
+带三盏白炽灯作馈出支路。控制电源 <code>dc_uv</code>/<code>dc_uv2</code> 为各机组的储能、合闸、分励、失压线圈供电。</p>
+<h2>二、自动化电站的运行判据</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>判据</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>失电自动起动</td>
+<td>自动位 + 母线无压</td>
+<td>延时约 3 s 起动首台机组 → 建压储能 → 自动合闸</td>
+</tr>
+<tr>
+<td>自动并车</td>
+<td>总负荷 &gt; <code>parallelKw</code>（单机额定的 60%，约 48 kW）</td>
+<td>起动备用机 → 调频 → 同期合闸</td>
+</tr>
+<tr>
+<td>自动均分负荷</td>
+<td>两机并联</td>
+<td>调调速器使两机有功趋于相等</td>
+</tr>
+<tr>
+<td>自动解列</td>
+<td>总负荷 &lt; <code>decoupleKw</code>（28%）延时约 20 s</td>
+<td>转移负荷 → 分闸 → 延时约 30 s 停机</td>
+</tr>
+<tr>
+<td>带电换机</td>
+<td>Ⅰ级故障（机组仍运行）</td>
+<td>并车 → 转移负荷 → 解列 → 停机</td>
+</tr>
+<tr>
+<td>断电切换</td>
+<td>Ⅱ级故障（跳闸或停机）</td>
+<td>母线失电 → 起动备用机 → 合闸恢复</td>
+</tr>
+</tbody></table>
+<p>加入<strong>延时</strong>是为了躲过负荷瞬时波动，避免机组频繁起停——这是自动电站与&quot;简单阈值控制&quot;的关键差别。</p>
+<h2>三、自动并车与自动解列</h2>
+<ol>
+<li>起动系统：1# 单机运行、主开关合闸，向汇流排供电（三盏灯亮）。</li>
+<li>把自动化电站的「手动/自动」旋钮打到<strong>自动</strong>位，自动灯 <code>led-auto</code> 点亮。</li>
+<li>把负载功率改为 <strong>50 kW</strong> 并投入：负荷超过并车阈值 → 2# 自动起动、自动同期合闸，
+两机功率迅速趋于相等（各约 25 kW）。</li>
+<li>退出负载：总负荷低于解列阈值 → 2# 自动转移负荷、自动分闸，延时后自动停机，
+1# 单机继续供电。</li>
+</ol>
+<blockquote>
+<p>观察要点：2# 起动的瞬间，母线电压频率应有轻微下降后回稳；合闸瞬间无冲击电流，
+说明&quot;同期&quot;条件（电压、频率、相位一致）已满足——这就是自动并车与&quot;盲目合闸&quot;的本质区别。</p>
+</blockquote>
+<h2>四、两种故障切换</h2>
+<p><img src="docs/docs-img/auto-station-switchover.svg" alt="图 2 故障等级与切换方式"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>Ⅰ级故障</th>
+<th>Ⅱ级故障</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>典型故障</td>
+<td>滑油压力下降、冷却水温度异常</td>
+<td>欠压、超速、滑油低压、冷却水温高</td>
+</tr>
+<tr>
+<td>机组与主开关</td>
+<td>机组继续运行、主开关不动作</td>
+<td>机组停机或主开关保护跳闸</td>
+</tr>
+<tr>
+<td>母线</td>
+<td><strong>不断电</strong></td>
+<td><strong>必然失电</strong></td>
+</tr>
+<tr>
+<td>自动电站动作</td>
+<td>先并车备用机 → 转移负荷 → 解列 → 故障机停机</td>
+<td>失电检测 → 起动备用机 → 建压储能 → 合闸恢复</td>
+</tr>
+<tr>
+<td>教学结论</td>
+<td>具备并联条件，可&quot;先并后解&quot;</td>
+<td>不具备并联条件，只能&quot;先断电、后供电&quot;</td>
+</tr>
+</tbody></table>
+<p>Ⅱ级故障中，机械故障（超速/滑油低压/冷却水温高）在并网运行时会先使原动机停转，发电机被母线
+反拖成电动机运行（逆功率），再由逆功率保护跳闸——这也是&quot;母线必然失电&quot;的物理解释。</p>
+<h2>五、重载询问</h2>
+<p><img src="docs/docs-img/auto-station-heavyload.svg" alt="图 3 重载询问时序"></p>
+<ol>
+<li>勾选工具栏「重载询问面板」，侧推器面板显示并自动接线；选择开关打到「重载询问」档。</li>
+<li>按「起动/询问」：单机在网 → 回应灯<strong>黄</strong>（等待），电站同时强制自动并车 2#。</li>
+<li>并车成功、容量足够 → 回应灯<strong>绿</strong>（允许）。</li>
+<li><strong>再按一次</strong>按钮，侧推器负载才投入，两机自动均分负荷。</li>
+<li>按「停止」：负载退出 → 负荷低于解列阈值 → 2# 自动解列停机，1# 单机供电。</li>
+</ol>
+<p>关键：<strong>&quot;允许&quot;是负载起动的必要条件</strong>。若在&quot;等待&quot;期间连按按钮，面板不会动作——这不是失灵，
+而是联锁保护。</p>
+<h2>六、操作要点与常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自动灯不亮、电站不动作</td>
+<td>旋钮仍在手动位；或 <code>auto_ctl</code> 无 24 V / 通信线未接</td>
+<td>打到自动位，检查 24 V 与 comm1/comm2</td>
+</tr>
+<tr>
+<td>2# 不起动</td>
+<td>通信线未接、故障未清除、母线与采集线未接</td>
+<td>补接 comm2 与母线采集线；排除故障</td>
+</tr>
+<tr>
+<td>2# 起动但合不上闸</td>
+<td>同期条件未满足（频率/相位差过大）</td>
+<td>等待自动调频调压完成，不要人工强合</td>
+</tr>
+<tr>
+<td>负载加到 50 kW 仍不并车</td>
+<td>负载未真正投入（只改了功率未按「加载」）</td>
+<td>改完参数点「保存」，再按「加载」</td>
+</tr>
+<tr>
+<td>按询问按钮无反应</td>
+<td>面板不在「重载询问」档，或通信 heavy_a/heavy_b 未接</td>
+<td>切到询问档；重新勾选「重载询问面板」补线</td>
+</tr>
+<tr>
+<td>Ⅰ级故障后全船失电</td>
+<td>故障等级判断错误（实际是Ⅱ级故障）</td>
+<td>Ⅱ级故障不可能带电换机，改用断电切换流程理解</td>
+</tr>
+</tbody></table>
+<h2>七、小结</h2>
+<p>自动化电站的全部动作都来自两条判据：<strong>&quot;负荷与容量&quot;决定增开还是停用机组</strong>，
+<strong>&quot;母线是否有电&quot;决定延时起动合闸</strong>；故障时再按<strong>等级</strong>决定是&quot;带电换机&quot;还是&quot;断电切换&quot;。
+把这两条判据 + 一条故障分级记住，先后顺序、灯色变化、以及&quot;为什么合不上/为什么不动作&quot;都能自己推出来。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/船舶自动化电站仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

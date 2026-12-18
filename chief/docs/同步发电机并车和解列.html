@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同步发电机并车和解列</title>
+<meta name="description" content="本文结合低压配电板仿真，系统讲解同步发电机并联运行的条件、同步表（整步表）的工作原理以及并车（并联）与解列（退出并联）的操作步骤，并给出分功、调频等运行调节要点。文中配图与仿真操作一一对应，可作为实验预习、操作指导与复习资料。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E5%90%8C%E6%AD%A5%E5%8F%91%E7%94%B5%E6%9C%BA%E5%B9%B6%E8%BD%A6%E5%92%8C%E8%A7%A3%E5%88%97">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,同步发电机并车和解列">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="同步发电机并车和解列">
+<meta property="og:description" content="本文结合低压配电板仿真，系统讲解同步发电机并联运行的条件、同步表（整步表）的工作原理以及并车（并联）与解列（退出并联）的操作步骤，并给出分功、调频等运行调节要点。文中配图与仿真操作一一对应，可作为实验预习、操作指导与复习资料。…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E5%90%8C%E6%AD%A5%E5%8F%91%E7%94%B5%E6%9C%BA%E5%B9%B6%E8%BD%A6%E5%92%8C%E8%A7%A3%E5%88%97">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="同步发电机并车和解列">
+<meta name="twitter:description" content="本文结合低压配电板仿真，系统讲解同步发电机并联运行的条件、同步表（整步表）的工作原理以及并车（并联）与解列（退出并联）的操作步骤，并给出分功、调频等运行调节要点。文中配图与仿真操作一一对应，可作为实验预习、操作指导与复习资料。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "同步发电机并车和解列", "item": "https://wangaijun.click/chief/docs/%E5%90%8C%E6%AD%A5%E5%8F%91%E7%94%B5%E6%9C%BA%E5%B9%B6%E8%BD%A6%E5%92%8C%E8%A7%A3%E5%88%97"}]}, {"@type": "Article", "headline": "同步发电机并车和解列", "description": "本文结合低压配电板仿真，系统讲解同步发电机并联运行的条件、同步表（整步表）的工作原理以及并车（并联）与解列（退出并联）的操作步骤，并给出分功、调频等运行调节要点。文中配图与仿真操作一一对应，可作为实验预习、操作指导与复习资料。…", "url": "https://wangaijun.click/chief/docs/%E5%90%8C%E6%AD%A5%E5%8F%91%E7%94%B5%E6%9C%BA%E5%B9%B6%E8%BD%A6%E5%92%8C%E8%A7%A3%E5%88%97", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>同步发电机并车和解列</span></nav>
+  <a class="to-sim" href="../dg5-2-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>同步发电机并车和解列</h1>
+<blockquote>
+<p>本文结合低压配电板仿真，系统讲解同步发电机<strong>并联运行的条件</strong>、<strong>同步表（整步表）的工作原理</strong>以及<strong>并车（并联）与解列（退出并联）的操作步骤</strong>，并给出分功、调频等运行调节要点。文中配图与仿真操作一一对应，可作为实验预习、操作指导与复习资料。</p>
+</blockquote>
+<hr>
+<h2>一、为什么需要并联运行</h2>
+<p>在船舶电站、电厂和各类工业供电系统中，通常配置两台及以上的同步发电机。它们既可以单机运行，也可以在需要时把多台发电机<strong>并联</strong>到同一段母线上共同供电，这一过程称为<strong>并车</strong>（并列/并网）；把其中一台从母线上退出、停止向电网供电，则称为<strong>解列</strong>。</p>
+<p>采用并联运行主要有以下意义：</p>
+<ol>
+<li><strong>满足大容量负荷需求。</strong> 单台发电机容量有限，当电网总负荷超过一台机组的额定容量时，必须增开机组并联运行，由多台机组共同承担负荷。</li>
+<li><strong>提高供电可靠性。</strong> 当一台机组故障或需要检修时，其余机组仍可继续供电；并联运行时还可以实现&quot;先并后停&quot;的<strong>不停电换机</strong>，保证重要负荷不中断。</li>
+<li><strong>提高经济性。</strong> 低负荷时只用一台机组、高负荷时多台并联，使各机组尽量运行在高效区，减少燃油消耗和设备磨损。</li>
+<li><strong>改善供电质量。</strong> 多台机组并联后，电网容量增大，抗冲击负荷能力增强，电压、频率更稳定。</li>
+</ol>
+<p>发电机并联运行时，母线上所有在网机组的电压、频率必须完全一致——它们实际上是<strong>同一电网上同频同相运行</strong>。因此，把一台发电机并入已有电网，绝不是简单地把开关合上，而必须让待并机组满足严格的<strong>同步条件</strong>，并在合适的时机合闸。</p>
+<p><img src="docs-img/01-%E5%B9%B6%E8%81%94%E8%BF%90%E8%A1%8C%E5%8E%9F%E7%90%86.svg" alt="图 1 同步发电机并联运行原理"></p>
+<hr>
+<h2>二、同步发电机并联运行的条件</h2>
+<p>把待并发电机 G2 并入已由 G1 供电的电网，必须满足以下四个条件。</p>
+<h3>2.1 电压条件——电压幅值相等</h3>
+<p>待并机组的空载电压应与电网电压<strong>幅值相等</strong>（一般允许相差不超过额定电压的 5%），同时要求<strong>波形一致</strong>（都是正弦波）。</p>
+<p>如果电压不等，合闸瞬间两台机组之间会因电压差而产生<strong>无功环流</strong>。电压差越大，环流越大，轻则造成无功分配不均、发电机发热，重则使保护动作跳闸。</p>
+<h3>2.2 频率条件——频率相等</h3>
+<p>待并机组的频率应与电网频率<strong>相等</strong>（工程上允许频差不超过 0.5Hz，手动并车时通常要求更小）。</p>
+<p>如果频率不等，两台机组电压相量之间的夹角会随时间不断变化，产生<strong>有功振荡</strong>（功率&quot;拍频&quot;），同步表指针会持续旋转。频率差越大，指针转得越快，越难捕捉合闸时机。</p>
+<h3>2.3 相位条件——合闸瞬间相位一致</h3>
+<p>这是最关键、也最容易被忽视的条件。合闸瞬间，待并机电压与电网电压的<strong>相位必须一致</strong>（相位差接近 0°）。</p>
+<p>如果相位不一致，即使电压幅值和频率都相等，两电压相量之间仍存在电压差。极端情况下（相位差 180°），电压差可达 <strong>2 倍额定电压</strong>，合闸将产生巨大的冲击电流和电磁转矩，使发电机、断路器和电网遭受严重冲击，往往直接导致并车失败、保护跳闸，甚至损坏设备。因此并车操作中&quot;<strong>看准相位</strong>&quot;至关重要。</p>
+<h3>2.4 相序条件——相序一致</h3>
+<p>待并机与电网的三相相序必须<strong>一致</strong>。相序不一致时，无论怎样调整频率和相位都无法真正同期，合闸即相当于两相短路，后果极其严重。相序在发电机安装、检修接线时即已确定，运行中一般不会改变，但首次并车前必须核对。</p>
+<p><img src="docs-img/02-%E5%B9%B6%E8%BD%A6%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%90%8E%E6%9E%9C.svg" alt="图 2 并联运行条件及不满足时的后果"></p>
+<h3>2.5 条件的工程允许偏差</h3>
+<p>实际运行中不必追求&quot;绝对相等&quot;，允许一定偏差：</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>允许偏差</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电压差</td>
+<td>≤ 5% 额定电压</td>
+<td>相差越小，无功环流越小</td>
+</tr>
+<tr>
+<td>频差</td>
+<td>≤ 0.5Hz（手动并车常取 0.1～0.2Hz）</td>
+<td>频差小则同步表转得慢，易捕捉时机</td>
+</tr>
+<tr>
+<td>相位差</td>
+<td>尽量接近 0°（合闸在 12 点附近）</td>
+<td>最关键，直接决定冲击大小</td>
+</tr>
+<tr>
+<td>相序</td>
+<td>必须一致</td>
+<td>安装检修时核对</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>三、同步表的工作原理</h2>
+<h3>3.1 同步表的作用与结构</h3>
+<p><strong>同步表</strong>（又称整步表、同期表）是手动准同步并车的核心指示仪表。它接在待并机电压与电网电压之间，用来同时指示两者的<strong>频率差</strong>和<strong>相位差</strong>，帮助操作人员判断并车条件是否满足、何时合闸最合适。</p>
+<p>同步表盘面上有刻度和一根指针。指针指在 <strong>12 点（正上方）</strong> 表示待并机电压与电网电压<strong>同相位</strong>；指针偏离 12 点的角度，就代表两者的相位差。</p>
+<p><img src="docs-img/03-%E5%90%8C%E6%AD%A5%E8%A1%A8%E7%9B%98%E9%9D%A2.svg" alt="图 3 同步表（整步表）盘面与指针含义"></p>
+<h3>3.2 指针旋转速度反映频率差</h3>
+<p>同步表指针会不停地旋转，其<strong>旋转速度由两电压的频率差 Δf 决定</strong>：</p>
+<ul>
+<li>当待并机频率高于电网频率（Δf &gt; 0）时，指针<strong>顺时针</strong>旋转；</li>
+<li>当待并机频率低于电网频率（Δf &lt; 0）时，指针<strong>逆时针</strong>旋转；</li>
+<li>频差越大，指针转得越快；频差越小，指针转得越慢；当两者频率完全相等时，指针<strong>静止不动</strong>。</li>
+</ul>
+<p>指针旋转一周所需的时间 T 与频差的关系为：</p>
+<p><strong>T = 1 / |Δf|</strong></p>
+<p>例如频差 Δf = 0.2Hz 时，指针约 5 秒转一圈；频差为 0.1Hz 时约 10 秒转一圈。可见频差越小，指针越慢，指针经过 12 点的时间越长，越容易准确合闸。因此手动并车时总是先把频差调得很小（约 0.1～0.2Hz），再进行合闸操作。</p>
+<h3>3.3 指针位置反映相位差</h3>
+<p>指针所处的<strong>角度位置</strong>，直接对应两电压的相位差：</p>
+<ul>
+<li>指针在 <strong>12 点</strong>：相位差约 0°，是理想的合闸点；</li>
+<li>指针顺时针偏离（如指向 3 点方向）：相位差为正；</li>
+<li>指针逆时针偏离（如指向 9 点方向）：相位差为负。</li>
+</ul>
+<p>由于断路器从接到合闸命令到主触头真正闭合存在几十毫秒的机械延时，若等到指针正对 12 点才发命令，实际合闸时相位已经&quot;超前&quot;了一点。因此实际操练中通常在指针<strong>略早于 12 点、约 11 点位置</strong>时提前发出合闸命令，使触头闭合瞬间恰好接近同相位。</p>
+<p><img src="docs-img/04-%E6%8C%87%E9%92%88%E4%B8%8E%E5%90%88%E9%97%B8%E6%97%B6%E6%9C%BA.svg" alt="图 4 同步表指针位置与合闸时机"></p>
+<h3>3.4 灯光旋转法</h3>
+<p>除了指针式同步表，工程上还常用<strong>灯光旋转法</strong>（三灯法）作为同期指示。它用三只指示灯跨接在待并机与电网对应的三相之间，通过灯的明暗变化来判断相位关系：</p>
+<ul>
+<li>当两电源存在频差时，三只灯的亮度会按顺序交替变化，看起来就像灯光在<strong>旋转</strong>；</li>
+<li>灯光旋转的方向指示频差方向，旋转快慢反映频差大小；</li>
+<li>当三只灯**同时最暗（或同时最亮）**的瞬间，即对应两电压同相位，此时可以合闸。</li>
+</ul>
+<p>灯光旋转法与指针式同步表原理一致，可以互相印证，实际并车屏上常同时配置两者，便于观察。</p>
+<p><img src="docs-img/05-%E7%81%AF%E5%85%89%E6%97%8B%E8%BD%AC%E6%B3%95.svg" alt="图 5 灯光旋转法（三灯）原理"></p>
+<hr>
+<h2>四、并车操作步骤（手动准同步并车）</h2>
+<p>以&quot;1# 机组已在网、需要并入 2# 机组&quot;为例，手动准同步并车的标准步骤如下。</p>
+<p><img src="docs-img/06-%E5%B9%B6%E8%BD%A6%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B.svg" alt="图 6 手动准同步并车操作流程"></p>
+<h3>第 1 步　检查并车条件</h3>
+<p>并车前应确认：</p>
+<ul>
+<li>电站运行模式处于<strong>手动</strong>（手动准同步并车必须由人工判断合闸时机，不能在自动/半自动模式下进行）；</li>
+<li>待并机组控制方式为<strong>遥控</strong>（机旁位置时机组不受遥控，不能投入）；</li>
+<li>机组<strong>无故障</strong>、&quot;准备好&quot;指示灯亮；</li>
+<li>电网与待并机的电压、相序已核对一致。</li>
+</ul>
+<p>在仿真中，点击并车屏&quot;模式选择&quot;开关确认在&quot;手动&quot;位，并点击机组&quot;准备好&quot;指示灯确认机组具备投入条件。</p>
+<h3>第 2 步　单机起动 1# 机组</h3>
+<p>按下 1# 机组的&quot;起动&quot;按钮，柴油机起动后带动发电机<strong>建压建频</strong>：电压由 0 逐渐升到额定（约 450V），频率由 0 升到额定（约 60Hz）。这一过程约需数秒，期间应观察电压表、频率表。</p>
+<h3>第 3 步　合上 1# 主开关，单机供电</h3>
+<p>当 1# 机组建压建频完成、电压频率稳定后，按下 1# 主开关&quot;合闸&quot;按钮。此时汇流排原无电，合闸无同期问题，1# 机组开始向汇流排供电。</p>
+<h3>第 4 步　投入负载，等待负荷稳定</h3>
+<p>汇流排带电后，各用电设备（如海水泵、淡水泵、滑油泵等）按顺序自动投入。随着负荷增加，发电机频率会因调速器的<strong>调差特性</strong>而略有下降（如降到约 59Hz）。等待负荷基本稳定后，再进入并车操作，避免负荷剧烈变化影响并车。</p>
+<h3>第 5 步　起动 2# 待并机组</h3>
+<p>按下 2# 机组的&quot;起动&quot;按钮，使 2# 机组同样完成建压建频。此时 2# 机组空载运行，其电压、频率已接近电网，但尚未合闸。</p>
+<h3>第 6 步　&quot;同步选择&quot;转 2#，观察同步表</h3>
+<p>把并车屏&quot;同步选择&quot;开关转到 <strong>2#</strong>，同步表即接入 2# 与电网之间，指针开始指示两者的相位关系。观察指针旋转方向判断 2# 频率偏高还是偏低，观察转速判断频差大小。</p>
+<h3>第 7 步　微调 2# 调速，使频差约 0.2Hz</h3>
+<p>通过 2# 调速开关（升速/降速）微调 2# 机组转速，使同步表指针缓慢旋转，即频差约为 <strong>0.2Hz</strong>。频差太小指针几乎不动、太大指针转得太快，都不利于准确合闸。</p>
+<h3>第 8 步　指针过 11 点，合闸并车</h3>
+<p>当同步表指针<strong>顺时针转到 11 点（约在 12 点前 30°）<strong>的瞬间，按下 2# 主开关&quot;合闸&quot;按钮。考虑到断路器的固有合闸延时，触头真正闭合时相位已接近同相位，从而实现</strong>冲击最小的并车</strong>。并车成功后，2# 与 1# 并联运行，同步表指针回到 12 点并停止（同频同相），此时可将&quot;同步选择&quot;开关转回&quot;0&quot;位关闭同步表。</p>
+<blockquote>
+<p>若频差过大或相位偏差过大时强行合闸，并车保护会判定为&quot;非同期&quot;，使主开关跳闸并触发机组故障——这正是并车操作中必须看准同步表的原因。</p>
+</blockquote>
+<h3>第 9 步　分功与调频</h3>
+<p>并车后还要进行<strong>负荷分配（分功）<strong>和</strong>频率调整（调频）</strong>，使两台机组合理分担负荷、电网频率保持在额定值，详见第六节。</p>
+<hr>
+<h2>五、解列操作步骤</h2>
+<p>当电网负荷减小、不再需要两台机组并联时，应把其中一台解列退出。以解列 2# 机组为例：</p>
+<p><img src="docs-img/07-%E8%A7%A3%E5%88%97%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B.svg" alt="图 7 发电机解列（退出并联）操作流程"></p>
+<ol>
+<li><strong>确认并联运行。</strong> 确认 2# 与 1# 处于并联状态、负荷已基本均分、频率稳定。</li>
+<li><strong>转移负荷。</strong> 连续点击&quot;2# 调速&quot;开关<strong>降速</strong>，使 2# 出力逐渐减小、1# 出力相应增大，把 2# 所带的负荷逐步转移给 1#。</li>
+<li><strong>保留少量负荷后停止转移。</strong> 当 2# 出力降到约 <strong>5%（约 50kW）</strong> 时停止转移。留少量负荷可避免出现<strong>逆功率</strong>（即 2# 反而从电网吸收有功）和剧烈的功率扰动。</li>
+<li><strong>分闸解列。</strong> 按下 2# 主开关&quot;分闸&quot;按钮，把 2# 从电网解列。此时 1# 已承担全部负荷，分闸过程平稳、无冲击。</li>
+<li><strong>停机。</strong> 按下 2# 机组&quot;停止&quot;按钮，使 2# 机组停机。最后确认 2# 主开关在分位、机组确已停止。</li>
+</ol>
+<p><strong>操作口诀：先转移负荷、后分闸解列、再停机，切忌带大负荷直接分闸。</strong> 带大负荷直接分闸会使剩余机组瞬间过载、频率电压大幅波动，甚至造成全船停电。</p>
+<hr>
+<h2>六、分功与调频</h2>
+<p>并联运行后，如何让两台机组&quot;各尽其责&quot;，是保证电网稳定的关键。</p>
+<h3>6.1 有功功率分配与调速器</h3>
+<p>同步发电机并联运行时，<strong>有功功率的分配由各机组的调速器（转速整定）决定</strong>。调速开关（升速/降速）改变的是机组的空载转速整定值：整定值调高的机组会多带一些有功，整定值调低的机组则少带有功。</p>
+<p>因此：</p>
+<ul>
+<li>想让某台机组多带负荷，就<strong>升速</strong>；想让它少带负荷，就<strong>降速</strong>；</li>
+<li>当两台机组出力不均时，通过调速开关把负荷从出力大的机组转移到出力小的机组，直到两机<strong>出力基本均分</strong>，这一过程即&quot;分功&quot;。</li>
+</ul>
+<h3>6.2 无功功率分配与励磁</h3>
+<p>与有功类似，<strong>无功功率的分配由各机组的励磁电流（电压整定）决定</strong>。励磁电流大的机组多发无功，励磁电流小的少发无功。当无功分配不均时，应调节励磁，使各机无功合理分配。若只调有功不调无功，可能出现某台机组电流偏大、功率因数恶化等问题。</p>
+<h3>6.3 调频调载</h3>
+<p>电网频率由所有在网机组的转速共同决定。当频率偏离额定值时，应<strong>同步调整各机组的调速开关</strong>（多台机组同升或同降）：</p>
+<ul>
+<li>频率偏低 → 各机同时<strong>升速</strong>；</li>
+<li>频率偏高 → 各机同时<strong>降速</strong>。</li>
+</ul>
+<p>由于各机同升同降，机组的相对出力分配保持不变（&quot;分功&quot;结果不被破坏），而电网频率整体回到额定值。这种&quot;成对调整、保持负荷分配、只改频率&quot;的操作，就是<strong>调频调载</strong>的核心思想。</p>
+<p>在本仿真中，可先单独升降某台机组实现负荷转移（分功），再同时升降两台机组把频率调回 60Hz（调频），从而直观体会两者的区别。</p>
+<hr>
+<h2>七、常见问题与注意事项</h2>
+<ol>
+<li><strong>非同期合闸。</strong> 频差或相位差过大时合闸，会产生巨大冲击电流，导致跳闸甚至设备损坏。必须严格观察同步表，在频差小、指针过 12 点（提前到 11 点）时合闸。</li>
+<li><strong>逆功率。</strong> 解列前若把机组出力降得过低甚至为负，机组会从电网吸收有功（变成电动机运行），可能触发逆功率保护。因此解列时保留约 5% 负荷再分闸。</li>
+<li><strong>无功环流。</strong> 电压（励磁）不匹配会在机组间产生无功环流，造成无功分配不均、机组发热。并车前应确认电压接近。</li>
+<li><strong>先建压建频再合闸。</strong> 机组未完成建压建频（电压、频率未达额定）就合闸，等同于非同期合闸。</li>
+<li><strong>操作顺序。</strong> 并车遵循&quot;先起机、再选机观察、调频、后合闸&quot;；解列遵循&quot;先转移负荷、后分闸、再停机&quot;。</li>
+</ol>
+<hr>
+<h2>八、本仿真中的操作对照</h2>
+<p>低压配电板仿真中，与并车解列相关的操作元件与本文内容的对应关系如下：</p>
+<table>
+<thead>
+<tr>
+<th>元件（仿真）</th>
+<th>作用</th>
+<th>对应知识</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>并车屏「模式选择」开关</td>
+<td>半自动 / 手动 / 自动</td>
+<td>手动准同步并车需在&quot;手动&quot;位</td>
+</tr>
+<tr>
+<td>机组「起动 / 停止」按钮</td>
+<td>起动、停机</td>
+<td>建压建频、解列后停机</td>
+</tr>
+<tr>
+<td>主开关「合闸 / 分闸」按钮</td>
+<td>并入 / 退出电网</td>
+<td>并车合闸、解列分闸</td>
+</tr>
+<tr>
+<td>「同步选择」开关</td>
+<td>0 / 1# / 2# / 3#</td>
+<td>选择待并机，接入同步表</td>
+</tr>
+<tr>
+<td>同步表 + 灯光旋转法</td>
+<td>指示频差与相位</td>
+<td>判断合闸时机</td>
+</tr>
+<tr>
+<td>「调速」开关（↺降 / ↻升）</td>
+<td>调整转速整定</td>
+<td>分功、调频</td>
+</tr>
+<tr>
+<td>机组「准备好」指示灯</td>
+<td>遥控、无故障、停机时亮</td>
+<td>并车条件检查</td>
+</tr>
+</tbody></table>
+<p>操作时，先确认模式与机组状态，再&quot;单机起动→带载稳定→起动待并机→观察同步表→调频→合闸并车→分功调频&quot;，解列时按&quot;转移负荷→分闸→停机&quot;执行。</p>
+<hr>
+<h2>九、思考与练习</h2>
+<ol>
+<li>为什么并车时相位条件比电压、频率条件更关键？</li>
+<li>同步表指针旋转速度与频差有什么关系？为什么手动并车要把频差调到约 0.2Hz？</li>
+<li>为什么实际合闸要在指针转到 11 点（而不是正好 12 点）时发出合闸命令？</li>
+<li>解列时为什么要把负荷先转移到约 5% 再分闸，而不是直接分闸？</li>
+<li>&quot;分功&quot;和&quot;调频&quot;在操作上有什么区别？为什么调频要两台机组同升同降？</li>
+</ol>
+<hr>
+<p><em>（全文约 4000 字，配图 7 幅，与低压配电板仿真操作对应）</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg5-2-2.html">同步发电机并车和解列（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">制冷系统的自动控制、安全保护及故障处理</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：同步发电机并车和解列</footer>
+</body>
+</html>

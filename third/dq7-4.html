@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PID数字调节器的接线和参数调整">
 <meta name="twitter:description" content="PID数字调节器的接线和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "PID数字调节器的接线和参数调整", "item": "https://wangaijun.click/third/dq7-4"}]}, {"@type": "LearningResource", "name": "PID数字调节器的接线和参数调整", "description": "PID数字调节器的接线和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq7-4", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "PID数字调节器的接线和参数调整", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>PID数字调节器的接线和参数调整</span></div><p style="margin:6px 0 0">PID数字调节器的接线和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/PID数字调节器的接线和参数调整.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,192 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>PID数字调节器的接线和参数调整</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 7.4
+配套仿真含两条流程：<strong>PID 调节器接线及功能（8 步）</strong> 与 <strong>PID 调节器的参数调节（10 步）</strong>，
+对应平台的「自动演示 / 单步演示 / 演练 / 评估」四种模式。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>PID 数字调节器把传感器送来的<strong>测量值 PV</strong> 与面板设定的<strong>目标值 SV</strong> 相减得到偏差，
+再按<strong>比例 P、积分 I、微分 D</strong> 三种规律运算，输出 4～20mA 标准电流去推动执行器（本项目的电动调节阀），
+使 PV 向 SV 靠拢。</p>
+<p>本项目用一只<strong>可调电阻模拟 PT100 热电阻</strong>，经温度变送器变成 4～20mA 送入 PID；
+PID 的输出再经电流表驱动电动阀。任务分两步：先把四条回路的 11 根线接对，
+再在偏差不变的条件下逐个改 P、I、D，看输出电流怎样变化——<strong>接线是基础，参数是灵魂</strong>。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs/docs-img/pid-controller-system.svg" alt="图 1　PID 数字调节器温度控制系统的组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PID 数字调节器</td>
+<td><code>pid</code></td>
+<td>被检对象；PV/SV 双显示，A/M、SET、▲、▼ 面板按键；输入 pi1/ni1，输出 po1/no1；量程 0～100℃，SV=60℃</td>
+</tr>
+<tr>
+<td>温度变送器</td>
+<td><code>temptr</code></td>
+<td>PT100 三线制输入 l/m/r，二线制 4～20mA 输出 p/n，量程 0～100℃</td>
+</tr>
+<tr>
+<td>可调电阻</td>
+<td><code>varires</code></td>
+<td>模拟 PT100；R = 100＋0.3851·T（Ω），100Ω 对应 0℃、138.5Ω 对应 100℃</td>
+</tr>
+<tr>
+<td>测量电流表 A1</td>
+<td><code>ampmeter</code></td>
+<td>串在 PV 回路，读 4～20mA 测量电流</td>
+</tr>
+<tr>
+<td>输出电流表 A2</td>
+<td><code>ampmeter2</code></td>
+<td>串在 MV 回路，读 4～20mA 输出电流</td>
+</tr>
+<tr>
+<td>电动调节阀</td>
+<td><code>valve</code></td>
+<td>接受 4～20mA，开度 0～100%（4mA＝全关、20mA＝全开）</td>
+</tr>
+<tr>
+<td>24V 直流电源</td>
+<td><code>dcpower</code></td>
+<td>给 PID 供电；电源键控制通断</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>三、接线：四条回路</h2>
+<p><img src="docs/docs-img/pid-controller-wiring.svg" alt="图 2　PID 调节器接线图（4 条回路、11 根导线）"></p>
+<table>
+<thead>
+<tr>
+<th>回路</th>
+<th>从</th>
+<th>到</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 工作电源</td>
+<td>24V p(+) / n(−)</td>
+<td>PID vcc / gnd</td>
+<td>上电后 PID 才有显示与输出</td>
+</tr>
+<tr>
+<td>② PT100 输入</td>
+<td>可调电阻 l / r / r</td>
+<td>变送器 l / m / r</td>
+<td>三线制：m、r 在变送器端短接，用于补偿引线电阻</td>
+</tr>
+<tr>
+<td>③ 测量回路</td>
+<td>PID pi1 → A1 → 变送器 p / n → PID ni1</td>
+<td>—</td>
+<td>组成 4～20mA 电流环，PID 内部 250Ω 采样</td>
+</tr>
+<tr>
+<td>④ 输出回路</td>
+<td>PID po1 → A2 → 阀 l / r → PID no1</td>
+<td>—</td>
+<td>输出电流驱动电动阀，开度随电流变化</td>
+</tr>
+</tbody></table>
+<p>要点：<strong>电流表必须串在环里</strong>（不能并联），<strong>变送器 p/n、阀 l/r 不能接反</strong>；
+接反或漏接时，变送器不显示（p/n 悬空无电流）、PID 输入判开路显示 <code>HHHH</code>/<code>LLLL</code>，输出回路无电流则阀门不动。</p>
+<hr>
+<h2>四、信号换算</h2>
+<ul>
+<li>PT100：$R = 100 + 0.3851 T$，如 50℃ → 119.25Ω，60℃ → 123.11Ω。</li>
+<li>变送器输出：$I = 4 + 16\times\frac{T - 0}{100}$（mA），50℃ → 12mA，60℃ → 13.6mA。</li>
+<li>PID 测量：$PV = 0 + \frac{I - 4}{16}\times(100 - 0)$（℃），与电阻温度一致。</li>
+<li>PID 输出：$OUT = 50 + P\cdot e + \frac{1}{T_i}\int e dt + T_d\frac{de}{dt}$，再换算成 4～20mA：
+$I_{out} = 4 + 16\times\frac{OUT}{100}$，如 OUT=50% → 12mA、OUT=90% → 18.4mA。</li>
+</ul>
+<p>注意区分两个&quot;12mA&quot;：<strong>测量电流</strong> 12mA 表示 50℃，<strong>输出电流</strong> 12mA 表示 OUT=50%，二者含义完全不同。</p>
+<hr>
+<h2>五、PID 参数的作用</h2>
+<p><img src="docs/docs-img/pid-controller-response.svg" alt="图 3　偏差—输出关系与 P/I/D 的调节效果"></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+<th>变化方向</th>
+<th>本项目实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>比例 P（比例带 PB）</td>
+<td>按偏差大小成比例输出，决定&quot;反应有多猛&quot;</td>
+<td>P 越大（PB 越小）越灵敏</td>
+<td>P 由 4→3，偏差 10℃ 时输出由 90%→80%，电流 18.4→16.8mA</td>
+</tr>
+<tr>
+<td>积分 I（积分时间 Ti）</td>
+<td>对偏差累积，专门消除静差</td>
+<td>Ti 越小积分越强</td>
+<td>Ti=20s，输出不再停在 80%，开始持续上升</td>
+</tr>
+<tr>
+<td>微分 D（微分时间 Td）</td>
+<td>按偏差变化率超前调节，抑制超调</td>
+<td>Td 越大微分越强</td>
+<td>Td=5s，偏差不变时不动作，突变瞬间才&quot;抢&quot;一下</td>
+</tr>
+</tbody></table>
+<p>比例带 PB 与比例系数 $K_p$ 互为倒数：PB 是&quot;输出变化 100% 所需的偏差范围&quot;，带子越窄越激进，调小 PB 与调大 Kp 方向一致。</p>
+<hr>
+<h2>六、操作流程</h2>
+<h3>6.1 接线及功能（项目 7.4-1，8 步）</h3>
+<ol>
+<li>24V 电源 p/n → PID vcc/gnd；</li>
+<li>按电源键接通 24V；</li>
+<li>可调电阻 l/r/r → 变送器 l/m/r（三线制）；</li>
+<li>测量回路：pi1 → A1 → 变送器 p/n → ni1（此时 0℃ 显示 4.00mA）；</li>
+<li>输出回路：po1 → A2 → 阀 l/r → no1（PV 偏低，OUT 到上限 20mA，阀门全开）；</li>
+<li>概念题：SV 是设定值、PV 是测量值；</li>
+<li>电阻改 119.25Ω → 50℃，测量电流 12.00mA，PID 的 PV 显示 50.0；</li>
+<li>按 A/M 切手动，用 ▲/▼ 把 OUT 调到 60%，输出电流 13.6mA，阀门开 60%。</li>
+</ol>
+<h3>6.2 参数调节（项目 7.4-2，10 步）</h3>
+<ol>
+<li>自动接线、通电；2. A/M 切自动，PV&lt;SV 输出升到上限；</li>
+<li>电阻 123.11Ω → 60℃，PV=SV，OUT 回 50%（12mA）；</li>
+<li>电阻 119.25Ω → 50℃，偏差 10℃，比例作用使 OUT 跃变到 90%（18.4mA）；</li>
+<li>比例 P 改 3，输出回落到 80%（16.8mA）；</li>
+<li>积分 Ti=20s，观察输出开始持续上升（消除静差的过程）；</li>
+<li>积分概念题；8. 微分 Td=5s；</li>
+<li>微分概念题；10. 比例带/比例系数辨析题。</li>
+</ol>
+<hr>
+<h2>七、注意事项</h2>
+<ul>
+<li>改参数一律走组件「参数设置」界面，改完点<strong>保存</strong>；面板按键 A/M 只切换手动/自动，▲/▼ 在自动模式改 SV、在手动模式改 OUT。</li>
+<li>手动（MAN）时 PID 保持当前 OUT 不动，是观察&quot;输出电流—阀门开度&quot;对应关系最方便的状态。</li>
+<li>先接线、后通电；拆线前先断电，避免开着 24V 插拔导致读数跳变。</li>
+<li>积分作用会让输出&quot;自己往上爬&quot;，这是正常的累积过程；若要观察静态的比例关系，应先把 I、D 置 0。</li>
+</ul>
+<hr>
+<h2>八、思考题（对应流程中的 4 道题）</h2>
+<ol>
+<li><strong>SV 与 PV</strong>：SV 是希望达到的目标温度，PV 是传感器实测温度，二者之差即偏差。</li>
+<li><strong>积分 I</strong>：专门消除静差；Ti 越小积分速度越快、作用越强，但过小会振荡。</li>
+<li><strong>微分 D</strong>：按偏差变化率超前调节，减小超调；对噪声敏感，不能消除静差。</li>
+<li><strong>比例带与比例系数</strong>：PB 调小或 Kp 调大，都会让控制作用更灵敏、更剧烈（二者互为倒数）。</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/PID数字调节器的接线和参数调整.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

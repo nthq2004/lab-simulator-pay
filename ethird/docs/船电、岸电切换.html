@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>船电、岸电切换</title>
+<meta name="description" content="船舶靠港后通常停掉船用发电机、改由码头电源（岸电）供电，以节约燃油、降低排放与噪声。岸电与船电（船上发电机）是两套相互独立的电源，绝不允许同时向船舶电网供电，否则会因非同期并列产生巨大冲击电流，造成短路与设备损坏。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E8%88%B9%E7%94%B5%E3%80%81%E5%B2%B8%E7%94%B5%E5%88%87%E6%8D%A2">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,船电 岸电切换">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="船电、岸电切换">
+<meta property="og:description" content="船舶靠港后通常停掉船用发电机、改由码头电源（岸电）供电，以节约燃油、降低排放与噪声。岸电与船电（船上发电机）是两套相互独立的电源，绝不允许同时向船舶电网供电，否则会因非同期并列产生巨大冲击电流，造成短路与设备损坏。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E8%88%B9%E7%94%B5%E3%80%81%E5%B2%B8%E7%94%B5%E5%88%87%E6%8D%A2">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="船电、岸电切换">
+<meta name="twitter:description" content="船舶靠港后通常停掉船用发电机、改由码头电源（岸电）供电，以节约燃油、降低排放与噪声。岸电与船电（船上发电机）是两套相互独立的电源，绝不允许同时向船舶电网供电，否则会因非同期并列产生巨大冲击电流，造成短路与设备损坏。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "船电、岸电切换", "item": "https://wangaijun.click/ethird/docs/%E8%88%B9%E7%94%B5%E3%80%81%E5%B2%B8%E7%94%B5%E5%88%87%E6%8D%A2"}]}, {"@type": "Article", "headline": "船电、岸电切换", "description": "船舶靠港后通常停掉船用发电机、改由码头电源（岸电）供电，以节约燃油、降低排放与噪声。岸电与船电（船上发电机）是两套相互独立的电源，绝不允许同时向船舶电网供电，否则会因非同期并列产生巨大冲击电流，造成短路与设备损坏。…", "url": "https://wangaijun.click/ethird/docs/%E8%88%B9%E7%94%B5%E3%80%81%E5%B2%B8%E7%94%B5%E5%88%87%E6%8D%A2", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>船电、岸电切换</span></nav>
+  <a class="to-sim" href="../dz8-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>船电、岸电切换</h1>
+<p>船舶靠港后通常停掉船用发电机、改由码头电源（岸电）供电，以节约燃油、降低排放与噪声。岸电与船电（船上发电机）是两套相互独立的电源，<strong>绝不允许同时向船舶电网供电</strong>，否则会因非同期并列产生巨大冲击电流，造成短路与设备损坏。本仿真以「1# 同步发电机 → 船电主开关 → 汇流排 ← 岸电主开关 ← 负序继电器 ← 岸电箱 ← 岸电电源」为主线，重点讲解相序指示、负序保护与双向电气互锁，并演示「船电转换为岸电」的完整操作。</p>
+<h2>一、系统组成</h2>
+<table>
+<thead>
+<tr>
+<th>侧别</th>
+<th>组成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>船电侧</td>
+<td>1# 同步发电机 gen1（80kW / 400V / 50Hz）→ 船电主开关 qf1 → 汇流排 bus1；发电机组遥控面板 genpanel 负责起动、停止、合闸、分闸与调速</td>
+</tr>
+<tr>
+<td>岸电侧</td>
+<td>岸电输入三相电源 shore_in（U/V/W/N）→ 岸电箱 shorebox1（相序指示 + 相序转换 + 出口空气开关）→ 负序继电器 neg1 → 岸电主开关 pdb1 → 汇流排 bus1</td>
+</tr>
+<tr>
+<td>负载</td>
+<td>三盏白炽灯 bl1～bl3 星形接法接于汇流排</td>
+</tr>
+<tr>
+<td>控制电源</td>
+<td>DC 24V 电源 dc_uv，为两台主开关的失压脱扣线圈及遥控面板供电</td>
+</tr>
+</tbody></table>
+<p>两条供电通道在汇流排处汇合，谁合闸谁供电，因此在任一时刻只允许一条通道投入。能否安全切换，取决于三点：<strong>岸电相序是否正确、中性线（中线）是否可靠连接、以及两台主开关能否严格互斥</strong>。岸电箱负责相序的检测与转换，负序继电器负责相序闭锁，失压脱扣线圈负责互锁，三者协同构成完整的切换安全链。船电与岸电互为备用电源，其切换必须遵循「先断后合、禁止并列」的基本原则：任何时候都先让在网电源退出，再投入待用电源，绝不允许两者同时挂在汇流排上。</p>
+<p><img src="docs-img/%E5%B2%B8%E7%94%B5%E6%8E%A5%E5%85%A5%E7%B3%BB%E7%BB%9F%E7%BB%84%E6%88%90%E5%9B%BE.svg" alt="图 1 岸电接入系统组成图"></p>
+<h2>二、相序指示灯</h2>
+<p>岸电箱左侧面板有一排三只圆形指示灯：<strong>电源（白）、正序（绿）、负序（红）</strong>，用于直观判断岸电的输出相序。</p>
+<ul>
+<li>岸电进线带电时，<strong>电源灯</strong>点亮；</li>
+<li>相序转换开关不在 OFF 档且输出为<strong>正相序</strong>时，<strong>正序灯</strong>亮绿；</li>
+<li>输出为<strong>负相序</strong>时，<strong>负序灯</strong>亮红；</li>
+<li>相序转换开关打到 OFF 或进线无电时，正、负序灯全部熄灭。</li>
+</ul>
+<p>相序转换开关有三档：<strong>相序1</strong>（三线直通）、<strong>OFF</strong>（三极断开）、<strong>相序2</strong>（L2 与 L3 对调，即换相）。其规律为：</p>
+<blockquote>
+<p><strong>输出相序 = 进线相序 异或 相序2档。</strong></p>
+</blockquote>
+<p>因此，若进线本身是负序，只要把开关打到「相序2」即可得到正序输出；反之亦然。这正是岸电箱「先看灯、再调档」的操作依据。</p>
+<p>实际操作要点：先合上岸电电源，观察电源灯是否点亮；再转动相序转换旋钮，边转边看正序灯与负序灯，直到正序灯稳定亮绿；确认液晶显示的线电压约为 400V、频率约为 50Hz 后，才允许合上出口空气开关。<strong>不可省略「看灯确认」这一步</strong>——相序指示灯是把不可见的相位关系变成可见的颜色信号，让操作人员在合闸前就能判断岸电是否可用。</p>
+<p><img src="docs-img/%E7%9B%B8%E5%BA%8F%E6%8C%87%E7%A4%BA%E7%81%AF%E5%8E%9F%E7%90%86.svg" alt="图 2 相序指示灯原理"></p>
+<h2>三、负序继电器</h2>
+<p>负序继电器 neg1 接在岸电箱的<strong>输出端（t1/t2/t3）</strong>，实时检测输出相序，其<strong>常闭触点</strong>串接在岸电主开关失压脱扣线圈的供电回路中：</p>
+<ul>
+<li>输出为<strong>正相序</strong>时，常闭触点闭合，允许岸电主开关合闸；</li>
+<li>输出为<strong>负序或缺相</strong>时，常闭触点断开，切断失压脱扣线圈电源，使岸电主开关<strong>合不上闸</strong>（或合上后随即跳闸）。</li>
+</ul>
+<p>相序接反会使三相电动机反转、计时器失真，甚至损坏设备，因此必须在合闸前把关。<strong>相序指示灯负责「观察」，负序继电器负责「闭锁」</strong>，两者一观一控，共同构成相序保护。即使值班人员一时疏忽、在负序状态下误按合闸，继电器的常闭触点也会在合闸回路断开，使岸电主开关无法保持合闸，形成不依赖人判断的第二道防线。</p>
+<h2>四、岸电与船电的电气互锁</h2>
+<p>两台主开关都装有<strong>失压脱扣线圈（UV）</strong>。线圈有电时脱扣轴释放、开关才能合闸并保持；线圈一旦失电，开关立即脱扣，且无法再合闸。互锁正是利用这一特性实现的：</p>
+<ul>
+<li><strong>船电主开关 qf1 的失压线圈</strong>，由<strong>岸电主开关 pdb1 的常闭辅助触头</strong>（nc2→nc1）供电；</li>
+<li><strong>岸电主开关 pdb1 的失压线圈</strong>，由<strong>负序继电器常闭触点</strong>与<strong>船电主开关 qf1 的常闭辅助触头</strong>串联供电。</li>
+</ul>
+<p>由此得到两条结论：</p>
+<ol>
+<li>岸电主开关合闸完全到位后，其常闭触头断开，切断 qf1 的失压线圈电源 —— 船电主开关随即脱扣，无法合闸；</li>
+<li>船电主开关合闸到位后，其常闭触头断开，切断 pdb1 的失压线圈电源 —— 岸电主开关无法合闸。</li>
+</ol>
+<p>可见，<strong>任一台合闸都会自动锁死另一台</strong>，从电气上杜绝船电与岸电同时供电。两台主开关的状态组合可归纳如下：</p>
+<table>
+<thead>
+<tr>
+<th align="center">船电主开关 qf1</th>
+<th align="center">岸电主开关 pdb1</th>
+<th>供电与互锁结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">合闸</td>
+<td align="center">分闸</td>
+<td>船电供电；pdb1 失压线圈失电，无法合闸</td>
+</tr>
+<tr>
+<td align="center">分闸</td>
+<td align="center">合闸</td>
+<td>岸电供电；qf1 失压线圈失电，无法合闸</td>
+</tr>
+<tr>
+<td align="center">分闸</td>
+<td align="center">分闸</td>
+<td>两电源均退出，汇流排由负载侧自然失电</td>
+</tr>
+<tr>
+<td align="center">合闸</td>
+<td align="center">合闸</td>
+<td>互锁不允许，实际不可能出现</td>
+</tr>
+</tbody></table>
+<p>需要注意的是：常闭辅助触头只有在<strong>合闸完全到位</strong>时才断开；合闸中途或被互锁弹回（TRIP）时保持闭合，避免误切对方线圈造成误跳。</p>
+<p><img src="docs-img/%E5%B2%B8%E7%94%B5%E8%88%B9%E7%94%B5%E4%BA%92%E9%94%81%E5%8E%9F%E7%90%86.svg" alt="图 3 岸电与船电互锁原理"></p>
+<h2>五、船电转换为岸电供电流程</h2>
+<ol>
+<li><strong>船电供电</strong>：在遥控面板上按住「起动」按钮起动 1# 发电机，待储能到位后再按「合闸」按钮合上 qf1，汇流排由船电供电。</li>
+<li><strong>接通岸电输入</strong>：将岸电 U/V/W 接岸电箱 in1/in2/in3、N 接船体接线柱（逐条动画接线），随后按下岸电电源的「电源开关」按钮送电。</li>
+<li><strong>确认正相序</strong>：把相序转换旋钮转到「相序1」，观察正序灯是否亮绿、液晶线电压与频率是否正常，确认后合上岸电箱出口空气开关。</li>
+<li><strong>切断船电</strong>：在遥控面板上按住「分闸」按钮，使 qf1 分闸。此时 qf1 常闭触头闭合，岸电主开关的失压线圈得电，具备合闸条件。</li>
+<li><strong>合上岸电</strong>：合上岸电主开关 pdb1，岸电经「岸电箱 → 负序继电器 → pdb1 → 汇流排」向负载供电，切换完成。</li>
+</ol>
+<p>第 4、5 步的<strong>顺序不可颠倒</strong>：若先合岸电，互锁会使船电主开关立即失压跳闸，虽然最终也能切到岸电，但会出现短暂失电冲击，且不符合「先断后合、禁止并列」的操作规程。</p>
+<p>操作要点速记：</p>
+<ul>
+<li>起动、合闸、分闸都在<strong>发电机组遥控面板</strong>上完成，机旁按钮仅用于检修；</li>
+<li>岸电输入 U/V/W/N 必须<strong>逐条接线</strong>并检查无误后再送电；</li>
+<li>送电后先看<strong>相序指示灯</strong>，正序灯亮绿才允许合上岸电箱出口空气开关；</li>
+<li>切换时<strong>先分船电、后合岸电</strong>，尽量缩短中间失电时间；</li>
+<li>岸电供电期间船电主开关因互锁无法合闸，属正常现象，不必反复操作。</li>
+</ul>
+<p><img src="docs-img/%E8%88%B9%E7%94%B5%E8%BD%AC%E5%B2%B8%E7%94%B5%E6%B5%81%E7%A8%8B%E5%9B%BE.svg" alt="图 4 船电转岸电流程图"></p>
+<h2>六、思考与测试</h2>
+<ol>
+<li>接入岸电前，为什么必须先把船电主开关分闸？如果两台主开关同时合闸会怎样？</li>
+<li>岸电进线为负序时，应把相序转换开关打到哪一档？负序继电器在其中有何作用？</li>
+<li>岸电的中性线为什么要接到船体接线柱？不接会有什么后果？</li>
+<li>若某台主开关的常闭辅助触头在合闸<strong>中途</strong>就提前断开，可能引发什么误动作？</li>
+</ol>
+<p><strong>参考要点</strong>：船电与岸电互为备用，必须严格互斥，避免非同期并列；进线负序时用「相序2」换相，负序继电器在输出非正序时断开常闭触点、闭锁岸电主开关；岸电中性线接船体接线柱，使岸电中性点与船体（船电中性点）等电位，既保证单相回路完整，又为绝缘故障提供电流通路；常闭触头应仅在合闸完全到位时断开，否则会在推闸过程中误切对方线圈、造成误跳闸。掌握相序、互锁与切换顺序这三条主线，就能从「会操作」进阶到「懂原理」。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz8-2.html">船电、岸电切换（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：船电、岸电切换</footer>
+</body>
+</html>

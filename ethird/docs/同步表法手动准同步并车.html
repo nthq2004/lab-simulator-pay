@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同步表法手动准同步并车</title>
+<meta name="description" content="一、系统组成与基本原理 本仿真平台模拟船舶主配电装置，采用单母线结构，额定电压 AC 400V、频率 50Hz。两台 80kW 同步发电机组（1、2）分别经船用框架式空气断路器（主开关 QF1、QF2）并联向同一汇流排供电，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E5%90%8C%E6%AD%A5%E8%A1%A8%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,同步表法手动准同步并车">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="同步表法手动准同步并车">
+<meta property="og:description" content="一、系统组成与基本原理 本仿真平台模拟船舶主配电装置，采用单母线结构，额定电压 AC 400V、频率 50Hz。两台 80kW 同步发电机组（1、2）分别经船用框架式空气断路器（主开关 QF1、QF2）并联向同一汇流排供电，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E5%90%8C%E6%AD%A5%E8%A1%A8%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="同步表法手动准同步并车">
+<meta name="twitter:description" content="一、系统组成与基本原理 本仿真平台模拟船舶主配电装置，采用单母线结构，额定电压 AC 400V、频率 50Hz。两台 80kW 同步发电机组（1、2）分别经船用框架式空气断路器（主开关 QF1、QF2）并联向同一汇流排供电，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "同步表法手动准同步并车", "item": "https://wangaijun.click/ethird/docs/%E5%90%8C%E6%AD%A5%E8%A1%A8%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6"}]}, {"@type": "Article", "headline": "同步表法手动准同步并车", "description": "一、系统组成与基本原理 本仿真平台模拟船舶主配电装置，采用单母线结构，额定电压 AC 400V、频率 50Hz。两台 80kW 同步发电机组（1、2）分别经船用框架式空气断路器（主开关 QF1、QF2）并联向同一汇流排供电，…", "url": "https://wangaijun.click/ethird/docs/%E5%90%8C%E6%AD%A5%E8%A1%A8%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>同步表法手动准同步并车</span></nav>
+  <a class="to-sim" href="../dz2-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>同步表法手动准同步并车</h1>
+<h2>一、系统组成与基本原理</h2>
+<p>本仿真平台模拟船舶主配电装置，采用<strong>单母线结构</strong>，额定电压 AC 400V、频率 50Hz。两台 80kW 同步发电机组（1#、2#）分别经船用框架式空气断路器（主开关 QF1、QF2）并联向同一汇流排供电，汇流排引出照明馈线（QF3）与动力馈线（三相可调负载 20kW）等用电支路，如图 1 所示。</p>
+<p><img src="docs-img/%E5%9B%BE1-%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E5%8D%95%E7%BA%BF%E5%9B%BE.svg" alt="图 1 船舶主配电装置单线图"></p>
+<h3>1. 主开关的操作与脱扣机构</h3>
+<p>主开关选用船用框架式空气断路器，合闸与分闸由一套机电联动的操作机构完成（图 2）：</p>
+<ul>
+<li><strong>合闸</strong>：先由储能机构压缩合闸弹簧（储能）；遥控合闸时合闸线圈通电吸合，顶杆释放储能弹簧，经主轴使触头闭合，并由合闸锁扣保持在闭合位置。</li>
+<li><strong>分闸（脱扣）</strong>：分励脱扣器、失压脱扣器、过流脱扣器三者按&quot;或&quot;逻辑作用于同一脱扣杆，任一动作即开锁，触头在分闸弹簧作用下断开。<ul>
+<li><strong>分励脱扣器</strong>：通电即脱扣，用于遥控分闸及并车、频差、逆功率等保护输出；</li>
+<li><strong>失压（欠压）脱扣器</strong>：控制电压低于 35% 额定值时失电脱扣，实现电网失电自保；</li>
+<li><strong>过流脱扣器</strong>：过载或短路时动作，保护主回路。</li>
+</ul>
+</li>
+</ul>
+<p><img src="docs-img/%E5%9B%BE2-%E6%A1%86%E6%9E%B6%E5%BC%8F%E6%96%AD%E8%B7%AF%E5%99%A8%E8%84%B1%E6%89%A3%E5%99%A8%E5%8E%9F%E7%90%86.svg" alt="图 2 框架式断路器操作与脱扣机构原理"></p>
+<h3>2. 同步表与同步表选择开关</h3>
+<p>同步表（同步指示器）设有两个电压线圈：<strong>运行侧</strong>接汇流排电压（已建电网），<strong>待并侧</strong>经同步表选择开关接待并发电机电压（图 3）。选择开关为四档转换开关：OFF 断开、1 档接 1# 机、2 档接 2# 机、3 档备用。同步表指示规律是教学要点：</p>
+<ul>
+<li>指针位置反映<strong>相位差</strong>：指针停在 12 点（同步位置）说明两电压同相位；</li>
+<li>指针转速反映<strong>频差</strong>：待并机频率偏高时指针向&quot;快&quot;方向转，偏低则逆向，频差越大转得越快；</li>
+<li>当指针转到 <strong>11 点位置附近</strong>按下&quot;合闸&quot;，可补偿断路器动作时间，实现准同步并车。</li>
+</ul>
+<p><img src="docs-img/%E5%9B%BE3-%E5%90%8C%E6%AD%A5%E8%A1%A8%E5%8F%8A%E9%80%89%E6%8B%A9%E5%BC%80%E5%85%B3.svg" alt="图 3 同步表及选择开关"></p>
+<h3>3. 并车必须满足的同步条件</h3>
+<p>准同步并车（并列运行）前必须同时满足三个条件：<strong>电压相近</strong>（幅值差约在额定值 ±10% 以内）、<strong>频率相近</strong>（频差一般小于 0.2～0.5Hz，且待并机略快）、<strong>相位一致</strong>（相位差接近 0°）。不满足同步条件强行合闸，会产生巨大冲击电流与冲击转矩，严重损伤发电机、主开关和电网。为此，主开关控制回路设置了两道防线：<strong>联锁</strong>（条件不满足时封锁合闸信号）与<strong>并车保护</strong>（频差、相位超限时立即全船跳闸）。</p>
+<h2>二、项目一：认识船舶主配电装置</h2>
+<p><strong>目的</strong>：建立对船舶主配电装置的总体认识，熟悉各部件的结构、位置与作用。</p>
+<p>本系统主要设备及其作用如下：</p>
+<ul>
+<li><strong>1#、2# 同步发电机</strong>：额定电压 400V、功率 80kW、功率因数 0.8、频率 50Hz，是电能之源。发电机由原动机（柴油机）拖动，调速器控制转速即频率，励磁调节器控制电压；</li>
+<li><strong>1#、2# 主开关（船用框架式空气断路器）</strong>：连接发电机与汇流排的合分闸设备，重点认识三部分——<strong>储能弹簧</strong>（为合闸储存机械能）、<strong>合闸线圈</strong>（遥控合闸的执行元件）、<strong>失压脱扣器</strong>（控制电源失电自动分闸，实现电网失电自保）；</li>
+<li><strong>1#、2# 发电机组遥控面板</strong>：集中贴装起动、合闸、分闸按钮及频率、电压、功率指示仪表，是机舱集中控制的中枢；</li>
+<li><strong>数字同步表</strong>：直观显示待并机与已建电网的相位差与频差，供并车判断；</li>
+<li><strong>同步表选择开关</strong>：OFF/1/2/3 四档，选择接入同步表的待并机组，并兼作合闸联锁判断元件——只有转到本机档位，合闸联锁才放行；</li>
+<li><strong>三相汇流排</strong>：主配电装置的公共母线（400V/50Hz），全部用电设备由其引出。</li>
+</ul>
+<p><strong>操作方法</strong>：选择&quot;认识船舶主配电装置&quot;项目后可进行自动演示或演练。演示模式下，系统用箭头与提示逐一指出上述部件；演练模式下，需在配电板图上自行点击找出部件，熟记位置与名称的对应关系，为后续操作项目打好基础。</p>
+<h2>三、项目二：遥控合闸与并车联锁操作</h2>
+<p><strong>目的</strong>：掌握&quot;电网无电直接合闸&quot;与&quot;电网有电必须同步&quot;两种工况下的合闸原则，理解并车联锁的机理。</p>
+<p>主开关的合闸条件随电网带电状态而变。<strong>电网无电时</strong>（全船失电），失压脱扣器释放，允许直接储能合闸最先正常的一台发电机；<strong>电网有电时</strong>，任何待并机合闸前必须满足同步条件。若同步表选择开关未转到本机档位，说明操作员尚未进行同步判断，合闸输出被<strong>联锁</strong>封锁——这是防止非同步合闸的第一道防线。</p>
+<p><strong>典型操作步骤</strong>：</p>
+<ol>
+<li>自动接线后，按 1# 遥控面板&quot;起动&quot;按钮起动 1# 发电机，并完成主开关储能；</li>
+<li>电网无电，直接按遥控面板&quot;合闸&quot;，1# 主开关合闸向汇流排供电，将频率调至 50Hz；</li>
+<li>起动 2# 发电机；</li>
+<li><strong>验证联锁</strong>：同步表选择开关不在 2 号档位时按 2# 面板&quot;合闸&quot;，观察主开关 2 不动作——合闸信号被联锁封锁，这正是防止误并车的保护；</li>
+<li>将同步表选择开关转到&quot;2&quot;档（本机档，联锁放行）；</li>
+<li>调节 2# 机调速器，使其频率与汇流排一致（同步表指针缓慢转动）；</li>
+<li>观察同步表指针转到 <strong>11 点位置</strong>附近时，按 2# 面板&quot;合闸&quot;并车，两机并列运行。</li>
+</ol>
+<p><strong>教学要点</strong>：联锁并非禁止合闸，而是强制操作员先完成&quot;转档→看表→判同步&quot;的正确顺序。同步判断完成后合闸，系统平稳并联、无冲击。</p>
+<h2>四、项目三：并车保护（非同期与频差跳闸）</h2>
+<p><strong>目的</strong>：直观认识频差超限、相位差超限强行并车的严重后果，理解并车保护装置的动作逻辑。</p>
+<p>即使联锁放行，若操作员在<strong>不满足同步条件</strong>的时刻合闸（频差过大或相位差落在危险区间），并车保护装置会立即检出非同期合闸趋势，输出分闸信号切断<strong>全船</strong>主开关，防止冲击电流损坏设备。本系统设定两道保护判据：</p>
+<ul>
+<li><strong>频差保护</strong>：待并机与电网频差大于 0.5Hz 时合闸，保护立即动作，全船跳闸；</li>
+<li><strong>非同期（相位）保护</strong>：频差虽小（小于 0.2Hz），但相位差处于 30°～300° 区间内合闸，同样判为非同期并车，保护立即动作。</li>
+</ul>
+<p><strong>典型操作步骤</strong>：</p>
+<ol>
+<li>起动 1# 发电机并合闸、调频至 50Hz，建立电网；</li>
+<li>起动 2# 发电机，将同步表选择开关转到&quot;2&quot;档（联锁放行）；</li>
+<li><strong>演示一（频差保护）</strong>：拉大 2# 机频差至大于 0.5Hz，并在此状态下合闸——并车保护立即全船跳闸（1#、2# 主开关均分闸），体会频差超限的危害；</li>
+<li><strong>恢复供电</strong>：将同步表选择开关打到 OFF，重新起动 1# 并合闸恢复供电，调频至 50Hz；</li>
+<li><strong>演示二（非同期保护）</strong>：微调 2# 机频率使频差小于 0.2Hz（满足频率条件），但在相位差 30°～300° 区间内合闸——保护再次全船跳闸，说明&quot;频率对、相位不对&quot;同样绝不允许并车；</li>
+<li>再次将选择开关打到 OFF 并恢复 1# 供电，理解跳闸后的复电流程。</li>
+</ol>
+<p><strong>教学要点</strong>：两项演示均以&quot;允许合闸→保护跳闸&quot;的方式呈现后果，帮助学员建立&quot;同步三条件缺一不可&quot;的牢固概念，并掌握失电后的正确恢复操作顺序。</p>
+<h2>五、项目四：逆功率状态演示</h2>
+<p><strong>目的</strong>：理解逆功率产生的机理、危害及逆功率保护的动作逻辑，掌握并车后功率方向的调整方法。</p>
+<p>并联运行的同步发电机由原动机（柴油机）拖动向电网输出有功功率。若原动机故障（如冷却水温高停机、断油、调速器故障），发电机不再被拖动，反而被电网<strong>拖动</strong>变为电动机，从电网吸取有功功率，此时该机功率计显示<strong>负值（逆功率）</strong>。长期逆功率运行会使发电机电动机化、沿轴向窜动并与原动机摩擦发热，严重损坏机组，因此必须装设逆功率保护：逆功率达到整定值（本系统 8kW）并持续延时（5s）后跳开该机主开关。</p>
+<p>并车后的功率方向与频差关系密切：<strong>正频差并车</strong>（待并机频率略高，f2&gt;f1）使 2# 机承担输出功率；<strong>负频差并车</strong>（f2&lt;f1）使 2# 机吸收功率、呈现逆功率。调速器&quot;加油门&quot;升频率、增输出，&quot;减油门&quot;降频率、减输出直至逆功率。</p>
+<p><strong>典型操作步骤</strong>：</p>
+<ol>
+<li>自动接线，起动 1# 发电机、合闸供电并调频至约 50Hz；</li>
+<li>起动 2# 发电机，选择开关转&quot;2&quot;档，将 2# 机频率调至比 1# 机<strong>低 0.1Hz</strong>；</li>
+<li>观察同步表，在相位差允许区间合闸 2# 主开关（负频差并车）——2# 机显示逆功率（约 -0.6kW），体会&quot;低频率并入侧吸收功率&quot;的现象；</li>
+<li>分闸 2# 主开关，将 2# 机频率调至比 1# 机<strong>高 0.2Hz</strong>，再次在相位差允许区间合闸——2# 机转为输出功率，功率计为正；</li>
+<li>持续下调 2# 机调速器（减油门）直至 2# 机再次呈现逆功率；</li>
+<li>投入三相可调负载 20kW，微调调速器使 2# 机输出接近 5kW；卸载后继续下调调速器，再次形成逆功率；</li>
+<li>上调 2# 机调速器使其输出接近 10kW，随后<strong>置冷却水温高故障</strong>——原动机停机，2# 机被电网拖动，逆功率从 0 爬升至 9kW，达 8kW 延时 5s 后逆功率保护动作，2# 主开关跳闸，1# 机单独承担全部负载。</li>
+</ol>
+<p><strong>教学要点</strong>：通过正、负频差并车对比与故障注入，直观说明&quot;并车时频差方向决定功率分配&quot;和&quot;逆功率保护如何动作&quot;，并训练故障后的观察与处置。</p>
+<h2>六、项目五：发电机准同步并车、并联负荷转移、解列</h2>
+<p><strong>目的</strong>：完整演练&quot;准同步并车 → 两机并联负荷分配 → 负荷转移 → 解列停机&quot;的全过程，掌握船舶电站的典型操作。</p>
+<p>并车成功后两台发电机并联运行，负载的有功分配由各机调速器（油门）决定：<strong>开大某机油门、其频率略升，将承接更多有功</strong>；反之减小油门则减少承担。调节时需兼顾电网频率，使汇流排频率始终维持在 50Hz。解列前必须先转移负荷（把待解列机功率降到较小值），再分闸解列，避免解列瞬间频率波动过大。</p>
+<p><strong>典型操作步骤</strong>：</p>
+<ol>
+<li>自动接线，起动 1# 发电机、合闸供电并调频至 50Hz；</li>
+<li>检查 2# 发电机组遥控面板 READY FOR START 指示灯（允许起动）；起动 2# 机组并调频至 <strong>50.2Hz</strong>（正频差并车）；</li>
+<li>观察数字同步表：正频差 0.2～0.33Hz，指针顺时针每 3～5s 转一圈；</li>
+<li>指针转到 <strong>11 点位置</strong>左右时合闸 2# 主开关，随后将同步表选择开关打到 OFF（关闭同步表）；</li>
+<li><strong>负荷分配</strong>：调节两机调速器，使功率均分；突加三相负载 20kW，观察两机功率分配情况；</li>
+<li><strong>负荷转移</strong>：增大 1# 机油门、减小 2# 机油门，使电网频率维持在 50Hz 且 2# 机承担功率降到约 3kW；</li>
+<li><strong>解列停机</strong>：2# 主开关分闸（解列），2# 发电机组停机，负荷全部由 1# 机承担。</li>
+</ol>
+<p><strong>教学要点</strong>：同步表判断（相位、频差）、并车时机（11 点位）、功率分配调整（油门与频率联动）、解列前转移负荷，是本项目的四项核心技能，也是实船电站管理的日常操作。</p>
+<h2>小结</h2>
+<p>五个项目由&quot;认识设备&quot;到&quot;联锁并车&quot;、&quot;保护演示&quot;、&quot;逆功率训练&quot;再到&quot;负荷转移解列&quot;，构成完整的船舶电站操作训练链。操作中务必牢记：<strong>先判同步、再合闸；频率差决定功率方向；保护动作后按&quot;选择开关打 OFF→恢复 1# 供电→调频 50Hz&quot;的顺序复电</strong>。同步表法手动准同步并车是船舶电气专业最基本的实操作业，熟练掌握后对自动并车装置的原理与整定参数也能触类旁通。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz2-1.html">同步表法手动准同步并车（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：同步表法手动准同步并车</footer>
+</body>
+</html>

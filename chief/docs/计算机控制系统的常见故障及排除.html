@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机控制系统的常见故障及排除</title>
+<meta name="description" content="本文档配合仿真工程「计算机控制系统的常见故障及排除」使用，内容涵盖 计算机控制系统的组成与工作原理、模拟量输入/输出模块（ADC / DAC）的原理、数字控制算法（双位控制与 PID），…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E5%8F%8A%E6%8E%92%E9%99%A4">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,计算机控制系统的常见故障及排除">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="计算机控制系统的常见故障及排除">
+<meta property="og:description" content="本文档配合仿真工程「计算机控制系统的常见故障及排除」使用，内容涵盖 计算机控制系统的组成与工作原理、模拟量输入/输出模块（ADC / DAC）的原理、数字控制算法（双位控制与 PID），…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E5%8F%8A%E6%8E%92%E9%99%A4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="计算机控制系统的常见故障及排除">
+<meta name="twitter:description" content="本文档配合仿真工程「计算机控制系统的常见故障及排除」使用，内容涵盖 计算机控制系统的组成与工作原理、模拟量输入/输出模块（ADC / DAC）的原理、数字控制算法（双位控制与 PID），…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "计算机控制系统的常见故障及排除", "item": "https://wangaijun.click/chief/docs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E5%8F%8A%E6%8E%92%E9%99%A4"}]}, {"@type": "Article", "headline": "计算机控制系统的常见故障及排除", "description": "本文档配合仿真工程「计算机控制系统的常见故障及排除」使用，内容涵盖 计算机控制系统的组成与工作原理、模拟量输入/输出模块（ADC / DAC）的原理、数字控制算法（双位控制与 PID），…", "url": "https://wangaijun.click/chief/docs/%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B8%B8%E8%A7%81%E6%95%85%E9%9A%9C%E5%8F%8A%E6%8E%92%E9%99%A4", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>计算机控制系统的常见故障及排除</span></nav>
+  <a class="to-sim" href="../dg9.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>计算机控制系统的常见故障及排除</h1>
+<blockquote>
+<p>本文档配合仿真工程「计算机控制系统的常见故障及排除」使用，内容涵盖 <strong>计算机控制系统的组成与工作原理、模拟量输入/输出模块（ADC / DAC）的原理、数字控制算法（双位控制与 PID），以及本仿真工程涉及的两个操作流程（9.1 计算机控制单元线路·接口·继电器板故障、9.2 监测系统内存·死机等系统故障）的诊断与处理方法</strong>。</p>
+</blockquote>
+<hr>
+<h2>引言</h2>
+<p>在船舶机舱、电站、化工装置里，温度、压力、液位、流量这些被控量原本都是连续变化的物理量，而计算机只能处理&quot;数字&quot;。把连续量交给计算机运算、再让运算结果去操纵连续变化的设备，中间必须有一套完整的转换与传输链路。这套以计算机为核心、对生产过程自动进行检测与控制的系统，就是<strong>计算机控制系统</strong>。</p>
+<p>随着现场总线技术的普及，现代计算机控制系统普遍采用&quot;<strong>分散采集、集中管理</strong>&quot;的结构：现场仪表就近接入智能 I/O 模块（DPU，分布式处理单元），模块再通过一根总线把数据统一送到中央监控计算机（CC）。计算机完成显示、报警、控制和记录，并把控制指令沿总线发回模块，由模块驱动执行器。</p>
+<p>学习本工程，重点掌握四件事：</p>
+<ol>
+<li>计算机控制系统由哪些环节组成，数据如何闭环流动；</li>
+<li>输入模块如何用 <strong>ADC</strong> 把模拟量变成数字量，输出模块如何用 <strong>DAC</strong> 把数字量还原为模拟量；</li>
+<li>数字控制算法（<strong>双位控制、PID 控制</strong>）如何在计算机里实现；</li>
+<li>两个典型故障流程（<strong>继电器板触头故障、DPU 系统死机</strong>）如何判定与处理。</li>
+</ol>
+<hr>
+<h2>一、计算机控制系统的组成与工作原理</h2>
+<h3>1.1 系统组成</h3>
+<p><img src="docs-img/01-%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%BB%84%E6%88%90.svg" alt="图 1 计算机控制系统组成与工作原理"></p>
+<p>一个完整的计算机控制系统，可以按信号流动方向划分为&quot;输入环节—运算环节—输出环节&quot;三段，再加上被控对象与反馈通道，构成闭环。用工程语言描述，包含以下要素：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>组成</th>
+<th>作用</th>
+<th>本仿真实例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>被控对象</td>
+<td>生产设备/过程</td>
+<td>被控制的过程量载体</td>
+<td>水箱、燃油加热器</td>
+</tr>
+<tr>
+<td>检测变送</td>
+<td>传感器、变送器</td>
+<td>把物理量变成标准电信号</td>
+<td>液位变送器（4～20mA）、PT100</td>
+</tr>
+<tr>
+<td>输入环节</td>
+<td>输入模块 + ADC</td>
+<td>模拟量 → 数字量</td>
+<td>AI 模块（节点地址 1）</td>
+</tr>
+<tr>
+<td>运算环节</td>
+<td>计算机 + 控制算法</td>
+<td>按算法由偏差算输出</td>
+<td>中央监控计算机 CC</td>
+</tr>
+<tr>
+<td>输出环节</td>
+<td>输出模块 + DAC</td>
+<td>数字量 → 模拟量/开关量</td>
+<td>AO 模块（2）、DO 模块（4）</td>
+</tr>
+<tr>
+<td>执行器</td>
+<td>泵、阀、加热器</td>
+<td>改变被控对象状态</td>
+<td>进水泵、蒸汽调节阀</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>总线与连接器</td>
+<td>连接主站与各从站</td>
+<td>CAN 总线（CANH/CANL）</td>
+</tr>
+<tr>
+<td>辅助</td>
+<td>电源、终端电阻</td>
+<td>供电与阻抗匹配</td>
+<td>24V 电位端子、120Ω×2</td>
+</tr>
+<tr>
+<td>软件</td>
+<td>系统软件 + 应用软件</td>
+<td>调度与实现控制逻辑</td>
+<td>各页签界面与报警程序</td>
+</tr>
+</tbody></table>
+<p>其中，<strong>输入环节</strong>负责&quot;采集&quot;，<strong>输出环节</strong>负责&quot;执行&quot;，<strong>运算环节</strong>是系统的&quot;大脑&quot;。输入输出模块合称 <strong>I/O 模块</strong>，是计算机与现场之间的桥梁。</p>
+<h3>1.2 工作原理：采样—计算—输出</h3>
+<p>计算机控制系统的运行是一个<strong>周期性闭环过程</strong>，每个采样周期 T 重复三步：</p>
+<ol>
+<li><strong>采样</strong>：输入模块经 ADC 把现场模拟量转换成数字量，计算机读入得到反馈量 y(k)；</li>
+<li><strong>计算</strong>：计算机用设定值 r(k) 减去反馈量得到偏差 e(k)=r(k)−y(k)，按控制算法算出输出量 u(k)；</li>
+<li><strong>输出</strong>：把 u(k) 送入输出模块，经 DAC 还原为模拟量或开关量，驱动执行器动作，使被控量向设定值靠拢。</li>
+</ol>
+<p>这样，被控量的变化又被下一次采样捕获，形成&quot;测量—比较—调节—再测量&quot;的闭环。计算机控制系统之所以&quot;实时&quot;，就是因为这个循环不断进行；之所以&quot;数字&quot;，就是因为信号在运算环节被离散成了数字。</p>
+<h3>1.3 本仿真系统的组成</h3>
+<p>本仿真以&quot;船舶机舱 CAN 总线监测报警系统&quot;为背景，组成如下：</p>
+<ul>
+<li><strong>主站</strong>：中央监控计算机 CC，含&quot;监测报警、参数一览、网络诊断、AI 设置、AO 设置、DI 设置、DO 设置、液位控制、温度控制&quot;九个页签；</li>
+<li><strong>从站</strong>：AI、AO、DI、DO 四个 DPU 节点，节点地址分别为 1、2、3、4，地址由面板拨码开关设定；</li>
+<li><strong>传输</strong>：CANH/CANL 双绞线 + 总线连接器，波特率 250kbps，模块内部更新节拍 100ms（10Hz）；</li>
+<li><strong>配套</strong>：各模块右上角就近的 24V 电位端子与接地端子、两端各一个 120Ω 终端电阻（并联等效 60Ω）；</li>
+<li><strong>被控对象与执行器</strong>：水箱（液位）由进水泵控制，燃油加热器（温度）由蒸汽调节阀控制；</li>
+<li><strong>报警回路</strong>：压力继电器（YT1226）、报警测试按钮、电压继电器（继电器板）、声光报警器，由 DI 采集、DO 驱动。</li>
+</ul>
+<hr>
+<h2>二、模拟量输入模块（AI）与 ADC 原理</h2>
+<h3>2.1 为什么需要 ADC</h3>
+<p>现场的温度、压力、液位是随时间连续变化的模拟量，而计算机内部只能存储和运算二进制数。<strong>ADC（Analog-to-Digital Converter，模数转换器）</strong> 的作用，就是把连续的模拟信号转换成离散的数字量。没有 ADC，计算机就&quot;看不见&quot;现场；正如没有人的感官，大脑就无从判断。</p>
+<h3>2.2 ADC 的四个基本步骤</h3>
+<p><img src="docs-img/02-AI%E6%A8%A1%E5%9D%97%E4%B8%8EADC%E5%8E%9F%E7%90%86.svg" alt="图 2 模拟量输入模块（AI）与 ADC 原理"></p>
+<ol>
+<li><strong>采样</strong>：按采样周期 T 对连续信号取值，得到离散序列 y(0)、y(1)、y(2)……T 越小采样越密，但计算量越大。</li>
+<li><strong>保持</strong>：ADC 转换需要一定时间，用采样保持电路把采样瞬间的幅值保持住，避免转换期间信号变化导致结果失真。</li>
+<li><strong>量化</strong>：把保持的幅值归入有限个离散电平。模拟量有无穷多取值，量化后只能取有限档，必然产生<strong>量化误差</strong>。</li>
+<li><strong>编码</strong>：把量化结果转换为二进制码，交给计算机处理。</li>
+</ol>
+<h3>2.3 ADC 的主要指标</h3>
+<p><img src="docs-img/03-ADC%E9%87%87%E6%A0%B7%E4%B8%8E%E9%87%8F%E5%8C%96.svg" alt="图 3 采样、量化与量化误差"></p>
+<ul>
+<li><strong>分辨率</strong>：能分辨的最小输入变化，等于满量程 / 2ⁿ（n 为 ADC 位数）。位数越多，分辨越细。</li>
+<li><strong>量化误差</strong>：量化带来的固有误差，绝对值不超过 ±½ LSB，只能减小、无法彻底消除。</li>
+<li><strong>转换时间/转换速率</strong>：完成一次转换所需时间及其倒数，决定最高采样频率。</li>
+<li><strong>采样定理</strong>：采样频率 fs 必须不低于信号最高频率 fmax 的 2 倍（fs ≥ 2·fmax），否则会发生<strong>混叠</strong>，高频信号被误认为低频信号，造成假象。</li>
+</ul>
+<p><strong>分辨率与采样率是一对矛盾</strong>：提高位数可提高精度但转换变慢，提高采样率可提高响应速度但精度下降，工程上要按被控对象特性折中。</p>
+<h3>2.4 本仿真 AI 模块的通道与换算</h3>
+<p>本仿真 AI 模块有 4 路通道，覆盖了工业上最常见的几种模拟输入：</p>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>类型</th>
+<th>物理量</th>
+<th>换算方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CH1/CH2</td>
+<td>4～20mA</td>
+<td>压力、液位</td>
+<td>电流经采样电阻转电压，线性换算</td>
+</tr>
+<tr>
+<td>CH3</td>
+<td>RTD（PT100）</td>
+<td>温度</td>
+<td>电阻换算温度，约 0.385Ω/℃</td>
+</tr>
+<tr>
+<td>CH4</td>
+<td>TC（K 型）</td>
+<td>温度</td>
+<td>热电动势换算温度，约 0.041mV/℃</td>
+</tr>
+</tbody></table>
+<p>以 <strong>CH1 液位（量程 0～100%）</strong> 为例，模块把原始电流码 raw 换算成工程量的公式为：</p>
+<pre><code>value = LRV + (raw − 4) / (20 − 4) × (URV − LRV)
+      = 0 + (raw − 4) / 16 × 100
+</code></pre>
+<p>变送器输出 12.0mA 时，value = (12−4)/16×100 = 50%，即液位 50%。这就是&quot;<strong>原始码 → 工程量</strong>&quot;的线性标定过程，量程上下限 LRV/URV 可在 AI 设置页配置。</p>
+<h3>2.5 断线检测与信号质量</h3>
+<p>ADC 不仅要转换数值，还要判断信号是否可信。对于 4～20mA 回路，<strong>4mA 是&quot;活零点&quot;</strong>：正常信号的电流上限为 20mA，而断线（回路断开）时电流为 0。因此：</p>
+<ul>
+<li>电流低于约 3.8mA → 判 <strong>OPEN（断线）</strong>，工程量为 <code>---</code>；</li>
+<li>电流高于约 20.5mA → 判 <strong>SHORT / 超量程</strong>。</li>
+</ul>
+<p>这与&quot;值为 0&quot;有本质区别：<strong>0 可能是一个真实的测量值，而断线意味着测量根本不可信</strong>。上位机据此产生通道故障报警，而不是把断线当成&quot;液位为零&quot;，这正是信号质量位存在的意义。</p>
+<hr>
+<h2>三、模拟量输出模块（AO）与 DAC 原理</h2>
+<h3>3.1 DAC 的职责与原理</h3>
+<p>与 ADC 相反，<strong>DAC（Digital-to-Analog Converter，数模转换器）</strong> 把计算机输出的数字量还原为模拟量，去驱动连续动作的执行器。常见实现有三种：</p>
+<ol>
+<li><strong>权电阻网络</strong>：每一位对应一个按 2 的幂次加权的电阻，按位通断后求和，结构简单，但高位数下电阻阻值比过大；</li>
+<li><strong>R-2R 梯形网络</strong>：只用 R 和 2R 两种阻值，便于集成、精度高，是最常用的 DAC 结构；</li>
+<li><strong>脉宽调制（PWM）</strong>：用导通时间与周期的比值（占空比）等效模拟量，配合惯性负载滤波即可得到连续输出，效率高，广泛用于电加热、比例阀。</li>
+</ol>
+<h3>3.2 本仿真 AO 模块的两类输出</h3>
+<p><img src="docs-img/04-AO%E6%A8%A1%E5%9D%97%E4%B8%8EDAC%E5%8E%9F%E7%90%86.svg" alt="图 4 模拟量输出模块（AO）与 DAC 原理"></p>
+<p>本仿真 AO 模块（节点地址 2）提供两类输出：</p>
+<ul>
+<li><strong>CH1/CH2（4～20mA 电流输出）</strong>：<code>actual = 4 + (percent / 100) × 16 (mA)</code>。0% 对应 4mA，100% 对应 20mA，用于驱动调节阀、变频器给定；</li>
+<li><strong>CH3/CH4（PWM 脉宽输出）</strong>：以占空比表达 0～100%，周期内导通时间 = 占空比 × 周期，平均值即为等效模拟量。</li>
+</ul>
+<p>以温度控制为例：计算机算出阀门开度 30% → AO 输出 4 + 0.3×16 = 8.8mA → 阀门定位器把 8.8mA 转换为阀杆位置 → 阀开度即为 30% → 加热量改变。整条链路中，DAC 是把&quot;数字决定&quot;变成&quot;物理动作&quot;的关键一环。</p>
+<h3>3.3 安全输出：失联不失控</h3>
+<p>通信中断时，输出模块不能让执行器随意停在某个位置。为此 AO/DO 设有**安全输出（Safe Output）**策略：检测到通信超时后，按预设把输出置为 <strong>hold（保持）、preset（预设值）、zero（归零）</strong> 之一，避免执行机构进入危险状态。例如调节阀可设为&quot;故障开&quot;或&quot;故障关&quot;，保证工艺安全。</p>
+<p>需要强调：<strong>通信故障时 AO 设置页仍应正常显示</strong>，只是工程值切换为安全预设值，以便值班员一眼看出&quot;当前实际输出是多少&quot;。</p>
+<h3>3.4 为什么工业现场偏爱 4～20mA</h3>
+<p>模拟量传输广泛采用 4～20mA 电流信号，原因有三：其一，电流环抗干扰能力强，长距离传输不易受感应电压影响；其二，<strong>活零点 4mA</strong> 使&quot;断线&quot;（0mA）与&quot;零值&quot;区分开，便于故障诊断；其三，两线制变送器可由同一对线同时取电，接线简单。本仿真中液位与温度信号都采用 4～20mA，正是这一工业惯例的体现。</p>
+<hr>
+<h2>四、数字控制算法</h2>
+<h3>4.1 从模拟控制到数字控制</h3>
+<p>传统模拟调节器用运放实现比例、积分、微分运算，连续地改变输出。计算机则不同：它每隔一个采样周期才计算一次，输出在一段时间内保持不变。因此计算机里的控制算法必须是<strong>离散的</strong>——这就是数字控制算法。它把偏差序列 e(k) 映射为输出序列 u(k)，再经 DAC/DO 作用于连续的被控对象。</p>
+<h3>4.2 双位（开关）控制——本仿真的液位控制</h3>
+<p><img src="docs-img/05-%E6%95%B0%E5%AD%97%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.svg" alt="图 5 数字控制算法：双位控制与 PID 控制"></p>
+<p>最简单也最常用的数字控制是<strong>双位控制</strong>（又称开关控制、通断控制）。它只有两种输出状态：</p>
+<pre><code>液位 ≤ setL（下限） → 进水泵 ON，液位上升
+液位 ≥ setH（上限） → 进水泵 OFF，液位下降
+</code></pre>
+<p>本仿真液位回路的默认参数为：上限 setH=70%、下限 setL=30%，另有高高/低低报警值 setHH=80%、setLL=20%。由于上下限之间留有一段<strong>死区（H−L）</strong>，泵不会在临界点反复通断，液位呈三角波在 30%～70% 之间往复。双位控制的优点是简单、可靠、成本低，缺点是被控量始终在设定值附近波动，无法精确稳定。水位控制、温度电加热、压力开关等大量场合都采用这种方式。</p>
+<h3>4.3 PID 控制——本仿真的温度控制</h3>
+<p>当要求被控量稳定在设定值附近时，就要用 <strong>PID 控制</strong>。它由三项叠加而成：</p>
+<pre><code>u(k) = Kp·e(k) + Ki·Σe(k)·T + Kd·[e(k)−e(k−1)]/T
+</code></pre>
+<ul>
+<li><strong>比例项 P</strong>：与偏差成正比，偏差越大输出越大，响应快，但单靠 P 会留下稳态误差；</li>
+<li><strong>积分项 I</strong>：对偏差累积，只要还有偏差就继续调整，能消除稳态误差，但过强会引起超调、振荡；</li>
+<li><strong>微分项 D</strong>：与偏差变化率有关，能&quot;预判&quot;趋势、抑制超调，但对噪声敏感。</li>
+</ul>
+<p>本仿真温度回路用 AI 的 CH3 采集出口温度作为 PV，在温度控制页设定 SV（默认 120℃），按 <code>u = 50% + P·e + I·∫e·dt + D·de/dt</code> 计算阀开度，输出限幅 0～100%，经 CAN 下发 AO CH1 驱动蒸汽调节阀。其中 <strong>50% 是基准输出（阀门中位）</strong>，PID 在此基础上增减。默认参数为 P=4.0、I=0、D=0，即先按纯比例调节，学员可在运行中观察调整效果。</p>
+<h3>4.4 数字实现的关键要素</h3>
+<p>把 PID 从理论落实到程序，有四个要点：</p>
+<ol>
+<li><strong>采样周期 T</strong>：必须远小于被控对象的时间常数，否则离散化误差大、控制品质变差。本仿真按 10Hz 节拍更新控制回路；</li>
+<li><strong>输出限幅</strong>：把 u(k) 限制在 0～100%（对应 4～20mA），防止执行器超出物理行程；</li>
+<li><strong>抗积分饱和</strong>：当输出已达上限/下限仍无法消除偏差时，暂停积分累积（回卷），否则积分项会越积越大，一旦偏差反向就产生大幅超调；</li>
+<li><strong>手动/自动无扰切换</strong>：HAND 时由人工给定，AUTO 时由算法输出，切换瞬间应保持输出连续，避免扰动被控过程。</li>
+</ol>
+<h3>4.5 控制回路与总线的配合</h3>
+<p>数字控制算法在 CC 中运行，但它的&quot;眼睛&quot;和&quot;手&quot;都在总线上：PV 来自 AI 模块上报的数据帧，输出 u(k) 又经 CAN 下发到 AO/DO 模块。因此<strong>控制品质不仅取决于算法，还取决于通信的实时性与可靠性</strong>。一旦总线中断、节点掉线，控制回路就会&quot;失明&quot;——这正是本工程两类故障的共同危害，也是流程 9.2 要处理的核心问题。</p>
+<hr>
+<h2>五、本仿真工程的两个操作流程</h2>
+<p>本工程提供两个操作流程，分别对应&quot;<strong>控制单元输出侧（继电器板）</strong>&quot;和&quot;<strong>DPU 模块本体（系统死机）</strong>&quot;两类故障，构成一组完整的对比教学案例。</p>
+<h3>5.1 流程 9.1：计算机控制单元线路、接口、继电器板故障判定和处理</h3>
+<p><img src="docs-img/06-%E6%B5%81%E7%A8%8B9-1%E7%BB%A7%E7%94%B5%E5%99%A8%E6%9D%BF%E8%A7%A6%E5%A4%B4%E6%95%85%E9%9A%9C.svg" alt="图 6 流程 9.1 继电器板触头故障诊断"></p>
+<p><strong>故障背景</strong>：继电器板（电压继电器）的输出触头烧蚀或接触不良。线圈驱动回路完全正常，但 <strong>NO-COM 触头无法闭合</strong>，导致声光报警器回路不通、报警不动作。</p>
+<p><strong>完整步骤</strong>：</p>
+<ol>
+<li><strong>识别部件</strong>：报警测试按钮、压力继电器、电压继电器（继电器板）、声光报警器、DI/DO 模块、CC；</li>
+<li><strong>一键起动系统</strong>：自动接线 → 上电 → 泵/阀遥控 → 控制器自动，建立无报警基线；</li>
+<li><strong>基线测试</strong>：按下报警测试按钮，声光报警器应正常鸣响闪亮，确认回路本身完好；</li>
+<li><strong>设置故障</strong>：打开「故障设置」界面，勾选「继电器板 触头故障」，点击「应用设置」；</li>
+<li><strong>再现故障</strong>：再次按下报警测试按钮，声光报警器毫无反应——初步判断继电器的输出触头未闭合；</li>
+<li><strong>万用表测量确认</strong>：调出数字万用表并置 200Ω 电阻档，把红/黑表笔分别接到触头的 NO 与 COM 端，保持按钮按下使线圈得电。测得电阻为 <strong>O.L（无穷大）</strong>，确认触头不通；</li>
+<li><strong>修复故障</strong>：移除表笔、万用表旋钮回 OFF；在「故障设置」界面取消勾选并应用（相当于更换/修复继电器板）；</li>
+<li><strong>验证恢复</strong>：再次按下按钮，声光报警器恢复鸣响闪亮，确认触头已修复；</li>
+<li><strong>处理报警</strong>：消音 → 确认 → 清除已确认的报警记录，系统恢复正常运行；</li>
+<li><strong>知识测验</strong>：线圈电压、电阻均正常而报警不动作，故障最可能在输出触头。</li>
+</ol>
+<p><strong>诊断要点</strong>：本流程的关键是&quot;<strong>分段隔离</strong>&quot;。按钮按下后 DI 能采到信号，说明输入侧正常；再用万用表测量输出触头通断，把故障锁定在&quot;继电器输出侧&quot;这一具体环节，而不是笼统地&quot;换一块板子&quot;。这体现了控制系统故障诊断&quot;<strong>先分段、后定位</strong>&quot;的基本方法。</p>
+<h3>5.2 流程 9.2：监测系统内存、死机等系统故障判定和处理</h3>
+<p><img src="docs-img/07-%E6%B5%81%E7%A8%8B9-2%E7%B3%BB%E7%BB%9F%E6%AD%BB%E6%9C%BA%E6%95%85%E9%9A%9C.svg" alt="图 7 流程 9.2 系统死机故障诊断"></p>
+<p><strong>故障背景</strong>：某 DPU 节点（本仿真为 AI 模块）发生系统死机——供电与接线均正常，但模块停止运行、程序不再执行、数据停止刷新，CC 报出通信异常。</p>
+<p><strong>完整步骤</strong>：</p>
+<ol>
+<li><strong>识别部件</strong>：AI/AO/DI/DO 四个 DPU 模块、CAN 总线连接器、中央监控计算机；</li>
+<li><strong>一键起动系统</strong>，建立无报警基线，确认总线在线、四节点全部上报；</li>
+<li><strong>设置故障</strong>：打开「故障设置」界面，勾选「总线节点 系统死机」，点击「应用设置」；</li>
+<li><strong>查看报警</strong>：CC 出现「节点1 通信 异常报警」，执行消音、确认；</li>
+<li><strong>定位死机节点</strong>：观察 AI 模块面板灯——<strong>PWR 常亮、RUN 熄灭、FLT 点亮、COM 熄灭</strong>；在「网络诊断」页确认该节点通信中断、数据停止刷新；</li>
+<li><strong>对比排除</strong>：PWR 灯仍亮说明供电正常，接线与供电均无问题，从而排除&quot;断线/掉电&quot;，把故障锁定为<strong>模块自身死机</strong>；</li>
+<li><strong>重启/复位模块</strong>：在「故障设置」界面取消勾选并应用（相当于断电重启或复位模块），模块重新初始化并接入总线；</li>
+<li><strong>恢复验证</strong>：RUN/COM 灯恢复、数据重新刷新，清除报警记录，系统恢复正常运行；</li>
+<li><strong>知识测验</strong>：供电与接线正常而模块&quot;死机&quot;，最合理的处理是重启/复位模块。</li>
+</ol>
+<p><strong>诊断要点</strong>：本流程靠<strong>四灯组合</strong>快速判断故障层次。PWR 亮而 RUN 灭、FLT 亮、COM 灭，说明模块&quot;有电但不运行&quot;，属于系统级死机（内存错误、程序跑飞等），而非通信链路故障。处理手段是重启/复位，使其重新初始化，而不是换电缆或删除节点。</p>
+<h3>5.3 两个流程对比</h3>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>流程 9.1（继电器板触头故障）</th>
+<th>流程 9.2（DPU 系统死机）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>故障对象</td>
+<td>控制单元输出侧（继电器板）</td>
+<td>DPU 模块本体</td>
+</tr>
+<tr>
+<td>故障本质</td>
+<td>触头无法闭合，回路不通</td>
+<td>模块停止运行、数据处理中断</td>
+</tr>
+<tr>
+<td>供电状态</td>
+<td>正常</td>
+<td>正常（PWR 灯亮）</td>
+</tr>
+<tr>
+<td>面板灯现象</td>
+<td>报警器不动作</td>
+<td>RUN 灭、FLT 亮、COM 灭</td>
+</tr>
+<tr>
+<td>关键观察</td>
+<td>万用表测触头通断</td>
+<td>模块灯 + 网络诊断页节点状态</td>
+</tr>
+<tr>
+<td>主要判据</td>
+<td>NO-COM 电阻 O.L</td>
+<td>节点离线、数据停更</td>
+</tr>
+<tr>
+<td>处理手段</td>
+<td>更换/修复继电器板</td>
+<td>断电重启 / 复位模块</td>
+</tr>
+<tr>
+<td>恢复验证</td>
+<td>按按钮报警器恢复</td>
+<td>RUN/COM 恢复、数据刷新</td>
+</tr>
+</tbody></table>
+<p><strong>通用诊断顺序（推荐）</strong>：</p>
+<pre><code>第一步  看总线状态：ONLINE / 超时 / OFF   → 判断链路层
+第二步  看网络诊断页：哪些节点离线         → 判断节点层
+第三步  看模块面板灯：PWR/RUN/FLT/COM     → 判断模块是否死机
+第四步  看具体回路：用万用表分段测量       → 判断接口/触头层
+第五步  定位后按对应手段处理并复位验证
+</code></pre>
+<hr>
+<h2>六、操作要点与常见问题</h2>
+<h3>6.1 起动系统的正确姿势</h3>
+<p>点击工具栏「起动系统」会依次完成：复位并清空接线与状态 → 自动接线 → 上电 → 泵/阀切遥控 → 控制器切自动。<strong>起动系统同时是一次&quot;复位基线&quot;</strong>：会清除节点的通信错误锁存、清零总线终端错误计数，并把终端电阻恢复默认。做完一个故障实验后，先点「起动系统」再进入下一个流程，可保证实验从干净状态出发。</p>
+<h3>6.2 通道模式与回路驱动的关系</h3>
+<p>液位水泵由 DO CH1 驱动、报警线圈由 DO CH3 驱动。<strong>只有对应通道处于 auto 模式时，控制逻辑才能驱动它</strong>；若通道处于 hand 模式，则只能由「DO 设置」页手动控制。因此起动系统会把 CH1、CH3 统一置为 auto，否则会出现&quot;按了按钮报警器却不响&quot;的假故障。</p>
+<h3>6.3 报警处理三步</h3>
+<p>「消音」停止声响与闪烁（故障仍未消除）→「确认」表示已知晓 →「清除」把已确认的记录从列表移除。注意「清除」的完成判据是<strong>报警列表被清空</strong>，而不只是全部标记为已确认。</p>
+<h3>6.4 常见问题速查</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>液位/温度显示 <code>---</code></td>
+<td>输入断线、通道被 disable</td>
+<td>查 AI 设置页通道状态与模式</td>
+</tr>
+<tr>
+<td>数值长期不变</td>
+<td>节点离线、通道 hand</td>
+<td>查网络诊断页节点、查 DO/AO 通道模式</td>
+</tr>
+<tr>
+<td>按钮按下报警器不响</td>
+<td>继电器触头故障、DO CH3 非 auto</td>
+<td>万用表测触头、查 DO 设置页模式</td>
+</tr>
+<tr>
+<td>模块 RUN 灭 FLT 亮</td>
+<td>模块死机</td>
+<td>断电重启/复位模块</td>
+</tr>
+<tr>
+<td>总线显示 OFF</td>
+<td>终端断开、CANH/CANL 未接</td>
+<td>查两端 120Ω 电阻与总线连接器</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>小结</h2>
+<p>计算机控制系统的本质，是用计算机把&quot;<strong>连续的生产过程</strong>&quot;纳入&quot;<strong>离散的数字运算</strong>&quot;：输入端靠 <strong>ADC</strong> 把模拟量变成数字量，输出端靠 <strong>DAC</strong> 把数字量还原为模拟量，中间由<strong>数字控制算法</strong>（双位控制、PID）完成闭环运算，全部数据经<strong>总线</strong>在主站与 I/O 模块之间往返。</p>
+<p>理解本工程要抓住三条主线：</p>
+<ol>
+<li><strong>组成与原理主线</strong>：被控对象 → 变送器 → ADC → 计算机 → DAC → 执行器 → 被控对象，形成采样—计算—输出的实时闭环；</li>
+<li><strong>算法主线</strong>：液位用双位控制（上下限 + 死区），温度用 PID（P 快、I 消差、D 抑超调），数字实现要注意采样周期、限幅与抗积分饱和；</li>
+<li><strong>故障处理主线</strong>：9.1 训练&quot;用万用表分段测量，把故障定位到继电器输出触头&quot;；9.2 训练&quot;用模块四灯与节点状态，把故障定位到 DPU 本体并重启复位&quot;。</li>
+</ol>
+<p>把这三条主线串起来，面对任何&quot;控制系统不正常&quot;的现象，都能按&quot;<strong>先看总线 → 再看节点 → 后看回路</strong>&quot;的顺序，由外向内逐步收敛到唯一原因，而不是停留在&quot;报警了&quot;的表象上。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg9.html">计算机控制系统的常见故障及排除（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">制冷系统的自动控制、安全保护及故障处理</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：计算机控制系统的常见故障及排除</footer>
+</body>
+</html>

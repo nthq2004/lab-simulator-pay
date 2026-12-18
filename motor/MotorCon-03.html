@@ -183,11 +183,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="典型控制电路3-星三角降压起动">
 <meta name="twitter:description" content="典型控制电路3-星三角降压起动。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "典型控制电路3-星三角降压起动", "item": "https://wangaijun.click/motor/MotorCon-03"}]}, {"@type": "LearningResource", "name": "典型控制电路3-星三角降压起动", "description": "典型控制电路3-星三角降压起动。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/motor/MotorCon-03", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "典型控制电路3-星三角降压起动", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/electrical.html">电子电气技能库</a> › <span>典型控制电路3-星三角降压起动</span></div><p style="margin:6px 0 0">典型控制电路3-星三角降压起动。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/典型控制电路3-星三角降压起动.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -251,7 +253,200 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>典型控制电路3 · 星三角降压起动</h1>
+<blockquote>
+<p>工业仪表与过程控制仿真教学平台 · 故障教学实验
+工程编号：<code>circuit04</code> · 工作流：<code>yd-start</code></p>
+</blockquote>
+<h2>一、实验目的</h2>
+<ol>
+<li>理解三相异步电动机 <strong>星形（Y）—三角形（Δ）降压起动</strong> 的基本原理。</li>
+<li>掌握由 <strong>主电路 + 控制电路</strong> 构成的星三角起动控制线路结构。</li>
+<li>学会使用<strong>时间继电器 KT1</strong> 实现&quot;星形延时 → 自动切换三角形&quot;。</li>
+<li>通过对 <strong>改进电路</strong> 和 <strong>故障设置</strong> 的分析，深入理解接触器自锁、互锁与辅助触点的作用。</li>
+</ol>
+<hr>
+<h2>二、电路原理</h2>
+<h3>2.1 为什么需要降压起动</h3>
+<p>三相异步电动机在<strong>直接全压起动</strong>时，起动电流可达额定电流的 <strong>5 ～ 7 倍</strong>，对电网冲击大。对大功率电动机，常采用降压起动方式：<strong>起动时先按星形接法</strong>（绕组相电压为线电压的 1/√3），待转速升高后再<strong>切换为三角形接法</strong>全压运行。</p>
+<blockquote>
+<p>星形起动时：相电压 <code>U_ph = U_L / √3</code>
+星形起动电流约为三角形直接起动电流的 <strong>1/3</strong>，但起动转矩也降为 1/3，适用于<strong>空载或轻载</strong>起动。</p>
+</blockquote>
+<h3>2.2 主电路结构</h3>
+<p>主电路为三相 380V 电源回路，元件顺序为：</p>
+<pre><code>电源 AC 380V(U,V,W) → 断路器 QF → 接触器 KM1 主触头 → 热继电器 FR 发热元件
+   → 电动机定子首端 U1 / V1 / W1
+星形接触器 KM3 主触头：尾端 U2 / V2 / W2 短接成中性点
+三角形接触器 KM2 主触头：首端 ↔ 尾端换接（U1-V2、V1-W2、W1-U2）
+</code></pre>
+<p><img src="docs/docs-img/yd-star-start.png" alt="星三角控制电路 · 星形起动状态"></p>
+<p>图 1 为星形起动瞬间画面：支持 KM1、KM3 吸合（星形短接），KM2 释放，时间继电器 KT1 处于计时状态。</p>
+<p><img src="docs/docs-img/yd-delta-run.png" alt="星三角控制电路 · 三角形运行状态"></p>
+<p>图 2 为切换后的三角形运行画面：KM2 吸合、KM3 释放，KT1 延时输出，电动机绕组改为三角形接法。</p>
+<h3>2.3 控制电路结构</h3>
+<p>控制电源由变压器 <strong>TC</strong> 将 380V 降为 220V，经熔断器 <strong>FU4/FU5</strong> 及热继电器常闭触点 <strong>FR-NC</strong> 供电。控制电路由五条并联支路组成：</p>
+<pre><code class="language-mermaid">graph LR
+  subgraph &quot;主控制&quot;
+    L[&quot;SB1→...→SB2&quot;] --&gt; KM1[&quot;KM1 线圈&quot;]
+    KM1NO[&quot;KM1-NO 自锁&quot;] -.&quot;并联于 SB2&quot;.-&gt; KM1
+  end
+  subgraph &quot;时间继电器支路&quot;
+    KT1C[&quot;KT1 线圈&quot;]
+  end
+  subgraph &quot;星形支路&quot;
+    KTC[&quot;KT2-NC 互锁&quot;] --&gt; KTD[&quot;KT1-NC 延时断开&quot;]
+    KTD --&gt; KM3[&quot;KM3 线圈&quot;]
+  end
+  subgraph &quot;三角形支路&quot;
+    KTO[&quot;KT1-NO 延时闭合&quot;] --&gt; KM3NC[&quot;KM3-NC 互锁&quot;]
+    KM3NC --&gt; KM2[&quot;KM2 线圈&quot;]
+  end
+</code></pre>
+<ul>
+<li><strong>主线圈支路</strong>：<code>SB2 ∥ KM1-NO 自锁 → KM1 线圈</code>，按钮一按、<u>信号自保持</u>。</li>
+<li><strong>时间继电器支路</strong>：<code>KT1 线圈</code> 得电后开始计时。</li>
+<li><strong>星形支路</strong>：<code>KM2-NC 互锁 → KT1-NC(延时断开) → KM3 线圈</code>，起动阶段吸合 KM3。</li>
+<li><strong>三角形支路</strong>：<code>KT1-NO(延时闭合) → KM3-NC 互锁 → KM2 线圈</code>，延时到后吸合 KM2。</li>
+</ul>
+<blockquote>
+<p><strong>互锁作用</strong>：<code>KM2-NC</code> 串联在星形支路、<code>KM3-NC</code> 串联在三角形支路，保证 KM2 与 KM3 <strong>不可能同时吸合</strong>，避免电源短路。</p>
+</blockquote>
+<hr>
+<h2>三、星三角降压起动过程</h2>
+<h3>3.1 工作过程时序</h3>
+<pre><code class="language-mermaid">sequenceDiagram
+  participant SB2 as 起动按钮SB2
+  participant KM1 as 接触器KM1
+  participant KM3 as 星形KM3
+  participant KT1 as 时间继电器KT1
+  participant KM2 as 三角形KM2
+  SB2-&gt;&gt;KM1: 按下起动
+  KM1-&gt;&gt;KM1: 吸合并自锁
+  KM3-&gt;&gt;KM3: 吸合（星形接法）
+  KT1-&gt;&gt;KT1: 开始延时（20s）
+  Note over KT1: 延时到达
+  KT1-&gt;&gt;KM3: KT1-NC 断开→KM3 释放
+  KT1-&gt;&gt;KM2: KT1-NO 闭合→KM2 吸合（三角形接法）
+  Note over KM1: 全压运行
+</code></pre>
+<h3>3.2 阶段划分</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>接触器状态</th>
+<th>电动机接法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 起动瞬间</td>
+<td>KM1＋KM3 吸合</td>
+<td><strong>星形 Y</strong></td>
+<td>降压起动，转矩小</td>
+</tr>
+<tr>
+<td>2. 延时过程</td>
+<td>同左</td>
+<td>星形 Y</td>
+<td>KT1 计时 20s</td>
+</tr>
+<tr>
+<td>3. 转换时刻</td>
+<td>KT1 输出</td>
+<td>星→角</td>
+<td>KM3 释放、KM2 吸合</td>
+</tr>
+<tr>
+<td>4. 稳定运行</td>
+<td>KM1＋KM2 吸合</td>
+<td><strong>三角形 Δ</strong></td>
+<td>全压额定运行</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>四、仿真操作步骤（演示流程）</h2>
+<p>本工程内置 8 步渐进式演示流程 <code>yd-start</code>，学员可逐步观察电路搭建与工作过程：</p>
+<ol>
+<li><strong>第1步 · 自动接线</strong>：接入主回路与控制回路基础导线（38 根），三角形主触头暂不接。</li>
+<li><strong>第2步 · 设置延时</strong>：调出 KT1 参数设置界面，将延时由 5s 改为 <strong>20s</strong>，便于观察星形过程。</li>
+<li><strong>第3步 · 星形起动</strong>：合上 QF，按下 SB2，<strong>待 KM1 得电吸合后再松开</strong>，电机星形降压起动，KT1 开始延时。</li>
+<li><strong>第4步 · 接入三角形</strong>：待 KT1 延时到（KT1-NC 断开使 KM3 释放、KT1-NO 闭合使 KM2 吸合），手动逐根接入 6 根三角形主触头导线。</li>
+<li><strong>第5步 · 停机</strong>：按下 SB1，<strong>待 KM1 失电释放后再松开</strong>，各接触器释放、电机断电滑行。</li>
+<li><strong>第6步 · 改进①</strong>：断开直连，将 <strong>KM2 常闭辅助触点 km2-nc2 串联到 KT1 线圈前</strong>。</li>
+<li><strong>第7步 · 改进②</strong>：将 <strong>KM2 常开辅助触点 km2-no1 并联到 KT1 常开延时触头两端</strong>，实现自锁。</li>
+<li><strong>第8步 · 完整演示</strong>：延时改回 5s，按下 SB2，完整观察&quot;星形起动 → 延时切换 → 三角形运行&quot;全过程。</li>
+</ol>
+<hr>
+<h2>五、改进电路分析</h2>
+<h3>5.1 改进①：KM2-NC 串联 KT1 线圈</h3>
+<p>在 KT1 线圈电源前串联 <strong>KM2 常闭辅助触点</strong>：</p>
+<ul>
+<li>当电机处于星形阶段时，KM2 未吸合，KM2-NC 保持闭合，KT1 正常得电计时。</li>
+<li>当 KT1 延时到、KM2 吸合进入三角形后，<strong>KM2-NC 断开</strong>，切断 KT1 线圈电源，KT1 复位为零。</li>
+</ul>
+<blockquote>
+<p>作用：KT1 每完成一次星三角转换后自动复位，避免二次起动时延时状态残留。</p>
+</blockquote>
+<h3>5.2 改进②：KM2-NO 并联自锁</h3>
+<p>在 KT1 常开延时触头两端并联 <strong>KM2 常开辅助触点</strong>：</p>
+<ul>
+<li>KT1 延时输出令 KM2 吸合后，<strong>KM2-NO 闭合</strong>并保持 KM2 线圈得电。</li>
+<li>即使 KT1 因断电复位（KM2-NC 断开使 KT1 失电），KM2 仍由自锁支路保持吸合状态。</li>
+</ul>
+<blockquote>
+<p>作用：三角形状态稳定保持，不会因 KT1 复位而误释放 KM2。</p>
+</blockquote>
+<hr>
+<h2>六、故障模拟与排查</h2>
+<p>本工程内置两个改进电路相关故障：</p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>故障现象</th>
+<th>排查方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>km2-nc2 触点开路</strong></td>
+<td>KT1 线圈无法经 KM2-NC 得电，三角形切换后 KT1 不能正常复位</td>
+<td>检查改进①支路是否导通、KM2-NC 触点是否断开</td>
+</tr>
+<tr>
+<td><strong>km2-no1 接触不良</strong></td>
+<td>KM2 无法保持自锁，KT1 复位时 KM2 随之释放</td>
+<td>检查改进②并联支路的导通性</td>
+</tr>
+</tbody></table>
+<p>通过故障 <code>trigger / check / repair</code> 机制，学员可设置故障、观察异常现象，再动手排查并修复，培养故障诊断能力。</p>
+<hr>
+<h2>七、常见问题与安全注意</h2>
+<ol>
+<li><strong>星形起动不起转</strong>：检查 QF 是否合闸、KM1 与 KM3 是否同步吸合、FR 是否跳闸（发热元件过载跳脱会使 FR-NC 断开控制回路）。</li>
+<li><strong>长时间运行在星形</strong>：KM3 长时间吸合会使电机长期欠压运行、绕组过热，应保证时间继电器延时恰当并最终切换到三角形。</li>
+<li><strong>切换瞬间火花</strong>：KM3 释放与 KM2 吸合之间存在短暂的&quot;星角转换&quot;过渡，控制回路通过 <strong>KM2-NC 与 KM3-NC 双重互锁</strong> 防止两接触器同时闭合造成电源相间短路。</li>
+<li><strong>自锁作用</strong>：KM1-NO 自锁保证松开 SB2 后电机持续运行；改进②的 KM2-NO 自锁保证三角形状态稳定保持。</li>
+<li><strong>断电重启</strong>：停机后 KT1 与各接触器应自动复位，改进①（KM2-NC 串 KT1 线圈）能保证 KT1 延时归零，避免二次起动异常。</li>
+</ol>
+<blockquote>
+<p><strong>星三角与直接起动的对比</strong>：直接起动电流大、转矩大；星三角起动着起动电流小（约为直接起动的 1/3）、转矩也小（约 1/3），适合<strong>轻载起动</strong>的场合。降压起动还有其他方式，如定子串电阻起动、自耦变压器（补偿器）起动等，但星三角起动因结构简单、成本低，在小功率电机中应用最广。</p>
+</blockquote>
+<h2>八、仿真平台操作提示</h2>
+<ul>
+<li><strong>接线</strong>：点击工具栏&quot;自动接线&quot;（演示中按钮会闪烁提示），或手动拖拽端口连线。</li>
+<li><strong>参数设置</strong>：双击时间继电器 KT1 可调出延时参数，修改后点&quot;<strong>保存</strong>&quot;退出。</li>
+<li><strong>起动/停止</strong>：合上 QF，按 SB2 起动、SB1 停止。</li>
+<li><strong>演示与考核</strong>：工具栏切换&quot;自动演示 / 单步 / 演练 / 评估&quot;模式。</li>
+</ul>
+<hr>
+<p>希望同学们通过本实验，深刻理解 <strong>星三角降压起动</strong> 的电路结构、工作逻辑与故障分析方法。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/典型控制电路3-星三角降压起动.html">本文网页版（实验文档全文）</a> · <a href="../topics/electrical.html">电子电气技能库</a> · <a href="InductionMotor.html">InductionMotor</a> · <a href="MotorCon-01.html">MotorCon-01</a> · <a href="MotorCon-02.html">MotorCon-02</a></p>
+</div>
     </div>
   </div>
 </div>

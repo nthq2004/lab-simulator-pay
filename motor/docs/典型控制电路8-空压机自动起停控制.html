@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>典型控制电路8 - 空压机自动起停控制</title>
+<meta name="description" content="本仿真为两台船用空压机（1、2）的自动起停控制电路。两台机共用一只主/备用选择开关 S0 和两只压力继电器 KP1 主/从，各自有独立的选择开关与主接触器、热继电器，向同一只空气瓶供气。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF8-%E7%A9%BA%E5%8E%8B%E6%9C%BA%E8%87%AA%E5%8A%A8%E8%B5%B7%E5%81%9C%E6%8E%A7%E5%88%B6">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,船舶电机,电动机控制,三相异步电动机,接触器,继电器,控制电路,典型控制电路8 - 空压机自动起停控制">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="典型控制电路8 - 空压机自动起停控制">
+<meta property="og:description" content="本仿真为两台船用空压机（1、2）的自动起停控制电路。两台机共用一只主/备用选择开关 S0 和两只压力继电器 KP1 主/从，各自有独立的选择开关与主接触器、热继电器，向同一只空气瓶供气。…">
+<meta property="og:url" content="https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF8-%E7%A9%BA%E5%8E%8B%E6%9C%BA%E8%87%AA%E5%8A%A8%E8%B5%B7%E5%81%9C%E6%8E%A7%E5%88%B6">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="典型控制电路8 - 空压机自动起停控制">
+<meta name="twitter:description" content="本仿真为两台船用空压机（1、2）的自动起停控制电路。两台机共用一只主/备用选择开关 S0 和两只压力继电器 KP1 主/从，各自有独立的选择开关与主接触器、热继电器，向同一只空气瓶供气。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "典型控制电路8 - 空压机自动起停控制", "item": "https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF8-%E7%A9%BA%E5%8E%8B%E6%9C%BA%E8%87%AA%E5%8A%A8%E8%B5%B7%E5%81%9C%E6%8E%A7%E5%88%B6"}]}, {"@type": "Article", "headline": "典型控制电路8 - 空压机自动起停控制", "description": "本仿真为两台船用空压机（1、2）的自动起停控制电路。两台机共用一只主/备用选择开关 S0 和两只压力继电器 KP1 主/从，各自有独立的选择开关与主接触器、热继电器，向同一只空气瓶供气。…", "url": "https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF8-%E7%A9%BA%E5%8E%8B%E6%9C%BA%E8%87%AA%E5%8A%A8%E8%B5%B7%E5%81%9C%E6%8E%A7%E5%88%B6", "inLanguage": "zh-CN", "articleSection": "船舶电机与电气控制", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/electrical.html">电子电气技能库</a> › <span>典型控制电路8 - 空压机自动起停控制</span></nav>
+  <a class="to-sim" href="../MotorCon-08.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>典型控制电路8 - 空压机自动起停控制</h1>
+<p>本仿真为两台船用空压机（1#、2#）的自动起停控制电路。两台机共用一只<strong>主/备用选择开关 S0 和两只压力继电器 KP1 主/从</strong>，各自有独立的选择开关与主接触器、热继电器，向同一只空气瓶供气。</p>
+<h2>一、组成</h2>
+<table>
+<thead>
+<tr>
+<th>部位</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页 1 主电路</td>
+<td>三相电源 → <strong>QS1/QS2</strong>（电源开关）→ <strong>KM1/KM2</strong> 主触头 → <strong>FR1/FR2</strong> 热元件 → 电动机 M1/M2；控制电源由 QS 出线两相经 <strong>FU11</strong> → 控制变压器 TC → <strong>FU12</strong> → 端子 1/2（2# 机为 <strong>FU21/FU22</strong>、端子 3/4）</td>
+</tr>
+<tr>
+<td>空气瓶</td>
+<td>两个进气口各带手动截止阀（默认开）；出口一分为三，各带手动截止阀（1# 默认开，2#、3# 默认关）；每路用气 ≈ 0.4 倍单机补气量</td>
+</tr>
+<tr>
+<td>页 2 控制电路（1#）</td>
+<td>母线 1 → 母线 A（KT11 延时 10 s 后带电）→ 母线 2</td>
+</tr>
+<tr>
+<td>页 3 控制电路（2#）</td>
+<td>与页 2 完全对称</td>
+</tr>
+<tr>
+<td>操作面板</td>
+<td>机旁操作面板（两行 × 三个转换开关）、遥控操作面板（状态灯 + 转换开关），均在页 2，与电路开关双向同步</td>
+</tr>
+</tbody></table>
+<p>每台空压机的滑油由<strong>机带滑油泵</strong>供给：机组<strong>起动成功后滑油压力建立（≈0.32 MPa）</strong>，<strong>停机后回零</strong>；两台各显示各自的滑油压力，互不影响。</p>
+<p>主要元件（以 1# 机为例，2# 机末位改 2）：<strong>KT11</strong> 起动延时 10 s、<strong>KT12</strong> 空载计时 5 s、<strong>KT13</strong> 油压延时 6 s；<strong>KA13</strong> 高温、<strong>KA14</strong> 低油压、<strong>KA15</strong> 过载（均带自保持，由 <strong>S14</strong> 复位）；<strong>KP1 主</strong>（2.5～3.0 MPa）、<strong>KP1 从</strong>（2.3～2.8 MPa）、<strong>KP13</strong> 滑油低压（0.10 MPa）；<strong>Y1/Y2</strong> 泄放阀（失电泄载）。</p>
+<p><img src="docs-img/aircomp-main.png" alt="图 1 页 1 主电路与空气瓶：QS1/QS2 已合闸，两路控制电源经 FU11/TC/FU12（2# 为 FU21/TC/FU22）引至端子 1/2 与 3/4"></p>
+<h2>二、自动顺序起动</h2>
+<ol>
+<li>合上 <strong>QS1、QS2</strong>（或按工具栏「起动系统」，自动接线并置 S12/S22「遥控」、S13/S23「自」、S0「1」、空气瓶 2.2 MPa）。</li>
+<li><strong>KT11 通电延时 10 s</strong> 后其常开触点闭合，母线 A 带电，控制回路具备起动条件。</li>
+<li>空气瓶压力低于整定值时 <strong>KP1</strong> 闭合，经 <strong>S0 触点</strong>接通 <strong>KM 线圈</strong> → 电动机起动，空载运行（泄放阀 Y1 得电关闭前不加载）。</li>
+<li><strong>KT12 通电延时 5 s</strong> 到 → 其常开触点闭合 → <strong>Y1 泄放阀得电关闭（加载）</strong>，排气压力上升。</li>
+<li>压力升到 <strong>3.0 MPa</strong> → KP1 主断开 → KM 释放停机，Y1 重新打开泄载，进入下一循环。</li>
+<li>压力低于 <strong>2.3/2.5 MPa</strong> 再次闭合 → 自动重新起动（自动起停循环）。</li>
+<li><strong>用气量增大时的顺序投入</strong>：三路用气全开时耗气为 1.2 倍单机补气量，单台压力必然下降；压力降到备用机的整定值（2.3～2.8 MPa）后，<strong>第二台自动投入</strong>，两台同时打气。</li>
+</ol>
+<p><img src="docs-img/aircomp-control.png" alt="图 2 1# 控制电路（局部）：母线 1 →（KT11 延时）→ 母线 A → 母线 2；S0「1」位时本机走 KP1 主，S12 遥控 + S13 自，KP1 主/从均闭合，KM1 吸合、KT12 计时完毕、Y1 加载"></p>
+<blockquote>
+<p>图 2 为放大取景，只截取 1# 控制电路的左半（起动与主备选择部分）；右侧 KT13、KA13/KA14/KA15、Y1 等保护支路与 2# 控制电路（页 3）与之对称，可在页面上拖动查看。两块操作面板会浮在电路之上，可拖到空白处。</p>
+</blockquote>
+<h2>三、机旁 / 遥控切换（S12、S22）</h2>
+<ul>
+<li><strong>S12 = 「遥控」（1 位）</strong>：由遥控支路控制，此时操作 <strong>S13</strong>（手 / 0 / 自）有效，就地侧的 S11 不参与。</li>
+<li><strong>S12 = 「就地」（2 位）</strong>：由就地支路控制，此时操作 <strong>S11</strong> 有效，S13 不参与。</li>
+<li>机旁面板上的「地点」旋钮与 S12/S22 双向同步（左＝就地、右＝遥控）：<strong>转面板旋钮 ＝ 扳电路开关</strong>。</li>
+<li>切换只改变&quot;由哪一套手/自开关操纵&quot;，不改变起停逻辑。</li>
+</ul>
+<h2>四、手动 / 自动切换（S11、S13）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>自</strong>（1 位）</td>
+<td>由压力继电器 KP1 自动控制起停（正常使用档）</td>
+</tr>
+<tr>
+<td><strong>0</strong>（2 位）</td>
+<td>中间位，控制回路断开，机组停机</td>
+</tr>
+<tr>
+<td><strong>手</strong>（3 位）</td>
+<td>不经压力开关，直接吸合 KM 连续运行（试车、补气用）</td>
+</tr>
+</tbody></table>
+<p>机旁/遥控面板上的「手·0·自」旋钮与 S11、S13（S21、S23）双向同步（左＝手、中＝0、右＝自）。</p>
+<h2>五、主 / 备用（主从）切换（S0）</h2>
+<ul>
+<li>S0 是<strong>四触点联动转换开关</strong>，1#、2# 空压机<strong>共用</strong>：<strong>1 位</strong>时 1、3 触点闭合，<strong>2 位</strong>时 2、4 触点闭合。</li>
+<li><strong>1 位</strong>：1# 由 <strong>KP1 主</strong>（2.5～3.0 MPa）控制 → <strong>1# 为主用机</strong>；2# 由 <strong>KP1 从</strong>（2.3～2.8 MPa）控制 → 2# 为备用机。</li>
+<li><strong>2 位</strong>：两台互换（2# 为主用）。</li>
+<li>每页只画本机的一侧接线：上只触点接本机「自」节点，下只触点接本机 KT12 线圈，因此两页看到的接线不同，但都是同一只 S0。</li>
+<li>遥控面板上的 S0 与两页的四只 S0 符号<strong>全部同步</strong>，面板上「1# 主用 / 2# 主用」指示灯随 S0 档位点亮。</li>
+</ul>
+<h2>六、故障触发与复位</h2>
+<table>
+<thead>
+<tr>
+<th>故障（故障设置）</th>
+<th>发展过程</th>
+<th>保护动作</th>
+<th>复位方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1# 滑油滤器堵塞</strong></td>
+<td>10 s 后滑油压力降到低压值</td>
+<td><strong>KP13</strong> 触点断开 → <strong>KT13</strong> 断电延时 <strong>6 s</strong> → KA14 吸合</td>
+<td>Y1 失电泄载、KM 断电停机；排除后按 <strong>S14</strong></td>
+</tr>
+<tr>
+<td><strong>1# 负载过载</strong></td>
+<td>5 s 内负载由当前值升到 <strong>1.3 倍额定负载</strong></td>
+<td>热元件 FR 反时限动作（约 20～30 s）→ FR 常开闭合 → KA15 吸合</td>
+<td>主电路断开；<strong>热继电器已取消自动复位</strong>，须按 FR 上的「复位」按钮（右键菜单也有「复位」）</td>
+</tr>
+<tr>
+<td><strong>1# 排气温度高</strong></td>
+<td>温度直接到高温值</td>
+<td>F12 动作（常闭断、常开合）→ KA13 吸合</td>
+<td>立即停机；温度恢复后按 <strong>S14</strong></td>
+</tr>
+</tbody></table>
+<p>要点：</p>
+<ul>
+<li><strong>KA13/KA14/KA15 都是自保持</strong>：故障消失后仍需按 <strong>S14</strong>（常闭按钮）才能复位，避免故障反复。</li>
+<li><strong>FR 为手动复位</strong>型：脱扣后即使过载消失也不会自动合上，必须人工确认后按「复位」，符合实际热继电器的使用要求。</li>
+<li><strong>三类故障都只作用于 1# 机组</strong>：滑油压力按台独立（KP13/KP23 分别读本机滑油压力）、温度开关 F12 与热元件 FR 分页设置，因此 1# 故障与停机不会让 2# 误动作。</li>
+<li>1# 停机后空气瓶压力会下降，此时 2# 作为备用机<strong>正常投入运行</strong>（这是主/备逻辑的应有动作，不是故障扩散）。</li>
+<li>两台机各自的 KT12/KT13、Y、KA 完全独立，报警与复位互不影响。</li>
+</ul>
+<h2>七、演示流程（平台两个演示任务）</h2>
+<p>工具栏「自动演示」可任选下面两个任务，右侧面板显示进度。</p>
+<p><strong>任务 1「空压机自动起停控制的演示」（6 步）</strong></p>
+<ol>
+<li>点「自动接线」，接好主电路与控制电路的全部导线；</li>
+<li>回第 1 页合上 <strong>QS1、QS2</strong>，两台机的控制变压器带电；</li>
+<li>第 2 页把 <strong>S12 由「就地」转「遥控」、S0 打「1」（1# 主用）、S13 打「自」</strong>；KT11 通电延时 10 s 到，母线 A 带电；</li>
+<li>空气瓶压力低于 <strong>2.5 MPa</strong>，<strong>KP1 主</strong>闭合 → <strong>KM1 吸合</strong>开始打气（此时 Y1 失电，泄放阀开着，空载运行）；</li>
+<li><strong>KT12 计时 5 s</strong> 到 → <strong>Y1 得电关闭（加载）</strong>，压力上升（切到第 1 页看空气瓶压力表）；</li>
+<li>压力升到 <strong>3.0 MPa</strong> → <strong>KP1 主</strong>断开 → <strong>KM1 释放停机</strong>、Y1 失电泄载，进入下一循环。</li>
+</ol>
+<p><strong>任务 2「低油压报警停机与故障复位」（4 步）</strong></p>
+<ol>
+<li>点工具栏「起动系统」，等 1# 机起动、空气瓶压力建立；</li>
+<li>「故障设置」勾选 <strong>1# 滑油滤器堵塞</strong> 并应用——10 s 后 1# 滑油压力降到低压值；</li>
+<li><strong>KP13</strong> 触点断开 → <strong>KT13</strong> 断电延时 6 s 到 → <strong>KA14 吸合</strong>：Y1 失电泄载、KM1 断电停机，遥控面板「低油压」灯亮；</li>
+<li>在「故障设置」里<strong>修好故障</strong>，再按 <strong>S14</strong> 手动复位，KA14 释放，机组可重新自动起动。</li>
+</ol>
+<h2>八、操作建议（教学顺序）</h2>
+<ol>
+<li>合 QS → 观察 KT11 延时 10 s → 母线 A 带电；</li>
+<li>S0 选 1# 主用 → 看 KP1 主闭合 → KM1 起动 → 5 s 后 Y1 加载升压；</li>
+<li>转「地点」旋钮，观察就地/遥控支路切换与 S11/S13 的对应关系；</li>
+<li>手动档试车（手 → 0 → 自）；</li>
+<li>依次触发三类故障，观察指示灯（遥控面板 电源/运行/高温/低油压/过载）与停机的对应关系，再按 S14 / FR 复位。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../MotorCon-08.html">典型控制电路8-空压机自动起停控制（交互式仿真）</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF1-%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF.html">典型控制电路1-连续控制电路</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF2-%E6%AD%A3%E5%8F%8D%E8%BD%AC%E6%8E%A7%E5%88%B6.html">典型控制电路2-正反转控制</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF3-%E6%98%9F%E4%B8%89%E8%A7%92%E9%99%8D%E5%8E%8B%E8%B5%B7%E5%8A%A8.html">典型控制电路3-星三角降压起动</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF4-%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA%E8%BF%9E%E9%94%81%E6%8E%A7%E5%88%B6.html">典型控制电路4-三相异步电动机连锁控制</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：典型控制电路8 - 空压机自动起停控制</footer>
+</body>
+</html>

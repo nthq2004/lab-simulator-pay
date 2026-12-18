@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灯光旋转法手动准同步并车</title>
+<meta name="description" content="一、并车的基本条件 待并发电机投入电网（并车）必须同时满足三个条件：电压相等（差值不超过 ±10%Un）、频率接近（差值不超过 ±0.5Hz）、相位一致（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%81%AF%E5%85%89%E6%97%8B%E8%BD%AC%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,灯光旋转法手动准同步并车">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="灯光旋转法手动准同步并车">
+<meta property="og:description" content="一、并车的基本条件 待并发电机投入电网（并车）必须同时满足三个条件：电压相等（差值不超过 ±10%Un）、频率接近（差值不超过 ±0.5Hz）、相位一致（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%81%AF%E5%85%89%E6%97%8B%E8%BD%AC%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="灯光旋转法手动准同步并车">
+<meta name="twitter:description" content="一、并车的基本条件 待并发电机投入电网（并车）必须同时满足三个条件：电压相等（差值不超过 ±10%Un）、频率接近（差值不超过 ±0.5Hz）、相位一致（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "灯光旋转法手动准同步并车", "item": "https://wangaijun.click/ethird/docs/%E7%81%AF%E5%85%89%E6%97%8B%E8%BD%AC%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6"}]}, {"@type": "Article", "headline": "灯光旋转法手动准同步并车", "description": "一、并车的基本条件 待并发电机投入电网（并车）必须同时满足三个条件：电压相等（差值不超过 ±10%Un）、频率接近（差值不超过 ±0.5Hz）、相位一致（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，…", "url": "https://wangaijun.click/ethird/docs/%E7%81%AF%E5%85%89%E6%97%8B%E8%BD%AC%E6%B3%95%E6%89%8B%E5%8A%A8%E5%87%86%E5%90%8C%E6%AD%A5%E5%B9%B6%E8%BD%A6", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>灯光旋转法手动准同步并车</span></nav>
+  <a class="to-sim" href="../dz2-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>灯光旋转法手动准同步并车</h1>
+<h2>一、并车的基本条件</h2>
+<p>待并发电机投入电网（并车）必须同时满足三个条件：<strong>电压相等</strong>（差值不超过 ±10%Un）、<strong>频率接近</strong>（差值不超过 ±0.5Hz）、<strong>相位一致</strong>（合闸瞬间相位差接近 0°）。任一条件不满足，合闸瞬间将产生巨大冲击电流，损伤发电机轴系与绕组，甚至引起全船失电。</p>
+<p>同步指示灯就是帮助操作者直观判断&quot;相位是否一致、频差多大、待并机偏快还是偏慢&quot;的工具。按接线方式分为两种：<strong>灯光明暗法</strong>与<strong>灯光旋转法</strong>。</p>
+<h2>二、灯光明暗法（三灯直连）</h2>
+<p><img src="docs-img/lamp-dark-wiring.svg" alt="图1 灯光明暗法接线图"></p>
+<p>三盏灯分别接在汇流排与待并机的<strong>对应相</strong>之间：灯1 接 L1—A、灯2 接 L2—B、灯3 接 L3—C，如图 1。</p>
+<ul>
+<li>两侧频率相同时，三灯亮度恒定不变；</li>
+<li>频率不同时，每盏灯两端的电压差按差频周期变化，<strong>三灯同时变亮、同时变暗</strong>——&quot;明暗法&quot;由此得名；</li>
+<li>合闸判据：<strong>三灯全部熄灭</strong>＝两侧电压同相，即可合闸。</li>
+</ul>
+<p>明暗法的缺点：三灯步调完全一致，<strong>无法判断待并机偏快还是偏慢</strong>，不能指导调速方向；且接近同相时灯光长时间停留在暗区，合闸时机难以精确把握。</p>
+<h2>三、灯光旋转法（两相交叉）</h2>
+<p><img src="docs-img/lamp-rotation-wiring.svg" alt="图2 灯光旋转法接线图"></p>
+<p>第 1 盏灯仍直连 L1—A，另两盏<strong>交叉</strong>接线：灯2 接 L2—C、灯3 接 L3—B，如图 2。由于 B、C 两相交叉，三盏灯两端的相位差各不相同，三灯<strong>轮流熄灭</strong>：相位差每转过 120°，熄灭位置就移动一盏灯，明暗沿灯位圆周&quot;旋转&quot;起来——&quot;旋转法&quot;由此得名。</p>
+<p><img src="docs-img/lamp-rotation-brightness.svg" alt="图3 旋转法三灯亮度随相位差的变化"></p>
+<p>如图 3，每盏灯的<strong>熄灭点与最亮点严格相差 180°</strong>：灯1 熄灭于 0°、最亮于 180°；灯2 熄灭于 120°、最亮于 300°；灯3 熄灭于 240°、最亮于 60°。亮度在熄灭点与最亮点之间线性渐变。</p>
+<p>由此得到两条判据：</p>
+<ul>
+<li><strong>旋转方向指示频差方向</strong>：待并机偏快（正频差）时，熄灭点按 灯1→灯2→灯3 顺时针旋转；偏慢（负频差）时反向旋转。据此调整调速器：顺时针转→降速，逆时针转→升速；</li>
+<li><strong>合闸判据</strong>：直连 A 相的灯（12 点位置）熄灭、另两灯呈中等亮度时，说明待并机与电网同相，立即合闸。</li>
+</ul>
+<h2>四、明暗法与旋转法对比</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>灯光明暗法</th>
+<th>灯光旋转法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>接线</td>
+<td>三灯对应相直连（L1—A、L2—B、L3—C）</td>
+<td>A 相直连，B/C 两相交叉（L1—A、L2—C、L3—B）</td>
+</tr>
+<tr>
+<td>现象</td>
+<td>三灯同时明暗</td>
+<td>三灯轮流熄灭，明暗沿圆周旋转</td>
+</tr>
+<tr>
+<td>频差方向</td>
+<td>无法判断</td>
+<td>旋转方向指示待并机快/慢</td>
+</tr>
+<tr>
+<td>合闸判据</td>
+<td>三灯全部熄灭</td>
+<td>直连相的灯熄灭、另两灯中等亮度</td>
+</tr>
+<tr>
+<td>合闸时机</td>
+<td>灯暗区停留时间长，难把握</td>
+<td>熄灭点沿圆周移动，时机明确</td>
+</tr>
+<tr>
+<td>接线错误影响</td>
+<td>三灯明暗不同步，判据失效</td>
+<td>熄灭次序改变：接成直连时三灯同步明暗</td>
+</tr>
+</tbody></table>
+<h2>五、仿真平台组件实现</h2>
+<p>本工程&quot;灯光旋转法并车&quot;组件按上述原理仿真：</p>
+<ul>
+<li>三盏灯沿表盘圆周均布（12/4/8 点），灯与端子按相序对应：12 点灯接上边第 1 相与右边第 1 相之间，4 点、8 点灯类推；</li>
+<li>上端三相接汇流排 L1/L2/L3，右侧第 1/2/3 相端子接待并机，默认<strong>第 2 相接发电机 L3、第 3 相接 L2</strong>（交叉）；</li>
+<li>灯亮度随相位差线性渐变，熄灭点与最亮点相差 180°；正频差顺时针旋转（待并机快），负频差逆时针旋转（待并机慢）；</li>
+<li>频差 Δf 与相位差 Δφ 直接读取数字同步表，两表显示一致；</li>
+<li>使能受同步表选择开关控制；任一灯一端断线该灯熄灭并提示&quot;接线断开&quot;；第 2/3 相接成直连时三灯同步明暗并提示&quot;接线错误&quot;；</li>
+<li>并车保护：合闸瞬间频差超过 ±0.5Hz 或相位差处于 60°～300° 区间内，全船主开关立即跳闸。</li>
+</ul>
+<h2>六、操作要点</h2>
+<ol>
+<li>起动待并机组，将同步表选择开关切至本机档位（灯光旋转组件投入，三灯开始变化）；</li>
+<li>观察灯光旋转方向：顺时针说明待并机偏快，应降速；逆时针说明偏慢，应升速；</li>
+<li>待灯光旋转缓慢（频差小于 0.5Hz）后继续微调，直至 12 点位置灯接近熄灭；</li>
+<li>在 12 点位置灯熄灭、另两灯中等亮度的瞬间果断合闸；</li>
+<li>并车成功后进行负荷转移，将原机组解列。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz2-2.html">灯光旋转法手动准同步并车（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：灯光旋转法手动准同步并车</footer>
+</body>
+</html>

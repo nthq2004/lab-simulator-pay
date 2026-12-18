@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>典型控制电路1-连续控制电路</title>
+<meta name="description" content="一、实验目的 1. 理解三相异步电动机连续控制（自锁控制）电路的工作原理； 2. 掌握两地控制的实现方法：停止按钮串联、起动按钮并联的接线规则； 3. 熟悉断路器 QF、交流接触器 KM1、热继电器 FR1、按钮 SB1～SB4 等低压电器的功能与作用；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF1-%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,船舶电机,电动机控制,三相异步电动机,接触器,继电器,控制电路,典型控制电路1-连续控制电路">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="典型控制电路1-连续控制电路">
+<meta property="og:description" content="一、实验目的 1. 理解三相异步电动机连续控制（自锁控制）电路的工作原理； 2. 掌握两地控制的实现方法：停止按钮串联、起动按钮并联的接线规则； 3. 熟悉断路器 QF、交流接触器 KM1、热继电器 FR1、按钮 SB1～SB4 等低压电器的功能与作用；…">
+<meta property="og:url" content="https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF1-%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="典型控制电路1-连续控制电路">
+<meta name="twitter:description" content="一、实验目的 1. 理解三相异步电动机连续控制（自锁控制）电路的工作原理； 2. 掌握两地控制的实现方法：停止按钮串联、起动按钮并联的接线规则； 3. 熟悉断路器 QF、交流接触器 KM1、热继电器 FR1、按钮 SB1～SB4 等低压电器的功能与作用；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "典型控制电路1-连续控制电路", "item": "https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF1-%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF"}]}, {"@type": "Article", "headline": "典型控制电路1-连续控制电路", "description": "一、实验目的 1. 理解三相异步电动机连续控制（自锁控制）电路的工作原理； 2. 掌握两地控制的实现方法：停止按钮串联、起动按钮并联的接线规则； 3. 熟悉断路器 QF、交流接触器 KM1、热继电器 FR1、按钮 SB1～SB4 等低压电器的功能与作用；…", "url": "https://wangaijun.click/motor/docs/%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF1-%E8%BF%9E%E7%BB%AD%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF", "inLanguage": "zh-CN", "articleSection": "船舶电机与电气控制", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/electrical.html">电子电气技能库</a> › <span>典型控制电路1-连续控制电路</span></nav>
+  <a class="to-sim" href="../MotorCon-01.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>典型控制电路1-连续控制电路</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>理解三相异步电动机**连续控制（自锁控制）**电路的工作原理；</li>
+<li>掌握<strong>两地控制</strong>的实现方法：停止按钮串联、起动按钮并联的接线规则；</li>
+<li>熟悉断路器 QF、交流接触器 KM1、热继电器 FR1、按钮 SB1～SB4 等低压电器的功能与作用；</li>
+<li>学会在仿真平台上完成接线、起动、停止与两地操作的全流程。</li>
+</ol>
+<h2>二、电路总体结构</h2>
+<p>本电路由<strong>主回路</strong>与<strong>控制回路</strong>两部分组成，如下图所示。</p>
+<p><img src="docs-img/circuit-overview.png" alt="两地控制电路总体布局"></p>
+<h3>主回路（动力回路）</h3>
+<p>三相电源 L1/L2/L3 → 断路器 QF → 交流接触器主触头 KM1 → 热继电器发热元件 FR1 → 三相异步电动机 M（U1/V1/W1 进线，U2/V2/W2 出线接星形）。</p>
+<ul>
+<li><strong>QF</strong>：电源总开关，接通/分断整个电路；</li>
+<li><strong>KM1 主触头</strong>：由接触器线圈控制，实现电动机的接通与断开；</li>
+<li><strong>FR1 发热元件</strong>：过载时动作，切断电动机供电，起过载保护作用。</li>
+</ul>
+<h3>控制回路（二次回路）</h3>
+<p>控制变压器 TC（380V→220V）副边 → 熔断器 FU4 → <strong>停止按钮支路（SB1 与 SB3 串联）</strong> → <strong>起动支路（SB2 与 SB4 并联，再并联 KM1 自锁常开触点）</strong> → 接触器线圈 KM1 → 热继电器常闭触点 FR1-NC → 熔断器 FU5 → 返回变压器副边。</p>
+<h2>三、连续控制（自锁）原理</h2>
+<p><img src="docs-img/motor-running.png" alt="起动按钮 SB2 起动电动机"></p>
+<p>按下起动按钮 SB2 时，控制回路接通，接触器线圈 KM1 得电：</p>
+<ol>
+<li>KM1 <strong>主触头闭合</strong>，电动机接入三相电源开始起动；</li>
+<li>KM1 <strong>辅助常开触点（自锁触点）闭合</strong>，与 SB2 <strong>并联</strong>。此时即使松开 SB2，电流仍可经自锁触点维持线圈得电，电动机持续运转——这就是<strong>连续控制（自锁）</strong>；</li>
+<li>按任何一路<strong>停止按钮</strong>（SB1 或 SB3），控制回路断电，KM1 释放，电动机停止。因自锁触点已断开，松开停止按钮后电动机也不会自行恢复起动。</li>
+</ol>
+<blockquote>
+<p>提示：自锁触点是&quot;连续控制&quot;的核心，没有它电路就退化为只能点动运行。</p>
+</blockquote>
+<h2>四、两地控制原理与接线规则</h2>
+<p>两地控制是指<strong>在两个不同地点都可以分别完成电动机的起动与停止</strong>。其实现方法是给本地的停止、起动按钮各并联（实为串联/并联规则）一套异地按钮：</p>
+<ul>
+<li><strong>两个停止按钮 SB1、SB3 —— 串联</strong>：任一（地）停止按钮被按下，都会切断整个控制回路的电流通路，电动机立即停转，且相互之间&quot;或&quot;的关系（一个断则全断）；</li>
+<li><strong>两个起动按钮 SB2、SB4 —— 并联</strong>：任一（地）起动按钮被按下，都能将控制回路接通，使电动机起动，且相互之间&quot;或&quot;的关系（一个通则全通）。</li>
+</ul>
+<p><img src="docs-img/two-location-wiring.png" alt="两地控制接线完成（SB3 串联、SB4 并联）"></p>
+<p>上图即完成两地接线的状态：SB3 已串入变压器副边与 SB1 之间，SB4 已并联在 SB2 两端。</p>
+<table>
+<thead>
+<tr>
+<th>地点</th>
+<th>停止按钮</th>
+<th>起动按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地（甲地）</td>
+<td>SB1</td>
+<td>SB2</td>
+<td>起动/停止电动机</td>
+</tr>
+<tr>
+<td>异地（乙地）</td>
+<td>SB3</td>
+<td>SB4</td>
+<td>同地起动/停止电动机</td>
+</tr>
+<tr>
+<td>连接方式</td>
+<td>SB3 与 SB1 <strong>串联</strong></td>
+<td>SB4 与 SB2 <strong>并联</strong></td>
+<td>两地冗余控制</td>
+</tr>
+</tbody></table>
+<h2>五、实验流程（仿真 6 步）</h2>
+<h3>第 1 步：接线并合闸</h3>
+<p>点击 <strong>自动接线</strong>：平台一次接好主回路（三相电源 → QF → KM1 主触头 → FR1 → 电动机）与<strong>本地控制回路</strong>（TC 副边 → SB1 → SB2 ∥ KM1 自锁 → KM1 线圈 → FR1 常闭 → FU5）；此时异地按钮 SB3、SB4 尚未接入。随后合上电源开关 <strong>QF</strong>（见下图）。SB2、SB4 均未按下，电动机不应自行起动。</p>
+<p><img src="docs-img/qf-closed.png" alt="合上电源开关 QF"></p>
+<h3>第 2 步：串联接入异地停止按钮 SB3</h3>
+<p>先断开「控制变压器副边 → SB1」这根线，再把它改接成「变压器副边 → <strong>SB3</strong> → SB1」——停止按钮串联，多出一处断开点。</p>
+<h3>第 3 步：并联接入异地起动按钮 SB4</h3>
+<p>把 <strong>SB4 并在 SB2 两端</strong>（一端接 SB2 的进线侧、另一端接 SB2 的出线侧）——起动按钮并联，多出一条起动通道。至此两地控制接线完成。接好的状态见第四节图。</p>
+<h3>第 4 步：异地起动</h3>
+<p>在乙地按 <strong>SB4</strong> 起动电动机，松开后靠 KM1 自锁触点保持运转。</p>
+<h3>第 5 步：异地停止</h3>
+<p>在乙地按 <strong>SB3</strong> 停止（见下图）：控制回路被切断，KM1 失电释放，电动机停转。</p>
+<p><img src="docs-img/remote-stop-sb3.png" alt="按下异地停止按钮 SB3 停机"></p>
+<h3>第 6 步：原理测试</h3>
+<p>完成测试题，验证对「停止按钮串联、起动按钮并联」这条两地控制接线规则的掌握。</p>
+<p><img src="docs-img/quiz-two-location.png" alt="第 6 步测试题"></p>
+<blockquote>
+<p>本地按钮（SB2 起动、SB1 停止）可在第 1 步接线合闸之后随时自行验证，不属于演示流程的固定步骤。</p>
+</blockquote>
+<h2>六、常见故障排查</h2>
+<ul>
+<li><strong>电动机不能起动</strong>：检查 QF 是否合闸、按钮连线是否正确、KM1 线圈是否得电、热继电器常闭触点是否复位。</li>
+<li><strong>松开起动按钮后电动机停止</strong>：说明自锁触点（KM1-NO）支路未接通或未并联正确。</li>
+<li><strong>两地停止失效</strong>：检查 SB3 是否真正串联进控制回路（中间任一环节断开都会全断）。</li>
+</ul>
+<h2>七、小结</h2>
+<ul>
+<li>连续控制靠 <strong>KM1 自锁触点</strong>维持线圈得电；</li>
+<li>两地控制遵守 <strong>&quot;停止串联、起动并联&quot;</strong> 规则：停止按钮多一个、多一处断开点，起动按钮多一个、多一条起动通道；</li>
+<li>各自锁、过载保护与短路保护（FU4/FU5）共同保障了电动机安全、连续、可两地操作地运行。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../MotorCon-01.html">典型控制电路1-连续控制电路（交互式仿真）</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF2-%E6%AD%A3%E5%8F%8D%E8%BD%AC%E6%8E%A7%E5%88%B6.html">典型控制电路2-正反转控制</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF3-%E6%98%9F%E4%B8%89%E8%A7%92%E9%99%8D%E5%8E%8B%E8%B5%B7%E5%8A%A8.html">典型控制电路3-星三角降压起动</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF4-%E4%B8%89%E7%9B%B8%E5%BC%82%E6%AD%A5%E7%94%B5%E5%8A%A8%E6%9C%BA%E8%BF%9E%E9%94%81%E6%8E%A7%E5%88%B6.html">典型控制电路4-三相异步电动机连锁控制</a></li>
+      <li><a href="./%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E7%94%B5%E8%B7%AF5-%E6%B0%B4%E4%BD%8D%E5%8F%8C%E4%BD%8D%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6.html">典型控制电路5-水位双位自动控制</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：典型控制电路1-连续控制电路</footer>
+</body>
+</html>

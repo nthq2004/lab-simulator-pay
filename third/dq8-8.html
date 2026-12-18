@@ -222,11 +222,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new G.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="分油机自动控制系统的功能测试">
 <meta name="twitter:description" content="分油机自动控制系统的功能测试。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "分油机自动控制系统的功能测试", "item": "https://wangaijun.click/third/dq8-8"}]}, {"@type": "LearningResource", "name": "分油机自动控制系统的功能测试", "description": "分油机自动控制系统的功能测试。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq8-8", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "分油机自动控制系统的功能测试", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>分油机自动控制系统的功能测试</span></div><p style="margin:6px 0 0">分油机自动控制系统的功能测试。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/分油机自动控制系统的功能测试.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -286,7 +288,147 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new G.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>分油机自动控制系统的功能测试</h1>
+<blockquote>
+<p>船舶 S 936 型分油机 + <strong>Alfa Laval EPC-50 控制器</strong>（OP 操作面板 + 电机起动控制箱）仿真教学工程。
+工程为<strong>单页仿真</strong>：画布同屏只有 EPC-50 控制器与分油机系统模拟图两台设备（等高并列）。</p>
+</blockquote>
+<h2>一、EPC-50 控制器是什么</h2>
+<p>EPC-50 是 Alfa Laval 为 S / P 型分油机配套的电子程序控制器（1999 年推出，2010 年停产，
+现已被 EPC-70 取代）。一套 EPC-50 系统由三部分组成：</p>
+<table>
+<thead>
+<tr>
+<th>单元</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OP 操作面板</strong>（Front Module 前端模块）</td>
+<td>装在集控室操作台：流程图状态灯、INFO 信息区、液晶显示器、−/+/ENTER 软键、右侧功能键与指示灯</td>
+</tr>
+<tr>
+<td><strong>I/O 单元</strong></td>
+<td>采集 PT/TT/MT/转速/振动信号，驱动 SV1/SV4/SV5/SV10/SV15/SV16 等电磁阀与 V1/V4/V5</td>
+</tr>
+<tr>
+<td><strong>电机起动控制箱</strong></td>
+<td>供油泵与电机的起停按钮、电机电流表、SEPARATOR MODE 与 POWER SWITCH 旋转开关、蜂鸣器、应急停止</td>
+</tr>
+</tbody></table>
+<p>本工程把 <strong>OP 操作面板与电机起动控制箱合并为一个仿真组件</strong>（控制器类与分油机求解器都打包在本
+HTML 页面内），控制逻辑参照后继机型 EPC-60，通过 Ti 定时器驱动全部分离程序。</p>
+<p><img src="docs/docs-img/purifier-epc50-panel.svg" alt="图 1 EPC-50 控制器组成"></p>
+<h2>二、OP 操作面板</h2>
+<ul>
+<li><strong>流程图（左上）</strong>：共 7 只指示灯——自左至右为供油泵运行、加热器投入、TT1 进油温度、PT1 进油压力、
+MT 净油水分、PT4 净油出口压力，流程图右下另有 1 只 PT5 排水压力灯。前两只为运行指示（运行亮绿），
+5 只传感器指示灯正常为白色，对应传感器故障时转红（TT1→A05、PT1→A17、MT→A11、PT4→A03、PT5→A16）。
+流程图左下角的 <strong>16 / 15 / 10</strong> 三个小方块是工作水电磁阀：16＝SV16（密封/补偿水）、15＝SV15（开启水）、
+10＝SV10（水封/置换水）。</li>
+<li><strong>INFO 信息区（左下）</strong>：四行依次为状态 STATE、分离筒转速 SPEED、TT1 进油温度 TT1、到下次排渣的剩余时间 NEXT。</li>
+<li><strong>液晶显示器</strong>：黑底红字。停机 <code>Standst</code>、起动 <code>Start</code>、起动序列 <code>Startseq</code>、回流待命 <code>Recirc</code>、
+分油 <code>Separat</code>、排渣 <code>Discharg</code>、停机 <code>Stop</code>；右侧小字显示当前 Ti 定时器与剩余时间。</li>
+<li><strong>− / + / ENTER 软键</strong>：菜单中移动光标与增减参数值；起动问询画面中「+」答 YES、「−」答 NO，
+按 ENTER 确认。按 ENTER 进入主菜单（参数设置 / 时间设置 / 报警记录 / 操作信息 / 返回主画面）。</li>
+<li><strong>功能区（右侧 5 个白框）</strong>：四只黑色按键 <strong>HEATER</strong>（加热器投切）、<strong>SEPARATION</strong>（起动/分离，
+与其下方的 STOP 指示灯共用同一只按键）、<strong>DISCHARGE</strong>（手动排渣）、<strong>ALARM</strong>（报警确认与复位）；
+两只指示灯 <strong>OP ACTIVE</strong>（面板激活：主电源合上且无报警时亮绿）与 <strong>STOP</strong>（停机程序运行时闪烁）。
+每只键/灯旁各带一只状态灯。面板「操作信息」页把起动键记作 SEPARATOR、把投入记作 OPERATIVE。</li>
+</ul>
+<h2>三、电机起动控制箱</h2>
+<ul>
+<li><strong>START FEED PUMP / STOP FEED PUMP</strong>：供油泵起停（带运行指示环）。</li>
+<li><strong>START MOTOR / STOP MOTOR</strong>：分油机电机起停（STOP MOTOR 走正常停机程序，不硬切电机）。</li>
+<li><strong>MOTOR CURRENT</strong>：0～25 A 电流表，18 A 以上为过载红区；正常分油电流约 14 A。</li>
+<li><strong>SEPARATOR MODE</strong>：三档 —— 左 60° CIP（清洗位，本仿真不实现）、垂直向上 MAN（机旁手动）、右 60° AUT（远程自动）。</li>
+<li><strong>POWER SWITCH</strong>：OFF / ON，合闸时主回路与 EPC-50 面板同时得电。</li>
+<li><strong>BUZZER</strong>：报警时鸣响，按一下确认报警。</li>
+<li><strong>EMCY STOP</strong>：应急停止，按下后电机、供油泵、加热器与各电磁阀全部断电。</li>
+</ul>
+<h2>四、控制逻辑</h2>
+<h3>4.1 控制权分配</h3>
+<table>
+<thead>
+<tr>
+<th>SEPARATOR MODE</th>
+<th>控制权</th>
+<th>可用操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CIP（左 60°）</td>
+<td>无</td>
+<td>清洗位，本仿真不实现；仅 POWER SWITCH 与 EMCY STOP 可用</td>
+</tr>
+<tr>
+<td>MAN（垂直向上）</td>
+<td>机旁手动</td>
+<td>起动箱四只按钮；OP 功能键无效</td>
+</tr>
+<tr>
+<td>AUT（右 60°）</td>
+<td>EPC-50 远程自动</td>
+<td>OP 面板功能键；起动箱按钮无效</td>
+</tr>
+</tbody></table>
+<h3>4.2 起动（AUT 方式：一次按键 + 回答问询，其余自动执行）</h3>
+<p>AUT 位下按 <strong>SEPARATION</strong> 键，液晶屏提出三个起动问询：
+<strong>Bowl dismantled?（分离筒是否已拆检）→ Assembled per manual?（是否按手册装配）→ Bowl cleaned?（分离筒是否已清洗）</strong>，
+用「+」答 YES、「−」答 NO。<strong>第 1 问答 NO，或三问全答 YES</strong>，问询即通过，控制器随即<strong>自动从 Ti50 开始执行</strong>：</p>
+<p><strong>Ti50 起动供油泵 → Ti51 检查进油压力 → Ti52 起动分油机电机（≥10000 r/min）→ Ti53 投入加热器（≥96 ℃）
+→ Ti55 回流待命 → Ti56～Ti63 排渣、放残、密封、水封 → Ti64～Ti68 进油、含水量检查、检漏、水分基准</strong>，
+进入 Ti68 后稳定分油（密封水由 SV16 脉冲补偿，含水量高时 V5 自动排水）。</p>
+<p>若第 1 问答 YES 而后两问中有 NO，表示拆检后未按手册装配或未清洗，需执行校准起动（Bowl calibration），
+本仿真不实现该程序，控制器返回 <code>Standst</code>。</p>
+<p>MAN 位下改为机旁操作：按 <strong>SEPARATION</strong> 完成三问后屏幕出现 <code>Start Separator</code>，再按起动箱
+<strong>START MOTOR</strong>，转速达到 10000 r/min 后回到面板按 <strong>SEPARATION</strong> 投入分离程序。</p>
+<h3>4.3 停机</h3>
+<p>分油中<strong>再按一次「SEPARATION」键</strong>（分离与停止共用同一只按键，STOP 是它下方的指示灯）：
+<strong>阶段四 排渣（Ti70～Ti75）→ 阶段五 置换与密封（Ti81～Ti83）→ 阶段六 自动停机（Ti85 停电机 → Ti86 降速
+→ Ti87 停泵 → Ti89 静止）</strong>，液晶屏最终回到 <code>Standst</code>。</p>
+<p><img src="docs/docs-img/purifier-epc50-sequence.svg" alt="图 2 起动与停止程序"></p>
+<h2>五、仿真操作</h2>
+<ol>
+<li>在系统模拟图上打开沉淀柜出口阀、回流阀、蒸汽截止阀、控制空气进口阀、工作水进口阀。</li>
+<li>在 EPC-50 控制器上把 POWER SWITCH 合闸 <strong>ON</strong>，SEPARATOR MODE 顺时针打到 <strong>AUT</strong>。</li>
+<li>按 <strong>SEPARATION</strong> → 液晶屏出现三个起动问询 → 用「+」「−」回答 → 控制器自动从 Ti50 逐级执行，
+液晶屏逐条显示 Ti 步骤，进入 Ti68 后稳定分油。</li>
+<li>手动排渣按 <strong>DISCHARGE</strong>；停机在分油中再按一次 <strong>SEPARATION</strong>；报警按 <strong>ALARM</strong> 或点击蜂鸣器确认。</li>
+<li>工具栏「故障设置」可注入分离筒密封失效、水分传感器故障、分油温度低、振动高、
+排渣失败、工作水压力低、电机过载七种故障，观察报警与自动停机。</li>
+</ol>
+<h2>六、教学流程（工作流面板）</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>步数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 分油机系统的认识</td>
+<td>23 步</td>
+<td>认识系统模拟图：SV1/V1/SV4/V5/SV10/SV15/SV16、PT1/PT4/PT5/TT1/MT/ST 与分离原理</td>
+</tr>
+<tr>
+<td>2. EPC-50 控制器的认识</td>
+<td>19 步</td>
+<td>逐件识别 OP 面板与电机起动控制箱上的 36 个可点击部件</td>
+</tr>
+<tr>
+<td>3. 分油机的起动和停机</td>
+<td>7 步</td>
+<td>完整走一遍开阀 → 上电 → 远程接管 → 问询起动 → 手动排渣 → 停机</td>
+</tr>
+</tbody></table>
+<p>故障处理练习用工具栏「故障设置」注入上述七种故障，配合第 3 条流程观察报警与自动停机。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/分油机自动控制系统的功能测试.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

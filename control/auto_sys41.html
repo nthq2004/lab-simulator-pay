@@ -264,11 +264,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new z.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="空气压缩机双位控制">
 <meta name="twitter:description" content="空气压缩机双位控制。自动控制技能库：PID 调节、执行器、气动控制与双位控制的交互仿真训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "自动化技能库", "item": "https://wangaijun.click/topics/automation.html"}, {"@type": "ListItem", "position": 3, "name": "空气压缩机双位控制", "item": "https://wangaijun.click/control/auto_sys41"}]}, {"@type": "LearningResource", "name": "空气压缩机双位控制", "description": "空气压缩机双位控制。自动控制技能库：PID 调节、执行器、气动控制与双位控制的交互仿真训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/control/auto_sys41", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "空气压缩机双位控制", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/automation.html">自动化技能库</a> › <span>空气压缩机双位控制</span></div><p style="margin:6px 0 0">空气压缩机双位控制。自动控制技能库：PID 调节、执行器、气动控制与双位控制的交互仿真训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/空气压缩机双位控制.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -328,7 +330,139 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new z.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>空气压缩机双位控制</h1>
+<p>本工程（单页，1920×1080）用一台<strong>空气压缩机</strong>给<strong>空气瓶</strong>充气，由一只<strong>压力开关</strong>按瓶压高低自动
+起停压缩机，演示机舱里最常见的<strong>双位（两位式）压力控制</strong>。压缩机面板左侧有 <strong>LOC / REM 两档模式旋钮</strong>：
+**LOC（就地）**由 ON / OFF 按钮人工起停，**REM（遥控）**由压力开关自动起停，用来对比&quot;人工&quot;与&quot;自动&quot;。</p>
+<p><img src="docs/docs-img/aircompressor-two-position-composition.svg" alt="图 1 系统组成"></p>
+<h2>一、系统组成</h2>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空气压缩机</td>
+<td>产生压缩空气。面板左侧是 <strong>LOC/REM 模式旋钮</strong>，中间为 <strong>ON / OFF</strong> 按钮，顶部是遥控电气接口</td>
+</tr>
+<tr>
+<td>空气瓶</td>
+<td>被控对象，容积 50 L，面板显示瓶内压力</td>
+</tr>
+<tr>
+<td>三通接头</td>
+<td>把瓶压分送到<strong>测量支路</strong>（截止阀 → 压力表）和<strong>控制支路</strong>（压力开关）</td>
+</tr>
+<tr>
+<td>截止阀</td>
+<td>测量/用气支路开关。<strong>关闭时压力表不指示</strong>；打开后压力表指示瓶压，同时相当于用户用气，瓶压下降</td>
+</tr>
+<tr>
+<td>压力表</td>
+<td>就地指示瓶内压力（0～5 MPa）</td>
+</tr>
+<tr>
+<td>压力开关</td>
+<td>比较元件。调节范围 <strong>0～2 MPa</strong>、切换差整定范围 <strong>1～2 MPa</strong>；用 <strong>NC–COM 触点</strong>通断向压缩机发出起停信号</td>
+</tr>
+</tbody></table>
+<p>气路：<strong>压缩机 → 空气瓶 → 三通</strong>，再分两路（测量、控制）。
+电路：<strong>压力开关 NC / COM → 压缩机遥控接口</strong>——瓶压低时 NC 触点闭合，压缩机运行；瓶压高时断开，压缩机停止。</p>
+<h2>二、双位控制原理</h2>
+<p>压力开关内部有给定弹簧、幅差（切换差）弹簧和一组微动触点，本系统整定为：</p>
+<ul>
+<li><strong>下限 1.0 MPa</strong>（给定值 50 %）：瓶压低于此值 → 触点<strong>闭合（NC）</strong> → 发出&quot;起动&quot;信号；</li>
+<li><strong>上限 2.5 MPa</strong>（给定 1.0 + 切换差 1.5）：瓶压高于此值 → 触点<strong>断开（NC 断、NO 闭）</strong> → 发出&quot;停止&quot;信号；</li>
+<li><strong>1.0 ～ 2.5 MPa 之间</strong>：触点<strong>保持原状态</strong>，这 1.5 MPa 的差值就是<strong>切换差</strong>。</li>
+</ul>
+<p><img src="docs/docs-img/aircompressor-two-position-hysteresis.svg" alt="图 2 双位控制特性"></p>
+<p>没有切换差时，压力在动作值附近一波动就会让压缩机反复起停（触点抖动），所以必须留出死区。
+这也是&quot;双位控制&quot;与&quot;连续调节（如 PID 调节阀）&quot;的根本区别：<strong>双位控制只有一个开关量输出，
+压缩机要么全速运行、要么停机，没有&quot;半负荷&quot;</strong>，因此瓶压只能在上、下限之间往复波动。</p>
+<h2>三、操作流程 1：系统元器件认识（8 步）</h2>
+<p>自动演示依次高亮 6 个元件并说明作用：<strong>压缩机（LOC/REM 旋钮、ON/OFF、遥控接口）→ 空气瓶 → 三通 →
+截止阀 → 压力表 → 压力开关</strong>，随后两道测验（三通的分流作用、压力开关的比较与开关量输出作用）。
+演练 / 评估模式下需自己点中对应元件。</p>
+<h2>四、操作流程 2：双位控制原理演练（9 步）</h2>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>接好气路/电路（或「自动接线」）；<strong>模式旋钮扳到 LOC</strong>；截止阀关闭</td>
+<td>瓶压 0.85 MPa，低于下限，NC 触点已闭合</td>
+</tr>
+<tr>
+<td>2</td>
+<td>按 <strong>ON</strong></td>
+<td>压缩机运行，瓶压与压力开关测量值上升</td>
+</tr>
+<tr>
+<td>3</td>
+<td>瓶压升到 2.5 MPa 以上</td>
+<td>NC 触点<strong>断开</strong>（发&quot;停止&quot;信号）；LOC 不会自动停机，按 <strong>OFF</strong> 人工停</td>
+</tr>
+<tr>
+<td>4</td>
+<td>点击截止阀手柄打开</td>
+<td>压力表开始指示，瓶压随&quot;用气&quot;下降</td>
+</tr>
+<tr>
+<td>5</td>
+<td>瓶压降到 1.0 MPa 以下</td>
+<td>NC 触点<strong>复位闭合</strong>，但 LOC 位压缩机仍不动；关闭截止阀停止用气</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>模式旋钮扳到 REM</strong></td>
+<td>触点已闭合 → 压缩机<strong>自动起动</strong>（无需按 ON），充到 2.5 MPa</td>
+</tr>
+<tr>
+<td>7</td>
+<td>瓶压升到 2.5 MPa</td>
+<td>触点断开 → 压缩机<strong>自动停止</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>重新打开截止阀放气</td>
+<td>瓶压降到 1.0 MPa → 压缩机<strong>再次自动起动</strong>，如此循环</td>
+</tr>
+<tr>
+<td>9</td>
+<td>测验</td>
+<td>讲清切换差为什么能防止频繁起停</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>模式旋钮是两档开关：<strong>在旋钮上点一下即在 LOC ⇄ REM 之间翻转</strong>，白色指示条指向哪一侧就是哪一档。</p>
+</blockquote>
+<h2>五、容易出错的地方</h2>
+<ol>
+<li><strong>截止阀不打开，压力表永远指 0</strong>——表在阀后，阀关着表前没有压力；此时看空气瓶面板或压力开关的测量值。</li>
+<li><strong>LOC 位压力开关&quot;不起作用&quot;是正常的</strong>：LOC 是人工控制，起动信号送不到压缩机；只有 REM 才是自动。</li>
+<li><strong>LOC 位瓶压会一路升高</strong>：从触点动作到人工按 OFF 之间，瓶压会继续冲到 3 MPa 左右——这正是
+&quot;双位控制自动运行、人工控制必须有人值守&quot;的直观体现。</li>
+<li><strong>改完控制模式要确认旋钮真的到位</strong>，否则压力开关的动作发不出去。</li>
+</ol>
+<h2>六、工具栏按钮</h2>
+<ul>
+<li><strong>自动接线</strong>：按图接好全部气路与电气连线；</li>
+<li><strong>起动系统</strong>：接线、模式扳到 REM、瓶压 0.85 MPa，随即自动充气，到 2.5 MPa 自动停机；</li>
+<li><strong>5 点步进</strong>：把瓶压依次置到 0.85 / 2.90 / 2.20 / 0.95 / 1.60 MPa，逐点观察触点在哪个压力上翻转；</li>
+<li><strong>自动演示 / 单步演示 / 演练 / 评估</strong>：四种教学方式，先在左上角下拉框选择操作项目。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/空气压缩机双位控制.html">本文网页版（实验文档全文）</a> · <a href="../topics/automation.html">自动化技能库</a> · <a href="pneumatic_valve.html">pneumatic_valve</a></p>
+</div>
     </div>
   </div>
 </div>

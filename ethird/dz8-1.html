@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="船舶应急配电板功能测试">
 <meta name="twitter:description" content="船舶应急配电板功能测试。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "船舶应急配电板功能测试", "item": "https://wangaijun.click/ethird/dz8-1"}]}, {"@type": "LearningResource", "name": "船舶应急配电板功能测试", "description": "船舶应急配电板功能测试。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dz8-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "船舶应急配电板功能测试", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>船舶应急配电板功能测试</span></div><p style="margin:6px 0 0">船舶应急配电板功能测试。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/船舶应急配电板功能测试.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,154 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>船舶应急配电板功能测试</h1>
+<p>在船舶电力系统中，主电网承担全船正常用电，应急电网则在主电网失电时迅速接替，保障应急照明、通信、导航等关键负载。二者能否可靠配合，取决于**应急配电板（EmergencyPanel）**的检测与自动控制逻辑。本仿真正是围绕这一核心，帮助学员掌握主/应急两网的关系、联络开关的切换规则，以及应急发电机的自动起动与供电效能。</p>
+<h2>一、主电网与应急电网的关系</h2>
+<p>系统由两套电源与一条联络通道构成：</p>
+<table>
+<thead>
+<tr>
+<th>电网</th>
+<th>主要组成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主电网</td>
+<td>1#同步发电机（80kW / 400V / 50Hz）→ 主开关 qf1 → 主汇流排 bus1 → 低压配电箱 pdb1</td>
+</tr>
+<tr>
+<td>应急电网</td>
+<td>应急发电机组（50kW / 400V / 50Hz）→ 应急发电机主开关 eqf1 → 应急汇流排 bus2 → 应急灯 el1/el2/el3</td>
+</tr>
+<tr>
+<td>联络通道</td>
+<td>低压配电箱第 3 路开关 sw3（应急供电开关）→ 联络开关 tie1 → 应急汇流排 bus2</td>
+</tr>
+</tbody></table>
+<p>两套电网之间由<strong>联络开关 tie1</strong> 桥接。应急配电板的检测端口 det 取自配电箱 sw3 出口，用来判断主电是否有电——这正是整个自动转电逻辑的「眼睛」。</p>
+<ul>
+<li><strong>正常工况</strong>：主电网有电，联络开关合闸，主电网经「主汇流排 → sw3 → 联络开关 → 应急汇流排」向应急负载供电，应急发电机停机备用。</li>
+<li><strong>主电失电</strong>：det 电压消失，应急配电板<strong>立即断开联络开关</strong>，随后自动起动应急发电机并合上应急主开关，由应急电网独立供电。</li>
+<li><strong>主电恢复</strong>：配电板自动分断应急主开关、合上联络开关、停掉应急发电机，重新回到主电网供电。</li>
+</ul>
+<blockquote>
+<p>记忆要点：<strong>主电有电——联络合、应急停；主电失电——联络分、应急投；主电恢复——应急退、联络合。</strong></p>
+</blockquote>
+<p><img src="docs/docs-img/%E4%B8%BB%E7%94%B5%E7%BD%91%E4%B8%8E%E5%BA%94%E6%80%A5%E7%94%B5%E7%BD%91%E5%85%B3%E7%B3%BB%E5%9B%BE.svg" alt="图 1 主电网与应急电网关系图"></p>
+<h2>二、联络开关</h2>
+<p>联络开关 tie1 是连接主电网与应急电网的咽喉设备，其状态直接决定两网是否并列，因此必须遵循<strong>先断后合、禁止非同期并列</strong>的原则。</p>
+<ul>
+<li><strong>正常位</strong>：按检测逻辑工作——主电有电时合闸，把主电网送到应急汇流排；主电失电时立即分闸，为应急电网让出通道。</li>
+<li><strong>试验位</strong>：应急配电板强制联络开关断开，并模拟主电失电，用于在不影响主电网的前提下检验应急供电回路。</li>
+</ul>
+<p>联络开关的分励、合闸、失压线圈分别由独立控制电源与独立接地回路驱动，应急配电板通过端口输出电压来操作线圈完成合/分，而不是靠机械联动。因此，一旦控制电源、线圈回路或接地接线有误，联络开关就会出现「该分不分、该合不合」的现象。</p>
+<p><img src="docs/docs-img/%E5%BA%94%E6%80%A5%E9%85%8D%E7%94%B5%E6%9D%BF%E6%8E%A7%E5%88%B6%E9%80%BB%E8%BE%91.svg" alt="图 2 应急配电板控制逻辑"></p>
+<h2>三、应急发电机手动起动测试</h2>
+<p>为验证机组本体与手动操作功能，先做手动测试（操作流程一）：</p>
+<ol>
+<li>自动接线，起动 1#同步发电机并合上主开关供电；</li>
+<li>在机旁控制面板把应急发电机「控制方式」开关拨到<strong>手动</strong>；</li>
+<li>按「起动」按钮起动应急发电机，观察机旁 LCD 的电压与频率；</li>
+<li>按「停止」按钮手动停机；</li>
+<li>把控制开关拨回<strong>自动</strong>，恢复自动控制。</li>
+</ol>
+<p>手动模式下，应急配电板不会自动起机，联络开关仅按检测延时动作，应急主开关也只能由面板按钮操作，便于单独检查设备状态。这也是规程要求「检修、试验或岸电接入前先切手动」的原因。</p>
+<h2>四、应急发电机自动起动测试</h2>
+<p>自动测试（操作流程二）考察配电板的自动转电能力，可用两种方式触发：</p>
+<ul>
+<li><strong>联络开关试验位</strong>：把联络开关模式开关转到「试验」位，配电板强制联络断开并模拟失电，触发自动起动序列；</li>
+<li><strong>断开配电箱应急供电开关</strong>：断开 sw3（第 3 路开关），检测端口失压，同样触发自动转电。</li>
+</ul>
+<p>自动转电的典型时序如下：</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t₀</td>
+<td>主电失电，联络开关立即分闸</td>
+</tr>
+<tr>
+<td>t₀+10s</td>
+<td>应急发电机自动起动</td>
+</tr>
+<tr>
+<td>t₀+18s</td>
+<td>应急主开关自动合闸，应急电网投入</td>
+</tr>
+<tr>
+<td>主电恢复 +3s</td>
+<td>应急主开关分闸</td>
+</tr>
+<tr>
+<td>主电恢复 +8s</td>
+<td>联络开关合闸，恢复主电网供电</td>
+</tr>
+<tr>
+<td>主电恢复 +13s</td>
+<td>应急发电机自动停机</td>
+</tr>
+</tbody></table>
+<p>整个过程无需人工干预。可以看到，应急电网的投入存在一段必然的「空窗期」（约 18s），这正是应急电源无法瞬时供电的客观限制，也是效能实验要重点测量的对象。</p>
+<p><img src="docs/docs-img/%E8%87%AA%E5%8A%A8%E8%BD%AC%E7%94%B5%E6%97%B6%E5%BA%8F%E5%9B%BE.svg" alt="图 3 自动转电时序图"></p>
+<h2>五、应急供电效能实验</h2>
+<p>效能实验的目的是量化「应急供电是否及时、可靠、合格」。完成一次完整的「失电—转电—恢复」过程后，按下表记录并判定：</p>
+<table>
+<thead>
+<tr>
+<th>测试项目</th>
+<th>技术要求</th>
+<th>观察方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>失电时联络开关分闸</td>
+<td>立即断开</td>
+<td>观察 tie1 状态与指示灯</td>
+</tr>
+<tr>
+<td>应急发电机起动延时</td>
+<td>≤10s</td>
+<td>从失电到机组运行</td>
+</tr>
+<tr>
+<td>应急主开关合闸延时</td>
+<td>≤18s</td>
+<td>从失电到 eqf1 合闸</td>
+</tr>
+<tr>
+<td>应急母线电压</td>
+<td>400V±5%</td>
+<td>应急汇流排 / 机组 LCD</td>
+</tr>
+<tr>
+<td>应急母线频率</td>
+<td>50Hz±2%</td>
+<td>机组 LCD</td>
+</tr>
+<tr>
+<td>应急负载供电</td>
+<td>三盏应急灯点亮</td>
+<td>观察 el1～el3</td>
+</tr>
+</tbody></table>
+<p>实验步骤建议：①按流程二完成一次自动转电；②记录失电到起机、合闸的时间；③读取应急母线电压、频率；④确认应急灯全部点亮；⑤把联络开关转回正常位，观察恢复时序并记录停机时间。若出现起机过慢、主开关拒动或电压频率异常，应检查控制电源、合闸/分励线圈回路与检测端口接线。</p>
+<p><img src="docs/docs-img/%E5%BA%94%E6%80%A5%E4%BE%9B%E7%94%B5%E6%95%88%E8%83%BD%E6%B5%8B%E8%AF%95.svg" alt="图 4 应急供电效能测试"></p>
+<h2>六、思考与测试</h2>
+<ol>
+<li>为什么接入岸电或主电恢复前，必须先将应急发电机置于手动或分闸状态？</li>
+<li>若把联络开关先合闸、后分应急主开关，会产生什么后果？</li>
+<li>试验位与正常位下，联络开关的动作逻辑有何本质区别？</li>
+</ol>
+<p><strong>参考要点</strong>：避免非同期并列造成短路与设备损坏；应先确认主电网已恢复、频率电压正常，再切除应急电源；试验位是强制断开并模拟失电，正常位则按实际检测结果动作。掌握这三点，就能从「会操作」进阶到「懂原理」。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/船舶应急配电板功能测试.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

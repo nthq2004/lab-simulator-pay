@@ -231,11 +231,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电气控制箱故障判断、排查">
 <meta name="twitter:description" content="电气控制箱故障判断、排查。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电气控制箱故障判断、排查", "item": "https://wangaijun.click/third/dq1-2"}]}, {"@type": "LearningResource", "name": "电气控制箱故障判断、排查", "description": "电气控制箱故障判断、排查。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq1-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电气控制箱故障判断、排查", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>电气控制箱故障判断、排查</span></div><p style="margin:6px 0 0">电气控制箱故障判断、排查。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电气控制箱故障判断、排查.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -295,7 +297,105 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电气控制箱故障判断、排查</h1>
+<p>本工程训练的是<strong>故障诊断</strong>这条技能链：由现象判断故障部位 → 选对测量方法 → 用二分法逐段测量定位断点 →
+修复后复测、试运行。被测对象是一条三相笼型异步电动机的连续（自锁）控制线路，右侧配控制箱实物图。
+全部元件同屏显示，不需要翻页。</p>
+<h2>一、被测线路与三类故障</h2>
+<p><img src="docs/docs-img/fault-circuit.svg" alt="图 1 线路组成与三类故障的可能位置"></p>
+<p>主电路：电源 U/V/W → 断路器 <strong>QF</strong> → 接触器主触头 <strong>KM1</strong> → 热继电器发热元件 <strong>FR</strong> → 电动机 <strong>M</strong>。
+控制回路：由 L3 经 <strong>FU4</strong> 送控制变压器 <strong>TC</strong>（380/220V），副边依次串联
+<strong>SB1</strong>（停止，常闭）→ <strong>SB2</strong>（起动，常开）∥ <strong>KM1 常开辅助触头</strong> → 线圈 <strong>KM1</strong> → <strong>FR 常闭触头</strong> → <strong>FU5</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>故障</th>
+<th>现象</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>①</td>
+<td>主电路缺相</td>
+<td>按 SB2 后电动机不转或运转异常、发热</td>
+<td>接触器能吸合，控制回路正常</td>
+</tr>
+<tr>
+<td>②</td>
+<td>控制电路断路</td>
+<td>按 SB2 毫无反应，接触器不吸合</td>
+<td>主电路无异常，线圈不得电</td>
+</tr>
+<tr>
+<td>③</td>
+<td>点动运行故障</td>
+<td>按住 SB2 转、松开即停</td>
+<td>自锁支路（SB2 ∥ KM1 常开）不通</td>
+</tr>
+</tbody></table>
+<p>每个故障都设 3 种可能原因（如缺相可能是 KM1 的 L3-T3 断路、电动机 U1 接线柱接触不良、电源 U 相出线接触不良），
+<strong>随机</strong>触发。所以必须靠测量判断，不能凭&quot;一般是哪里&quot;下结论——这是本工程最重要的教学意图。</p>
+<h2>二、两种基本测量方法与判据</h2>
+<p><img src="docs/docs-img/fault-logic.svg" alt="图 2 从现象到断点的判断流程"></p>
+<p><strong>断电测阻法</strong>（万用表电阻档，如 200Ω）：必须<strong>切断电源</strong>，并让触头处于应有状态（测主电路通路时先强制闭合 KM1）。
+正常导通的导线与闭合触头接近 <strong>0Ω</strong>；断点所在段读数 <strong>O.L</strong>（超量程）。</p>
+<p><strong>带电测压法</strong>（万用表交流电压档，如 ～500V）：必须<strong>带电</strong>，并让按钮保持按下（如按住 SB2）。回路只有一个断点时回路无电流，
+正常导通段两端电压约 <strong>0V</strong>，断点两端一边为 0V、一边为电源电压，故读数约 <strong>220V</strong>（控制变压器副边）。</p>
+<p>两条铁律：<strong>测电阻必须断电，测电压必须带电</strong>；两种方法不能混用，否则读数没有意义。</p>
+<h2>三、二分法：最少的测量次数</h2>
+<p><img src="docs/docs-img/fault-method.svg" alt="图 3 二分法定位断点"></p>
+<ol>
+<li>先测通路<strong>首尾两端</strong>：导通 → 该支路正常；O.L → 断点在此支路内。</li>
+<li>取<strong>中间元件</strong>两端分段测量（如 KM1 的 L3-T3）：不通 → 断点在前半段；通 → 断点在后半段。</li>
+<li>反复对半缩小范围，<code>n</code> 个元件最多 <code>⌈log₂n⌉</code> 次即可定位。</li>
+</ol>
+<p>比&quot;逐个拆下元件测量&quot;快得多，也不易因反复拆线造成新的接触不良。</p>
+<h2>四、三个操作项目</h2>
+<p><img src="docs/docs-img/fault-sequence.svg" alt="图 4 断电查找法的七个步骤"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 主电路缺相—断电查找法</td>
+<td>设置故障 → 接线合闸起动观察 → 断电并强制闭合 KM1 → 200Ω 档先定断线相 → 二分定位 → 修复复测 0Ω → 复位通电试车</td>
+</tr>
+<tr>
+<td>2. 控制电路断线—带电查找法</td>
+<td>设置故障 → 起动无反应 → 按住 SB2 → ～500V 档测得约 220V 的两端即断点 → 松开、修复、试车</td>
+</tr>
+<tr>
+<td>3. 电动机点动—断电查找法</td>
+<td>设置故障 → 松开即停 → 断开 QF、强制闭合 KM1 → 200Ω 档测自锁触头 COM—NO 为 O.L → 修复后自锁运行</td>
+</tr>
+</tbody></table>
+<p>辅助操作：工具栏「自动接线」（主回路 14 根 + 控制回路 11 根，共 25 根）、「起动系统」（接线 + 合闸）、
+「5 点步进」（接线 → 合闸 → 起动 → 停止 → 分闸）；「选择仪表」调出万用表等仪表；
+右键组件可「模拟闭合 / 模拟分闸」「参数配置」（改电源开关、整定值等）。系统初始化<strong>不预接线</strong>。</p>
+<h2>五、易错点</h2>
+<ol>
+<li>未断电就测电阻——读数是被电源&quot;污染&quot;的，毫无意义。</li>
+<li>测主电路通路时未强制闭合 KM1——整条通路本就是断的，测什么都像断点。</li>
+<li>带电测压时没有按住 SB2——回路多了一处断点，各处电压都不等于电源电压。</li>
+<li>修复后忘记复位 KM1（模拟分闸）或忘记把电源开关改回&quot;开启&quot;，试车仍不转。</li>
+<li>只看现象就下结论——同一现象有 3 种可能原因，必须测量确认。</li>
+</ol>
+<h2>六、演示与考核</h2>
+<ul>
+<li><strong>自动演示</strong>：按流程逐个&quot;箭头指向部件/端口 → 执行操作 → 停留观察&quot;，故障设置走「故障设置」界面、
+仪表调出走「选择仪表」界面、电源开关走参数配置界面、表笔接线用动画接线，与手动操作完全一致。</li>
+<li><strong>单步演示</strong>：每点一次执行一步，便于边讲边做。</li>
+<li><strong>演练 / 评估</strong>：系统逐步检查接线、档位、表笔位置、读数与修复结果，逐步给出判定。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电气控制箱故障判断、排查.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq10-1.html">dq10-1</a> · <a href="dq10-2.html">dq10-2</a></p>
+</div>
     </div>
   </div>
 </div>

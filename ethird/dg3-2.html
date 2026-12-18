@@ -223,11 +223,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="直流稳压电源的仿真">
 <meta name="twitter:description" content="直流稳压电源的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "直流稳压电源的仿真", "item": "https://wangaijun.click/ethird/dg3-2"}]}, {"@type": "LearningResource", "name": "直流稳压电源的仿真", "description": "直流稳压电源的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg3-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "直流稳压电源的仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>直流稳压电源的仿真</span></div><p style="margin:6px 0 0">直流稳压电源的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/直流稳压电源的仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -287,7 +289,82 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>直流稳压电源的仿真</h1>
+<h2>一、教学目标</h2>
+<ol>
+<li>认识直流稳压电源电路中的主要元器件，理解其作用；</li>
+<li>掌握&quot;变压 → 整流 → 滤波 → 稳压&quot;四个基本环节的工作原理；</li>
+<li>学会用示波器观察各环节波形、用万用表测量输出电压，理解稳压电路的作用。</li>
+</ol>
+<h2>二、电路组成</h2>
+<p>本仿真电路由交流电源（AC 220V）、保险丝、控制变压器（220V/12V）、桥式整流（4 只二极管）、滤波电容（47µF）、三端稳压器 7805、输出滤波电容（22µF）及 200Ω 负载组成。</p>
+<p><img src="docs/docs-img/7805-block.svg" alt="图 1 组成原理图"></p>
+<h2>三、元器件与作用</h2>
+<table>
+<thead>
+<tr>
+<th>元器件</th>
+<th>电路位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>控制变压器</td>
+<td>变压环节</td>
+<td>将 220V 交流降压为 12V</td>
+</tr>
+<tr>
+<td>二极管 ×4</td>
+<td>整流环节</td>
+<td>单向导电性组成桥式整流，把交流变为脉动直流</td>
+</tr>
+<tr>
+<td>电解电容 47µF</td>
+<td>滤波环节</td>
+<td>充放电储能，平滑脉动电压</td>
+</tr>
+<tr>
+<td>7805 三端稳压器</td>
+<td>稳压环节</td>
+<td>不论输入电压或负载如何变化，输出稳定 +5V</td>
+</tr>
+<tr>
+<td>电解电容 22µF</td>
+<td>稳压输出端</td>
+<td>进一步滤除高频纹波，改善动态响应</td>
+</tr>
+</tbody></table>
+<h2>四、工作流程分析</h2>
+<ol>
+<li><strong>变压</strong>：220V 交流经保险丝加到变压器原边，副边输出 12V 交流；</li>
+<li><strong>整流</strong>：四只二极管构成桥式整流（两组对臂二极管随交流极性交替导通），输出脉动直流；</li>
+<li><strong>滤波</strong>：47µF 电容充电到峰值约 15.6V，放电填补波谷，波形变得平缓；</li>
+<li><strong>稳压</strong>：7805 把 10～15V 的输入稳定在 +5V 输出，22µF 电容进一步滤除纹波。</li>
+</ol>
+<p><strong>验证方法</strong>：改变电源电压（220V→240V）或负载电阻（200Ω→300Ω），万用表读数基本仍为 5V。</p>
+<h2>五、仿真操作步骤</h2>
+<p>在仿真平台中选择对应操作流程，按提示逐步操作：</p>
+<ul>
+<li><strong>流程 1（识别元器件）</strong>：依次点击识别变压器、整流二极管、滤波电容、三端稳压器，并完成 3 道测试题；</li>
+<li><strong>流程 2（工作流程分析）</strong>：点击工具栏【自动接线】完成连线 → 接通电源 → 调出三路示波器，用 CH1/CH2 测变压器原、副边波形，CH3 测滤波电容两端波形（若波形未满屏，按「CHx档」按钮调整档位）→ 调出数字万用表（直流 20V 档）测负载两端电压 → 通过参数设置界面调整电源电压与负载电阻，观察输出仍稳定在 +5V。</li>
+</ul>
+<h2>六、测试题要点</h2>
+<ol>
+<li>二极管的作用：<strong>整流，把交流转换为脉动直流</strong>（单向导电性）；</li>
+<li>滤波电容的作用：<strong>储能并平滑电压波形</strong>；</li>
+<li>直流稳压电源四个基本环节：<strong>变压、整流、滤波、稳压</strong>；</li>
+<li>7805 的作用：<strong>将不稳定的直流电压稳压为稳定的 +5V 输出</strong>。</li>
+</ol>
+<h2>七、安全注意事项</h2>
+<ul>
+<li>改接线路前先断开交流电源；保险丝称为&quot;保护&quot;环节，切勿用导线代替；</li>
+<li>三端稳压器接反输入/输出端会损坏；注意区分电解电容极性（负极接地）。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/直流稳压电源的仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

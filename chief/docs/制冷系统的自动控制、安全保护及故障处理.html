@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制冷系统的自动控制、安全保护及故障处理</title>
+<meta name="description" content="适用对象：船舶制冷 / 冷库管理相关专业学生与轮机人员 仿真工程：syy21refrige（两机五库船舶冷库制冷系统） 配套资源：本文所有插图位于 docs-img/ 目录 --- 一、系统组成与工艺流程 本仿真系统按一艘船舶伙食冷库的实际布置建模：两台活塞式…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,制冷系统的自动控制 安全保护及故障处理">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="制冷系统的自动控制、安全保护及故障处理">
+<meta property="og:description" content="适用对象：船舶制冷 / 冷库管理相关专业学生与轮机人员 仿真工程：syy21refrige（两机五库船舶冷库制冷系统） 配套资源：本文所有插图位于 docs-img/ 目录 --- 一、系统组成与工艺流程 本仿真系统按一艘船舶伙食冷库的实际布置建模：两台活塞式…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="制冷系统的自动控制、安全保护及故障处理">
+<meta name="twitter:description" content="适用对象：船舶制冷 / 冷库管理相关专业学生与轮机人员 仿真工程：syy21refrige（两机五库船舶冷库制冷系统） 配套资源：本文所有插图位于 docs-img/ 目录 --- 一、系统组成与工艺流程 本仿真系统按一艘船舶伙食冷库的实际布置建模：两台活塞式…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "制冷系统的自动控制、安全保护及故障处理", "item": "https://wangaijun.click/chief/docs/%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86"}]}, {"@type": "Article", "headline": "制冷系统的自动控制、安全保护及故障处理", "description": "适用对象：船舶制冷 / 冷库管理相关专业学生与轮机人员 仿真工程：syy21refrige（两机五库船舶冷库制冷系统） 配套资源：本文所有插图位于 docs-img/ 目录 --- 一、系统组成与工艺流程 本仿真系统按一艘船舶伙食冷库的实际布置建模：两台活塞式…", "url": "https://wangaijun.click/chief/docs/%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>制冷系统的自动控制、安全保护及故障处理</span></nav>
+  <a class="to-sim" href="../dg5-5-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>制冷系统的自动控制、安全保护及故障处理</h1>
+<blockquote>
+<p>适用对象：船舶制冷 / 冷库管理相关专业学生与轮机人员
+仿真工程：<code>syy21_refrige</code>（两机五库船舶冷库制冷系统）
+配套资源：本文所有插图位于 <code>docs-img/</code> 目录</p>
+</blockquote>
+<hr>
+<h2>一、系统组成与工艺流程</h2>
+<p>本仿真系统按一艘船舶伙食冷库的实际布置建模：<strong>两台活塞式制冷压缩机并联于同一吸气总管</strong>，各自经油液分离器、冷凝器后把冷凝液汇入<strong>接收器（储液器）</strong>，再经<strong>干燥过滤器 → 回热器 → 供液总管</strong>分配到 <strong>5 个冷库</strong>（干货库、粮库、菜库、鱼库、肉库）的膨胀阀与蒸发器，蒸发后的低温低压回气经回气总管返回压缩机，构成完整的单级压缩制冷循环。</p>
+<p><img src="docs-img/refrigeration-overview.png" alt="图 1 船舶冷库制冷系统总貌（仿真画面）"></p>
+<p><em>图 1　制冷系统工艺流程图（仿真界面截图，控制器已投入、各路截止阀已开启、两个冷凝器正在运行）</em></p>
+<p><img src="docs-img/refrigeration-panels.png" alt="图 2 压缩机操作台 / 冷库温度设定 / 安全保护报警面板"></p>
+<p><em>图 2　右侧三块操作面板：①压缩机操作台（手动/自动旋钮、起动/停止按钮、负荷率、三项整定值、三只压力表）；②冷库温度设定（五库分页、启动/停止温度、蒸发压力与库温表）；③安全保护/报警（两机各四路报警灯 + 复位按钮）</em></p>
+<h3>主要设备功能一览</h3>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>压缩机</td>
+<td>把低温低压回气压缩为高温高压排气，是循环的&quot;心脏&quot;</td>
+</tr>
+<tr>
+<td>油液分离器</td>
+<td>分离排气中夹带的润滑油，并把滑油回流至曲轴箱</td>
+</tr>
+<tr>
+<td>冷凝器</td>
+<td>用低温冷却淡水带走冷凝热，把排气冷凝为高压液体</td>
+</tr>
+<tr>
+<td>接收器（储液器）</td>
+<td>储存冷凝液并起液封作用，稳定向蒸发器供液</td>
+</tr>
+<tr>
+<td>干燥过滤器</td>
+<td>除去制冷剂中的水分与机械杂质，防止冰堵与脏堵</td>
+</tr>
+<tr>
+<td>回热器</td>
+<td>高压液与低压回气换热：液过冷、气过热，提高单位制冷量并防止液击</td>
+</tr>
+<tr>
+<td>膨胀阀</td>
+<td>节流降压并按过热度自动调节供液量</td>
+</tr>
+<tr>
+<td>蒸发器</td>
+<td>制冷剂汽化吸热，冷却库内空气（配蒸发器风机强制对流）</td>
+</tr>
+<tr>
+<td>气液分离筒</td>
+<td>分离回气中夹带的液滴，防止压缩机吸入湿蒸气（液击）</td>
+</tr>
+<tr>
+<td>温度继电器</td>
+<td>按库温通断，输出&quot;制冷需求&quot;信号</td>
+</tr>
+<tr>
+<td>供液电磁阀</td>
+<td>受控制器驱动，控制该库蒸发器的供液通断</td>
+</tr>
+<tr>
+<td>高低压继电器</td>
+<td>低压部分控制压缩机自动起停；高压部分作排出压力过高保护</td>
+</tr>
+<tr>
+<td>油压差继电器</td>
+<td>监视滑油压力与吸入压力之差，滑油压力过低时报警并停机</td>
+</tr>
+</tbody></table>
+<p>工艺流程如图 1：制冷剂经&quot;压缩 → 冷凝 → 节流 → 蒸发&quot;周而复始，<strong>冷库温度由温度继电器控制供液电磁阀通断来实现</strong>，而压缩机的起停与能力则由压力继电器与热负荷共同决定。</p>
+<hr>
+<h2>二、冷库温度控制原理（重点一）</h2>
+<h3>2.1 为什么采用双位控制</h3>
+<p>冷库的库温不需要连续精确调节，只要维持在允许范围内即可，因此普遍采用<strong>双位（两位式）控制</strong>：温度高于某个值就让蒸发器供液制冷，低于某个值就停止供液。这样做的好处是控制环节简单、执行机构（电磁阀）动作可靠、能耗低。</p>
+<p>双位控制的关键是<strong>两个整定值 + 滞环</strong>：</p>
+<ul>
+<li><strong>启动温度（上限）</strong>：库温高于此值时温度继电器接通，发出&quot;需要制冷&quot;信号；</li>
+<li><strong>停止温度（下限）</strong>：库温低于此值时温度继电器断开，撤消&quot;需要制冷&quot;信号；</li>
+<li>两值之间是<strong>滞环死区</strong>：库温在这区间内变化时，继电器<strong>保持原有状态</strong>，避免温度小幅波动造成电磁阀频繁通断。</li>
+</ul>
+<p><img src="docs-img/refrigeration-room-control.svg" alt="图 3 冷库温度双位控制原理"></p>
+<p><em>图 3　库温呈锯齿状波动：升到启动值 → 供液制冷 → 降到停止值 → 停供 → 库温回升，如此往复</em></p>
+<h3>2.2 控制链路</h3>
+<p>冷库温度自动控制的完整信号链是：</p>
+<pre><code>库温变化 → 温度继电器（温度开关）动作 → 控制器（接收开关信号并输出）
+        → 供液电磁阀通电/断电 → 蒸发器供液/停供 → 库温下降/回升
+</code></pre>
+<p>需要特别强调两点：</p>
+<ol>
+<li><strong>温度开关只受库温控制</strong>。库温高于启动值它就接通，低于停止值它就断开，<strong>与控制器是否工作无关</strong>。控制器不工作时，温度开关照样按库温变化动作，学员可以看到开关灯点亮/熄灭；只是此时电磁阀<strong>得不到输出</strong>，无法执行供液。</li>
+<li><strong>控制器不工作 → 电磁阀无输出</strong>。控制器是&quot;开关信号 → 电磁阀输出&quot;的中间环节，它一旦停用，各库供液电磁阀全部保持关闭，系统虽然&quot;有制冷需求&quot;却不会真正制冷。这一点在实际操作中很容易被忽视：排除了&quot;温度开关不动作&quot;的可能，却忘了控制器没有投入。</li>
+</ol>
+<h3>2.3 本仿真各库整定值</h3>
+<table>
+<thead>
+<tr>
+<th>冷库</th>
+<th>初始温度</th>
+<th>启动温度（上限）</th>
+<th>停止温度（下限）</th>
+<th>滞环宽度</th>
+<th>库温变化速度系数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>干货库</td>
+<td>7 ℃</td>
+<td>8 ℃</td>
+<td>4 ℃</td>
+<td>4 K</td>
+<td>1.00（基准）</td>
+</tr>
+<tr>
+<td>粮库</td>
+<td>4 ℃</td>
+<td>6 ℃</td>
+<td>2 ℃</td>
+<td>4 K</td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>菜库</td>
+<td>−6.5 ℃</td>
+<td>−5 ℃</td>
+<td>−7 ℃</td>
+<td>2 K</td>
+<td>1.21</td>
+</tr>
+<tr>
+<td>鱼库</td>
+<td>−15 ℃</td>
+<td>−14 ℃</td>
+<td>−18 ℃</td>
+<td>4 K</td>
+<td>1.33</td>
+</tr>
+<tr>
+<td>肉库</td>
+<td>−15 ℃</td>
+<td>−16 ℃</td>
+<td>−20 ℃</td>
+<td>4 K</td>
+<td>1.46</td>
+</tr>
+</tbody></table>
+<p>（&quot;库温变化速度系数&quot;指该库降温/升温相对于基准库的快慢，越靠右的库升降温越快。）</p>
+<h3>2.4 运行观察要点</h3>
+<p>以菜库为例观察一个完整周期：</p>
+<ol>
+<li>库温低于停止值（−7 ℃ 以下），温度开关断开、电磁阀断电，库温<strong>缓慢回升</strong>；</li>
+<li>库温升到启动值（−5 ℃ 以上），温度开关<strong>接通并点亮</strong>，经 1 s 延时后供液电磁阀<strong>通电导通</strong>（线圈呈红色加粗外框、阀体亮绿），蒸发器开始供液制冷；</li>
+<li>库温持续下降，降到 −7 ℃ 以下时温度开关断开，电磁阀延时 1 s 断电关闭，供液停止；</li>
+<li>库温再次回升，重复上述过程。</li>
+</ol>
+<p>学员应能根据画面上&quot;温度开关灯 + 电磁阀颜色 + 库温数字&quot;三者的对应关系，判断该库当前处于&quot;制冷中&quot;还是&quot;停止中&quot;。</p>
+<hr>
+<h2>三、压缩机自动起停原理（重点二）</h2>
+<h3>3.1 压力继电器双位控制</h3>
+<p>压缩机不能简单地随库温起停，否则会因起停过于频繁而损坏电机与接触器。实际船上普遍以<strong>吸气（入口）压力</strong>作为起停信号——因为吸气压力反映了各蒸发器的蒸发量与热负荷大小：热负荷大、蒸发量大，回气压力就升高；冷量富余时回气压力就下降。</p>
+<p>高低压继电器中的<strong>低压部分</strong>即为压缩机起停控制器，采用双位控制：</p>
+<ul>
+<li><strong>启动压力</strong>（如 1.8 bar）：入口压力高于此值 → 说明蒸发器需要抽气 → 延时后自动起动；</li>
+<li><strong>压差</strong>（如 0.3 bar）：入口压力低于&quot;启动压力 − 压差&quot; = <strong>停机压力 1.5 bar</strong> → 说明冷量已富余 → 延时后自动停机；</li>
+<li>两值之间为滞环区，保持原状态。</li>
+</ul>
+<h3>3.2 延时环节的必要性</h3>
+<p>本仿真中：<strong>高于启动压力延时约 5 s 起动，低于停机点延时约 6 s 停机</strong>。</p>
+<p>延时的作用是避开压力波动（例如某库电磁阀刚开启、回气压力瞬间抖动）造成的误动作。参数整定时延时过短会频繁起停，过长则响应迟缓、库温波动加大。</p>
+<p><img src="docs-img/refrigeration-compressor-start.svg" alt="图 4 压缩机自动起停原理（入口压力-时间）"></p>
+<p><em>图 4　入口压力上升越过启动压力并保持 5 s → 压缩机起动；压力下降到停机点以下并保持 6 s → 压缩机停机</em></p>
+<h3>3.3 手动与自动</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>起停依据</th>
+<th>适用场合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动</td>
+<td>由操作人员按&quot;起动/停止&quot;按钮（<code>manualRun</code>）</td>
+<td>检修、试车、保护动作后重新投入</td>
+</tr>
+<tr>
+<td>自动</td>
+<td>由入口压力继电器按启动压力/压差自动起停</td>
+<td>正常值班运行</td>
+</tr>
+</tbody></table>
+<p>保护动作（排出压力过高、滑油压力低等）会<strong>强制停机并锁存</strong>，此时不论手动还是自动都不能起动，必须先排除故障并按&quot;复位&quot;清除锁存。</p>
+<h3>3.4 状态判读练习</h3>
+<p>在压缩机操作台上把一号机切到自动，观察：</p>
+<ul>
+<li>入口压力表指针随各冷库电磁阀开启而上升；</li>
+<li>越过启动压力约 5 s 后，运行指示由暗绿变亮绿，负荷率开始上升；</li>
+<li>各冷库先后到达停止温度、电磁阀关闭后，入口压力下降，跌破停机点约 6 s 后压缩机自动停机；</li>
+<li>停机后回气压力又逐渐回升，再次自动起动——形成与冷库负荷同步的起停循环。</li>
+</ul>
+<hr>
+<h2>四、压缩机能力调节原理（重点三）</h2>
+<h3>4.1 为什么要做能力调节</h3>
+<p>冷库的热负荷是随货物入库量、开门次数、环境温度频繁变化的。如果压缩机只有&quot;全速运行&quot;和&quot;停机&quot;两种状态，低负荷时就会大量&quot;空转&quot;，且起停频繁。因此需要让压缩机的<strong>制冷能力随热负荷增减</strong>（加载/卸载），保持较高的运转率和经济性。</p>
+<h3>4.2 热负荷的检测：如何判断&quot;有多少库在制冷&quot;</h3>
+<p>本仿真把热负荷的检测归结为<strong>统计处于制冷状态的冷库数</strong>。一个冷库被判定为&quot;制冷中&quot;，必须同时满足：</p>
+<ol>
+<li><strong>供液电磁阀接通</strong>（温度开关已动作、控制器有输出）；</li>
+<li><strong>出口截止阀（管路）接通</strong>；</li>
+<li><strong>蒸发器风机运行</strong>（带灯按钮处于&quot;起动&quot;状态）。</li>
+</ol>
+<p>三者缺一，该库就不产生有效制冷量、不计入热负荷。这一点非常贴近实船：库内出口阀没开、风机没开，即使电磁阀通电，蒸发器也取不走热量。</p>
+<h3>4.3 负荷率与加载/卸载</h3>
+<p>每个&quot;制冷中&quot;的冷库折算 <strong>18%</strong> 的负荷率：</p>
+<table>
+<thead>
+<tr>
+<th>制冷中的冷库数</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>负荷率</td>
+<td>18%</td>
+<td>36%</td>
+<td>54%</td>
+<td>72%</td>
+<td>90%</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>加载</strong>：又有冷库进入制冷状态 → 负荷率提高 → 压缩机容量输出（能量调节机构）随之增大，蒸发温度进一步降低、制冷量增大，直至满足全部冷库的需求；</li>
+<li><strong>卸载</strong>：各冷库先后达到停止温度、电磁阀关闭 → 负荷率下降 → 压缩机自动减小容量输出，避免频繁起停；</li>
+<li><strong>双机运行</strong>：两台压缩机同时运行时，总负荷由两机平均分担。</li>
+</ul>
+<p><img src="docs-img/refrigeration-capacity.svg" alt="图 5 压缩机能力调节：负荷率随制冷库数变化"></p>
+<p><em>图 5　负荷率随制冷库数线性变化（18%/库），接收器液位随负荷升高而下降</em></p>
+<h3>4.4 负荷率的其它体现：接收器液位</h3>
+<p>负荷升高时，系统需要的制冷剂循环量增大，接收器内储存的液位随之下降。仿真的对应关系为：</p>
+<pre><code>接收器液位 = 50% − 0.20 × 负荷率
+</code></pre>
+<p>停机时液位保持 50%，负荷 100% 时降到 30%。因此<strong>接收器液位是判断系统负荷的直观指示</strong>：液位持续走低说明负荷大（或供液不足），液位过高则可能是冷凝压力低、膨胀阀开度过小或系统循环量不足。</p>
+<h3>4.5 典型计算实例</h3>
+<p><strong>例</strong>：一号机单独运行，干货库、菜库、鱼库三个库处于制冷中（电磁阀接通、出口阀接通、风机运行）。求负荷率、接收器液位、油液分离器油位。</p>
+<ul>
+<li>制冷库数 = 3 → 负荷率 = 3 × 18% = <strong>54%</strong></li>
+<li>该机负荷率 = 54%（单机运行不分担）→ 系统负荷 54%</li>
+<li>接收器液位 = 50% − 0.20 × 54 ≈ <strong>39%</strong></li>
+<li>油液分离器油位 = 3% + 0.82 × 54 ≈ <strong>47%</strong></li>
+</ul>
+<p><strong>再例</strong>：五库全部制冷、两机同时运行。总负荷 = 90%，每台机分担 45%，接收器液位 = 50% − 0.2 × 45 = 41%。</p>
+<hr>
+<h2>五、压缩机常见故障现象及排除方法（重点四）</h2>
+<p>判别故障的基本思路是&quot;先看信号、再看执行、最后看制冷剂侧&quot;，即先确认温度开关是否动作、控制器是否有输出、电磁阀是否通电，再判断制冷剂循环是否正常。</p>
+<p><img src="docs-img/refrigeration-fault-flow.svg" alt="图 6 常见故障判别流程"></p>
+<p><em>图 6　库温不降/反而升高时的判别流程</em></p>
+<h3>5.1 排出压力过高（排气压力高保护动作）</h3>
+<ul>
+<li><strong>现象</strong>：排压力表指示迅速上升并超过停止压力，压缩机的&quot;排出压力过高&quot;报警灯亮，压缩机保护停机并锁存。</li>
+<li><strong>常见原因</strong>：冷却水进口阀关闭或开度过小、冷却水泵故障、冷凝器水管结垢、冷却水温过高、系统内混有不凝性气体、冷凝器出液阀或排出阀未全开。</li>
+<li><strong>排除方法</strong>：检查并开启冷却水进出口阀、确认冷却水泵运行；清洗冷凝器；放空气；检查截止阀开度；故障排除后按&quot;复位&quot;，重新起动。</li>
+</ul>
+<h3>5.2 压缩机滑油压力低</h3>
+<ul>
+<li><strong>现象</strong>：&quot;压缩机滑油压力低&quot;报警灯亮，同时触发保护停机。</li>
+<li><strong>常见原因</strong>：曲轴箱滑油量不足（漏油、放油阀误开）；油泵磨损或失效；油过滤器堵塞；滑油分离器回油不畅（分离器油位过低、回油电磁阀故障）；油压差继电器整定值不当。</li>
+<li><strong>排除方法</strong>：检查油位并及时补充滑油（可打开滑油注入口截止阀补油）；清洗或更换油过滤器；检修油泵；检查回油电磁阀与油路是否畅通；复位后重新起动。</li>
+</ul>
+<h3>5.3 滑油分离器液位高 / 低</h3>
+<ul>
+<li><strong>现象</strong>：分离器视窗液位超过上限报警（本仿真 &gt; 30% 即报警）；液位过低则会导致滑油压力低保护。</li>
+<li><strong>原因分析</strong>：分离器正常工作时液位缓慢上升（压缩机运行时油气带入，约 +6%/min）。当液位升到 20% 时，回油电磁阀自动接通向压缩机回油（液位以 1%/s 下降），降到 3% 时电磁阀关闭——如此循环。如果回油电磁阀故障打不开，液位会持续上升至高限报警；如果回油阀关不住或滑油出口阀误开，液位会持续下降。</li>
+<li><strong>排除方法</strong>：检查回油电磁阀及其控制回路；核对滑油注入口/出口截止阀的开闭状态；必要时手动补油或放油。</li>
+</ul>
+<h3>5.4 淡水压力过低（冷却水压力低）</h3>
+<ul>
+<li><strong>现象</strong>：&quot;淡水压力过低&quot;报警灯亮，但<strong>不会立即停机</strong>。</li>
+<li><strong>原因分析</strong>：这是一个&quot;预警型&quot;报警。冷却水中断后，冷凝热无法带走，冷凝温度、冷凝压力随之升高，压缩机的排出压力会持续上升，<strong>最终由&quot;排出压力过高&quot;保护动作停机</strong>。也就是说，淡水压力过低是&quot;前因&quot;，排出压力过高是&quot;后果&quot;，两级保护构成递进的防线。</li>
+<li><strong>排除方法</strong>：尽快恢复冷却水（开启冷却水进口阀、检查冷却水泵与滤网）；若已停机，则待排压力恢复正常后按&quot;复位&quot;重新起动。</li>
+</ul>
+<h3>5.5 菜库膨胀阀故障（供液量极小）</h3>
+<ul>
+<li><strong>现象</strong>：温度开关已接通、供液电磁阀已通电（阀体亮绿），但<strong>库温不降反升</strong>。</li>
+<li><strong>原因分析</strong>：膨胀阀阀口堵塞或卡死，制冷剂流量极小，蒸发器内几乎没有汽化吸热的过程，因此&quot;阀通电但不制冷&quot;。</li>
+<li><strong>排除方法</strong>：停机后拆检膨胀阀，清洗或更换阀芯/滤网；确认感温包安装良好；处理后重新抽真空、补充制冷剂。</li>
+<li><strong>判别要点</strong>：与&quot;控制回路故障&quot;（开关不动作、电磁阀断电）区分——本故障的关键特征是<strong>电磁阀已通电、执行环节正常</strong>，故障点在其后的制冷剂侧。</li>
+</ul>
+<h3>5.6 蒸发器化霜电路故障（鱼库）</h3>
+<ul>
+<li><strong>现象</strong>：冷库仍在制冷，但<strong>降温速度极慢</strong>（仿真中降至正常的 4% 左右），长时间达不到停止温度。</li>
+<li><strong>原因分析</strong>：化霜电路失效导致蒸发器表面结霜并逐渐加厚，霜层热阻大，空气与制冷剂之间的换热严重恶化，制冷量大幅下降。</li>
+<li><strong>排除方法</strong>：检修化霜电路（加热器、控制器、定时器）；人工或自动除霜后恢复正常；同时检查库门密封与结霜来源（开门频繁、湿度过大）。</li>
+</ul>
+<h3>5.7 故障现象—原因—排除方法汇总表</h3>
+<table>
+<thead>
+<tr>
+<th>故障/报警</th>
+<th>主要现象</th>
+<th>常见原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>排出压力过高</td>
+<td>排压升高、保护停机锁存</td>
+<td>冷却水中断、冷凝器结垢、有空气、阀未全开</td>
+<td>恢复冷却水、清洗、放空气、开阀后复位</td>
+</tr>
+<tr>
+<td>压缩机滑油压力低</td>
+<td>报警 + 保护停机</td>
+<td>缺油、油泵故障、滤油器堵、回油不畅</td>
+<td>补油、检修油泵与油路、复位</td>
+</tr>
+<tr>
+<td>滑油分离器液位高</td>
+<td>分离器液位超上限报警</td>
+<td>回油电磁阀故障、回油管堵</td>
+<td>检修回油电磁阀/管路</td>
+</tr>
+<tr>
+<td>淡水压力过低</td>
+<td>报警灯亮（不停机）</td>
+<td>冷却水阀关闭、水泵停、滤网堵</td>
+<td>恢复冷却水；若已停机则复位后重起</td>
+</tr>
+<tr>
+<td>菜库膨胀阀故障</td>
+<td>阀通电但库温不降</td>
+<td>阀口堵塞/卡死、感温包失效</td>
+<td>拆检清洗/更换膨胀阀</td>
+</tr>
+<tr>
+<td>蒸发器化霜故障</td>
+<td>制冷中但降温极慢</td>
+<td>化霜电路失效、蒸发器结霜</td>
+<td>检修化霜电路、除霜</td>
+</tr>
+<tr>
+<td>库温不降（控制侧）</td>
+<td>温度开关不动作或电磁阀断电</td>
+<td>控制器未投入、出口阀未开、风机未开</td>
+<td>投入控制器、开启出口阀与风机</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>六、压缩机安全保护功能测试（重点五）</h2>
+<h3>6.1 油压差保护原理</h3>
+<p>压缩机运转时，滑油泵把滑油送到各摩擦面（轴承、轴瓦、气缸壁）。<strong>判断滑油是否真正到位，不能只看&quot;油泵出口压力&quot;，而要看&quot;油压与吸入压力之差&quot;</strong>——因为排气压力、吸入压力的整体抬升并不代表润滑改善，只有油压高于吸入压力一定数值，滑油才能被压入摩擦面。</p>
+<p>油压差继电器取两个压力信号：</p>
+<pre><code>Δp = p油（滑油泵出口压力） − p吸（压缩机吸入压力）
+</code></pre>
+<p>当 Δp 低于整定值（本仿真 0.8 bar）时，说明供油不足，继电器动作：先发出&quot;压缩机滑油压力低&quot;报警，随即<strong>强制停机并锁存</strong>，防止轴瓦在缺油状态下烧毁。</p>
+<p><img src="docs-img/refrigeration-oil-diff.svg" alt="图 7 油压差保护原理"></p>
+<p><em>图 7　油压差取压方式、动作判据与常见诱因</em></p>
+<p><strong>保护动作链</strong>：滑油量不足 / 油泵失效 → 油压下降 → Δp 减小 → 低于整定值 → 报警 + 保护停机（锁存）。</p>
+<p><strong>仿真复现方法</strong>：运行状态下打开 1# 滑油出口截止阀（压缩机滑油液位以 1.5%/s 下降），或让回油电磁阀长期关闭，使压缩机滑油液位降到 15% 以下，即触发该保护。</p>
+<h3>6.2 排出压力过高保护原理</h3>
+<p>排出压力过高会导致排气温度升高、润滑油碳化、阀片与缸头损坏，甚至冷凝器爆裂，因此必须设置高限保护。</p>
+<p>保护判据：<strong>排出压力 &gt; 停止压力整定值（本仿真 22 bar）并持续约 3 s</strong> → 保护动作、压缩机停机并锁存。</p>
+<p>3 s 的延时是为了避开压缩机起动瞬间的压力冲击，防止误动作。</p>
+<p><img src="docs-img/refrigeration-hp-protect.svg" alt="图 8 排出压力过高保护原理"></p>
+<p><em>图 8　以关闭 1# 冷却水进口阀为例：冷却水中断 → 冷凝压力升高 → 排压升高 → 越限延时 3 s → 保护停机</em></p>
+<p><strong>要点</strong>：关闭冷却水<strong>不会</strong>直接停机，先是&quot;淡水压力过低&quot;报警提示；随着排压不断上升，最终由&quot;排出压力过高&quot;保护动作停机。这正是本系统**&quot;先报警、后保护&quot;分级防护**思想的体现。</p>
+<h3>6.3 安全保护功能测试步骤（对应操作流程 4）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>应观察到的现象</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点击工具栏&quot;起动系统&quot;，系统投入运行</td>
+<td>各截止阀开启、控制器投入、1# 机自动投入</td>
+<td>系统运行且控制器在工作</td>
+</tr>
+<tr>
+<td>2</td>
+<td>关闭 1# 冷凝器冷却水进口截止阀</td>
+<td>阀体由绿变白</td>
+<td>冷却水阀处于关闭状态</td>
+</tr>
+<tr>
+<td>3</td>
+<td>观察报警与压力</td>
+<td>①&quot;淡水压力过低&quot;灯亮；②出口压力表持续上升；③超过停止压力后&quot;排出压力过高&quot;灯亮、压缩机停机</td>
+<td>淡水压力过低报警 且 排压过高保护动作、压缩机停转</td>
+</tr>
+<tr>
+<td>4</td>
+<td>①模式转手动 ②合上冷却水进口阀 ③按&quot;复位&quot;</td>
+<td>保护锁存被清除、报警灯熄灭</td>
+<td>模式为手动、冷却水阀已开、排压过高锁存已清除</td>
+</tr>
+<tr>
+<td>5</td>
+<td>手动起动 1# 机，确认正常后转自动</td>
+<td>压缩机正常运转、排压恢复正常、运行灯亮绿</td>
+<td>模式为自动且压缩机正常投入</td>
+</tr>
+</tbody></table>
+<h3>6.4 测试记录表（建议打印使用）</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>起动时入口压力</td>
+<td>______ bar</td>
+</tr>
+<tr>
+<td>关闭冷却水后&quot;淡水压力过低&quot;报警时刻</td>
+<td>____ : ____</td>
+</tr>
+<tr>
+<td>排出压力开始上升时刻 / 上升速率</td>
+<td>____ : ____ / ______ bar·min⁻¹</td>
+</tr>
+<tr>
+<td>保护动作压力 / 动作时刻</td>
+<td>______ bar / ____ : ____</td>
+</tr>
+<tr>
+<td>保护动作延时（越限→停机）</td>
+<td>______ s</td>
+</tr>
+<tr>
+<td>复位后重新起动的入口压力</td>
+<td>______ bar</td>
+</tr>
+<tr>
+<td>保护动作前压缩机运行状态是否正常</td>
+<td>□正常　□异常（说明：__________）</td>
+</tr>
+</tbody></table>
+<h3>6.5 测试注意事项</h3>
+<ol>
+<li>保护测试必须在<strong>系统运行稳定</strong>后进行，避免与其它扰动混淆；</li>
+<li>保护动作属<strong>锁存型</strong>，不按&quot;复位&quot;压缩机无法再起动——这是刻意设计，防止故障未排除就强行重起；</li>
+<li>每次测试后必须把阀门、模式恢复原状，并记录在轮机日志；</li>
+<li>严禁长期在保护值附近运行；发现保护频繁动作应查明原因，而不是简单复位了事。</li>
+</ol>
+<hr>
+<h2>七、仿真操作流程索引</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>名称</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>流程 1</td>
+<td>船舶冷库制冷系统的认识</td>
+<td>16 步：识别压缩机、油分、冷凝器、接收器、回热器、膨胀阀、蒸发器、气液分离器、温度继电器、电磁阀、高低压继电器、油压差继电器，并穿插 4 道作用原理测试题</td>
+</tr>
+<tr>
+<td>流程 2</td>
+<td>船舶冷库制冷系统的起动</td>
+<td>8 步：看油位液位 → 开风机与冷却水阀 → 开各截止阀 → 开冷库出口阀 → 开控制器看电磁阀 → 看入口压力手动起 1# 机 → 转自动，含 2 道测试题</td>
+</tr>
+<tr>
+<td>流程 3</td>
+<td>船舶冷库制冷系统故障的判别</td>
+<td>5 步：起动系统 → 观察菜库正常制冷周期（降到 −7 ℃ 停供）→ 触发膨胀阀故障 → 观察到&quot;阀通电却不制冷&quot;→ 修复后降温恢复</td>
+</tr>
+<tr>
+<td>流程 4</td>
+<td>船舶冷库制冷系统安保功能测试</td>
+<td>5 步：起动系统 → 关 1# 冷却水阀 → 观察报警与排压升高直至保护停机 → 转手动 + 恢复冷却水 + 复位 → 手动重起并转自动</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、思考与练习</h2>
+<ol>
+<li>某冷库温度开关已接通、电磁阀已通电，但库温持续上升。请列出至少三种可能原因，并说明如何用&quot;看开关—看电磁阀—看管路&quot;的顺序逐步缩小范围。</li>
+<li>为什么压缩机自动起停要以<strong>吸气压力</strong>为信号而不是直接以<strong>库温</strong>为信号？如果直接用库温控制压缩机接触器会带来什么问题？</li>
+<li>一号机单机运行，鱼库与肉库同时制冷。请计算负荷率、接收器液位与油液分离器油位；若机器改为&quot;自动&quot;方式，其起停将受什么信号控制？</li>
+<li>关闭 1# 冷却水进口阀后，为什么系统先报&quot;淡水压力过低&quot;而不立即停机？如果取消&quot;排出压力过高&quot;保护，可能造成什么后果？</li>
+<li>油压差继电器的整定值为什么要采用&quot;油压 − 吸入压力&quot;而不是单纯的油泵出口压力？当系统排压升高时，油压差会怎样变化？</li>
+<li>菜库膨胀阀故障与&quot;控制器未投入&quot;这两种情况都会造成库温不降，请说明其在仿真画面上的<strong>区别特征</strong>。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg5-5-1.html">制冷系统的自动控制、安全保护及故障处理（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%8E%8B%E5%8A%9B%E5%8F%98%E9%80%81%E5%99%A8%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">压力变送器功能测试</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：制冷系统的自动控制、安全保护及故障处理</footer>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电动机铭牌认识和电动机拆解</title>
+<meta name="description" content="适用对象：电气类 / 船舶电气专业学生 仿真平台：三相异步电动机工程（操作流程 1 / 2） 学习目标：读懂三相异步电动机铭牌、掌握其结构与拆解工艺、正确选用拆装工具 --- 一、为什么要认识铭牌 铭牌是电动机的“身份证”，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E8%AE%A4%E8%AF%86%E5%92%8C%E7%94%B5%E5%8A%A8%E6%9C%BA%E6%8B%86%E8%A7%A3">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,电动机铭牌认识和电动机拆解">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电动机铭牌认识和电动机拆解">
+<meta property="og:description" content="适用对象：电气类 / 船舶电气专业学生 仿真平台：三相异步电动机工程（操作流程 1 / 2） 学习目标：读懂三相异步电动机铭牌、掌握其结构与拆解工艺、正确选用拆装工具 --- 一、为什么要认识铭牌 铭牌是电动机的“身份证”，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E8%AE%A4%E8%AF%86%E5%92%8C%E7%94%B5%E5%8A%A8%E6%9C%BA%E6%8B%86%E8%A7%A3">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电动机铭牌认识和电动机拆解">
+<meta name="twitter:description" content="适用对象：电气类 / 船舶电气专业学生 仿真平台：三相异步电动机工程（操作流程 1 / 2） 学习目标：读懂三相异步电动机铭牌、掌握其结构与拆解工艺、正确选用拆装工具 --- 一、为什么要认识铭牌 铭牌是电动机的“身份证”，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "电动机铭牌认识和电动机拆解", "item": "https://wangaijun.click/ethird/docs/%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E8%AE%A4%E8%AF%86%E5%92%8C%E7%94%B5%E5%8A%A8%E6%9C%BA%E6%8B%86%E8%A7%A3"}]}, {"@type": "Article", "headline": "电动机铭牌认识和电动机拆解", "description": "适用对象：电气类 / 船舶电气专业学生 仿真平台：三相异步电动机工程（操作流程 1 / 2） 学习目标：读懂三相异步电动机铭牌、掌握其结构与拆解工艺、正确选用拆装工具 --- 一、为什么要认识铭牌 铭牌是电动机的“身份证”，…", "url": "https://wangaijun.click/ethird/docs/%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E8%AE%A4%E8%AF%86%E5%92%8C%E7%94%B5%E5%8A%A8%E6%9C%BA%E6%8B%86%E8%A7%A3", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>电动机铭牌认识和电动机拆解</span></nav>
+  <a class="to-sim" href="../dg5-1-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电动机铭牌认识和电动机拆解</h1>
+<blockquote>
+<p>适用对象：电气类 / 船舶电气专业学生<br>仿真平台：三相异步电动机工程（操作流程 1 / 2）<br>学习目标：读懂三相异步电动机铭牌、掌握其结构与拆解工艺、正确选用拆装工具</p>
+</blockquote>
+<hr>
+<h2>一、为什么要认识铭牌</h2>
+<p>铭牌是电动机的“身份证”，标注了型号、功率、电压、电流、转速、绝缘、接法、定额与防护等级等关键数据。判断一台电机能否替换、能否采用星—三角降压起动，第一步都是核对铭牌——<strong>铭牌上的每个数字都是运行的边界条件。</strong></p>
+<p>本工程铭牌照片如下（勾选工具栏“电动机铭牌”复选框即可在画布中显示）。</p>
+<p><img src="docs-img/01-%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E7%85%A7%E7%89%87.jpg" alt="图 1 铭牌照片"></p>
+<p><img src="docs-img/02-%E7%94%B5%E5%8A%A8%E6%9C%BA%E9%93%AD%E7%89%8C%E5%8F%82%E6%95%B0%E8%A7%A3%E8%AF%BB.svg" alt="图 2 铭牌参数解读"></p>
+<h3>1.1 型号 Y355L2-4</h3>
+<p>型号包含四个信息：<strong>Y</strong> 表示三相异步电动机；<strong>355</strong> 表示机座中心高 355 mm；<strong>L2</strong> 表示长机座 2 号铁芯；末尾 <strong>4</strong> 表示 <strong>4 极</strong>，即磁极对数 <strong>p = 2</strong>。</p>
+<h3>1.2 额定数据</h3>
+<p><strong>额定功率 315 kW</strong> 是转轴上长期输出的机械功率；<strong>额定电压 380 V</strong>、<strong>额定电流 555 A</strong> 为额定工况下的线电压与线电流；<strong>功率因数 0.87</strong> 是定子吸收的有功功率与视在功率之比。三者与效率满足 P_N = √3·U_N·I_N·cosφ·η。</p>
+<h3>1.3 转速与转差率</h3>
+<p>50 Hz、p = 2 时，旋转磁场的<strong>同步转速</strong>为</p>
+<pre><code>n₁ = 60 f / p = 60 × 50 / 2 = 1500 r/min
+</code></pre>
+<p>铭牌转速 <strong>1490 r/min</strong> 略低于同步转速，二者之差即<strong>转差率</strong>：</p>
+<pre><code>s = (n₁ − n_N) / n₁ = (1500 − 1490) / 1500 ≈ 0.0067 = 0.67%
+</code></pre>
+<p>异步电动机正是靠这点转差，使转子导体切割磁场产生感应电流与电磁转矩；若 s=0（转速等于同步转速），转子与磁场无相对运动，就没有转矩——这便是“异步”的本质。</p>
+<h3>1.4 绝缘等级与防护等级</h3>
+<p>铭牌写着 <strong>绝缘等级 F</strong>。绝缘等级决定绕组绝缘材料允许的最高工作温度：</p>
+<table>
+<thead>
+<tr>
+<th>绝缘等级</th>
+<th>A</th>
+<th>E</th>
+<th>B</th>
+<th>F</th>
+<th>H</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最高允许温度</td>
+<td>105 ℃</td>
+<td>120 ℃</td>
+<td>130 ℃</td>
+<td><strong>155 ℃</strong></td>
+<td>180 ℃</td>
+</tr>
+</tbody></table>
+<p>故 F 级绝缘的电机运行时绕组最高温度<strong>不超过 155 ℃</strong>。防护等级 <strong>IP44</strong> 中，前一位 4 表示防止直径≥1 mm 的固体异物进入，后一位 4 表示防各方向溅水，适用于粉尘、潮湿的机舱环境。</p>
+<h3>1.5 接法与定额</h3>
+<p><strong>接法 Δ（三角形）</strong> 表示在 380 V 线电压下三相绕组接成三角形。由于正常运行为三角形接法，<strong>可以采用星/三角（Y—Δ）降压起动</strong>：起动时先接成星形，每相电压降为 380/√3 ≈ 220 V，起动电流降为直接起动的 1/3；转速升高后切换为三角形运行。</p>
+<p><strong>定额 S1</strong> 表示<strong>连续工作制</strong>——电机可按额定功率长期连续运行而不超过温升限值（另有 S2 短时、S3 断续等）。</p>
+<hr>
+<h2>二、三相异步电动机的结构</h2>
+<p>三相异步电动机由两大部分组成：<strong>定子</strong>（机座、定子铁芯、三相绕组、接线盒）固定不动；<strong>转子</strong>（转轴、转子铁芯、转子绕组）在轴承支撑下旋转。此外还有端盖、轴承盖、轴承、风扇、风扇罩、联轴器等零（部）件。</p>
+<p><img src="docs-img/03-%E7%94%B5%E5%8A%A8%E6%9C%BA%E7%BB%93%E6%9E%84.svg" alt="图 3 电动机结构"></p>
+<ul>
+<li><strong>机座</strong>：支撑定子铁芯并散热；</li>
+<li><strong>端盖</strong>：装于前、后端，用止口与机座对中，内含轴承室；</li>
+<li><strong>轴承盖</strong>：压在端盖外面，固定轴承并封油，分前、后轴承盖；</li>
+<li><strong>风扇与风扇罩</strong>：非驱动端轴伸装风扇，罩内强制通风冷却；</li>
+<li><strong>联轴器</strong>：装于驱动端轴伸，与负载机械连接。</li>
+</ul>
+<hr>
+<h2>三、操作流程 1：电动机铭牌参数的认识</h2>
+<p>在任务下拉框选择 <strong>“1. 三相异步电动机铭牌参数的认识”</strong>，按提示完成。演示模式会先用箭头指向工具栏复选框并勾选，画布随即显示铭牌。</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>题目</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>勾选工具栏“电动机铭牌”</td>
+<td>显示铭牌图片</td>
+</tr>
+<tr>
+<td>2</td>
+<td>磁极数 / 磁极对数 p</td>
+<td><strong>4 极</strong> / <strong>p = 2</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>正常工作接法 / 能否星—三角降压起动</td>
+<td><strong>三角形（Δ）</strong> / <strong>可以</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>绝缘等级 / 最高允许温度</td>
+<td><strong>F</strong> / <strong>155 ℃</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>防护等级</td>
+<td><strong>IP44</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>额定转差率</td>
+<td><strong>0.0067（0.67%）</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>定额 / 工作制</td>
+<td><strong>S1</strong> / <strong>连续工作制</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>记忆要点：由型号末尾数字定磁极数→定同步转速→算转差率；由接法判断能否 Y—Δ 起动。</p>
+</blockquote>
+<hr>
+<h2>四、操作流程 2：电动机的拆解</h2>
+<h3>4.1 拆装原则</h3>
+<ol>
+<li><strong>先标记、后拆卸</strong>：拆卸前在前后端盖与机座接合处做好<strong>对位标记</strong>，装配时按标记复位，保证端盖与机座同心、转子不扫膛。</li>
+<li><strong>工具对应</strong>：先选对工具（工具箱含拉具、螺丝刀、铜管、铜棒、木棒、手锤、木板），<strong>未勾选所需工具则拆不动</strong>，拆下后自动取消勾选。</li>
+<li><strong>由外及内、由附件到主体</strong>：先拆外部附件（联轴器、风扇罩、风扇），再拆端盖，最后抽出转子并分解轴承。</li>
+<li><strong>忌用铁锤直接敲击</strong>：敲击端盖、转子应垫<strong>木板/木棒</strong>，用<strong>铜棒</strong>传导冲击，防止损伤配合面与轴颈。</li>
+</ol>
+<p><img src="docs-img/04-%E6%8B%86%E8%A7%A3%E9%A1%BA%E5%BA%8F.svg" alt="图 4 拆解顺序与工具"></p>
+<h3>4.2 拆解步骤</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>所需工具</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>做对位标记</td>
+<td>无</td>
+<td>在前后端盖与机座接合处划线</td>
+</tr>
+<tr>
+<td>2</td>
+<td>拆联轴器</td>
+<td><strong>拉具</strong></td>
+<td>用拉具将联轴器从轴伸上拉出</td>
+</tr>
+<tr>
+<td>3</td>
+<td>拆风扇罩</td>
+<td><strong>螺丝刀</strong></td>
+<td>拧下固定螺钉，取风扇罩</td>
+</tr>
+<tr>
+<td>4</td>
+<td>拆风扇</td>
+<td><strong>铜棒 + 手锤</strong></td>
+<td>铜棒抵住风扇根部，手锤轻击拆下</td>
+</tr>
+<tr>
+<td>5</td>
+<td>拆前轴承盖并松开后端盖</td>
+<td><strong>螺丝刀</strong></td>
+<td>拧下前轴承盖螺栓，同时松开后端盖螺栓</td>
+</tr>
+<tr>
+<td>6</td>
+<td>转子、前后轴承、后端盖、后轴承盖<strong>整体拆下</strong></td>
+<td><strong>木板 + 手锤</strong></td>
+<td>垫木板轻敲轴端，将转子连同轴承、后端盖、后轴承盖一起抽出</td>
+</tr>
+<tr>
+<td>7</td>
+<td>拆前端盖</td>
+<td><strong>螺丝刀 + 木棒 + 手锤</strong></td>
+<td>螺丝刀拆螺栓，木棒垫住、手锤敲击取下端盖</td>
+</tr>
+<tr>
+<td>8</td>
+<td>从转子上拆后轴承盖</td>
+<td><strong>螺丝刀</strong></td>
+<td>拧下螺栓取下轴承盖</td>
+</tr>
+<tr>
+<td>9</td>
+<td>从转子上拆后端盖</td>
+<td>无</td>
+<td>沿轴颈退出后端盖</td>
+</tr>
+<tr>
+<td>10</td>
+<td>从转子上拆前轴承</td>
+<td><strong>拉具</strong>（或铜棒+手锤）</td>
+<td>优先用拉具；无拉具时铜棒抵住轴承内圈、手锤敲击</td>
+</tr>
+<tr>
+<td>11</td>
+<td>从转子上拆后轴承</td>
+<td><strong>拉具</strong>（或铜棒+手锤）</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意步骤 6：此时<strong>转子、前后轴承、后端盖、后轴承盖仍连在一起</strong>，先整体抽出，再在步骤 8～11 中逐个分解，避免在机座内强行拆轴承而损伤轴颈。</p>
+</blockquote>
+<h3>4.3 关键要点</h3>
+<ul>
+<li><strong>拉具</strong>（拉马）利用螺旋顶杆将过盈配合的零件（联轴器、轴承）平稳拉出，受力均匀、不伤轴；</li>
+<li><strong>铜棒</strong>较软，可吸收锤击冲击而不损伤零件，常用于敲击风扇、轴承内圈；<strong>木板/木棒</strong>作缓冲垫，用于敲击端盖、转子；</li>
+<li>抽出转子时应在<strong>定子内腔垫薄纸板或木板</strong>，防止转子铁芯擦伤定子绕组与铁芯；</li>
+<li>装配顺序与拆卸相反，并按对位标记复位。</li>
+</ul>
+<hr>
+<h2>五、仿真平台操作说明</h2>
+<p>本工程提供三种教学模式，可在工具栏切换：</p>
+<ul>
+<li><strong>自动演示（show）</strong>：逐步播放，每步先用箭头指向目标，再执行操作；</li>
+<li><strong>单步演示（step）</strong>：由教师控制节奏，点一次走一步；</li>
+<li><strong>演练 / 评估（train / eval）</strong>：由学生自行操作，系统按 <code>check</code> 判定，评估模式隐藏后续步骤。</li>
+</ul>
+<p><strong>易错点</strong>：① 忘记先打标记就去拆件（系统提示“拆卸前请先做好对位标记”）；② 工具选错或漏选导致拆不动（如拆风扇需同时勾选铜棒与手锤）；③ 顺序错误（如先拆前端盖再抽转子）。</p>
+<hr>
+<h2>六、小结</h2>
+<ol>
+<li>铭牌是电机的运行边界：<strong>315 kW / 380 V / 555 A / 1490 r/min / F 级 155 ℃ / Δ 接法 / S1 连续 / IP44</strong>；</li>
+<li>由型号“-4”得 p = 2、n₁ = 1500 r/min，额定转差率 <strong>s ≈ 0.67%</strong>；正常运行为三角形接法，<strong>可以</strong>星—三角降压起动；</li>
+<li>拆解遵循 <strong>先标记 → 拆附件 → 拆端盖 → 整体抽转子 → 分解轴承</strong> 的顺序，工具对应、垫木缓冲、拉具优先；</li>
+<li>仿真中工具未勾选或顺序错误都会“拆不动”，正是对真实工艺规范的模拟。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg5-1-1.html">电动机铭牌认识和电动机拆解（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电动机铭牌认识和电动机拆解</footer>
+</body>
+</html>

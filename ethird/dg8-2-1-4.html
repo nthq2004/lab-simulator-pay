@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="热继电器的结构与工作原理">
 <meta name="twitter:description" content="热继电器的结构与工作原理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "热继电器的结构与工作原理", "item": "https://wangaijun.click/ethird/dg8-2-1-4"}]}, {"@type": "LearningResource", "name": "热继电器的结构与工作原理", "description": "热继电器的结构与工作原理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg8-2-1-4", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "热继电器的结构与工作原理", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>热继电器的结构与工作原理</span></div><p style="margin:6px 0 0">热继电器的结构与工作原理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/热继电器的结构与工作原理.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,185 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>热继电器的结构与工作原理</h1>
+<blockquote>
+<p>适用对象：<strong>双金属片式热继电器</strong>（三相热元件，位号 FR，整定范围 5～15 A）
+配套本工程仿真平台，含两个自动演示流程，本文操作均可在软件中逐一演示：
+① 热继电器过载保护操作　② 用万用表测试热继电器</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>热继电器是一种利用<strong>电流热效应</strong>实现过载保护的自动电器。热元件串接在电动机主电路中，当过载电流通过时，双金属片受热弯曲，经传动机构推动触头动作，<strong>断开控制回路</strong>使接触器释放，从而切断电动机电源。它主要用于电动机的<strong>长期过载（过电流）保护</strong>，具有<strong>反时限特性</strong>——过载倍数越大，动作时间越短。</p>
+<blockquote>
+<p>注意：热继电器动作有热惯性，<strong>不能用于短路保护</strong>（短路电流由熔断器或断路器承担），也不能准确反映缺相、欠压等故障。</p>
+</blockquote>
+<hr>
+<h2>二、结构与端子</h2>
+<p>面板左侧为<strong>三相热元件</strong>（双金属片 + 加热线圈），右侧为<strong>触点机构</strong>（挡板、推杆、触点臂、NC/NO 触头）、<strong>整定旋钮</strong>、<strong>RESET 复位按钮</strong>、<strong>TEST 测试按钮</strong>与 <strong>TRIP 指示灯</strong>，见图 1。</p>
+<p><img src="docs/docs-img/thermalrelay-terminals.svg" alt="图 1  热继电器结构与端子排列"></p>
+<table>
+<thead>
+<tr>
+<th>端子</th>
+<th>用途</th>
+<th>端子</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>L1、L2、L3</strong></td>
+<td>进线（接电源或接触器下端）</td>
+<td><strong>T1、T2、T3</strong></td>
+<td>出线（接电动机/负载）</td>
+</tr>
+<tr>
+<td><strong>95-96（NC）</strong></td>
+<td>常闭辅助触头，正常时闭合</td>
+<td><strong>97-98（NO）</strong></td>
+<td>常开辅助触头，跳脱时闭合</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>要点：<strong>主电路走 L1/L2/L3 → T1/T2/T3</strong>，热元件串在其中；<strong>95-96 常闭触头</strong>串入控制回路，过载时断开以切断接触器线圈，实现保护。</p>
+</blockquote>
+<hr>
+<h2>三、工作原理</h2>
+<p>三相电流通过加热线圈使<strong>双金属片</strong>受热。双金属片由膨胀系数不同的两层金属压合而成，受热后向膨胀系数小的一侧弯曲；过载时弯曲量增大，推动<strong>挡板与推杆</strong>，经<strong>触点臂</strong>使常闭触头（NC）断开、常开触头（NO）闭合，如图 2。</p>
+<p><img src="docs/docs-img/thermalrelay-principle.svg" alt="图 2  双金属片过载动作原理与反时限特性"></p>
+<p>热继电器呈<strong>反时限</strong>特性（过载倍数 = 实际电流 ÷ 整定电流）：</p>
+<table>
+<thead>
+<tr>
+<th>过载倍数</th>
+<th>动作趋势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>≤ 1.0</td>
+<td>不动作（正常），双金属片仅微量弯曲</td>
+</tr>
+<tr>
+<td>1.0 ～ 1.2</td>
+<td>缓慢升温，长延时后动作</td>
+</tr>
+<tr>
+<td>1.2 ～ 1.5</td>
+<td>较快升温并动作</td>
+</tr>
+<tr>
+<td>≥ 1.5</td>
+<td>迅速动作跳闸</td>
+</tr>
+</tbody></table>
+<p><strong>热态锁</strong>：跳闸后双金属片仍处于弯曲（高温）状态，此时按 RESET 不会立即复位，需待其冷却后才能复位——这正体现了热继电器的热惯性。</p>
+<hr>
+<h2>四、实验接线与操作流程</h2>
+<h3>4.1 接线原则</h3>
+<p>以过载保护实验为例（见图 3）：三相电源 U/V/W 接热继电器进线 L1/L2/L3；出线 T1/T2/T3 分别接三个负载电阻 R1/R2/R3，三个电阻的另一端<strong>星形连接</strong>（公共点）。测量触头时，万用表红表笔接 95、黑表笔接 96。</p>
+<p><img src="docs/docs-img/thermalrelay-wiring.svg" alt="图 3  热继电器过载保护实验接线示意"></p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>接线内容</th>
+<th>线数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>三相电源 <strong>U/V/W → L1/L2/L3</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>出线 <strong>T1/T2/T3 → R1/R2/R3</strong>（星形连接）</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p>接线前电源应处于断开状态；测量电阻时应先断电或测冷态。</p>
+<h3>4.2 两个自动演示流程</h3>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>内容</th>
+<th>关键步骤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 过载保护操作</strong></td>
+<td>接线、通电、过载跳闸、断电复位</td>
+<td>接线 → 50 V 通电正常 → 调 135 V（约 1.35 倍）延时跳闸 → 断电、RESET 复位 → 整定 8 A、调 100 V（约 1.25 倍）再次跳闸</td>
+</tr>
+<tr>
+<td><strong>② 万用表测试</strong></td>
+<td>用电阻档检测热元件与触头</td>
+<td>调出万用表 → 拨 200Ω 档 → 测 L1-T1 热元件（≈0.01Ω）→ 测 NC 95-96（≈0Ω）→ 过载跳闸后 NC 断开、显示 O.L</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>五、整定电流的设置</h2>
+<p>整定电流即热继电器动作的门槛电流，有两种调整方式：</p>
+<ol>
+<li><strong>面板整定旋钮</strong>：旋钮刻度量程为 0.5～1.5 倍刻度中心值（本机中心 10 A，即 5～15 A）；</li>
+<li><strong>参数设置界面</strong>：右键继电器 →「参数设置」，在“整定电流 (A)”输入框中精确设定。</li>
+</ol>
+<blockquote>
+<p>改变整定值时，<strong>刻度盘固定不动、指针随之转动</strong>到对应刻度。例如由 10 A 改为 8 A，指针转到 8 A 位置。
+自动演示中，凡涉及参数修改（相电压、整定电流等），都会<strong>调出参数设置界面</strong>，用箭头指向输入框、填入新值，再指向并点击「保存」，完整展示参数调整过程。</p>
+</blockquote>
+<hr>
+<h2>六、常见问题与处理</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通电后不动作</td>
+<td>电流小于整定值；热元件未串入主电路</td>
+<td>提高电压或负载使电流超过整定值；检查 L/T 接线</td>
+</tr>
+<tr>
+<td>过载后立即跳闸</td>
+<td>整定值过小；过载倍数过大</td>
+<td>调大整定电流；减小负载</td>
+</tr>
+<tr>
+<td>按 RESET 不复位</td>
+<td>双金属片未冷却（热态锁）</td>
+<td>断开电源等待冷却后再复位</td>
+</tr>
+<tr>
+<td>万用表测热元件为 O.L</td>
+<td>表笔接错端子；热元件断路</td>
+<td>红表笔接 L1、黑表笔接 T1</td>
+</tr>
+<tr>
+<td>跳闸后测 95-96 为 O.L</td>
+<td>过载后 NC 已断开（属正常）</td>
+<td>复位后重新测量</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>七、思考与练习</h2>
+<ol>
+<li>热继电器为什么不能代替熔断器作短路保护？</li>
+<li>整定电流由 10 A 调到 8 A 后，同一负载（相电流 10 A）的过载倍数由多少变为多少？动作更快还是更慢？</li>
+<li>为什么跳闸后不能立即复位？这一特性在实际控制中有什么意义？</li>
+<li>用万用表测量跳闸前后 NC（95-96）的电阻，记录数据并说明变化原因。</li>
+<li>画出“三相电源—热继电器—电动机”的主电路与控制回路，说明热继电器常闭触头的作用。</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的两个操作流程编写，与自动演示一一对应，可作为热继电器结构认知、过载保护与检测的实训参考资料。</em></p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/热继电器的结构与工作原理.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电子元器件识别与测试仿真">
 <meta name="twitter:description" content="电子元器件识别与测试仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电子元器件识别与测试仿真", "item": "https://wangaijun.click/third/dq2-1"}]}, {"@type": "LearningResource", "name": "电子元器件识别与测试仿真", "description": "电子元器件识别与测试仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq2-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电子元器件识别与测试仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>电子元器件识别与测试仿真</span></div><p style="margin:6px 0 0">电子元器件识别与测试仿真。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电子元器件识别与测试仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,165 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电子元器件识别与测试仿真</h1>
+<p>本工程训练&quot;<strong>认器件 → 选仪表 → 会测量 → 读得出读数</strong>&quot;这条最基本的电工电子技能链。
+画布左侧摆着 5 只<strong>真实外形</strong>的元件（电阻、电容、二极管、三极管、晶闸管），
+右侧是<strong>电子元器件面板</strong>（6 格实物照片）；工具栏「选择仪表」可调出数字万用表、
+指针式万用表、兆欧表等 7 种仪表。全部内容同屏显示，不需要翻页。</p>
+<p>元件上的<strong>数值标签默认被隐藏</strong>（<code>testFlag</code>），也就是说：想知道它到底是多少，
+只能拿表去测——这是本工程全部操作项目的前提。</p>
+<h2>一、六种常用元器件的识别</h2>
+<p><img src="docs/docs-img/electronics-panel.svg" alt="图 1 六种常用元器件的外观与识别要点"></p>
+<p>识别的顺序是固定的三步：<strong>看外形 → 找标识 → 数引脚</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>器件</th>
+<th>关键标识</th>
+<th>引脚/极性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电阻</td>
+<td>圆柱体 + 4 道色环</td>
+<td>两脚无极性，色环读标称值</td>
+</tr>
+<tr>
+<td>电容</td>
+<td>方块/圆柱壳体，印容量与耐压</td>
+<td>电解电容长脚为正极</td>
+</tr>
+<tr>
+<td>二极管</td>
+<td>黑色圆柱 + 一道白色环</td>
+<td><strong>有环端为阴极 K</strong>，有极性</td>
+</tr>
+<tr>
+<td>三极管</td>
+<td>半圆柱 + 平面，印 9013 等型号</td>
+<td>B、C、E 三脚</td>
+</tr>
+<tr>
+<td>晶闸管</td>
+<td>TO-220 带散热片，印 BT151</td>
+<td>A（阳极）、K（阴极）、G（门极）</td>
+</tr>
+<tr>
+<td>电感</td>
+<td>线圈绕在磁芯/磁环上</td>
+<td>两脚无极性，直流电阻≈0Ω</td>
+</tr>
+</tbody></table>
+<p>初学者的典型错误是把<strong>三极管和晶闸管看混</strong>：两者外壳几乎一样，只能靠印字（9013 与 BT151）分辨；
+另一个错误是<strong>把二极管的方向搞反</strong>，记住&quot;环 = 阴极 = 电流流出的那一端&quot;即可。</p>
+<h2>二、用数字式万用表检测</h2>
+<p><img src="docs/docs-img/electronics-dmm.svg" alt="图 2 数字式万用表的档位、接线与读数"></p>
+<p>数字表的用法可以概括为&quot;<strong>一表笔一档位</strong>&quot;：</p>
+<ol>
+<li><strong>插表笔</strong>：红笔插 <code>VΩ</code>（第三个插孔），黑笔插 <code>COM</code>（中间插孔）。插错孔是第一批故障。</li>
+<li><strong>选档位</strong>：测什么选什么档——电阻用 Ω 档（本工程用 <strong>2kΩ</strong> 档读 1.000 kΩ）、
+电容用 <code>uF</code> 档、二极管/三极管/晶闸管一律用 <strong>▶|（二极管）档</strong>。</li>
+<li><strong>接元件</strong>：两表笔跨接被测元件的两个引脚，读数稳定后再记录。</li>
+<li><strong>判好坏</strong>：二极管、三极管、晶闸管必须<strong>正反各测一次</strong>——一正一反才对；
+正反都导通是击穿，正反都不通是断路。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>被测件</th>
+<th>档位</th>
+<th>正常读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>2kΩ</td>
+<td>1.000 kΩ</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>uF</td>
+<td>约 100 μF（跨接后要等约 3 s 充电，读数才稳定）</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>▶|</td>
+<td>红笔接 A、黑笔接 K：0.68 V；对调：O.L</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>▶|</td>
+<td><strong>红笔接 B</strong>，黑笔接 C、E：0.62 V / 0.70 V（NPN，脚序 E-B-C）</td>
+</tr>
+<tr>
+<td>SCR1</td>
+<td>▶|</td>
+<td>红笔接 G、黑笔接 K：0.68 V；A–K 两向均 O.L（未触发不导通）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>数字表的&quot;红笔 = 内部电源正极&quot;，所以判 NPN 时<strong>红笔接基极 B</strong>、黑笔点 C/E 都有压降；
+指针表正好相反（黑笔才是内部电池正极），见下一节。</p>
+</blockquote>
+<h2>三、用指针式万用表测试</h2>
+<p><img src="docs/docs-img/electronics-mf47.svg" alt="图 3 指针式万用表的欧姆调零与倍率读数"></p>
+<p>指针表比数字表多<strong>两道调零</strong>，这是考核的重点：</p>
+<ol>
+<li><strong>机械调零</strong>：表笔空置，转表盘下方螺钉，让指针停在左端电压零位。</li>
+<li><strong>欧姆调零</strong>：选好倍率后把两表笔<strong>短接</strong>，转调零旋钮让指针指向右端 <code>0 Ω</code>。
+<strong>每换一次倍率都要重新调零</strong>，否则读数系统性偏高或偏低。</li>
+<li><strong>读数 = 指针示值 × 倍率</strong>：欧姆刻度是<strong>右小左大、非线性</strong>的，指针要尽量落在中段；
+×1k 档指在 1 即 1 kΩ，×100 档指在 10 也是 1 kΩ。</li>
+<li><strong>指针表欧姆档自带电池</strong>，绝不允许带电测电阻；测完拨回 OFF 或最高电压档。</li>
+<li><strong>指针表没有电容档</strong>：测不出容量，只能读电容壳体印字，或改用数字表的 uF 档。</li>
+</ol>
+<h2>四、三个操作项目</h2>
+<p><img src="docs/docs-img/electronics-flow.svg" alt="图 4 从拿到元件到写出结论的检测流程"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>任务</th>
+<th>考核点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 电子元器件的识别</td>
+<td>在元件面板上依次点出电阻、三极管、晶闸管、电容、二极管</td>
+<td>能否按外形与印字准确分辨</td>
+</tr>
+<tr>
+<td>2. 用数字式万用表检测元件</td>
+<td>选表 → 拨档 → 接表笔 → 读数，逐个测出阻值、容量、压降、类型与脚序并填写</td>
+<td>档位选得对不对、正反向都测了没有</td>
+</tr>
+<tr>
+<td>3. 用指针式万用表测试元件</td>
+<td>选表 → 换倍率 → <strong>两表笔短接调零</strong> → 接表笔 → 读数，同上填写</td>
+<td>机械/欧姆两道调零、换档重调、倍率换算</td>
+</tr>
+</tbody></table>
+<p>两个检测项目的自动演示都是按真实操作顺序走的：<strong>工具栏「选择仪表」→ 勾选仪表 → 表笔逐根接到被
+测元件引脚（动画接线）→ 转动档位旋钮 → 等读数稳定 → 再填空</strong>。所以在演示里看到的读数，与练习时
+自己动手测到的完全一致（R1 1000 Ω、C1 100 μF、D1 0.68 V/O.L、T1 0.62 V/0.70 V、SCR1 G–K 0.68 V）。
+指针表项目额外演示&quot;换档后零点漂移，必须重新短接调零&quot;这一关键动作（不调零时 1 kΩ 会被读成约 1.4 kΩ）。</p>
+<p>每个项目末尾配一道原理题，例如&quot;电阻与电容各有什么用途&quot;&quot;二极管与三极管各有什么特性&quot;
+&quot;晶闸管为什么撤去触发信号仍能维持导通&quot;，用来检查是否真的理解了器件的电气特性。</p>
+<h2>五、常见错误与安全提醒</h2>
+<ul>
+<li><strong>带电测电阻</strong>：数字表会得到乱七八糟的读数，指针表可能烧表头。</li>
+<li><strong>不调零 / 换档不重调</strong>：指针表读数整体偏移，属于&quot;看起来会、其实不会&quot;。</li>
+<li><strong>档位选得太小</strong>：超量程显示 <code>O.L</code>（或指针甩到底），必须换大档；也别一味用最大档，
+指针偏转太小同样读不准。</li>
+<li><strong>用万用表电阻档判断三极管类型时接错公共脚</strong>：NPN 的公共端是 <strong>B</strong>（黑笔），
+PNP 反过来，接错会把型号判反。</li>
+<li>测完把元件放回原位、仪表旋钮回到 OFF，养成&quot;人走表归零&quot;的习惯。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电子元器件识别与测试仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>掌握船舶机舱监视报警系统的参数设置</title>
+<meta name="description" content="本仿真以 Kongsberg K-Chief 600 机舱监视报警系统为原型。本文只讲两件事：模拟量参数的修改与测试方法、开关量参数的修改与测试方法。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E6%8E%8C%E6%8F%A1%E8%88%B9%E8%88%B6%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,掌握船舶机舱监视报警系统的参数设置">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="掌握船舶机舱监视报警系统的参数设置">
+<meta property="og:description" content="本仿真以 Kongsberg K-Chief 600 机舱监视报警系统为原型。本文只讲两件事：模拟量参数的修改与测试方法、开关量参数的修改与测试方法。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E6%8E%8C%E6%8F%A1%E8%88%B9%E8%88%B6%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="掌握船舶机舱监视报警系统的参数设置">
+<meta name="twitter:description" content="本仿真以 Kongsberg K-Chief 600 机舱监视报警系统为原型。本文只讲两件事：模拟量参数的修改与测试方法、开关量参数的修改与测试方法。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "掌握船舶机舱监视报警系统的参数设置", "item": "https://wangaijun.click/third/docs/%E6%8E%8C%E6%8F%A1%E8%88%B9%E8%88%B6%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE"}]}, {"@type": "Article", "headline": "掌握船舶机舱监视报警系统的参数设置", "description": "本仿真以 Kongsberg K-Chief 600 机舱监视报警系统为原型。本文只讲两件事：模拟量参数的修改与测试方法、开关量参数的修改与测试方法。…", "url": "https://wangaijun.click/third/docs/%E6%8E%8C%E6%8F%A1%E8%88%B9%E8%88%B6%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>掌握船舶机舱监视报警系统的参数设置</span></nav>
+  <a class="to-sim" href="../dq10-4.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>掌握船舶机舱监视报警系统的参数设置</h1>
+<p>本仿真以 Kongsberg <strong>K-Chief 600</strong> 机舱监视报警系统为原型。本文只讲两件事：<strong>模拟量参数的修改与测试方法</strong>、<strong>开关量参数的修改与测试方法</strong>。</p>
+<hr>
+<h2>一、模拟量参数的修改和测试方法</h2>
+<h3>1. 调到参数界面</h3>
+<ol>
+<li>第 1 页（报警系统主界面）左列点击报警组 <strong>M/E LO SYSTEM</strong>（主机滑油系统），右侧列出该组全部 8 个监测点；</li>
+<li><strong>双击</strong>测点信息条（如 <code>ME-LO-P 主机滑油进机压力</code>），弹出 <strong>Tag properties</strong> 参数界面；</li>
+<li>在 <strong>Alarm parameters</strong> 页修改参数（图 1）：测点原本是 <strong>0.25 MPa／回差 0.02 MPa／延时 3 s</strong>，本例把下限改成 <strong>0.22 MPa</strong>、回差改成 <strong>0.06 MPa</strong>，延时仍取 3 s。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>原始值</th>
+<th>本例改后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Is Alarm</td>
+<td>该测点是否参与报警</td>
+<td>Yes</td>
+<td>Yes（不变）</td>
+</tr>
+<tr>
+<td>Is Inhibit</td>
+<td>是否闭锁（屏蔽报警，不影响实测值）</td>
+<td>No</td>
+<td>No（不变）</td>
+</tr>
+<tr>
+<td>Low Limit</td>
+<td>报警下限（动作值）</td>
+<td>0.25 MPa</td>
+<td><strong>0.22 MPa</strong></td>
+</tr>
+<tr>
+<td>Deadband</td>
+<td>报警回差（死区）</td>
+<td>0.02 MPa</td>
+<td><strong>0.06 MPa</strong></td>
+</tr>
+<tr>
+<td>Delay Time</td>
+<td>越限需持续多久才报警</td>
+<td>3 s</td>
+<td>3 s（不变）</td>
+</tr>
+</tbody></table>
+<p><strong>改法</strong>：Yes/No 单击即切换；数值项<strong>双击</strong>数值单元格进入编辑，输入后回车确认。可一次改多项，点 <strong>保存</strong> 生效，点 <strong>取消</strong> 全部还原。</p>
+<p><img src="docs-img/alarm-param-setting-analog.png" alt="图 1 模拟量测点 ME-LO-P 的报警参数界面（已把下限改为 0.22、回差改为 0.06）"></p>
+<h3>2. 动作值与回差的判据</h3>
+<ul>
+<li><strong>报警产生</strong>：实测值低于 <code>Low Limit</code>（0.22 MPa），且连续超过 <code>Delay Time</code>（3 s）；</li>
+<li><strong>报警消除</strong>：实测值回升到 <code>Low Limit + Deadband</code> = <strong>0.28 MPa</strong> 以上；</li>
+<li><strong>回差的作用</strong>：实测值停在 0.22～0.28 之间时保持原状态，避免压力在设定值附近抖动造成报警反复出现／消失。</li>
+</ul>
+<h3>3. 测试方法（用 MIMIC 图模拟过程信号）</h3>
+<ol>
+<li>切到第 5 页 <strong>主机滑油系统 MIMIC</strong>，点击 PT-101 下方的<strong>三通转换阀手柄</strong>，把压力传感器测量管路从主管路转到<strong>手摇泵</strong>；</li>
+<li>点手摇泵的 <strong>−</strong> 键（每点一次 −0.01 MPa）把压力降到 <strong>0.21 MPa</strong>；</li>
+<li>回到第 1 页，等 3 s 延时后：报警横幅出现该报警，未确认报警计数为 1，该行 A 级红色闪烁；</li>
+<li>再回 MIMIC 图点 <strong>+</strong> 键把压力升到 <strong>0.29 MPa</strong>（越过 0.28 MPa）；</li>
+<li>回到第 1 页：报警转为 <strong>已恢复正常（未确认）</strong>（黄色，行前显示 ⏎）；</li>
+<li>点工具栏 <strong>确认 ACK</strong>：报警从当前报警中消失，转入 <strong>Alarm history</strong>（报警历史）。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>手摇泵压力</th>
+<th>测量结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.30 → 0.21 MPa（&lt; 下限 0.22）</td>
+<td>3 s 后报警（未确认，闪+鸣）</td>
+</tr>
+<tr>
+<td>0.25 MPa（回差带内）</td>
+<td>保持原状态，不消警</td>
+</tr>
+<tr>
+<td>0.29 MPa（&gt; 0.28 = 下限+回差）</td>
+<td>报警恢复正常，待确认</td>
+</tr>
+<tr>
+<td>按「确认 ACK」</td>
+<td>报警清除，记入报警历史</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>二、开关量参数的修改和测试方法</h2>
+<h3>1. 开关量参数界面只有三项</h3>
+<p>双击 <code>ME-LO-PR-SW 滑油低压开关</code> 的信息条，可见开关量测点的参数界面<strong>只有 Is Alarm、Is Inhibit、Delay Time</strong>，没有设定值与回差（图 2）——因为开关量是触点信号，<code>Function</code> 固定为 <code>XA</code>，<code>Value</code> 只有 <strong>1（动作即报警）／0（正常）</strong> 两种。</p>
+<p>把 <strong>Delay Time 由 1 s 改为 10 s</strong>：触点动作后必须持续 10 s 才报警，用于躲过触点瞬时抖动造成的误报。</p>
+<p><img src="docs-img/alarm-param-setting-digital.png" alt="图 2 开关量测点 ME-LO-PR-SW 的报警参数界面"></p>
+<h3>2. 动作值与复位值在一次元件上调整</h3>
+<p>开关量本身没有设定值，动作值取决于采集它的<strong>一次元件</strong>——主机滑油入口处的 <strong>YT1226 压力继电器</strong>（MIMIC 图上方的机件，图 3）。</p>
+<ul>
+<li>在压力继电器上<strong>点右键 → 参数设置</strong>，界面上可读 <strong>压力下限 0.180 MPa（报警动作值）</strong> 与 <strong>压力上限 0.210 MPa（报警复位值）</strong>（图 4）；</li>
+<li>这两个是<strong>算出来</strong>的结果值，随螺钉位置变化，换算用的是配置界面上的四个量程框：<ul>
+<li><code>压力下限 = 给定值下限 0 + （给定值上限 0.5 − 给定值下限 0）× 给定值 %</code>，即给定值 30 % → 0.15 MPa，36 % → 0.18 MPa；</li>
+<li><code>幅差 = 幅差下限 0.02 + （幅差上限 0.12 − 幅差下限 0.02）× 幅差 %</code>，即幅差 30 % → 0.05 MPa，10 % → 0.03 MPa；</li>
+<li><code>压力上限 = 压力下限 + 幅差</code> → 0.18 + 0.03 = <strong>0.21 MPa</strong>。</li>
+</ul>
+</li>
+<li>真正的调整靠机身两颗螺钉（<strong>每格 2 %</strong>），配置界面只是把结果读出来，看完点「取消」关闭——改配置框不等于调螺钉：<ul>
+<li><strong>给定值螺钉</strong> 顺时针 3 格：30 % → 36 % ⇒ 下限 0.15 → <strong>0.18 MPa</strong>；</li>
+<li><strong>幅差螺钉</strong> 逆时针 10 格：30 % → 10 % ⇒ 幅差 0.05 → <strong>0.03 MPa</strong>，上限随之落到 <strong>0.21 MPa</strong>。</li>
+</ul>
+</li>
+</ul>
+<p><img src="docs-img/alarm-param-setting-pressrelay.png" alt="图 3 主机滑油系统 MIMIC 图中的压力继电器与手摇泵"></p>
+<p><img src="docs-img/alarm-param-setting-pressrelay-config.png" alt="图 4 压力继电器的参数界面（压力下限／上限为派生值）"></p>
+<h3>3. 测试方法</h3>
+<ol>
+<li>点压力继电器下方的<strong>三通转换阀</strong>，把测量管路接到该侧的<strong>手摇泵</strong>；</li>
+<li>点 <strong>−</strong> 键把压力降到 <strong>0.17 MPa</strong>（低于下限 0.18）→ NC 触点闭合，开关量动作 = 1；</li>
+<li>回到第 1 页，等 <strong>10 s</strong> 延时后该测点报警（未确认）；</li>
+<li>回 MIMIC 图点 <strong>+</strong> 键把压力升到 <strong>0.22 MPa</strong>（高于上限 0.21）→ 触点复位，开关量 = 0；</li>
+<li>回到第 1 页，报警恢复正常，点 <strong>确认 ACK</strong> 复位并记入报警历史。</li>
+</ol>
+<blockquote>
+<p>若把压力停在 0.18～0.21 MPa 之间（如 0.20 MPa），触点<strong>保持原状态</strong>——这就是幅差（回差）的作用。</p>
+</blockquote>
+<h3>4. 两类测点对照</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>模拟量（ME-LO-P）</th>
+<th>开关量（ME-LO-PR-SW）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参数界面</td>
+<td>设定值 + 回差 + 延时</td>
+<td>只有延时（无设定值、无回差）</td>
+</tr>
+<tr>
+<td>动作判据</td>
+<td>实测值越限并持续延时</td>
+<td>触点动作（=1）并持续延时</td>
+</tr>
+<tr>
+<td>复位判据</td>
+<td>越过「下限 + 回差」</td>
+<td>触点复位（=0）</td>
+</tr>
+<tr>
+<td>实测值显示</td>
+<td>工程量，如 0.43 MPa（随过程波动）</td>
+<td>1 / 0</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>两种操作流程可在界面工具栏「请选择操作项目…」中选择 <strong>1. 模拟量参数的修改</strong> 与 <strong>2. 开关量参数的修改</strong>，用「自动演示／单步演示／演练／评估」模式逐步练习。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq10-4.html">掌握船舶机舱监视报警系统的参数设置（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：掌握船舶机舱监视报警系统的参数设置</footer>
+</body>
+</html>

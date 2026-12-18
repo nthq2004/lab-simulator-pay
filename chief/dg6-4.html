@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="调节器的故障诊断">
 <meta name="twitter:description" content="调节器的故障诊断。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "调节器的故障诊断", "item": "https://wangaijun.click/chief/dg6-4"}]}, {"@type": "LearningResource", "name": "调节器的故障诊断", "description": "调节器的故障诊断。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/chief/dg6-4", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "调节器的故障诊断", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/chief.html">大管轮评估项目</a> › <span>调节器的故障诊断</span></div><p style="margin:6px 0 0">调节器的故障诊断。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/调节器的故障诊断.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,223 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>调节器的故障诊断</h1>
+<blockquote>
+<p>适用对象：工业数字式 PID 调节器（4～20mA 输入 / 输出）。
+主线一：调节器的<strong>常见故障分类与诊断思路</strong>；主线二：本仿真工程「PID 参数失调」「PID 输出回路断路」两个案例的完整分析。
+诊断口诀：<strong>手动正常、自动失灵 → 查参数；有显示、无电流 → 查输出回路。</strong></p>
+</blockquote>
+<hr>
+<h2>一、调节器在过程控制中的作用</h2>
+<p>调节器是过程控制系统的&quot;大脑&quot;。它把变送器送来的被控量测量信号 <strong>PV</strong> 与工艺<strong>设定值 SV</strong> 相比较，按预先整定的控制规律（P、I、D）运算，输出统一的标准信号（4～20mA 或 PWM）去驱动执行机构，使被控量稳定在设定值附近。</p>
+<p>以本工程的柴油机冷却水温度控制为例（图 1）：PT100 测冷却水温度 → 温度变送器把电阻转换为 4～20mA → <strong>PID 调节器</strong>比较 PV 与 SV 运算后输出 4～20mA → 三通调节阀改变旁通与冷却水量 → 温度回落到设定值，构成闭环。调节器一旦故障，整个闭环就失去&quot;判断与决策&quot;能力。</p>
+<p><img src="docs/docs-img/pid-composition.svg" alt="图 1 调节器在冷却水温度闭环中的组成与信号链"></p>
+<p>调节器的面板是认识它的第一步（图 2）：主屏显示 <strong>PV / SV</strong>；参数区显示 P、I、D、输出限幅 OL/OH、量程 URV、输出 OUT；<strong>AUTO / MAN</strong> 灯表示运行模式，<strong>DIR / REV</strong> 灯表示正 / 反作用；按键 <strong>A/M</strong> 切换自动↔手动、<strong>SET</strong> 进入菜单并保存、<strong>▲▼</strong> 增减数值。很多所谓&quot;故障&quot;，其实是参数被误改或运行模式放错。</p>
+<p><img src="docs/docs-img/pid-panel.svg" alt="图 2 数字式 PID 调节器面板布局"></p>
+<hr>
+<h2>二、调节器的常见故障</h2>
+<p>按故障部位，调节器故障可分为四大类（图 3）。</p>
+<h3>1. 参数与运算类</h3>
+<ul>
+<li><strong>PID 参数整定不当</strong>：P 过小响应迟钝，P 过大易振荡；I=0 存在稳态误差，I 过小积分作用弱；</li>
+<li><strong>设定值 SV 偏移</strong>：误改设定值，造成工艺偏差；</li>
+<li><strong>正 / 反作用接反</strong>：DIR/REV 与工艺要求相反，被控量越高输出反而越小，闭环失控；</li>
+<li><strong>输出限幅 OL/OH 过窄</strong>：输出被压在很小范围，阀门不动或到不了位；</li>
+<li><strong>积分饱和</strong>：长期偏差使积分项饱和，恢复设定值后输出迟迟不变。</li>
+</ul>
+<h3>2. 回路与接线类</h3>
+<ul>
+<li><strong>输出回路断路</strong>（本工程案例二）、输入回路断路 / 短路；</li>
+<li>端子松动、接触不良、信号线氧化；</li>
+<li>屏蔽与接地不良引起干扰。</li>
+</ul>
+<h3>3. 电源与通信类</h3>
+<ul>
+<li>24V 电源失电、电压偏低、极性接反；</li>
+<li>RS485 极性接反、地址 / 波特率不匹配、共地不良。</li>
+</ul>
+<h3>4. 面板与人机类</h3>
+<ul>
+<li>按键失灵、LCD 显示异常、菜单参数被误改、报警值设置不当。</li>
+</ul>
+<p><img src="docs/docs-img/pid-faults.svg" alt="图 3 调节器常见故障分类"></p>
+<h3>5. 常见故障的快速判别</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示全灭、无输出</td>
+<td>24V 电源失电 / 极性接反</td>
+<td>电源端子 vcc/gnd</td>
+</tr>
+<tr>
+<td>PV 显示 <code>HHHH</code>/<code>LLLL</code></td>
+<td>输入回路断 / 短路、变送器故障</td>
+<td>输入回路、变送器输出</td>
+</tr>
+<tr>
+<td>OUT 有值、阀不动、电流 0</td>
+<td>输出回路断路</td>
+<td>输出端子、信号线</td>
+</tr>
+<tr>
+<td>自动不动作、手动正常</td>
+<td>P·I·D 参数失调</td>
+<td>参数界面 P/I/D、SV</td>
+</tr>
+<tr>
+<td>被控量越高输出越小</td>
+<td>正 / 反作用接反</td>
+<td>DIR / REV 设置</td>
+</tr>
+<tr>
+<td>输出到不了 0% 或 100%</td>
+<td>限幅 OL/OH 过窄</td>
+<td>输出限幅参数</td>
+</tr>
+<tr>
+<td>数据传不上监控主机</td>
+<td>RS485 极性接反、地址不匹配</td>
+<td>a1/b1 接线与通信参数</td>
+</tr>
+</tbody></table>
+<p><strong>诊断总原则：先看现象 → 分段隔离 → 手动 / 自动对比 → 测量验证 → 修复确认。</strong> 即先记录故障现象，再沿信号链把系统分成&quot;输入—运算—输出—执行&quot;几段，用调节器自身的&quot;手动 / 自动&quot;功能快速缩小范围：手动正常说明输出与执行环节完好，问题在运算或输入；再用电流表、万用表测量验证，最后修复并重新投运确认。其中&quot;自动异常、手动正常 → 查参数&quot;与&quot;输出有值、电流为零 → 查输出回路&quot;是两条最快的判别准则，恰好对应下面两个案例。</p>
+<hr>
+<h2>三、案例一：PID 调节器参数失调故障诊断</h2>
+<h3>3.1 故障现象</h3>
+<p>系统正常运行后，把设定值 SV 从 80℃ 调到 85℃，却发现三通调节阀开度几乎不变，冷却水温度迟迟不下降、波动明显，调节器 OUT 变化很小。</p>
+<h3>3.2 诊断步骤（图 4）</h3>
+<ol>
+<li><strong>识别部件</strong>：PID 调节器、三通调节阀；</li>
+<li><strong>启动系统</strong>至正常（PID 自动、PV 与 SV 偏差 &lt;10℃、报警消音）；</li>
+<li>通过【故障设置】界面设置「PID 调节器参数失调」（P→0.05、I→0）；</li>
+<li>右键 PID →「参数设置」，把 <strong>SV 改为 85℃</strong>，观察阀门开度几乎不变、温度波动；</li>
+<li>按 <strong>A/M</strong> 键切到手动，用 ▲▼ 把阀位调到 <strong>60～70%</strong>——阀门开度正常变化；</li>
+<li>进入参数界面把 <strong>P 调到约 4、I 调到约 30、D=0</strong>，点击保存；</li>
+<li>切回自动，确认偏差 &lt;10℃、报警消除；</li>
+<li>完成知识测验。</li>
+</ol>
+<p><img src="docs/docs-img/pid-param-case.svg" alt="图 4 案例一 PID 参数失调故障诊断流程"></p>
+<h3>3.3 机理分析</h3>
+<p>PID 输出 <code>OUT = 50 + P·e + ∫e/I + D·de/dt</code>。当 <strong>P 很小、I=0</strong> 时，OUT 对误差 e 很不敏感：SV 增大后虽然偏差变大，但 P·e 变化极小、积分项又不累积，OUT 几乎不动，阀门自然不动，温度无法收敛（图 5）。切到手动后由人直接给定 OUT，阀门能正常动作，说明从 PID 输出端子、输出回路到执行机构都完好，故障只出在&quot;自动运算&quot;环节，属于参数整定问题而非硬件损坏。</p>
+<p><img src="docs/docs-img/pid-tuning.svg" alt="图 5 PID 参数整定前后的响应对比"></p>
+<h3>3.4 判别要点</h3>
+<ul>
+<li><strong>手动正常、自动失灵 → 参数问题</strong>；</li>
+<li>特征：OUT 变化小、响应迟钝、偏差长期存在；</li>
+<li>处理：重新整定 P、I、D（本工程 P≈4、I≈30、D=0），投自动后观察 PV 是否跟踪 SV，偏差收敛、报警消除方为合格。</li>
+</ul>
+<blockquote>
+<p><strong>为什么&quot;手动试验&quot;能一步定位？</strong> 手动模式下 OUT 由按键直接给定，不经过 P·I·D 运算，相当于&quot;绕过大脑、直接用手推执行机构&quot;。因此手动能正常动作，就证明输出回路、执行机构这条&quot;手脚&quot;是好的，故障只能在&quot;自动运算&quot;这个&quot;大脑&quot;里，把排查范围从整条闭环一下缩小到参数整定，避免了盲目拆线、换表。这也是现场诊断最经济、最常用的方法。</p>
+</blockquote>
+<hr>
+<h2>四、案例二：PID 调节器输出回路断路故障诊断</h2>
+<h3>4.1 故障现象</h3>
+<p>PID 的 OUT 显示有数值，但输出回路电流表始终为 <strong>0mA</strong>，三通调节阀不动作，监控主机报故障报警。</p>
+<h3>4.2 诊断步骤（图 6）</h3>
+<ol>
+<li><strong>识别部件</strong>：PID、三通调节阀、输出电流表、万用表；</li>
+<li><strong>启动系统</strong>至正常；</li>
+<li>通过【故障设置】界面设置「PID 调节器输出回路断路」；</li>
+<li>查看监控主机报警，<strong>消音、确认</strong>；</li>
+<li>把三通调节阀控制开关拨到 <strong>MANUAL（本地）</strong>，手轮调到 60～70%，排除&quot;阀门卡死&quot;造成的误判；</li>
+<li>断开 PID 输出(+)→阀门的接线，<strong>串入 20mA 电流表</strong>（输出(+)→电流表(+)、电流表(−)→阀门）；PID 切手动、OUT=50%，观察电流表仍为 <strong>0mA</strong>；</li>
+<li>断开 24V 电源，调出数字万用表置 <strong>2kΩ 档</strong>，跨接测量输出回路电阻约 <strong>250Ω（正常）</strong>；</li>
+<li>在【故障设置】界面取消勾选并应用修复，接通电源，输出电流恢复到 <strong>4mA 以上</strong>；</li>
+<li>阀门拨回 <strong>REMOTE（遥控）</strong>，PID 切回自动，系统重新稳定；</li>
+<li>完成知识测验。</li>
+</ol>
+<p><img src="docs/docs-img/pid-open-case.svg" alt="图 6 案例二 PID 输出回路断路故障诊断流程"></p>
+<h3>4.3 机理分析</h3>
+<p>调节器的 OUT 只是<strong>内部运算结果的显示</strong>，并不代表电流真正流过了执行机构。当输出回路（输出端子、信号线、接线端子）某处断开时，回路电流为零，阀门因得不到驱动电流而不动作；但执行机构自身的线圈（电阻约 250Ω）是好的，所以断电用万用表测回阻仍为 250Ω 左右。<strong>测到 250Ω 正常，恰恰说明故障不是阀门损坏，而是回路中的&quot;接线断点&quot;。</strong> 修复断点后电流恢复到 4～20mA，阀门随即动作。</p>
+<h3>4.4 判别要点</h3>
+<ul>
+<li><strong>有显示、无电流 → 输出回路问题</strong>；</li>
+<li>回阻约 250Ω 正常 → 排除执行机构损坏，找接线断点；</li>
+<li>处理：逐段检查输出端子、信号线及端子——<strong>电流表串入法</strong>判断回路通断，<strong>电阻法</strong>区分&quot;断线&quot;与&quot;线圈损坏&quot;；修复后确认电流恢复 4～20mA。</li>
+</ul>
+<blockquote>
+<p><strong>为什么要先做&quot;回阻测量&quot;再修复？</strong> 如果一上来就认定是阀门坏、直接换阀，既费时又费钱。先断电测输出回路的电阻：测到约 250Ω，说明电流本可以流过执行机构线圈，回路的&quot;末梢&quot;没问题，故障必然在&quot;沿路&quot;的某个断点；若测得开路（∞），才进一步怀疑线圈烧断或接线彻底脱落。<strong>先测回阻、再定位断点</strong>，可以避免误换执行机构，是检修中&quot;先判断、后动手&quot;的典型体现。另外，测量前必须断开 24V 电源并确认调节器已失电，防止带电测量损坏万用表或造成短路。</p>
+</blockquote>
+<hr>
+<h2>五、两个案例的对比与总结</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>案例一：参数失调</th>
+<th>案例二：输出回路断路</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>典型现象</td>
+<td>阀门开度几乎不变，温度波动</td>
+<td>OUT 有显示，回路电流 0mA</td>
+</tr>
+<tr>
+<td>切手动试验</td>
+<td>阀位能正常调到 60～70%</td>
+<td>手动设 OUT，电流仍为 0</td>
+</tr>
+<tr>
+<td>回路电阻测量</td>
+<td>正常</td>
+<td>约 250Ω（正常）</td>
+</tr>
+<tr>
+<td>故障部位</td>
+<td>自动运算 / 参数 P·I·D</td>
+<td>输出回路接线断点</td>
+</tr>
+<tr>
+<td>判别口诀</td>
+<td>手动正常、自动失灵</td>
+<td>有显示、无电流</td>
+</tr>
+<tr>
+<td>处理方法</td>
+<td>重新整定并投自动</td>
+<td>修复断点，恢复 4～20mA</td>
+</tr>
+<tr>
+<td>报警表现</td>
+<td>温度偏差使 H / L 报警</td>
+<td>监控主机直接报回路故障</td>
+</tr>
+</tbody></table>
+<p><strong>结论</strong>：调节器的&quot;故障&quot;往往不是调节器本身坏了，而是参数整定、回路接线或电源通信等外围问题。诊断时应善用**&quot;手动 / 自动对比&quot;<strong>和</strong>&quot;分部位测量&quot;<strong>两大手段，先分清故障位于&quot;运算环节&quot;还是&quot;回路环节&quot;，再针对性处理；修复后必须</strong>重新投入自动运行**，确认偏差收敛、阀门动作正常、报警消除，才算真正排除。</p>
+<hr>
+<h2>六、调节器的日常维护与预防</h2>
+<p>调节器故障中相当一部分源于维护不当，做好以下几点可显著降低故障率：</p>
+<ol>
+<li><strong>参数备份与记录</strong>：投运后把 SV、P、I、D、量程、报警值等记录在案，检修前先核对，防止误改；</li>
+<li><strong>接线牢固、防振防潮</strong>：端子定期紧固，信号线远离动力线敷设，屏蔽层单端接地；</li>
+<li><strong>电源与接地可靠</strong>：24V 电源容量足够、极性正确，调节器与变送器共地良好；</li>
+<li><strong>运行监视</strong>：利用监控主机（RS485）持续采集 PV、OUT、报警状态，发现偏差漂移及时处理；</li>
+<li><strong>规范检修</strong>：测量前先断电，先判断后动手；修复后必须重新投入自动运行并确认偏差收敛、阀门动作正常、报警消除。</li>
+</ol>
+<hr>
+<h2>七、思考与练习</h2>
+<ol>
+<li>为什么&quot;切手动后阀门能正常调节&quot;可以判断输出回路和阀门都是好的？</li>
+<li>PID 中 P 过小、I=0 时，为什么设定值变化后阀门开度几乎不变？</li>
+<li>输出回路断路时，为什么 OUT 仍有显示？能否据此判断回路正常？</li>
+<li>测得输出回路电阻约 250Ω，说明什么？如果测得为开路（∞），又说明什么？</li>
+<li>正 / 反作用（DIR/REV）接反会出现什么现象？如何与参数失调区分？</li>
+<li>修复故障后为什么必须把阀门切回 REMOTE、PID 切回 AUTO 再确认？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的两个自动演示流程——&quot;PID 调节器参数失调故障排除&quot;&quot;PID 调节器输出回路故障排除&quot;编写，可作为调节器故障诊断的实训参考资料。</em></p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/调节器的故障诊断.html">本文网页版（实验文档全文）</a> · <a href="../topics/chief.html">大管轮评估项目</a> · <a href="dg1-1-3.html">dg1-1-3</a> · <a href="dg1-1-4.html">dg1-1-4</a> · <a href="dg10-2.html">dg10-2</a></p>
+</div>
     </div>
   </div>
 </div>

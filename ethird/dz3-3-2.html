@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="自动化电站主开关跳闸的应急处理">
 <meta name="twitter:description" content="自动化电站主开关跳闸的应急处理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "自动化电站主开关跳闸的应急处理", "item": "https://wangaijun.click/ethird/dz3-3-2"}]}, {"@type": "LearningResource", "name": "自动化电站主开关跳闸的应急处理", "description": "自动化电站主开关跳闸的应急处理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dz3-3-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "自动化电站主开关跳闸的应急处理", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>自动化电站主开关跳闸的应急处理</span></div><p style="margin:6px 0 0">自动化电站主开关跳闸的应急处理。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/自动化电站主开关跳闸的应急处理.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -272,7 +274,85 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
   </div>
   <div style="display:flex;align-items:flex-start;max-width:1200px;margin:0 auto;padding:28px 28px 80px;gap:32px;">
     <nav id="docToc"><div class="toc-title">目 录</div><ul id="docTocList"></ul></nav>
-    <div id="docContent"><p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p></div>
+    <div id="docContent"><div class="doc-inline" data-doc-inline="1">
+<h1>自动化电站主开关跳闸的应急处理</h1>
+<blockquote>
+<p>适用于船舶电气 / 轮机专业的&quot;船舶自动化电站运行与故障应急&quot;实训。
+学习目标：① 说清自动化电站的失电自动恢复逻辑；② 会判断机械故障、欠压、短路三类跳闸；
+③ 理解自动电站为什么&quot;跳过故障机组&quot;、为什么&quot;短路期间闭锁&quot;；④ 能按规程完成排故与恢复供电。</p>
+</blockquote>
+<h2>一、装置组成</h2>
+<p><img src="docs/docs-img/auto-station-trip-circuit.svg" alt="图 1 组成原理"></p>
+<p>仿真台架是一套双机双主开关的船舶电站：1#、2# 同步发电机（各 80 kW / 400 V / 50 Hz）分别经
+船用框架式空气断路器 QF1、QF2 送入同一段汇流排 BUS1；汇流排经 QF3 带三盏照明灯，并接一台
+三相可调负载（默认 20 kW）。两台机组各配一块<strong>发电机组遥控面板</strong>：遥控起动/停止、调速、
+合闸/分闸，LCD 显示电压、频率、电流、有功与功率因数。控制电源 DC 24 V 供主开关的失压脱扣线圈、
+储能电机与合闸/分励线圈。</p>
+<p>台架的核心是<strong>电站自动控制模块</strong>：它经 24 V 电源供电，用采集口监视汇流排电压，
+经通信口向两块遥控面板下发起动、停止、合闸、分闸与调速命令。模块面板上有两个旋钮——
+<strong>手动/自动转换旋钮</strong>和<strong>备用机组顺序旋钮</strong>（默认 1-2-3），另有电源、自动、各机组指示灯。</p>
+<h2>二、自动控制模块的处置逻辑</h2>
+<p><img src="docs/docs-img/auto-station-trip-flow.svg" alt="图 2 处置流程"></p>
+<ol>
+<li><strong>失电检测</strong>：母线无电（无在网机组）持续 3 s，判定&quot;全船失电&quot;。</li>
+<li><strong>机组可用性判定</strong>：AVR 欠压故障，或原动机的超速、滑油低压、冷却水温高故障，
+都会把该机组标记为&quot;不可用&quot;。可用性判定是自动选机的前提。</li>
+<li><strong>按备用顺序选机</strong>：依旋钮设定的顺序（1-2-3 或 2-1-3）逐台查找，
+<strong>跳过不可用机组</strong>，选第一台可用的机组发起动命令。</li>
+<li><strong>自动合闸</strong>：机组运行、端电压与频率建立、合闸弹簧储能完成后，再延时 3 s 发合闸命令；
+母线此时无电，合闸不涉及非同期问题，整个过程无需人工干预。</li>
+<li><strong>短路闭锁</strong>：系统中存在短路标记时，自动模式立即闭锁——自动指示灯熄灭，
+既不自动起动机组，也不自动合闸，防止对短路点反复送电、扩大故障。</li>
+<li><strong>常规自动控制</strong>：单机在网且负载超过额定 80% 时自动并车；负载低于额定 30% 时自动解列；
+并自动调频、均分负荷（本工程教学主线不涉及）。</li>
+</ol>
+<h2>三、三类典型跳闸与处置</h2>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>现象</th>
+<th>自动电站的处置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原动机机械故障（如冷却水温高）</td>
+<td>原动机保护停机，母线失压，主开关欠压跳闸，全船失电</td>
+<td>跳过故障机组，自动起动备用机组并合闸恢复</td>
+</tr>
+<tr>
+<td>AVR 欠压故障</td>
+<td>机端电压跌至 200 V，2 s 后主开关欠压跳闸；<strong>发电机仍在运行</strong></td>
+<td>判定该机不可用，改起备用机组恢复供电</td>
+</tr>
+<tr>
+<td>汇流排干线短路</td>
+<td>在网主开关短路保护瞬时跳闸，全船失电</td>
+<td><strong>闭锁自动模式</strong>，不自动恢复；必须排除短路后再合闸</td>
+</tr>
+</tbody></table>
+<p>处置原则：<strong>先由备用机组恢复供电，再查明并排除故障；故障机组修复后才允许重新并网；
+短路未排除前严禁合闸。</strong></p>
+<h2>四、操作要点</h2>
+<ul>
+<li><strong>自动接线</strong>：点击工具栏「自动接线」，接好主回路、遥控控制回路、自动模块电源与通信、
+母线采集和负载回路（本电路接线较多，采用瞬时接线）。</li>
+<li><strong>投入自动</strong>：把转换旋钮转到自动档，自动指示灯亮；旋钮在空中一次换一档，可反复点击确认。</li>
+<li><strong>设置故障</strong>：工具栏「故障设置」勾选故障项后点「应用设置」；排除故障时取消勾选再应用。</li>
+<li><strong>观察</strong>：自动恢复约需 10～20 s（失电 3 s 判定 + 起动 + 建压储能 3 s），
+期间注意机组指示灯、主开关状态、LCD 读数与自动指示灯的变化。</li>
+<li><strong>演练</strong>：故障处置步骤结束前不要手动干预，否则自动流程的状态判定会与现象不符。</li>
+</ul>
+<h2>五、小结</h2>
+<p>自动化电站的价值在于&quot;<strong>失电后自动换机恢复</strong>&quot;：它靠机组状态与母线电压判断&quot;该用哪台机&quot;，
+靠通信命令驱动遥控面板完成起动与合闸，靠短路标记实现安全闭锁。
+理解这三条，就能解释为何同样全船失电，机械故障与欠压时自动电站会换机恢复，
+而短路时却只报警、不送电。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/自动化电站主开关跳闸的应急处理.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
+    </div>
   </div>
 </div>
 

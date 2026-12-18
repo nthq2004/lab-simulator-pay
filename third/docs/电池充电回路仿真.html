@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电池充电回路仿真</title>
+<meta name="description" content="本工程仿真一台镍氢电池恒流充电器：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准， 最后用三极管接成恒流源，以 100 mA（T1 档）/ 50 mA（T2 档） 的恒定电流给镍氢电池充电。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5%E5%9B%9E%E8%B7%AF%E4%BB%BF%E7%9C%9F">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,电池充电回路仿真">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电池充电回路仿真">
+<meta property="og:description" content="本工程仿真一台镍氢电池恒流充电器：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准， 最后用三极管接成恒流源，以 100 mA（T1 档）/ 50 mA（T2 档） 的恒定电流给镍氢电池充电。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5%E5%9B%9E%E8%B7%AF%E4%BB%BF%E7%9C%9F">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电池充电回路仿真">
+<meta name="twitter:description" content="本工程仿真一台镍氢电池恒流充电器：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准， 最后用三极管接成恒流源，以 100 mA（T1 档）/ 50 mA（T2 档） 的恒定电流给镍氢电池充电。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电池充电回路仿真", "item": "https://wangaijun.click/third/docs/%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5%E5%9B%9E%E8%B7%AF%E4%BB%BF%E7%9C%9F"}]}, {"@type": "Article", "headline": "电池充电回路仿真", "description": "本工程仿真一台镍氢电池恒流充电器：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准， 最后用三极管接成恒流源，以 100 mA（T1 档）/ 50 mA（T2 档） 的恒定电流给镍氢电池充电。…", "url": "https://wangaijun.click/third/docs/%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5%E5%9B%9E%E8%B7%AF%E4%BB%BF%E7%9C%9F", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>电池充电回路仿真</span></nav>
+  <a class="to-sim" href="../dq2-2-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电池充电回路仿真</h1>
+<p>本工程仿真一台<strong>镍氢电池恒流充电器</strong>：把 AC 220 V 市电降压、半波整流、电容滤波，再由稳压管给出 6 V 基准，
+最后用三极管接成恒流源，以 <strong>100 mA（T1 档）/ 50 mA（T2 档）</strong> 的恒定电流给镍氢电池充电。
+画布上是一条可以真实接线、真实读数的充电回路（左起交流电源、控制变压器、整流二极管、滤波电容、
+稳压基准、电池、恒流三极管、档位开关与发射极电阻），工具栏「选择仪表」可调出数字万用表、三路示波器等仪表。
+全部内容同屏显示，不需要翻页。</p>
+<h2>一、回路由哪几部分组成</h2>
+<p><img src="docs-img/nimh-charger-circuit.svg" alt="图 1 镍氢电池恒流充电回路的组成"></p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>元件</th>
+<th>作用</th>
+<th>本工程数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压</td>
+<td>控制变压器 T</td>
+<td>把 220 V 降到安全低电压</td>
+<td>220 V → 12 V</td>
+</tr>
+<tr>
+<td>整流</td>
+<td>整流二极管 D1</td>
+<td>单向导电，只让正半周通过</td>
+<td>半波整流</td>
+</tr>
+<tr>
+<td>滤波</td>
+<td>电容 C1</td>
+<td>充电储能，把脉动电压填平</td>
+<td>2200 µF，≈15 V</td>
+</tr>
+<tr>
+<td>稳压基准</td>
+<td>R1 + 稳压管 DZ</td>
+<td>给三极管基极一个不动的电压</td>
+<td>6.0 V</td>
+</tr>
+<tr>
+<td>恒流</td>
+<td>三极管 Q1 + 发射极电阻</td>
+<td>电流由发射极电阻决定，与电池电压无关</td>
+<td>R3 = 53 Ω / R4 = 106 Ω</td>
+</tr>
+<tr>
+<td>档位</td>
+<td>开关 SA</td>
+<td>切换发射极电阻，改变充电电流</td>
+<td>T1 = 100 mA，T2 = 50 mA</td>
+</tr>
+<tr>
+<td>指示</td>
+<td>R2 + LED</td>
+<td>有充电电流时点亮，指示正在充电</td>
+<td>约 1.6 mA</td>
+</tr>
+<tr>
+<td>负载</td>
+<td>镍氢电池 BT</td>
+<td>被充电对象</td>
+<td>100 mAh，SOC 50 % 起充</td>
+</tr>
+</tbody></table>
+<p>四只&quot;关键件&quot;要记牢：<strong>D1 管整流、C1 管滤波、DZ 管定基准、Q1 管恒流</strong>。接错其中任何一个，回路都不成立。</p>
+<h2>二、沿电流方向看电压</h2>
+<p><img src="docs-img/nimh-charger-flow.svg" alt="图 2 每一级的电压与波形"></p>
+<p>逐级量电压是排查充电器故障最快的办法：</p>
+<ul>
+<li><strong>变压器副边</strong>应是 12 V 有效值正弦波（峰约 17 V）；</li>
+<li><strong>整流二极管之后</strong>只剩正半周，是&quot;脉动直流&quot;，频率与电网相同；</li>
+<li><strong>滤波电容两端</strong>被填平到约 15 V，只留约 1 V 的纹波；纹波过粗说明电容容量不足或失效；</li>
+<li><strong>稳压管两端</strong>必须是平直的 6.00 V，这是基极基准；</li>
+<li><strong>发射极对地</strong>应是 5.31 V（= 6 V − 0.7 V），与档位无关。</li>
+</ul>
+<h2>三、用数字万用表测量</h2>
+<p><img src="docs-img/nimh-charger-measure.svg" alt="图 3 三个测点与表笔接法"></p>
+<p>演示与练习都按真实操作顺序进行：<strong>「选择仪表」勾选数字万用表 → 旋钮拨到 DCV 20 档 → 红表笔接被测点高端、黑表笔接低端 → 等读数稳定 → 记录</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>测点</th>
+<th>红表笔</th>
+<th>黑表笔</th>
+<th>正常读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>滤波电容 C1 两端</td>
+<td>C1 正端</td>
+<td>C1 负端</td>
+<td>≈ 15 V</td>
+</tr>
+<tr>
+<td>稳压管 DZ 两端</td>
+<td>DZ 阴极</td>
+<td>DZ 阳极</td>
+<td>6.00 V</td>
+</tr>
+<tr>
+<td>发射极对地</td>
+<td>三极管 e 极</td>
+<td>地</td>
+<td>5.31 V</td>
+</tr>
+</tbody></table>
+<p>换测点前<strong>先把两只表笔拔下来</strong>，否则两个测点会被表笔并联在一起，读数既不像 A 点也不像 B 点。
+用电阻档去测带电电路，读数必然不对；测直流电压一定要选 DCV 档。</p>
+<h2>四、&quot;恒流&quot;是怎么来的</h2>
+<p><img src="docs-img/nimh-charger-constant.svg" alt="图 4 充电电流与电池电压的关系"></p>
+<p>基极被稳压管钉在 6 V，发射结压降约 0.7 V，于是发射极电位 Ve ≈ 5.3 V 基本不变，
+发射极电流由发射极电阻决定：<strong>I ≈ Ve / R</strong>。</p>
+<ul>
+<li>R3 = 53 Ω → I ≈ 5.3 / 53 ≈ <strong>0.100 A</strong></li>
+<li>R4 = 106 Ω → I ≈ 5.3 / 106 ≈ <strong>0.050 A</strong></li>
+</ul>
+<p>电池电压从 1.20 V 升到 1.25 V 时，多出来的电压由三极管的管压降 Uce 承担（Uce 自动减小），
+充电电流基本不变——这就是<strong>恒流充电</strong>，也是它与&quot;串一个电阻限流&quot;的本质区别。
+只有当 Uce 已经小到三极管饱和时，恒流才失效，电流才会随电池电压升高而变小。
+所以本电路要求整流滤波后的电压（≈15 V）远高于&quot;电池电压 + Ve&quot;，留足三极管的调节余量。</p>
+<h2>五、两个操作项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+<th>考核点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 识别电池充电回路的元器件</td>
+<td>依次点出变压器、整流二极管、滤波电容、稳压二极管、三极管、充电指示灯、镍氢电池，并完成两道测试题</td>
+<td>能否按外形与符号认出各元件、说出各自作用</td>
+</tr>
+<tr>
+<td>2. 电池恒流充电电路分析</td>
+<td>自动接线 → 合闸看指示灯与电池 → 万用表测滤波电压 → 测稳压管 6 V → 测发射极 5.31 V → 填 100 mA → SA 拨到 T2 → 填 50 mA → 电池 SOC 改 0.95 看电流不变 → 测试题</td>
+<td>会不会选档与接表笔、能不能用读数算出充电电流、能否解释&quot;恒流&quot;</td>
+</tr>
+</tbody></table>
+<h2>六、注意事项</h2>
+<ol>
+<li><strong>先接线后上电</strong>：电源键在交流电源面板上，合闸前先确认回路已按图接好。</li>
+<li><strong>测量前先选档</strong>：测直流电压用 DCV 20 档；档位选小了读数会溢出（O.L）。</li>
+<li><strong>换测点先收线</strong>：拔下旧表笔再移到新测点，避免多点并联。</li>
+<li><strong>读数要等稳定</strong>：滤波电容充电需要时间，波形与读数稳定后再记录。</li>
+<li><strong>电流是算出来的</strong>：本电路不拆线串表测电流，而是量出 Ve 后用 I = Ve / R 计算，这也是实际检修常用的办法。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq2-2-2.html">电池充电回路仿真（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电池充电回路仿真</footer>
+</body>
+</html>

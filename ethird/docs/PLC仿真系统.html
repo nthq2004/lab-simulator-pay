@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLC仿真系统</title>
+<meta name="description" content="本实验以西门子 S7-200 SMART CPU SR40 为控制核心，配合 4 个扩展模块、一台三相异步电动机、一只转速变送器与一只数字转速表，完成&quot;PLC 模块识别与接线 → 模拟量 4～20mA 测量与显示 → 程序上传与下载 → 在线监控&quot;的完整训练。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,PLC仿真系统">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="PLC仿真系统">
+<meta property="og:description" content="本实验以西门子 S7-200 SMART CPU SR40 为控制核心，配合 4 个扩展模块、一台三相异步电动机、一只转速变送器与一只数字转速表，完成&amp;quot;PLC 模块识别与接线 → 模拟量 4～20mA 测量与显示 → 程序上传与下载 → 在线监控&amp;quot;的完整训练。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PLC仿真系统">
+<meta name="twitter:description" content="本实验以西门子 S7-200 SMART CPU SR40 为控制核心，配合 4 个扩展模块、一台三相异步电动机、一只转速变送器与一只数字转速表，完成&amp;quot;PLC 模块识别与接线 → 模拟量 4～20mA 测量与显示 → 程序上传与下载 → 在线监控&amp;quot;的完整训练。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "PLC仿真系统", "item": "https://wangaijun.click/ethird/docs/PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F"}]}, {"@type": "Article", "headline": "PLC仿真系统", "description": "本实验以西门子 S7-200 SMART CPU SR40 为控制核心，配合 4 个扩展模块、一台三相异步电动机、一只转速变送器与一只数字转速表，完成&quot;PLC 模块识别与接线 → 模拟量 4～20mA 测量与显示 → 程序上传与下载 → 在线监控&quot;的完整训练。…", "url": "https://wangaijun.click/ethird/docs/PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>PLC仿真系统</span></nav>
+  <a class="to-sim" href="../zdh2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>PLC仿真系统</h1>
+<blockquote>
+<p>本实验以西门子 S7-200 SMART CPU SR40 为控制核心，配合 4 个扩展模块、一台三相异步电动机、一只转速变送器与一只数字转速表，完成&quot;PLC 模块识别与接线 → 模拟量 4～20mA 测量与显示 → 程序上传与下载 → 在线监控&quot;的完整训练。</p>
+</blockquote>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识 PLC 的 CPU 模块与各类扩展模块（模拟量输入/输出、开关量输入/输出），理解&quot;右侧扩展总线、逐级级联&quot;的硬件组态方式。</li>
+<li>掌握 PLC 控制电路的接线方法：电源、公共端、数字量输入（源型）、数字量输出、模拟量回路。</li>
+<li>理解工业标准的 <strong>4～20mA 电流环</strong> 信号：转速变送器输出 → 模拟量输入模块采集 → PLC 程序换算 → 模拟量输出模块 → 数字转速表显示。</li>
+<li>掌握使用 STEP7 上位机对 PLC 进行<strong>连接、上传、下载与在线监控</strong>的方法。</li>
+</ol>
+<h2>二、系统组成</h2>
+<p><img src="docs-img/plc-01-system.svg" alt="图 1 PLC 仿真系统总体组成"></p>
+<p>系统分为三部分：</p>
+<ul>
+<li><strong>主电路（AC 380V，强电）</strong>：三相电源 → 接触器 KM1 主触头 → 热继电器 FR 发热元件 → 三相异步电动机 M1。</li>
+<li><strong>控制回路（DC 24V，弱电）</strong>：外部直流 24V 电源给 PLC 供电，按钮与热继电器触点接入数字量输入，PLC 输出驱动 KM1 线圈；转速变送器与数字转速表构成 4～20mA 模拟量回路。</li>
+<li><strong>编程与监控</strong>：上位机（PC 中的 STEP7 软件）经以太网与 CPU 连接，用于程序编辑、上传/下载与在线监控。</li>
+</ul>
+<h2>三、主要元件与地址一览</h2>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>型号/说明</th>
+<th>关键地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU 模块</td>
+<td>S7-200 SMART CPU SR40（24DI/16DO/2AI/1AO，默认 STOP，IP 192.168.0.1）</td>
+<td>DI <code>I0.0～I2.7</code>；DQ <code>Q0.0～Q1.7</code>；本体模拟量 <code>AIW16/AIW18</code>、<code>AQW16</code></td>
+</tr>
+<tr>
+<td>模拟量输入模块</td>
+<td>EM AI04，4 路输入（0 号通道默认 4～20mA）</td>
+<td><code>AIW0 ～ AIW6</code></td>
+</tr>
+<tr>
+<td>模拟量输出模块</td>
+<td>EM AQ04，4 路输出</td>
+<td><code>AQW0 ～ AQW6</code></td>
+</tr>
+<tr>
+<td>开关量输入模块</td>
+<td>EM DI08，8 路数字量输入</td>
+<td><code>I3.0 ～ I3.7</code></td>
+</tr>
+<tr>
+<td>开关量输出模块</td>
+<td>EM DQ08，8 路数字量输出（晶体管源型）</td>
+<td><code>Q2.0 ～ Q2.7</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>说明：扩展模块采用&quot;按类型顺序&quot;编址——第 k 个 AI04 从 <code>AIW{k×8}</code> 起，第 k 个 AQ04 从 <code>AQW{k×8}</code> 起，第 k 个 DI08 占用输入字节 <code>3+k</code>、第 k 个 DQ08 占用输出字节 <code>2+k</code>。</p>
+</blockquote>
+<h2>四、主电路接线</h2>
+<p><img src="docs-img/plc-02-main.svg" alt="图 2 主电路接线"></p>
+<p>主电路的电流路径为：<strong>三相电源 → KM1 主触头 → FR 发热元件 → 电动机</strong>，电动机外壳经 <code>PE</code> 端子单独接地。KM1 的主触头由 PLC 输出 <code>Q0.0</code> 驱动线圈吸合，从而实现电机的起停控制；FR 发热元件串在主电路中，当电流过大（过载）时其常闭触点断开，把过载信号送入 PLC。</p>
+<h2>五、控制回路与开关量 I/O 接线</h2>
+<p><img src="docs-img/plc-03-control.svg" alt="图 3 控制回路与开关量 I/O 接线"></p>
+<ol>
+<li><strong>电源</strong>：外部直流 24V 电源正极 → CPU 的 <code>24V</code> 端子，负极 → <code>0V</code> 端子，取代 CPU 内部 24V 传感器电源。</li>
+<li><strong>输入公共端</strong>：<code>1M</code>、<code>2M</code> → <code>0V</code>（数字量输入为源型接法）。</li>
+<li><strong>数字量输入</strong>（三个开关量）：<ul>
+<li>热继电器 FR 常闭（95-96）：<code>+24V</code> → FR 左端，FR 右端 → <code>I0.2</code></li>
+<li>停止按钮 SB2：<code>+24V</code> → 左端，右端 → <code>I0.1</code></li>
+<li>起动按钮 SB1：<code>+24V</code> → 左端，右端 → <code>I0.0</code></li>
+</ul>
+</li>
+<li><strong>数字量输出</strong>：输出负载电源 <code>1L+</code> → <code>24V</code>；本体 <code>Q0.0</code> → KM1 线圈左端 <code>A1</code>，线圈右端 <code>A2</code> → <code>0V</code>。</li>
+</ol>
+<p>控制程序（起保停，软件自锁）：</p>
+<pre><code>LD     I0.0        ; 起动按钮
+O      Q0.0        ; 自锁
+AN     I0.1        ; 停止按钮
+A      I0.2        ; 热继电器未动作（常闭）
+=      Q0.0        ; → 接触器 KM1 线圈
+END
+</code></pre>
+<p>按下起动按钮 SB1 后，<code>I0.0=1</code>，输出 <code>Q0.0</code> 置位并自锁，KM1 吸合、电机运行；按下停止按钮 SB2 或热继电器动作后，输出断开、电机停转。</p>
+<h2>六、模拟量 4～20mA 回路</h2>
+<p><img src="docs-img/plc-04-analog.svg" alt="图 4 模拟量 4～20mA 回路"></p>
+<p>本实验用 4～20mA 电流环测量并显示电机转速：</p>
+<ul>
+<li><strong>转速变送器</strong>采集电机实际转速，量程 0～2000 r/min，两线制输出 4～20mA；</li>
+<li><strong>EM AI04 的 0 号通道</strong>接收该电流，模块内部并接 250Ω 采样电阻，把电流转换为电压差再换算为原始值送入 <code>AIW0</code>；</li>
+<li><strong>PLC 程序</strong>将 <code>AIW0</code> 直接传送到 <code>AQW0</code>：<code>MOV_W AIW0, AQW0</code>；</li>
+<li><strong>EM AQ04 的 0 号通道</strong>以电流源形式输出 4～20mA，驱动<strong>数字转速表</strong>（内部 250Ω 采样）显示转速。</li>
+</ul>
+<p>信号换算（量程 0～2000 r/min）：</p>
+<table>
+<thead>
+<tr>
+<th>转速</th>
+<th>回路电流</th>
+<th>AIW0 原始值</th>
+<th>数字转速表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 r/min（电机停转）</td>
+<td>4.00 mA</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1440 r/min（额定运行）</td>
+<td>15.52 mA</td>
+<td>19907</td>
+<td>1440</td>
+</tr>
+<tr>
+<td>2000 r/min（满量程）</td>
+<td>20.00 mA</td>
+<td>27648</td>
+<td>2000</td>
+</tr>
+</tbody></table>
+<p>近似关系为：<code>AIW0 ≈ (I − 4mA) / 16mA × 27648</code>，<code>n ≈ (I − 4mA) / 16mA × 2000 r/min</code>。</p>
+<p>接线要点：</p>
+<ul>
+<li><strong>采集回路</strong>：<code>24V+ → 变送器 P</code>；<code>变送器 N → AI04 ch0+</code>；<code>AI04 ch0− → 0V</code>。</li>
+<li><strong>输出回路</strong>：<code>AQ04 ch0V → 数字转速表 sig</code>；<code>转速表 com → AQ04 ch0M</code>。</li>
+</ul>
+<h2>七、扩展模块的级联与地址</h2>
+<p><img src="docs-img/plc-05-address.svg" alt="图 5 扩展模块的级联与起始地址"></p>
+<p>CPU 右侧有扩展接口（凹口），扩展模块左侧为凸口：把模块凸口对准 CPU 的凹口，<strong>自动吸附并连接</strong>；模块右侧同样带有凹口，可继续级联下一块模块。本实验由 CPU 依次级联 AI04 → AQ04 → DI08 → DQ08 共 4 块模块。</p>
+<p>级联完成后，各模块获得如下起始地址（详见第三节表格）：</p>
+<ul>
+<li><strong>DI08 起始地址：<code>I3.0</code></strong>（占用一个输入字节 IB3，即 I3.0～I3.7）</li>
+<li><strong>DQ08 起始地址：<code>Q2.0</code></strong>（占用一个输出字节 QB2，即 Q2.0～Q2.7）</li>
+<li><strong>AI04 起始地址：<code>AIW0</code></strong>（4 个通道依次为 AIW0/AIW2/AIW4/AIW6）</li>
+<li><strong>AQ04 起始地址：<code>AQW0</code></strong>（4 个通道依次为 AQW0/AQW2/AQW4/AQW6）</li>
+</ul>
+<h2>八、操作流程 1：PLC 模块识别及接线</h2>
+<p>在工具栏的&quot;操作项目&quot;下拉框中选择 <strong>&quot;1. PLC 模块识别及接线&quot;</strong>，可逐步完成：</p>
+<ol>
+<li>识别 CPU 模块（SR40）；</li>
+<li>识别模拟量输入模块（AI04）；</li>
+<li>识别模拟量输出模块（AQ04）；</li>
+<li>识别开关量输入模块（DI08）；</li>
+<li>识别开关量输出模块（DQ08）；</li>
+<li>CPU 模块接线：接 24V 电压、<code>1M</code> 接 0V、<code>1L+</code> 接 24V；</li>
+<li>开关量输入接线：<code>+24V</code> 接开关左端，右端分别接 FR 常闭（<code>I0.2</code>）、停止按钮（<code>I0.1</code>）、起动按钮（<code>I0.0</code>）；</li>
+<li>开关量输出接线：本体 <code>Q0.0</code> 接 KM1 线圈左端、<code>0V</code> 接 KM1 线圈右端；</li>
+<li>模拟量输入接线：24V 电源、转速变送器与 AI04 的输入通道 0 连接；</li>
+<li>模拟量输出接线：AQ04 的 0 号通道连接到数字转速表；</li>
+<li>将 4 个扩展模块接入扩展总线；</li>
+<li>填空练习：填写四个模块的起始地址（答案见第七节）。</li>
+</ol>
+<h2>九、操作流程 2：PLC 程序的上传与下载</h2>
+<p><img src="docs-img/plc-06-download.svg" alt="图 6 PLC 程序的上传与下载流程"></p>
+<p>选择 <strong>&quot;2. PLC 程序的上传和下载&quot;</strong>，流程如下：</p>
+<ol>
+<li><strong>点击自动接线</strong>，并把 4 个扩展模块插入扩展总线；</li>
+<li><strong>将 PLC 转入运行状态</strong>（RUN），按下起动按钮起动电机；</li>
+<li><strong>打开 STEP7 软件界面</strong>，点击&quot;连接&quot;与 PLC 建立连接，再点击&quot;上传&quot;，从 PLC 读取当前运行程序（显示为梯形图）；</li>
+<li><strong>删除梯形图中 Q0.0 自锁触点</strong>，点击&quot;下载&quot;，将新程序写入 PLC；</li>
+<li><strong>验证新程序</strong>：按住起动按钮电机运转，松开起动按钮电机立即停转（因自锁已删除），说明新程序已生效；</li>
+<li><strong>点击&quot;监控&quot;</strong>，进入在线监控状态，梯形图的触点/线圈将按 PLC 实时状态着色。</li>
+</ol>
+<blockquote>
+<p>注意：上位机<strong>连接后不会自动读取程序</strong>，必须点击&quot;上传&quot;才从 PLC 读回；程序修改后必须点击&quot;下载&quot;才写入 PLC 并立即执行。</p>
+</blockquote>
+<h2>十、数字量与模拟量的区别</h2>
+<p>在 PLC 系统中，信号按形态分为两类：<strong>数字量（开关量）<strong>与</strong>模拟量</strong>。</p>
+<ul>
+<li><strong>数字量</strong>只有两种状态：0 或 1，对应&quot;断开/接通&quot;&quot;低电平/高电平&quot;。它直接对应 PLC 的输入/输出位（如 <code>I0.0</code>、<code>Q0.0</code>），无需转换。本实验中的起动按钮、停止按钮、热继电器触点、接触器线圈都属于数字量。</li>
+<li><strong>模拟量</strong>是连续变化的物理量，例如电压、电流、温度、转速、压力等。PLC 内部只能处理离散的数字，因此需要<strong>模拟量输入模块</strong>把连续的电流/电压信号经 A/D 转换变为整数（原始值 0～27648 等），由 CPU 读入；反之，需要<strong>模拟量输出模块</strong>把 CPU 输出的整数经 D/A 转换还原为连续的电流/电压信号去驱动执行机构或仪表。</li>
+</ul>
+<p>在本实验中，数字量部分负责&quot;电机的起停与过载保护&quot;，模拟量部分负责&quot;转速的采集、换算与显示&quot;，两者相互配合，构成一套完整的测控系统。</p>
+<h2>十一、源型接法与输入公共端</h2>
+<p>S7-200 SMART 的数字量输入支持源型与漏型两种接法：</p>
+<ul>
+<li><strong>源型接法</strong>（本实验采用）：输入公共端 <code>1M/2M</code> 接 0V，输入点经外部开关接 +24V。开关闭合时，输入点被 +24V 拉高，程序读入为 1；</li>
+<li><strong>漏型接法</strong>：公共端接 +24V，输入点经开关接 0V，开关闭合时输入点被拉低为 0。</li>
+</ul>
+<p>无论采用哪种接法，<strong>公共端都必须正确接到对应的电位</strong>，否则输入信号无法形成电流回路，PLC 读不到正确的状态。本实验采用源型接法，因此 <code>1M</code> 与 <code>2M</code> 均接到 0V，三个开关（FR 常闭、SB2、SB1）的左端接 +24V、右端分别接 <code>I0.2</code>、<code>I0.1</code>、<code>I0.0</code>。</p>
+<h2>十二、PLC 的扫描周期与信号流</h2>
+<p>PLC 采用<strong>循环扫描</strong>方式工作，每个扫描周期依次完成四个阶段：</p>
+<ol>
+<li><strong>输入采样</strong>：把所有输入端子（数字量与模拟量）的状态读入过程映像区 I；</li>
+<li><strong>程序执行</strong>：按顺序逐条执行用户程序，进行逻辑运算，运算结果写入过程映像输出 Q；</li>
+<li><strong>输出刷新</strong>：把过程映像 Q 的状态送到输出端子，驱动接触器线圈、指示灯等负载；</li>
+<li><strong>系统管理与通信</strong>：更新扫描计数、处理通信请求等。</li>
+</ol>
+<p>以本实验的模拟量链路为例，一个扫描周期内的信号流为：转速变送器输出 4～20mA → AI04 采样并换算为原始值 → CPU 读入 <code>AIW0</code> → 程序执行 <code>MOV_W AIW0, AQW0</code> → 刷新输出 <code>AQW0</code> → AQ04 输出 4～20mA → 数字转速表显示转速。正因为 PLC 是一遍一遍循环扫描的，程序中的逻辑&quot;自锁&quot;才能在每个周期都被重新计算，从而实现持续输出。</p>
+<h2>十三、为什么采用 4～20mA 电流环</h2>
+<p>工业现场普遍采用 4～20mA 电流信号，而不是电压信号，主要原因是：</p>
+<ul>
+<li><strong>抗干扰能力强</strong>：电流信号在长距离传输时不易受电磁干扰和线路电阻压降影响，而电压信号会因线路压降而衰减；</li>
+<li><strong>便于断线检测</strong>：4mA 对应量程零点，若回路断线则电流为 0（或低于 3.6mA），系统可据此判断故障；若采用 0～20mA，则零点与断线无法区分；</li>
+<li><strong>两线制供电</strong>：变送器可直接由回路电流供电，只需两根导线，接线简单、成本低。</li>
+</ul>
+<p>本实验中，转速变送器为<strong>两线制</strong>：两根线既传输 4～20mA 信号，又为变送器提供工作电源。数字转速表内部并接 250Ω 采样电阻，把 4～20mA 转换为 1～5V 电压后测量显示。</p>
+<h2>十四、调试步骤与常见故障排查</h2>
+<p><strong>推荐调试顺序：</strong></p>
+<ol>
+<li>先接线、后上电：按前述接线图完成主电路与控制回路、模拟量回路的接线，再次核对无误后再上电；</li>
+<li>检查电源：用万用表测量 PLC 的 <code>24V</code> 与 <code>0V</code> 端子之间应为 24V；</li>
+<li>检查输入：确认 <code>1M/2M</code> 已接 0V；按下起动按钮时 <code>I0.0</code> 指示灯应点亮；</li>
+<li>检查输出：把 PLC 切换到 RUN，程序使 <code>Q0.0=1</code> 时 <code>Q0.0</code> 指示灯点亮、KM1 吸合；</li>
+<li>检查模拟量：确认 AI04 与 AQ04 的 0 号通道模式为 4～20mA，并用上位机监控 <code>AIW0</code> 的读数；</li>
+<li>联调：起动电机后观察数字转速表的显示是否与实际转速一致。</li>
+</ol>
+<p><strong>常见故障：</strong></p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入指示灯不亮</td>
+<td><code>1M/2M</code> 未接 0V；开关未接到 +24V；接线松动</td>
+</tr>
+<tr>
+<td>按起动按钮电机不转</td>
+<td>PLC 处于 STOP；程序未下载；<code>Q0.0</code> 至 KM1 线圈接线错误</td>
+</tr>
+<tr>
+<td>模拟量输入无读数（<code>AIW0=0</code>）</td>
+<td>通道模式误设为电压档；电流环未串接；AI04 未接入扩展总线</td>
+</tr>
+<tr>
+<td>数字转速表显示 LLLL</td>
+<td>无电流或电流小于 3.6mA（断线）；AQ04 未输出</td>
+</tr>
+<tr>
+<td>电机运转但转速表为 0</td>
+<td>程序未执行 <code>MOV_W AIW0, AQW0</code>；AQ04 未挂接或地址写错</td>
+</tr>
+<tr>
+<td>下载后仍是旧程序</td>
+<td>未点击&quot;下载&quot;，或下载前未点击&quot;上传&quot;读取、编辑的是空程序</td>
+</tr>
+</tbody></table>
+<h2>十五、注意事项</h2>
+<ol>
+<li>强电与弱电分开走线：主电路（380V）与控制回路（24V）分别接在各自的端子上，避免混淆。</li>
+<li>数字量输入为<strong>源型接法</strong>，公共端 <code>1M/2M</code> 必须接 0V，否则输入无法被正确识别。</li>
+<li>模拟量模块的通道模式要与信号一致：本实验 0 号通道均设置为 <strong>4～20mA</strong>；若误设为电压档，读数将不正确。</li>
+<li>电流环需<strong>串接</strong>：变送器、AI04 采样电阻、电源构成闭合回路，任一环节断开都会导致无读数。</li>
+<li>PLC 默认处于 <strong>STOP</strong> 状态，且电机默认停止；需手动切换到 RUN 并按下起动按钮后电机才会运行。</li>
+</ol>
+<h2>十六、上位机（STEP7）界面说明</h2>
+<p>双击画布上的上位机屏幕即可打开 STEP7 编程界面，其工具栏主要按钮及用途如下：</p>
+<table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查找设备</td>
+<td>搜索同一网段内的 PLC。直连时发现 1 台；经交换机时可能发现多台，选中其中之一后点击&quot;连接&quot;</td>
+</tr>
+<tr>
+<td>连接 / 断开</td>
+<td>与选中的 PLC 建立或断开在线连接。连接后<strong>不会自动读取程序</strong></td>
+</tr>
+<tr>
+<td>上传</td>
+<td>从 PLC 读取当前程序并反编译为梯形图（可继续编辑）</td>
+</tr>
+<tr>
+<td>程序编辑器</td>
+<td>打开梯形图编辑区，可增删触点、线圈、定时器、计数器及并联支路</td>
+</tr>
+<tr>
+<td>下载</td>
+<td>把梯形图编译为语句表（STL）写入 PLC，PLC 立即按新程序执行</td>
+</tr>
+<tr>
+<td>模块信息</td>
+<td>查看 CPU 及已插入扩展模块的槽位、型号与各通道地址</td>
+</tr>
+<tr>
+<td>监控</td>
+<td>进入在线监控状态：梯形图触点 / 线圈按 PLC 实时状态着色，并显示 I/Q/M/SM/AIW/AQW/T/C/VW 监控表</td>
+</tr>
+</tbody></table>
+<p><strong>梯形图编辑要点：</strong> 一个&quot;网络（Network）&quot;由若干串联触点加一个输出（线圈 / 定时器 / 计数器）组成；需要并联时，点击网络内的&quot;＋并联&quot;插入并联块，或用&quot;＋支路&quot;增加支路、用支路内的&quot;＋&quot;给该支路串联触点。点击任意元件可修改其操作数（如 <code>I0.0</code>、<code>Q0.0</code>、<code>AIW0</code>）与常开/常闭类型。</p>
+<p><strong>在线监控：</strong> 进入监控后程序为只读，触点与线圈将随 PLC 的实际运行状态实时着色（为 1 时高亮），便于观察程序的执行情况；退出监控后方可继续编辑。</p>
+<h2>十七、思考与练习</h2>
+<ol>
+<li>为什么转速变送器输出 4～20mA 而不是 0～20mA？（提示：断线检测与零点区分）</li>
+<li>若把量程改为 0～3000 r/min，<code>AIW0</code> 与转速的换算关系应如何变化？</li>
+<li>删除自锁触点后，为什么&quot;松开起动按钮电机立即停转&quot;？若希望恢复自锁，应如何修改程序？</li>
+<li>设 AI04 位于 CPU 右侧第一个插槽、AQ04 位于第二个插槽，它们 0 号通道的地址分别是多少？若两者互换位置，地址会变化吗？为什么？</li>
+<li>结合图 3 说明：若把 <code>1M</code> 误接到 <code>24V</code>，数字量输入会出现什么现象？</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh2.html">PLC仿真系统（交互式仿真）</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+      <li><a href="./%E4%B8%89%E7%9B%B8%E7%BB%95%E7%BB%84%E6%8E%A5%E6%B3%95%E5%92%8C%E9%80%9A%E7%94%B5%E6%84%9F%E5%BA%94%E6%B3%95%E6%B5%8B%E5%90%8C%E5%90%8D%E7%AB%AF.html">三相绕组接法和通电感应法测同名端</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：PLC仿真系统</footer>
+</body>
+</html>

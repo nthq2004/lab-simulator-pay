@@ -17,7 +17,9 @@
 """
 
 import io
+import json
 import os
+from urllib.parse import quote
 import re
 import sys
 
@@ -35,7 +37,6 @@ SKIP_DIRS = {
     "workers",
     "lib",
     "tools",
-    "docs",
     "assets",
     "temp",
 }
@@ -120,8 +121,8 @@ def url_for(rel):
     if rel == "index.html":
         return BASE
     if rel.endswith("/index.html"):
-        return BASE + rel[: -len("index.html")]
-    return BASE + (rel[:-5] if rel.endswith(".html") else rel)
+        return BASE + quote(rel[: -len("index.html")], safe="/")
+    return BASE + quote(rel[:-5] if rel.endswith(".html") else rel, safe="/")
 
 
 def zone_of(rel):
@@ -181,7 +182,69 @@ def esc(s):
     )
 
 
-def build_block(title, desc, kw, url, include_desc=True):
+TOPIC_BY_ZONE = {
+    "chief": ("大管轮评估项目", "chief"),
+    "third": ("三管轮评估项目", "third"),
+    "ethird": ("电子员评估项目", "ethird"),
+    "transmitter": ("自动化技能库", "automation"),
+    "control": ("自动化技能库", "automation"),
+    "motor": ("电子电气技能库", "electrical"),
+    "elec": ("电子电气技能库", "electrical"),
+}
+
+
+def _json_script(obj):
+    s = json.dumps(obj, ensure_ascii=False)
+    return s.replace("</", "<" + "\\" + "/")
+
+
+def ld_for(rel, title, desc, url):
+    """JSON-LD：BreadcrumbList + LearningResource / Article（首页为 WebSite + Organization）。"""
+    base = BASE.rstrip("/")
+    if rel == "index.html":
+        data = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "WebSite", "@id": base + "/#website", "name": SITE_NAME,
+                 "url": base + "/", "description": desc, "inLanguage": "zh-CN"},
+                {"@type": "Organization", "@id": base + "/#org", "name": SITE_NAME, "url": base + "/"},
+            ],
+        }
+        return _json_script(data)
+
+    zone = zone_of(rel)
+    items = [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": base + "/"}]
+    pos = 2
+    if zone and rel.split("/")[0] in TOPIC_BY_ZONE:
+        tname, tfile = TOPIC_BY_ZONE[rel.split("/")[0]]
+        items.append({"@type": "ListItem", "position": pos, "name": tname,
+                      "item": base + "/topics/" + tfile + ".html"})
+        pos += 1
+    items.append({"@type": "ListItem", "position": pos, "name": title, "item": url})
+    bc = {"@type": "BreadcrumbList", "itemListElement": items}
+
+    is_doc = "/docs/" in rel
+    is_topic = rel.startswith("topics/")
+    if is_doc:
+        main = {"@type": "Article", "headline": title, "description": desc, "url": url,
+                "inLanguage": "zh-CN",
+                "articleSection": (zone[0] if zone else "实验文档"),
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"}}
+    elif is_topic:
+        main = {"@type": "CollectionPage", "name": title, "description": desc, "url": url, "inLanguage": "zh-CN"}
+    elif zone:
+        main = {"@type": "LearningResource", "name": title, "description": desc, "url": url,
+                "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验",
+                "educationalLevel": "职业教育",
+                "teaches": title,
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"}}
+    else:
+        main = {"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": "zh-CN"}
+
+    return _json_script({"@context": "https://schema.org", "@graph": [bc, main]})
+
+
+def build_block(title, desc, kw, url, include_desc=True, ld=None):
     lines = [SEO_OPEN]
     if include_desc:
         lines.append('<meta name="description" content="%s">' % esc(desc))
@@ -196,8 +259,10 @@ def build_block(title, desc, kw, url, include_desc=True):
         '<meta name="twitter:card" content="summary">',
         '<meta name="twitter:title" content="%s">' % esc(title),
         '<meta name="twitter:description" content="%s">' % esc(desc),
-        SEO_CLOSE,
     ]
+    if ld:
+        lines.append('<script type="application/ld+json">%s</script>' % ld)
+    lines.append(SEO_CLOSE)
     return "\n".join(lines)
 
 
@@ -222,7 +287,7 @@ def process(rel, dry_run=False, force=False):
         desc = describe(title, rel)
         include_desc = True
 
-    block = build_block(title, desc, keywords_for(title, rel), url, include_desc)
+    block = build_block(title, desc, keywords_for(title, rel), url, include_desc, ld_for(rel, title, desc, url))
     head_end = HEAD_END_RE.search(stripped)
     if not head_end:
         return ("skip-no-head", raw)

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K型热电偶的测试与接线</title>
+<meta name="description" content="一、实验目的 1. 掌握两线制 K 型热电偶的接线方法与通断、热电势测量方法； 2. 能根据通断档、直流毫伏档的读数判断热电偶断路、短路故障； 3. 理解热电偶温差电动势原理（冷端补偿）及两输入端温度变送器将热电势转换为 4～20mA 标准电流信号的原理；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/K%E5%9E%8B%E7%83%AD%E7%94%B5%E5%81%B6%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,K型热电偶的测试与接线">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="K型热电偶的测试与接线">
+<meta property="og:description" content="一、实验目的 1. 掌握两线制 K 型热电偶的接线方法与通断、热电势测量方法； 2. 能根据通断档、直流毫伏档的读数判断热电偶断路、短路故障； 3. 理解热电偶温差电动势原理（冷端补偿）及两输入端温度变送器将热电势转换为 4～20mA 标准电流信号的原理；…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/K%E5%9E%8B%E7%83%AD%E7%94%B5%E5%81%B6%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="K型热电偶的测试与接线">
+<meta name="twitter:description" content="一、实验目的 1. 掌握两线制 K 型热电偶的接线方法与通断、热电势测量方法； 2. 能根据通断档、直流毫伏档的读数判断热电偶断路、短路故障； 3. 理解热电偶温差电动势原理（冷端补偿）及两输入端温度变送器将热电势转换为 4～20mA 标准电流信号的原理；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "K型热电偶的测试与接线", "item": "https://wangaijun.click/ethird/docs/K%E5%9E%8B%E7%83%AD%E7%94%B5%E5%81%B6%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF"}]}, {"@type": "Article", "headline": "K型热电偶的测试与接线", "description": "一、实验目的 1. 掌握两线制 K 型热电偶的接线方法与通断、热电势测量方法； 2. 能根据通断档、直流毫伏档的读数判断热电偶断路、短路故障； 3. 理解热电偶温差电动势原理（冷端补偿）及两输入端温度变送器将热电势转换为 4～20mA 标准电流信号的原理；…", "url": "https://wangaijun.click/ethird/docs/K%E5%9E%8B%E7%83%AD%E7%94%B5%E5%81%B6%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>K型热电偶的测试与接线</span></nav>
+  <a class="to-sim" href="../zdh3-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>K型热电偶的测试与接线</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>掌握两线制 K 型热电偶的接线方法与通断、热电势测量方法；</li>
+<li>能根据通断档、直流毫伏档的读数判断热电偶断路、短路故障；</li>
+<li>理解热电偶温差电动势原理（冷端补偿）及两输入端温度变送器将热电势转换为 4～20mA 标准电流信号的原理；</li>
+<li>学会用恒温水浴、万用表、电流表测定温度—热电势—电流对应关系。</li>
+</ol>
+<p><img src="docs-img/k-thermocouple-test-wiring-composition.svg" alt="图 1 装置组成与接线关系"></p>
+<h2>二、装置组成</h2>
+<table>
+<thead>
+<tr>
+<th>器件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>恒温水浴（恒温槽）</td>
+<td>温度设定旋钮 20～100℃，带加热电源开关与槽温显示</td>
+</tr>
+<tr>
+<td>K 型热电偶</td>
+<td>两线制：R（红，正极）、L（黑，负极）；E = α·Δt，α ≈ 0.041 mV/℃，热偶丝内阻约 0.5Ω</td>
+</tr>
+<tr>
+<td>数字万用表</td>
+<td>通断档测热偶丝通断，直流毫伏档测热电势</td>
+</tr>
+<tr>
+<td>直流 24V 电源</td>
+<td>为变送器回路供电，红正黑负</td>
+</tr>
+<tr>
+<td>直流电流表</td>
+<td>量程 0～20mA，串接在变送器回路中</td>
+</tr>
+<tr>
+<td>温度变送器（两输入端）</td>
+<td>输入端 T+、T− 接热电偶，冷端补偿后输出 4～20mA，量程 0～100℃</td>
+</tr>
+<tr>
+<td>可变电阻</td>
+<td>初始阻值 250Ω，作为回路采样（负载）电阻</td>
+</tr>
+</tbody></table>
+<h2>三、原理要点</h2>
+<ul>
+<li><strong>热电偶测温原理</strong>：两种不同金属导体组成闭合回路时，工作端（热端）与冷端存在温差 Δt，会产生温差电动势 E = α·Δt。K 型热电偶 α ≈ 0.041 mV/℃；冷端 20℃ 时，槽温 25℃（Δt = 5℃）热电势约 0.2mV，槽温 50℃（Δt = 30℃）热电势约 1.2mV。</li>
+<li><strong>两线制接线</strong>：R 端为热电偶正极（红表笔），L 端为负极（黑表笔），两根引线直接接入变送器两个输入端 T+、T−，无需三线补偿。冷热端同温时热电势为 0mV。</li>
+<li><strong>故障判断</strong>：断路（热偶丝断裂）时通断档显示 O.L，且无热电势输出；短路（热端短路）时通断电阻仍约 0.5Ω，但热电势恒为 0mV。</li>
+<li><strong>冷端补偿与变送器转换</strong>：变送器测量 T+、T− 之间的热电势 E，按冷端温度自动补偿 T = E/α + T冷端，再按 0～100℃ 线性转换为 I = 4 + 16 × T / 100（mA）。</li>
+<li><strong>回路电流</strong>：DC24V+ → 电流表 → 变送器 P/N → 250Ω → DC24V−，电流表读数即变送器输出电流。</li>
+</ul>
+<h2>四、操作流程 1：K 型热电偶的测试</h2>
+<ol>
+<li>从「选择仪表」调出数字万用表，旋钮拨到<strong>通断档</strong>。</li>
+<li>红表笔接热电偶 R 端、黑表笔接 L 端，读数约 <strong>0.5Ω</strong>（小于 5Ω）、蜂鸣器响，说明热偶丝完好。</li>
+<li>在「故障设置」中勾选「K 型热电偶断路」并应用，读数溢出显示 <strong>O.L</strong>。</li>
+<li>取消断路故障，读数恢复约 0.5Ω。</li>
+<li>旋钮拨到<strong>直流毫伏档</strong>（200mV）；热电偶置于槽外，冷热端同温，读数约 <strong>0mV</strong>。</li>
+<li>把热电偶探头插入恒温水槽水中。</li>
+<li>温度设定旋钮调到 50℃，打开水浴电源加热；槽温升到 50℃ 时热电势升至约 <strong>1.2mV</strong>。</li>
+<li>在「故障设置」中勾选「K 型热电偶短路」并应用，热电势降为 <strong>0mV</strong>。</li>
+<li>取消短路故障，热电势恢复约 1.2mV。</li>
+</ol>
+<h2>五、操作流程 2：K 型热电偶与温度变送器的连接</h2>
+<p><img src="docs-img/k-thermocouple-test-wiring-transmitter.svg" alt="图 2 流程 2 接线示意"></p>
+<ol>
+<li><strong>接好线路</strong>：DC24V+ → 电流表 P 端，电流表 N 端 → 变送器 P 端，变送器 N 端 → 250Ω 可变电阻 → DC24V−；热电偶的 R 端（红，正极）接入变送器 T+，L 端（黑，负极）接入变送器 T−。</li>
+<li>将热电偶探头插入水槽，打开恒温槽电源。</li>
+<li>调出数字万用表，拨到<strong>直流毫伏档</strong>，红表笔接 R 端、黑表笔接 L 端，读数约 <strong>0mV</strong>（20℃ 冷热端同温）。</li>
+<li>将设定温度调到 <strong>25℃</strong>，观察槽温上升：热电势升到约 <strong>0.2mV</strong>，变送器输出电流升到约 <strong>8.0mA</strong>。</li>
+<li>将设定温度调到 <strong>50℃</strong>，继续观察：热电势升到约 <strong>1.2mV</strong>，输出电流升到约 <strong>12.0mA</strong>。</li>
+</ol>
+<h3>实验记录表</h3>
+<table>
+<thead>
+<tr>
+<th>温度 / ℃</th>
+<th>温差 Δt / ℃</th>
+<th>热电势 E / mV</th>
+<th>变送器输出电流 / mA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>25</td>
+<td>5</td>
+<td>0.2</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>50</td>
+<td>30</td>
+<td>1.2</td>
+<td>12.0</td>
+</tr>
+</tbody></table>
+<h2>六、注意事项</h2>
+<ul>
+<li>热电偶极性不能接反：R（红）接 T+、L（黑）接 T−，接反时热电势为负，输出电流低于 4mA、温度显示偏低。</li>
+<li>变送器两输入端必须接在热电偶 R、L 之间，任一端断线均按断路处理（输出上冲、LCD 显示 HHHH）。</li>
+<li>用通断档检查热偶丝时，应先确认水浴未加热、热电偶处于槽外环境温度。</li>
+<li>温度变化时需待槽温稳定后再读取热电势与电流。</li>
+<li>故障设置完成后需取消故障，再继续后续步骤。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh3-2.html">K型热电偶的测试与接线（交互式仿真）</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+      <li><a href="./%E4%B8%89%E7%9B%B8%E7%BB%95%E7%BB%84%E6%8E%A5%E6%B3%95%E5%92%8C%E9%80%9A%E7%94%B5%E6%84%9F%E5%BA%94%E6%B3%95%E6%B5%8B%E5%90%8C%E5%90%8D%E7%AB%AF.html">三相绕组接法和通电感应法测同名端</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：K型热电偶的测试与接线</footer>
+</body>
+</html>

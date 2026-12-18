@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接触器的测试</title>
+<meta name="description" content="一、实验目的 1. 认识三相交流接触器的电磁机构与触头系统，掌握各组成部分的名称与作用。 2. 学会用数字万用表检测线圈电阻和各触点的通断状态，判断接触器好坏。 3. 掌握接触器励磁回路的接线，通过通电/断电试验观察吸合、释放与触点切换过程。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E6%8E%A5%E8%A7%A6%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,接触器的测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="接触器的测试">
+<meta property="og:description" content="一、实验目的 1. 认识三相交流接触器的电磁机构与触头系统，掌握各组成部分的名称与作用。 2. 学会用数字万用表检测线圈电阻和各触点的通断状态，判断接触器好坏。 3. 掌握接触器励磁回路的接线，通过通电/断电试验观察吸合、释放与触点切换过程。…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E6%8E%A5%E8%A7%A6%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="接触器的测试">
+<meta name="twitter:description" content="一、实验目的 1. 认识三相交流接触器的电磁机构与触头系统，掌握各组成部分的名称与作用。 2. 学会用数字万用表检测线圈电阻和各触点的通断状态，判断接触器好坏。 3. 掌握接触器励磁回路的接线，通过通电/断电试验观察吸合、释放与触点切换过程。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "接触器的测试", "item": "https://wangaijun.click/chief/docs/%E6%8E%A5%E8%A7%A6%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "接触器的测试", "description": "一、实验目的 1. 认识三相交流接触器的电磁机构与触头系统，掌握各组成部分的名称与作用。 2. 学会用数字万用表检测线圈电阻和各触点的通断状态，判断接触器好坏。 3. 掌握接触器励磁回路的接线，通过通电/断电试验观察吸合、释放与触点切换过程。…", "url": "https://wangaijun.click/chief/docs/%E6%8E%A5%E8%A7%A6%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>接触器的测试</span></nav>
+  <a class="to-sim" href="../dg3-2-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>接触器的测试</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识三相交流接触器的电磁机构与触头系统，掌握各组成部分的名称与作用。</li>
+<li>学会用数字万用表检测线圈电阻和各触点的通断状态，判断接触器好坏。</li>
+<li>掌握接触器励磁回路的接线，通过通电/断电试验观察吸合、释放与触点切换过程。</li>
+<li>能根据测量与动作现象判断常见故障（卡死、线圈断线、触头接触不良、短路环脱落）。</li>
+</ol>
+<h2>二、组成与工作原理</h2>
+<p>三相交流接触器由<strong>电磁机构</strong>和<strong>触头系统</strong>两部分组成。</p>
+<p><img src="docs-img/%E6%8E%A5%E8%A7%A6%E5%99%A8%E7%94%B5%E7%A3%81%E6%9C%BA%E6%9E%84.svg" alt="交流接触器电磁机构"></p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>电磁线圈</strong></td>
+<td>绕在 E 形静铁心中柱上，两端为 A1、A2；通电产生磁场与电磁吸力</td>
+</tr>
+<tr>
+<td><strong>静铁芯</strong></td>
+<td>E 形（磁轭 + 三条铁心腿），固定不动，由硅钢片叠压，提供低磁阻磁路</td>
+</tr>
+<tr>
+<td><strong>动衔铁</strong></td>
+<td>可水平运动，被电磁力吸合、被弹簧复位，通过可动轴带动全部触头</td>
+</tr>
+<tr>
+<td><strong>反作用弹簧</strong></td>
+<td>一端接动衔铁、一端固定；断电后靠其弹性力使衔铁释放复位</td>
+</tr>
+</tbody></table>
+<p>动作过程：<strong>线圈通电 → 电磁力克服弹簧力吸合动衔铁 → 可动轴带动触头切换；线圈断电 → 电磁力消失 → 弹簧推动衔铁释放 → 触头复位。</strong></p>
+<p>接触器具有<strong>失压（欠压）保护</strong>特性：线圈额定电压 220V 时，吸合电压约为 <strong>187V（0.85 倍）</strong>、释放电压约为 <strong>154V（0.70 倍）</strong>，两者之间留有回差，避免电压波动时触头抖动。</p>
+<p><img src="docs-img/%E6%8E%A5%E8%A7%A6%E5%99%A8%E8%A7%A6%E5%A4%B4%E7%B3%BB%E7%BB%9F.svg" alt="接触器触头系统"></p>
+<table>
+<thead>
+<tr>
+<th>触头</th>
+<th>线圈断电（释放）</th>
+<th>线圈通电（吸合）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主触头 L1-T1、L2-T2、L3-T3</td>
+<td>断开（常开）</td>
+<td>闭合（接通主电路）</td>
+</tr>
+<tr>
+<td>辅助常开 NO 13-14、23-24</td>
+<td>断开</td>
+<td>闭合（自锁、控制）</td>
+</tr>
+<tr>
+<td>辅助常闭 NC 31-32、41-42</td>
+<td>闭合</td>
+<td>断开（互锁、联锁）</td>
+</tr>
+</tbody></table>
+<h2>三、测试步骤（对应 3 条工作流）</h2>
+<p>工具栏选择任务后，可用「自动演示 / 单步演示 / 演练 / 评估」四种方式运行。</p>
+<h3>任务 1 · 电磁铁结构的认识</h3>
+<p>在<strong>线圈断电、衔铁释放</strong>状态下，自动演示依次闪烁指示并圈选 7 个部件：</p>
+<ol>
+<li>电磁线圈 → 2. 静铁芯 → 3. 动衔铁 → 4. 反作用弹簧 → 5. 主触头 → 6. 辅助常开触头 → 7. 辅助常闭触头，最后完成结构知识测试题。</li>
+</ol>
+<h3>任务 2 · 万用表检测接触器线圈与触点（未通电）</h3>
+<p><strong>测量电阻前必须先断开开关并关闭交流电源，严禁带电测电阻。</strong></p>
+<ol>
+<li>调出数字万用表，旋钮转到 <strong>2kΩ 电阻档</strong>。</li>
+<li>V 孔（红）接线圈 <strong>A1</strong>、COM 孔（黑）接 <strong>A2</strong>，读线圈电阻（正常约 1000Ω）。</li>
+<li>改接主触头 <strong>L1-T1</strong>：未通电时为常开，应不导通（显示 O.L）。</li>
+<li>改接辅助常开 <strong>13-14</strong>：未通电应不导通。</li>
+<li>改接辅助常闭 <strong>31-32</strong>：未通电应导通（接近 0Ω）。</li>
+<li>完成测试题。</li>
+</ol>
+<h3>任务 3 · 通电测试接触器动作</h3>
+<p><img src="docs-img/%E6%8E%A5%E8%A7%A6%E5%99%A8%E6%B5%8B%E8%AF%95%E6%8E%A5%E7%BA%BF.svg" alt="励磁回路与检测接线"></p>
+<ol>
+<li>接线：交流电源 <strong>L → 开关 → 线圈 A1</strong>，电源 <strong>N → 线圈 A2</strong>。</li>
+<li>接通交流电源并合上开关，线圈得电，观察接触器<strong>吸合</strong>（吸合电压 ≥ 187V）。</li>
+<li>万用表接主触头 <strong>L1-T1</strong>，吸合后应导通。</li>
+<li>万用表接辅助常开 <strong>13-14</strong>，吸合后应导通。</li>
+<li>万用表接辅助常闭 <strong>31-32</strong>，吸合后应断开。</li>
+<li>先改接主触头 L1-T1；再断开开关、关闭交流电源，线圈失电，观察接触器<strong>释放</strong>，主触头 L1-T1 恢复断开。</li>
+<li>完成动作原理测试题。</li>
+</ol>
+<h2>四、常见故障与判断</h2>
+<p>工具栏「故障设置」中可勾选下列故障进行排故训练：</p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>现象</th>
+<th>判断方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>卡死</strong></td>
+<td>线圈得电/失电后衔铁均不动，主触头状态不变</td>
+<td>测量线圈两端电压正常，但触点不切换</td>
+</tr>
+<tr>
+<td><strong>线圈断线</strong></td>
+<td>通电后接触器不吸合</td>
+<td>测 A1-A2 电阻为无穷大（O.L）</td>
+</tr>
+<tr>
+<td><strong>主触头 L1-T1 接触不良</strong></td>
+<td>吸合后 L1-T1 仍不导通</td>
+<td>通电吸合后测 L1-T1 阻值很大</td>
+</tr>
+<tr>
+<td><strong>辅助常开 NO1 接触不良</strong></td>
+<td>吸合后 13-14 不导通</td>
+<td>通电吸合后测 13-14 阻值很大</td>
+</tr>
+<tr>
+<td><strong>短路环脱落</strong></td>
+<td>吸合后衔铁振动、发出嗡嗡声</td>
+<td>通电时观察动衔铁抖动、电流波动</td>
+</tr>
+</tbody></table>
+<p>判断思路：先测<strong>线圈回路</strong>（是否断路、是否有额定电压），再看<strong>触点回路</strong>（通断是否符合吸合/释放规律），最后区分是<strong>电气故障</strong>（断线、接触不良）还是<strong>机械故障</strong>（卡死、短路环脱落）。</p>
+<h2>五、注意事项</h2>
+<ol>
+<li>测量电阻时必须先<strong>断开开关并关闭交流电源</strong>，严禁带电测电阻。</li>
+<li>主触头用于通断主电路，可承载大电流；辅助触头仅用于控制回路，不可混用。</li>
+<li>自动演示中箭头指示即为操作对象，实际演练时按提示点击对应部件/接线端即可。</li>
+<li>通电观察时，待衔铁动作完成、触点状态稳定后再进入下一步。</li>
+</ol>
+<h2>六、思考题</h2>
+<ol>
+<li>线圈通电后，主触头、辅助常开、辅助常闭分别发生什么变化？为什么？</li>
+<li>为什么接触器既能实现「远距离控制」，又能实现「失压保护」？</li>
+<li>若万用表测得线圈 A1-A2 电阻为无穷大，可能是什么故障？应如何处理？</li>
+<li>吸合后 L1-T1 不导通、而 13-14 导通，故障最可能出在哪里？</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg3-2-2.html">接触器的测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">制冷系统的自动控制、安全保护及故障处理</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：接触器的测试</footer>
+</body>
+</html>

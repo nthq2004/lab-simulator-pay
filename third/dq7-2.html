@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="压力开关的功能测试和参数调整">
 <meta name="twitter:description" content="压力开关的功能测试和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "压力开关的功能测试和参数调整", "item": "https://wangaijun.click/third/dq7-2"}]}, {"@type": "LearningResource", "name": "压力开关的功能测试和参数调整", "description": "压力开关的功能测试和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq7-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "压力开关的功能测试和参数调整", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>压力开关的功能测试和参数调整</span></div><p style="margin:6px 0 0">压力开关的功能测试和参数调整。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/压力开关的功能测试和参数调整.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,128 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>压力开关的功能测试和参数调整</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 7.2
+配套仿真含一条流程：<strong>压力开关测操作和调整（17 步）</strong>，与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式对应，可先看演示、再动手演练。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>压力开关（压力继电器）是把<strong>管路压力</strong>转换成<strong>触点通断</strong>的两位式控制元件，广泛用于滑油/燃油/冷却水系统的低压保护与泵的自动启停。它没有模拟量输出，只有&quot;闭合 / 断开&quot;两个状态，因此判断其好坏的办法很直接：<strong>给它加压，看触点在规定的压力点上是否动作</strong>。</p>
+<p>本项目的任务是用一套最简单的台架——<strong>气瓶 + 截止阀 + 减压阀 + 压力表 + 万用表</strong>——对 YT1226 型压力开关做两件事：先把**给定值（动作下限）<strong>和</strong>幅差（切换差）**整定到规定值，再逐点加压、减压，验证它的双位动作特性是否正确。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs/docs-img/press-switch-system.svg" alt="图 1　压力开关测试台架的组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>压力开关</td>
+<td><code>yt</code></td>
+<td>被检对象，YT1226；给定值范围 0～0.2MPa，幅差范围 0.07～0.25MPa；触点 NC / NO / COM</td>
+</tr>
+<tr>
+<td>压力表</td>
+<td><code>pm</code></td>
+<td>量程 0～0.4MPa，直观显示加在压力开关上的压力</td>
+</tr>
+<tr>
+<td>三通接头</td>
+<td><code>tee</code></td>
+<td>把调压后的压力分送给压力表与压力开关</td>
+</tr>
+<tr>
+<td>减压/稳压阀</td>
+<td><code>pressreg</code></td>
+<td>输出压力 = min(输入压力, 设定压力)；设定压力在「参数设置」中修改</td>
+</tr>
+<tr>
+<td>截止阀</td>
+<td><code>stopvalve</code></td>
+<td>点击手柄通断气源，接管时必须先关</td>
+</tr>
+<tr>
+<td>气瓶</td>
+<td><code>cab</code></td>
+<td>气源，约 2.0MPa（远高于整定值，保证调压阀能正常工作）</td>
+</tr>
+<tr>
+<td>数字万用表</td>
+<td><code>multimeter</code></td>
+<td>200Ω 电阻档，测 NC—COM 之间通断（闭合≈0.0Ω，断开显示 O.L）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>调压阀的<strong>设定压力</strong>就是加在压力开关上的&quot;标准压力&quot;，是判断触点该不该动作的唯一依据。</p>
+</blockquote>
+<hr>
+<h2>三、参数含义与动作特性</h2>
+<p><img src="docs/docs-img/press-switch-characteristic.svg" alt="图 2　给定值、幅差与双位（滞环）动作特性"></p>
+<p><strong>给定值螺钉</strong>决定动作下限 p₁，<strong>幅差螺钉</strong>决定动作上限与下限之差 Δp：</p>
+<ul>
+<li>动作下限　p₁ = 0.2 × 给定值%　（给定值 60% → <strong>0.12MPa</strong>）</li>
+<li>动作上限　p₂ = p₁ + Δp，Δp = 0.07 + 0.18 × 幅差%　（幅差第 6 格即 60% → Δp = 0.178，p₂ = <strong>0.298MPa</strong>）</li>
+</ul>
+<p>动作规律（两位式 + 滞环）：</p>
+<table>
+<thead>
+<tr>
+<th>压力变化</th>
+<th>触点状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>升压，p &gt; p₂</td>
+<td>继电器释放，<strong>NC 断开、NO 闭合</strong></td>
+</tr>
+<tr>
+<td>降压，p 在 p₁ 与 p₂ 之间</td>
+<td><strong>保持</strong>原状态，不反复动作</td>
+</tr>
+<tr>
+<td>降压，p &lt; p₁</td>
+<td>继电器励磁，<strong>NC 闭合</strong></td>
+</tr>
+</tbody></table>
+<p>这就是&quot;切换差&quot;（幅差）的作用：避免压力在某一值附近轻微波动时触点频繁抖动。幅差调得过小，触点抖动、泵频繁启停；调得过大，则压力偏差大、保护迟钝。</p>
+<hr>
+<h2>四、操作流程（17 步）</h2>
+<p><img src="docs/docs-img/press-switch-flow.svg" alt="图 3　压力开关测试与调整流程（17 步）"></p>
+<h3>4.1 整定参数（第 1 步）</h3>
+<p>点<strong>给定值螺钉上半部</strong>把给定值由 50% 调到 60%（每格 2%），点<strong>幅差螺钉右半部</strong>把幅差调到第 6 格。调整后可在刻度牌上直接读出给定值与幅差格数，连锁得到 p₁ = 0.12MPa、p₂ = 0.298MPa。</p>
+<h3>4.2 接气路（第 2～6 步）</h3>
+<p>按 <strong>气瓶 → 截止阀 → 调压阀 → 三通 ┬→ 压力表（u 口）　└→ 压力开关（l 口）</strong> 逐段接管。<strong>接管过程中截止阀必须关闭</strong>，带压接管会有冲击、也看不清是否接牢。</p>
+<h3>4.3 准备仪表、接电路（第 7～9 步）</h3>
+<p>调出万用表并旋到 <strong>200Ω 电阻档</strong>，红表笔接 <strong>NC</strong>、黑表笔接 <strong>COM</strong>。注意测的是<strong>常闭触点</strong>：压力低时常闭触点是闭合的，万用表应读到接近 0Ω；动作后应显示 O.L。</p>
+<h3>4.4 通气与调压演练（第 10～17 步）</h3>
+<p>打开截止阀，气源进入调压阀；随后按 0.11 → 0.13 → 0.288 → 0.308 → 0.288 → 0.13 → 0.11MPa 顺序改变设定压力，每改一次都走「<strong>右键调压阀 → 参数设置 → 修改 → 保存</strong>」，并同时读取压力表与万用表：</p>
+<ul>
+<li>0.11、0.13、0.288MPa → 触点<strong>保持闭合</strong>（0.0Ω）；</li>
+<li>0.308MPa → 超过上限，触点<strong>断开</strong>（O.L）；</li>
+<li>回落到 0.288、0.13MPa → 因滞环仍<strong>保持断开</strong>；</li>
+<li>继续降到 0.11MPa → 低于下限，触点<strong>重新闭合</strong>。</li>
+</ul>
+<hr>
+<h2>五、结果判断与常见问题</h2>
+<ol>
+<li><strong>动作点偏离</strong>：若实测下限与 0.12MPa 相差超过 ±0.01MPa，说明给定值整定不准，应重新微调螺钉。</li>
+<li><strong>幅差不对</strong>：升压断开点与降压闭合点之差应≈0.178MPa；偏小多为幅差螺钉格数不对，偏大则可能是幅差弹簧卡滞。</li>
+<li><strong>触点不动作或读数乱跳</strong>：检查表笔是否接在 NC/COM（不是 NO）、端子是否拧紧、接管是否漏气。</li>
+<li><strong>压力上不去</strong>：检查截止阀是否打开、调压阀设定压力是否真的保存成功（界面点「保存」）。</li>
+</ol>
+<hr>
+<h2>六、小结</h2>
+<p>压力开关的&quot;测试&quot;= 整定 + 验证：先按工艺要求把给定值与幅差调到规定刻度，再用调压阀逐点加/减压，借助压力表看压力、借助万用表看触点，核对<strong>动作下限、动作上限、回差保持</strong>三个特征点是否与计算值一致。掌握这套方法，换任何一种压力开关（不同的量程、幅差范围）都可以照此办理。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/压力开关的功能测试和参数调整.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-1.html">dq1-1</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a></p>
+</div>
     </div>
   </div>
 </div>

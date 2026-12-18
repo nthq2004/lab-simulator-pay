@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="常用电子元器件识别与测量">
 <meta name="twitter:description" content="常用电子元器件识别与测量。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "常用电子元器件识别与测量", "item": "https://wangaijun.click/ethird/dg1"}]}, {"@type": "LearningResource", "name": "常用电子元器件识别与测量", "description": "常用电子元器件识别与测量。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "常用电子元器件识别与测量", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>常用电子元器件识别与测量</span></div><p style="margin:6px 0 0">常用电子元器件识别与测量。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/常用电子元器件识别与测量.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,225 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>常用电子元器件识别与测量</h1>
+<h2>一、课程目的与平台简介</h2>
+<p>电子技术入门的第一步，是认识常用元器件、看懂它们的电路符号，并会用电表判断引脚、极性和好坏。本仿真工程把 <strong>电阻、电容、电感、二极管、三极管、晶闸管、IGBT</strong> 七种元器件集中在一块画布上：左侧是它们的&quot;实物外形&quot;，右侧是对应的&quot;电路符号&quot;，底部提供 24V 直流电源与接地，可从工具栏调出模拟万用表（MF47）、数字万用表等仪表，按操作流程一步步完成识别与测量。</p>
+<p>平台内置了 6 个操作流程，支持 <strong>自动演示、单步演示、演练、评估</strong> 四种模式。自动演示会动态展示每一步的动作，便于课前预习；演练与评估则隐藏答案，由学生亲手操作、系统自动判分。</p>
+<p>掌握本课内容后，你应当能够：看懂常见元器件的电路符号；用指针万用表的电阻档判断二极管、三极管、晶闸管、IGBT 的引脚与极性；理解电容&quot;充电后指针回 ∞&quot;、电感&quot;读出线圈直流电阻&quot;等现象背后的原理。</p>
+<p><img src="docs/docs-img/fig0-%E5%85%83%E5%99%A8%E4%BB%B6%E5%AE%9E%E7%89%A9.svg" alt="图0 七种元器件的实物外观"></p>
+<h2>二、七种元器件的实物与电路符号</h2>
+<p>识别元器件要从两方面入手：<strong>外形与标记</strong>（实物）和<strong>图形符号</strong>（电路图）。下表汇总了七种元件的关键特征。</p>
+<table>
+<thead>
+<tr>
+<th>元器件</th>
+<th>电路符号特征</th>
+<th>主要参数</th>
+<th>是否分极性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电阻</td>
+<td>矩形（或锯齿线）</td>
+<td>阻值 Ω、误差</td>
+<td>否</td>
+</tr>
+<tr>
+<td>电容</td>
+<td>两条平行短线</td>
+<td>容量 F</td>
+<td>电解电容分正负</td>
+</tr>
+<tr>
+<td>电感</td>
+<td>连续半圆线圈</td>
+<td>电感量 H、线圈电阻</td>
+<td>否</td>
+</tr>
+<tr>
+<td>二极管</td>
+<td>三角 + 竖线</td>
+<td>正向压降 V</td>
+<td>是（阳/阴极）</td>
+</tr>
+<tr>
+<td>三极管</td>
+<td>圆圈内基极竖线与发射极箭头</td>
+<td>放大倍数 β</td>
+<td>是（B/C/E）</td>
+</tr>
+<tr>
+<td>晶闸管</td>
+<td>二极管加门极引线</td>
+<td>触发/维持电流</td>
+<td>是（A/K/G）</td>
+</tr>
+<tr>
+<td>IGBT</td>
+<td>沟道条 + 绝缘栅极</td>
+<td>阈值电压、饱和压降</td>
+<td>是（C/E/G）</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/fig1-%E7%94%B5%E8%B7%AF%E7%AC%A6%E5%8F%B7.svg" alt="图1 常用电子元器件的电路符号"></p>
+<p><strong>电阻</strong>是最常见的元件，阻值可通过色环读出：第 1、2 环为有效数字，第 3 环为倍率，第 4 环为误差。例如&quot;棕黑红金&quot;表示 10×100Ω、误差 ±5%，即 1kΩ。在仿真中点击色环电阻即可看到实物，点击右侧矩形符号则对应电路图符号。</p>
+<p><strong>电容</strong>储存电荷，&quot;通交流、隔直流&quot;。电解电容有正负极，负极一侧通常印有一条色带。<strong>电感</strong>把电能储存在磁场中，对直流相当于导线，因此用电阻档测量时能读出线圈的直流电阻。</p>
+<p><strong>二极管</strong>具有单向导电性，三角的尖端一侧为阴极（实物上用白色色环标出）。<strong>三极管</strong>可看作两个背靠背的 PN 结，有基极 B、集电极 C、发射极 E 三个引脚。<strong>晶闸管</strong>（可控硅）在门极触发后导通，撤去触发信号仍能自锁导通。<strong>IGBT</strong> 是绝缘栅双极型晶体管，门极靠电压控制，其 C-E 之间集成有体二极管。</p>
+<h2>三、指针万用表（MF47）电阻档的使用</h2>
+<p>指针万用表是判别元器件引脚最直观的工具。电阻档使用表内电池供电，<strong>黑表笔（COM）接表内电池正极</strong>，红表笔（VΩ）为负——这一点是后面判别极性的关键。</p>
+<p><img src="docs/docs-img/fig2-MF47%E8%B0%83%E9%9B%B6%E4%B8%8E%E6%B5%8B%E9%87%8F.svg" alt="图2 指针万用表电阻档的调零与测量"></p>
+<p><strong>（1）选档。</strong> 根据被测元件的大致阻值选择量程，本课常用 <strong>R×100</strong> 档。量程数字表示&quot;读数×倍率&quot;。若指针偏转太小或太大，应更换量程后重新调零。</p>
+<p><strong>（2）欧姆调零。</strong> 把红、黑表笔短接（相碰），旋转面板上的&quot;欧姆调零&quot;旋钮，使指针指到 Ω 刻度的 <strong>0 位</strong>（表盘最右端）。每次更换量程都必须重新调零，否则读数不准。</p>
+<p><strong>（3）测量读数。</strong> 表笔跨接在被测元件两端，读取指针在 Ω 刻度上的位置，再乘以所选倍率。欧姆刻度是非线性的：<strong>右端为 0、左端为 ∞</strong>，读数应尽量落在刻度中段，误差最小。</p>
+<p><strong>（4）用后收档。</strong> 测完不要把表停在电阻档，应旋到交流电压最高档或 OFF 档，避免表笔相碰耗尽电池。</p>
+<p><strong>量程选择的技巧。</strong> 欧姆刻度是非线性的，指针落在刻度中段（约中值电阻的 0.1～10 倍）时读数最准，越靠近两端刻度越密、误差越大。若指针偏转太小（靠近 ∞），应换用更高的倍率；偏转太大（靠近 0），应换用更低的倍率，而且每次换档后都必须重新调零。以 R×100 档为例，其中值约为 2kΩ，测量 1kΩ 左右的电阻最合适；本工程的电阻、二极管、三极管等测量也统一采用该档，便于对照。</p>
+<h2>四、电阻、电容、电感的测量</h2>
+<p><strong>电阻的测量</strong>最简单：选 R×100 档调零后，表笔接电阻两端，指针稳定后读数即为阻值。本工程中的色环电阻标称 1kΩ，在 R×100 档上指针约偏转到中偏右位置。</p>
+<p>色环电阻的读数方法是本课的必练项目。常见的四色环电阻，第 1、2 环为有效数字，第 3 环为倍率，第 4 环为误差（金 ±5%、银 ±10%）。常用色码如下表。</p>
+<table>
+<thead>
+<tr>
+<th>颜色</th>
+<th>黑</th>
+<th>棕</th>
+<th>红</th>
+<th>橙</th>
+<th>黄</th>
+<th>绿</th>
+<th>蓝</th>
+<th>紫</th>
+<th>灰</th>
+<th>白</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数字</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>倍率</td>
+<td>×1</td>
+<td>×10</td>
+<td>×100</td>
+<td>×1k</td>
+<td>×10k</td>
+<td>×100k</td>
+<td>×1M</td>
+<td>×10M</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>例如&quot;棕黑红金&quot;：有效数字为 1、0，倍率 ×100，故阻值 10×100Ω＝1kΩ，误差 ±5%。练习时先读色环、再用电表验证，两者一致才说明读数正确。</p>
+<p><strong>电容的测量</strong>利用充电现象。把表笔跨接在电容两端（注意电解电容黑表笔接正极），开始瞬间电容相当于短路，充电电流大，指针迅速向右偏转；随着电容充满，充电电流趋于零，指针逐渐回到 <strong>∞</strong>。因此：&quot;指针先偏转、后慢慢回到 ∞&quot;＝电容正常、漏电小；&quot;指针不回到 ∞&quot;＝漏电或击穿；&quot;指针不动&quot;＝开路。测完应断开表笔，并把电容短接放电。</p>
+<p><strong>电感的测量</strong>看到的是线圈的直流电阻。电感对直流相当于导线，表笔接线圈两端稳定后的读数，就是漆包线的<strong>直流等效电阻</strong>（一般很小，几欧到几十欧），而不是&quot;感抗&quot;。本工程中实物电感的线圈电阻约为 10Ω。</p>
+<h2>五、半导体器件引脚的判别</h2>
+<p>半导体器件都有极性，接反可能不工作甚至烧坏，因此&quot;判别引脚&quot;是重点。</p>
+<h3>5.1 二极管：判别阳、阴极</h3>
+<p>二极管内部是一个 PN 结，正向电阻小、反向电阻极大。</p>
+<ul>
+<li>黑表笔接阳极、红表笔接阴极：<strong>正向导通</strong>，指针偏转大（阻值小）；</li>
+<li>红表笔接阳极、黑表笔接阴极：<strong>反向截止</strong>，指针几乎不动（∞）。</li>
+</ul>
+<p>结论：<strong>阻值小的一次，黑表笔所接为阳极（正极），红表笔所接为阴极（负极）</strong>。数字万用表用&quot;二极管档&quot;可直接读出正向导通压降（硅管约 0.6～0.7V）。</p>
+<p><img src="docs/docs-img/fig3-%E4%BA%8C%E6%9E%81%E7%AE%A1%E4%B8%8E%E4%B8%89%E6%9E%81%E7%AE%A1%E5%88%A4%E5%88%AB.svg" alt="图3 二极管与三极管引脚的万用表判别"></p>
+<h3>5.2 三极管：判别基极、类型与 C/E</h3>
+<p>三极管有两个 PN 结（B-E、B-C）。<strong>先找基极：</strong> 黑表笔固定接某一脚，红表笔分别接另外两脚，若两次阻值都很小，说明这一脚就是<strong>基极</strong>（两个结都正向导通）。由于此时黑表笔接的是基极且两结均导通，基极为 P 型区，该管是 <strong>NPN</strong>；若两结均反向截止，则为 <strong>PNP</strong>。</p>
+<p><strong>再分集电极 C 与发射极 E：</strong> 黑表笔接基极，并与假定的某一极短接，红表笔接另一极。<strong>指针偏转较大（阻值较小）的一次，黑表笔所接为集电极 C，另一极为发射极 E</strong>。这是因为 C、E 两个 PN 结的掺杂浓度不同，正向压降略有差异。</p>
+<h3>5.3 晶闸管：判别门极与阴极</h3>
+<p>晶闸管的<strong>门极 G 与阴极 K 之间是一个 PN 结</strong>，可按二极管的方法测量：黑表笔接门极、红表笔接阴极时正向导通（阻值小），反接则为 ∞。剩下的一脚即<strong>阳极 A</strong>。本工程中实物晶闸管在 R×100 档正向读数约 500Ω。晶闸管一旦被触发导通即可自锁保持，这也是它与普通二极管的重要区别。</p>
+<h3>5.4 IGBT：判别集电极、发射极与门极</h3>
+<p>IGBT 的 C-E 之间有一个<strong>体二极管</strong>（E 为阳极、C 为阴极），而门极 G 是<strong>绝缘栅</strong>，与 C、E 之间电阻都极大（∞）。因此：</p>
+<ul>
+<li>黑表笔接某脚、红表笔接另一脚，测得<strong>正向导通（阻值小）<strong>时，黑表笔所接为</strong>发射极 E</strong>，红表笔所接为<strong>集电极 C</strong>；</li>
+<li>与门极之间无论正反向都测不出 PN 结，说明该脚是门极 G。</li>
+</ul>
+<p>本工程中实物 IGBT 在 R×100 档的 C-E 正向读数约为 1417Ω。注意 IGBT 的门极不能悬空、更不能超压，否则容易损坏。</p>
+<p>下表汇总了&quot;指针万用表电阻档&quot;对各种元器件的典型现象与判断结论，可作为实操时的速查表。</p>
+<table>
+<thead>
+<tr>
+<th>元器件</th>
+<th>指针现象</th>
+<th>判断结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电阻</td>
+<td>读数稳定不随时间变化</td>
+<td>读数即阻值</td>
+</tr>
+<tr>
+<td>电容</td>
+<td>先向右偏转，随后慢慢回到 ∞</td>
+<td>正常（漏电小）；不回 ∞ 为漏电/击穿</td>
+</tr>
+<tr>
+<td>电感</td>
+<td>稳定的小阻值</td>
+<td>线圈的直流等效电阻</td>
+</tr>
+<tr>
+<td>二极管</td>
+<td>一个方向阻值小、反向 ∞</td>
+<td>阻值小的一次，黑笔所接为阳极</td>
+</tr>
+<tr>
+<td>三极管</td>
+<td>黑笔接某脚、另两脚均小</td>
+<td>该脚为基极，且为 NPN</td>
+</tr>
+<tr>
+<td>晶闸管</td>
+<td>黑笔接门极、红笔接阴极时阻值小</td>
+<td>门极-阴极之间为 PN 结</td>
+</tr>
+<tr>
+<td>IGBT</td>
+<td>黑笔接发射极、红笔接集电极时阻值小</td>
+<td>C-E 间为体二极管</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/fig4-%E6%99%B6%E9%97%B8%E7%AE%A1%E4%B8%8EIGBT%E5%88%A4%E5%88%AB.svg" alt="图4 晶闸管与 IGBT 引脚的万用表判别"></p>
+<h2>六、数字万用表的补充测量</h2>
+<p>数字万用表（DMM）比指针表更直观，电阻档把结果直接显示在屏幕上。测量电阻时，把红表笔插入 VΩ 孔、黑表笔插入 COM 孔，选好量程后读数即可；开路或超量程时显示 <code>O.L</code>。</p>
+<p><strong>二极管档</strong>是数字表的特色：它向被测器件注入约 1mA 的小电流，直接显示管压降。红表笔接正极、黑表笔接负极，若显示 0.3～3V 即为正向导通（硅管约 0.68V）；若显示 <code>O.L</code> 则为反向或开路。因此数字表特别适合验证二极管、三极管、晶闸管和 IGBT 的引脚。</p>
+<p>需要强调的是：<strong>电阻档与二极管档的判别结果必须一致</strong>。因为指针表的黑表笔（COM）是表内电池正极，而数字表的红表笔（VΩ）才是正极——两者&quot;看正极&quot;的表笔颜色不同，但物理原理相同，结论也应当互相印证。</p>
+<h2>七、仿真平台操作指南</h2>
+<ol>
+<li><strong>选择元器件</strong>：左侧 7 个为&quot;实物&quot;元件，右侧 7 个为对应的&quot;电路符号&quot;，可对照点击识别。</li>
+<li><strong>调出仪表</strong>：点击工具栏&quot;选择仪表&quot;，勾选&quot;指针万用表（MF47）&quot;或&quot;数字万用表&quot;；不需要的仪表应取消勾选收起。</li>
+<li><strong>接线</strong>：点击元件引脚（小圆点）依次连接两根导线即可接线；测量表笔（VΩ、COM）按前述规则接到被测元件两端。</li>
+<li><strong>运行流程</strong>：在工具栏的下拉框选择&quot;1. 识别电阻并测量&quot;等任务，再点击&quot;自动演示 / 单步演示 / 演练 / 评估&quot;开始。自动演示会高亮并指向每一步的目标部件，接线以动画逐根绘制，并在填空题、测试题中给出答案与解析。</li>
+<li><strong>快捷按钮</strong>：&quot;自动接线&quot;用于快速复位接线；&quot;重置系统&quot;用于清空状态重新开始。</li>
+</ol>
+<p>以流程&quot;1. 识别电阻并测量&quot;为例：先点击右侧的<strong>电阻符号</strong>、再点击左侧的<strong>色环电阻实物</strong>，完成识别；接着从&quot;选择仪表&quot;调出 MF47，旋到 R×100 档，短接 VΩ 与 COM 进行欧姆调零后断开短接线；然后把表笔接到色环电阻两端，先读出阻值，最后把测量结果填入填空题。选择&quot;自动演示&quot;时，每一步都会用箭头指出目标部件并自动、逐步地接线；选择&quot;演练/评估&quot;时则由学生亲手操作，系统按每一步的检查条件自动判定是否通过。</p>
+<p>流程 2～6 分别针对电容与电感、二极管、三极管、晶闸管、IGBT，操作思路完全一致：<strong>识符号 → 认实物 → 调出万用表 → 选档调零 → 测量读数 → 判断引脚/极性 → 填写答案</strong>。建议对照本课图 3、图 4 的接线方式，边做边想&quot;为什么这样接、结果说明什么&quot;。</p>
+<h2>八、安全注意事项与思考题</h2>
+<p>使用万用表时务必注意：测量前先确认档位与量程；电阻档绝对不能去测带电的电路；测电容前必须放电；更换量程后要重新欧姆调零；测完收档。</p>
+<p>思考题：</p>
+<ol>
+<li>为什么指针表测电容时，指针会先向右偏转，再慢慢回到 ∞？</li>
+<li>用指针表判别二极管极性时，为什么&quot;阻值小的一次黑表笔所接为阳极&quot;？</li>
+<li>三极管的基极、晶闸管的门极、IGBT 的门极，在测量上各有什么特点？</li>
+<li>为什么测量电感得到的是线圈的直流电阻，而不是感抗？</li>
+<li>同样是&quot;看正极&quot;，指针表的黑表笔和数字表的红表笔为什么颜色不同？</li>
+</ol>
+<p>理解并掌握以上内容，就完成了从&quot;认识元器件&quot;到&quot;会用万用表测量、判别&quot;的入门训练，为后续的电路识图与故障检修打下基础。</p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/常用电子元器件识别与测量.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a> · <a href="dg2.html">dg2</a></p>
+</div>
     </div>
   </div>
 </div>

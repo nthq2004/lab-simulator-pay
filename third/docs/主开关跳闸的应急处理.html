@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主开关跳闸的应急处理</title>
+<meta name="description" content="适用于船舶电气 / 轮机专业的&quot;船舶电站运行与故障应急&quot;实训。 学习目标：① 说清船用主开关（框架式空气断路器）的过载、欠压、短路、逆功率、频差/非同期五类保护； ② 会按现象判断跳闸原因；③ 能按&quot;先恢复供电、后排故障&quot;的原则完成应急处置；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,主开关跳闸的应急处理">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主开关跳闸的应急处理">
+<meta property="og:description" content="适用于船舶电气 / 轮机专业的&amp;quot;船舶电站运行与故障应急&amp;quot;实训。 学习目标：① 说清船用主开关（框架式空气断路器）的过载、欠压、短路、逆功率、频差/非同期五类保护； ② 会按现象判断跳闸原因；③ 能按&amp;quot;先恢复供电、后排故障&amp;quot;的原则完成应急处置；…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主开关跳闸的应急处理">
+<meta name="twitter:description" content="适用于船舶电气 / 轮机专业的&amp;quot;船舶电站运行与故障应急&amp;quot;实训。 学习目标：① 说清船用主开关（框架式空气断路器）的过载、欠压、短路、逆功率、频差/非同期五类保护； ② 会按现象判断跳闸原因；③ 能按&amp;quot;先恢复供电、后排故障&amp;quot;的原则完成应急处置；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "主开关跳闸的应急处理", "item": "https://wangaijun.click/third/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86"}]}, {"@type": "Article", "headline": "主开关跳闸的应急处理", "description": "适用于船舶电气 / 轮机专业的&quot;船舶电站运行与故障应急&quot;实训。 学习目标：① 说清船用主开关（框架式空气断路器）的过载、欠压、短路、逆功率、频差/非同期五类保护； ② 会按现象判断跳闸原因；③ 能按&quot;先恢复供电、后排故障&quot;的原则完成应急处置；…", "url": "https://wangaijun.click/third/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>主开关跳闸的应急处理</span></nav>
+  <a class="to-sim" href="../dq5-2-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主开关跳闸的应急处理</h1>
+<blockquote>
+<p>适用于船舶电气 / 轮机专业的&quot;船舶电站运行与故障应急&quot;实训。
+学习目标：① 说清船用主开关（框架式空气断路器）的过载、欠压、短路、逆功率、频差/非同期五类保护；
+② 会按现象判断跳闸原因；③ 能按&quot;先恢复供电、后排故障&quot;的原则完成应急处置；
+④ 能解释一台机逆功率跳闸为何会连带全船失电。</p>
+</blockquote>
+<h2>一、装置组成</h2>
+<p><img src="docs-img/main-switch-trip-circuit.svg" alt="图 1 组成原理"></p>
+<p>仿真台架是一套双机双主开关的船舶电站：1#、2# 同步发电机（各 80 kW / 400 V / 50 Hz）分别经
+船用框架式空气断路器 QF1、QF2 送入同一段汇流排 BUS1；汇流排经 QF3 带三盏照明灯，并接一台
+三相可调负载（默认 20 kW，可在参数界面改为 110 kW 等）。</p>
+<p>两台机组各配一块<strong>发电机组遥控面板</strong>：遥控起动/停止、调速旋钮、合闸/分闸按钮，LCD 显示电压、
+频率、电流、有功与功率因数。控制电源为 DC 24 V，供主开关的失压脱扣线圈、储能电机与合闸/分励线圈。</p>
+<p><strong>数字同步表</strong>接在汇流排 A 相与&quot;待并机 A 相&quot;之间，<strong>选择开关</strong>（OFF / 1 / 2 / 3）决定接入哪台待并机。
+母线<strong>无电</strong>时合闸联锁直接放行；母线<strong>有电</strong>时必须把选择开关扳到本机档位，联锁才允许合闸——
+这一机制强制操作者先看同步表再合闸。</p>
+<h2>二、主开关为什么会跳闸</h2>
+<p><img src="docs-img/main-switch-trip-protections.svg" alt="图 2 五项保护与整定值"></p>
+<table>
+<thead>
+<tr>
+<th>保护</th>
+<th>本工程整定</th>
+<th>典型动作结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>过载</td>
+<td>&gt; 额定 120%（96 kW）持续 15 s</td>
+<td>只跳主开关，发电机不停机</td>
+</tr>
+<tr>
+<td>欠压</td>
+<td>&lt; 额定 85% 持续 2 s</td>
+<td>跳主开关，发电机可能仍在空转</td>
+</tr>
+<tr>
+<td>短路</td>
+<td>瞬时</td>
+<td>全部主开关跳闸，全船失电</td>
+</tr>
+<tr>
+<td>逆功率</td>
+<td>吸收有功 &gt; 8 kW 持续 5 s</td>
+<td>故障机解列，负荷转移给其余机组</td>
+</tr>
+<tr>
+<td>频差/非同期</td>
+<td>频差 &gt; ±0.5 Hz 或相位 60°～270°</td>
+<td>合闸瞬间全部主开关跳闸</td>
+</tr>
+</tbody></table>
+<p>判断跳闸原因，主要看<strong>跳闸后发电机的状态</strong>：发电机停机、母线无电 → 多为原动机机械故障；
+发电机仍在运行、电压正常 → 多为过载或分励/保护动作；发电机在运行但电压明显偏低 → AVR 或励磁故障；
+跳闸瞬间伴随冲击、且发生在并车合闸之后 → 非同期/频差保护。</p>
+<h2>三、应急处置的基本流程</h2>
+<p><img src="docs-img/main-switch-trip-flow.svg" alt="图 3 应急处置流程"></p>
+<p><strong>总原则：先恢复供电保障船舶安全，再查明原因排除故障；原因不明严禁强行合闸。</strong></p>
+<ol>
+<li><strong>确认现象</strong>：主开关分位、母线电压为零、照明熄灭、机组状态指示灯与 LCD 读数。</li>
+<li><strong>判断原因</strong>：按上节&quot;发电机状态&quot;快速分类，必要时查看故障报警。</li>
+<li><strong>恢复供电</strong>：起动备用机组（或另一台机组），建压后合闸，优先接通重要负载。</li>
+<li><strong>排除故障</strong>：机械故障查出燃油/滑油/冷却水问题；欠压检查 AVR 与励磁；短路必须隔离故障点、
+测量绝缘合格后方可送电。</li>
+<li><strong>恢复并联</strong>：故障机修复后重新起动 → 选择开关扳本机档 → 调速使频差 0.1～0.3 Hz →
+相位进入允许区时合闸 → 均衡分配负荷。</li>
+</ol>
+<h2>四、四类典型跳闸的处置要点</h2>
+<ul>
+<li><strong>机械故障（冷却水温高、滑油低压、超速）</strong>：原动机保护停机，母线失压引起主开关欠压跳闸。
+母线已无电，跳闸机组合闸也没有电源，<strong>必须先由备用机组供电</strong>，故障排除后该机才能重新并网。</li>
+<li><strong>过载</strong>：主开关跳闸只切断负载回路，发电机仍在额定转速运行，跳闸后负载自动卸载，
+<strong>可以直接合闸</strong>；但应先把大负载减下来再投入，否则会再次过载。</li>
+<li><strong>欠压</strong>：发电机多仍在运行而电压不足，此时合闸等于把低电压送到全船，应先由另一台机供电，
+修好 AVR 后再并网。</li>
+<li><strong>干线短路</strong>：短路电流极大，保护瞬时动作。<strong>严禁反复强行合闸</strong>，必须查明短路原因
+（绝缘破损、进水、误操作、检修遗留物）、隔离并确认绝缘后方可送电。若因保护选择性配合不当
+造成上级主开关误跳、扩大停电范围，应先恢复非故障段供电，再隔离故障支路排故。</li>
+</ul>
+<h2>五、逆功率为何会连带全船失电</h2>
+<p><img src="docs-img/main-switch-trip-revpower-chain.svg" alt="图 4 逆功率链式后果"></p>
+<p>并网运行的发电机，原动机失去动力后转子失去驱动转矩，同步发电机在电网上变成<strong>同步电动机</strong>运行，
+从电网吸收有功，即<strong>逆功率</strong>（有功为负）。若不切除，电网会拖着柴油机反转，极易损坏机械。
+本工程逆功率达 8 kW 持续 5 s 即跳闸解列。</p>
+<p>危险在于<strong>负荷转移</strong>：两台机各带约 50 kW，故障机解列后它承担的 50 kW 瞬间全部加到另一台机上，
+该机接近或超过 120% 额定，过载保护延时 15 s 跳闸，于是<strong>全船失电</strong>。这解释了运行中必须
+均衡分配负载、监视原动机状态的原因，也说明应急恢复时要先减载、再合闸。</p>
+<h2>六、操作与自测</h2>
+<ul>
+<li>工具栏「自动接线」接好主回路与控制回路（本电路 68 根导线，允许瞬时接线）；
+「故障设置」中勾选故障并「应用设置」生效；参数（负载功率等）在组件右键「参数设置」中修改，
+改完必须点「保存」。</li>
+<li>任务下拉框提供 5 个练习：机械故障、过载、逆功率、欠压、短路各一条应急处理流程。</li>
+</ul>
+<p><strong>自测</strong>：① 过载跳闸与机械故障跳闸，处置上最大的区别是什么？② 欠压跳闸后能否直接合闸？
+③ 一台机逆功率跳闸后，另一台机为什么也会跳？④ 干线短路跳闸后，为什么严禁强行合闸？</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq5-2-1.html">主开关跳闸的应急处理（交互式仿真）</a></li>
+      <li><a href="./%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%90%84%E6%A8%A1%E5%9D%97%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">自动控制系统各模块的功能测试</a></li>
+      <li><a href="./%E8%88%B9%E8%88%B6%E5%8F%91%E7%94%B5%E6%9C%BA%E4%B8%BB%E5%BC%80%E5%85%B3%E4%BB%BF%E7%9C%9F.html">船舶发电机主开关仿真</a></li>
+      <li><a href="./%E8%88%B9%E8%88%B6%E5%8F%91%E7%94%B5%E6%9C%BA%E4%BF%9D%E6%8A%A4%E4%BB%BF%E7%9C%9F.html">船舶发电机保护仿真</a></li>
+      <li><a href="./%E8%88%B9%E8%88%B6%E5%8F%91%E7%94%B5%E6%9C%BA%E7%BB%84%E5%B9%B6%E8%BD%A6%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F.html">船舶发电机组并车操作仿真</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主开关跳闸的应急处理</footer>
+</body>
+</html>

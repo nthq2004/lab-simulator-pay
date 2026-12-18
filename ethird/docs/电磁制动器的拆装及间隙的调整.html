@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电磁制动器的拆装及间隙的调整</title>
+<meta name="description" content="适用对象：圆盘式电磁制动器（失电制动器 / Spring-Set Brake） 本文档配套仿真教学平台（sys01-brake），以下操作流程均可在软件中演示： ① 识别圆盘式电磁制动器的组件 → ② 电磁制动器松闸/抱闸原理 → ③ 气隙调节与塞尺测量 --…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%94%B5%E7%A3%81%E5%88%B6%E5%8A%A8%E5%99%A8%E7%9A%84%E6%8B%86%E8%A3%85%E5%8F%8A%E9%97%B4%E9%9A%99%E7%9A%84%E8%B0%83%E6%95%B4">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,电磁制动器的拆装及间隙的调整">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电磁制动器的拆装及间隙的调整">
+<meta property="og:description" content="适用对象：圆盘式电磁制动器（失电制动器 / Spring-Set Brake） 本文档配套仿真教学平台（sys01-brake），以下操作流程均可在软件中演示： ① 识别圆盘式电磁制动器的组件 → ② 电磁制动器松闸/抱闸原理 → ③ 气隙调节与塞尺测量 --…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%94%B5%E7%A3%81%E5%88%B6%E5%8A%A8%E5%99%A8%E7%9A%84%E6%8B%86%E8%A3%85%E5%8F%8A%E9%97%B4%E9%9A%99%E7%9A%84%E8%B0%83%E6%95%B4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电磁制动器的拆装及间隙的调整">
+<meta name="twitter:description" content="适用对象：圆盘式电磁制动器（失电制动器 / Spring-Set Brake） 本文档配套仿真教学平台（sys01-brake），以下操作流程均可在软件中演示： ① 识别圆盘式电磁制动器的组件 → ② 电磁制动器松闸/抱闸原理 → ③ 气隙调节与塞尺测量 --…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "电磁制动器的拆装及间隙的调整", "item": "https://wangaijun.click/ethird/docs/%E7%94%B5%E7%A3%81%E5%88%B6%E5%8A%A8%E5%99%A8%E7%9A%84%E6%8B%86%E8%A3%85%E5%8F%8A%E9%97%B4%E9%9A%99%E7%9A%84%E8%B0%83%E6%95%B4"}]}, {"@type": "Article", "headline": "电磁制动器的拆装及间隙的调整", "description": "适用对象：圆盘式电磁制动器（失电制动器 / Spring-Set Brake） 本文档配套仿真教学平台（sys01-brake），以下操作流程均可在软件中演示： ① 识别圆盘式电磁制动器的组件 → ② 电磁制动器松闸/抱闸原理 → ③ 气隙调节与塞尺测量 --…", "url": "https://wangaijun.click/ethird/docs/%E7%94%B5%E7%A3%81%E5%88%B6%E5%8A%A8%E5%99%A8%E7%9A%84%E6%8B%86%E8%A3%85%E5%8F%8A%E9%97%B4%E9%9A%99%E7%9A%84%E8%B0%83%E6%95%B4", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>电磁制动器的拆装及间隙的调整</span></nav>
+  <a class="to-sim" href="../dg8-2-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电磁制动器的拆装及间隙的调整</h1>
+<blockquote>
+<p>适用对象：圆盘式电磁制动器（失电制动器 / Spring-Set Brake）
+本文档配套仿真教学平台（<code>sys01-brake</code>），以下操作流程均可在软件中演示：
+① 识别圆盘式电磁制动器的组件 → ② 电磁制动器松闸/抱闸原理 → ③ 气隙调节与塞尺测量</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>圆盘式电磁制动器是一种<strong>失电制动器</strong>（通电松闸、断电抱闸）。它依靠电磁力与弹簧力的平衡实现制动与释放：</p>
+<ul>
+<li><strong>断电时</strong>：复位弹簧推动衔铁压紧摩擦片，使摩擦片压住制动盘并压向固定压板，产生摩擦力矩实现<strong>抱闸</strong>——这也是其作为安全制动器的核心优势：任何断电或故障状态下都能自动制停，保障设备安全。</li>
+<li><strong>通电时</strong>：电磁铁产生吸力克服弹簧力，将衔铁吸离制动盘，摩擦片与制动盘分离，转轴可<strong>自由旋转</strong>。</li>
+</ul>
+<p>通过三个配套仿真流程，可以依次完成：部件认知 → 通电/断电动作原理观察 → 工作气隙的测量与调整。</p>
+<hr>
+<h2>二、电磁制动器的组成</h2>
+<p>圆盘式电磁制动器主要由以下部件构成：</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>作用</th>
+<th>仿真识别步骤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>电磁铁线圈</strong></td>
+<td>绕在 E 形静铁心的中柱上，通电后产生电磁力吸合衔铁</td>
+<td>流程1 第1步</td>
+</tr>
+<tr>
+<td><strong>螺旋复位弹簧</strong> ⨯2</td>
+<td>上下各一根，安装在铁心与衔铁之间；断电时推动衔铁右移实现抱闸</td>
+<td>流程1 第2步</td>
+</tr>
+<tr>
+<td><strong>衔铁 + 摩擦片</strong></td>
+<td>动衔铁可沿导向杆轴向滑动，右侧面贴有摩擦片；通电时被吸向铁心、摩擦片脱离制动盘（松闸）</td>
+<td>流程1 第3步</td>
+</tr>
+<tr>
+<td><strong>制动盘</strong></td>
+<td>固定在转轴上，与转轴同步旋转；抱闸时摩擦片压紧制动盘产生摩擦力矩</td>
+<td>流程1 第4步</td>
+</tr>
+<tr>
+<td><strong>固定压板</strong></td>
+<td>与磁轭（E形铁心）刚性连接，作为摩擦副的固定侧，承受摩擦力矩</td>
+<td>流程1 第3/4步</td>
+</tr>
+<tr>
+<td><strong>工作气隙调节旋钮</strong></td>
+<td>位于磁轭左侧，可调节工作气隙（0.3 ～ 1.5mm），向上拖动或滚轮调节</td>
+<td>流程1 第5步</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>关键在于记住动作链</strong>：
+<code>线圈通电 → 电磁力吸合衔铁（压缩弹簧）→ 摩擦片离开制动盘 → 松闸</code>；
+<code>线圈断电 → 弹簧推动衔铁右移 → 摩擦片压紧制动盘 → 抱闸</code>。</p>
+</blockquote>
+<hr>
+<h2>三、工作原理（失电制动原理）</h2>
+<h3>3.1 抱闸（失电）状态</h3>
+<p>断电时，电磁力消失，复位弹簧处于<strong>自然伸长</strong>状态，推动衔铁整体右移，摩擦片压紧制动盘，制动盘被压向固定压板，依靠接触面的摩擦力矩使转轴减速并停止旋转。</p>
+<p><img src="docs-img/dg822-brake-hold.svg" alt="图1 抱闸（失电）状态"></p>
+<h3>3.2 松闸（通电）状态</h3>
+<p>线圈通以 DC24V 后，电磁铁产生吸力将衔铁吸向铁心极面（中柱端面），同时<strong>压缩复位弹簧</strong>；摩擦片与制动盘分离，制动盘与转轴恢复自由，可自由旋转、转速稳定不衰减。</p>
+<p><img src="docs-img/dg822-brake-release.svg" alt="图2 松闸（通电）状态"></p>
+<h3>3.3 三种工作状态速览</h3>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>线圈状态</th>
+<th>弹簧状态</th>
+<th>衔铁位置</th>
+<th>摩擦片</th>
+<th>转轴</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>松闸（运行）</strong></td>
+<td>通电 DC24V</td>
+<td>压缩</td>
+<td>吸合靠向铁心</td>
+<td>脱离制动盘（释放间隙≈工作气隙）</td>
+<td>可自由旋转，转速稳定</td>
+</tr>
+<tr>
+<td><strong>抱闸（停车/安全）</strong></td>
+<td>断电</td>
+<td>自然伸长</td>
+<td>右移压紧</td>
+<td>压紧制动盘并压向固定压板</td>
+<td>减速停止（制动时间常数 ≈0.12s）</td>
+</tr>
+<tr>
+<td><strong>断电事故</strong></td>
+<td>断电</td>
+<td>自然伸长</td>
+<td>右移压紧</td>
+<td>压紧制动盘</td>
+<td>自动制停（失电保护）</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>仿真操作</strong>（流程2）：</p>
+<ol>
+<li>接线：直流电源 <code>+</code> → 线圈 <code>A1</code>，直流电源 <code>-</code> → 线圈 <code>A2</code>，接通 DC24V；</li>
+<li>观察衔铁吸合、弹簧压缩、摩擦片脱离制动盘（松闸）；</li>
+<li>拨动转轴：可自由旋转、转速稳定不衰减（松闸阻尼时间常数 ≈25s）；</li>
+<li>关闭电源：弹簧推动衔铁右移、摩擦片压紧制动盘（抱闸），转轴减速停止。</li>
+</ol>
+</blockquote>
+<hr>
+<h2>四、工作气隙的概念及影响</h2>
+<h3>4.1 两个关键间隙</h3>
+<ul>
+<li><strong>工作气隙 δ</strong>（可调间隙）：衔铁处于<strong>抱闸位置</strong>时，衔铁左端面与铁芯极面（中柱端面）之间的间隙，正常值约 <strong>0.8mm</strong>，调节范围为 <strong>0.3 ～ 1.5mm</strong>。气隙调节旋钮调节的就是这一间隙。</li>
+<li><strong>释放间隙</strong>（随动间隙）：衔铁吸合后（松闸状态），摩擦片与制动盘之间分离的距离，其大小<strong>约等于</strong>工作气隙。</li>
+</ul>
+<h3>4.2 气隙大小的影响</h3>
+<table>
+<thead>
+<tr>
+<th>气隙状况</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>过小</strong>（&lt; 0.3mm）</td>
+<td>电磁吸力足够强，但<strong>释放间隙不足</strong>：松闸后摩擦片可能与制动盘发生<strong>剐蹭</strong>，产生噪声、加剧磨损、增加空载阻力</td>
+</tr>
+<tr>
+<td><strong>正常</strong>（≈ 0.8mm）</td>
+<td>电磁吸力充足、释放间隙足够，吸合可靠、分离彻底，摩擦片无剐蹭</td>
+</tr>
+<tr>
+<td><strong>过大</strong>（&gt; 1.2mm）</td>
+<td>磁路磁阻增大，<strong>电磁吸力不足</strong>，衔铁吸合不到位甚至吸不住 → <strong>松闸不彻底</strong>，摩擦片带摩擦动、转轴拖滞、制动器过热</td>
+</tr>
+</tbody></table>
+<h3>4.3 气隙为什么会变大？</h3>
+<p>摩擦片是易损件，使用磨损后厚度变薄。由于<strong>磁轭（固定压板侧）位置不动</strong>，摩擦片每磨损一部分，抱闸时衔铁整体就得更靠近制动盘补偿磨损，使<strong>衔铁左端面与铁心极面之间的工作气隙自动增大</strong>。</p>
+<blockquote>
+<p><strong>仿真故障演示</strong>（流程3 第1步）：勾选「摩擦片磨损 0.5mm」故障并应用后，工作气隙由 0.80mm 自动增大到 <strong>1.30mm</strong>。这正是&quot;摩擦片磨损 → 气隙变大&quot;的真实映射。</p>
+</blockquote>
+<hr>
+<h2>五、塞尺及其使用</h2>
+<h3>5.1 塞尺（Feeler Gauge / 厚度规）</h3>
+<p>塞尺由<strong>手柄</strong>和一组<strong>扇形排列的薄钢片</strong>（塞尺片）组成，各片厚度不同。本仿真中塞尺片系列为：</p>
+<table>
+<thead>
+<tr>
+<th>塞尺片编号</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>厚度 (mm)</td>
+<td>0.3</td>
+<td>0.5</td>
+<td><strong>0.6</strong></td>
+<td><strong>0.8</strong></td>
+<td>1.0</td>
+<td><strong>1.2</strong></td>
+<td><strong>1.5</strong></td>
+</tr>
+</tbody></table>
+<p><img src="docs-img/dg822-feeler-gauge.svg" alt="图3 塞尺示意图"></p>
+<h3>5.2 测量原理</h3>
+<blockquote>
+<p><strong>塞尺片厚度 &lt; 气隙</strong> → 可<strong>顺利插入</strong>；
+<strong>塞尺片厚度 ≥ 气隙</strong> → <strong>卡阻</strong>（紧配合/无法滑入）。</p>
+</blockquote>
+<p>用一组不同厚度的塞尺片逐片试插，即可估计出气隙范围：</p>
+<pre><code>能插入的最大厚度 ≤ 气隙 &lt; 不能插入的最小厚度
+</code></pre>
+<h3>5.3 测量操作步骤（仿真流程3 第2/4步）</h3>
+<ol>
+<li>确认制动器已<strong>断电抱闸</strong>（通电松闸状态下测量会被拒绝，必须先断电）；</li>
+<li>点击选择一片塞尺片（选中后该片高亮、略微伸出）；</li>
+<li>点击手柄右侧「测量」按钮，塞尺片插入制动器工作气隙；</li>
+<li>读取手柄左侧结果：<ul>
+<li><code>✅ 顺利插入 → 气隙 &gt; 该片厚度</code></li>
+<li><code>❌ 卡阻 → 气隙 ≤ 该片厚度</code></li>
+</ul>
+</li>
+<li>更换塞尺片厚度，从小到大逐片试插，寻找&quot;插入 / 卡阻&quot;边界。</li>
+</ol>
+<h3>5.4 测量实例（对照流程3）</h3>
+<p><strong>故障状态（气隙 ≈ 1.3mm）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>塞尺片</th>
+<th>结果</th>
+<th>推论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.2mm</td>
+<td>✅ 顺利插入</td>
+<td>气隙 &gt; 1.2mm</td>
+</tr>
+<tr>
+<td>1.5mm</td>
+<td>❌ 卡阻</td>
+<td>气隙 ≤ 1.5mm</td>
+</tr>
+</tbody></table>
+<p>→ <strong>结论：工作气隙在 1.2 ～ 1.5mm 之间，明显偏大，需要调整。</strong></p>
+<p><strong>调整后（气隙 ≈ 0.8mm）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>塞尺片</th>
+<th>结果</th>
+<th>推论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.6mm</td>
+<td>✅ 顺利插入</td>
+<td>气隙 &gt; 0.6mm</td>
+</tr>
+<tr>
+<td>0.8mm</td>
+<td>❌ 卡阻</td>
+<td>气隙 ≤ 0.8mm</td>
+</tr>
+</tbody></table>
+<p>→ <strong>结论：工作气隙已恢复到 0.8mm 左右，符合标准。</strong></p>
+<hr>
+<h2>六、拆装与更换摩擦片</h2>
+<blockquote>
+<p>当工作气隙过大且无法通过调节旋钮恢复（如摩擦片磨损量超出调节范围）时，需要<strong>拆装更换摩擦片</strong>。</p>
+</blockquote>
+<h3>6.1 拆卸步骤</h3>
+<ol>
+<li><strong>断电并做好安全防护</strong>：切断电源，确认制动器处于抱闸状态，防止拆装过程中衔铁意外动作；</li>
+<li><strong>解除紧固</strong>：松开磁轭/压板的紧固螺栓，取下固定压板；</li>
+<li><strong>取出衔铁组件</strong>：沿导向杆取下衔铁，检查摩擦片磨损情况；</li>
+<li><strong>拆卸摩擦片</strong>：卸下旧摩擦片，检查其剩余厚度与铆钉头是否露出；<ul>
+<li>摩擦片厚度磨损至极限（本仿真中磨损 0.5mm 即触发故障告警）时 <strong>必须更换</strong>；</li>
+<li>若铆钉头已接近或露出摩擦面，也必须更换（铆钉头会刮伤制动盘）。</li>
+</ul>
+</li>
+</ol>
+<h3>6.2 装配步骤</h3>
+<ol>
+<li>清洁衔铁安装面与导向杆；</li>
+<li>安装<strong>新摩擦片</strong>，确保与衔铁贴合平整；</li>
+<li>装回衔铁组件、固定压板并紧固螺栓；</li>
+<li><strong>重新检查并调整工作气隙</strong>至标准值 <strong>0.8mm</strong>（见第七章）；</li>
+<li>通电试运转：松闸应彻底（无剐蹭异响）、抱闸应可靠。</li>
+</ol>
+<blockquote>
+<p><strong>仿真故障修复</strong>（流程3 第1步演示）：勾选「摩擦片磨损0.5mm」后气隙 0.8→1.3mm；执行修复（更换摩擦片）后磨损量归零、<strong>自动恢复故障前的气隙</strong>。</p>
+</blockquote>
+<hr>
+<h2>七、工作气隙的调整</h2>
+<h3>7.1 调节装置</h3>
+<p>工作气隙由<strong>磁轭左侧的「气隙调节」旋钮</strong>调节：</p>
+<ul>
+<li>仿真操作：<strong>向上拖动</strong>旋钮或滚动滚轮可增减气隙；</li>
+<li>调节范围：<strong>0.3 ～ 1.5mm</strong>，标准值约 <strong>0.8mm</strong>；</li>
+<li>调节过程中制动器画面上方会实时显示 <code>工作气隙 x.xxmm</code>。</li>
+</ul>
+<h3>7.2 调整方法（仿真流程3 第3步）</h3>
+<ol>
+<li>确认制动器<strong>断电抱闸</strong>（在抱闸位置测量才是工作气隙）；</li>
+<li>用旋钮逐步调节气隙，观察气隙数值变化：<ul>
+<li>故障状态下气隙为 1.30mm → 依次调到 <strong>1.1 → 0.9 → 0.8mm</strong>；</li>
+</ul>
+</li>
+<li>调至标准值 0.80mm 后停止；</li>
+<li>用塞尺复核（参考 5.4 节）：0.6mm 插入、0.8mm 卡阻，即确认气隙恢复。</li>
+</ol>
+<h3>7.3 调整注意事项</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>调整时机</td>
+<td>必须在<strong>断电抱闸</strong>状态下进行</td>
+</tr>
+<tr>
+<td>标准值</td>
+<td>0.8mm（各型号以铭牌为准）</td>
+</tr>
+<tr>
+<td>过大危害</td>
+<td>电磁吸力不足 → 松闸不彻底、摩擦片带摩擦动、发热</td>
+</tr>
+<tr>
+<td>过小危害</td>
+<td>释放间隙不足 → 松闸后摩擦片剐蹭、异响、磨损加剧</td>
+</tr>
+<tr>
+<td>调整后</td>
+<td>必须用塞尺复核，并做通电/断电动作试验</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、三个仿真流程速查</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>内容</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 识别组件</strong></td>
+<td>认识线圈、复位弹簧、衔铁与摩擦片、制动盘、气隙调节旋钮（附测试题）</td>
+<td>点击各部件，观察高亮与说明</td>
+</tr>
+<tr>
+<td><strong>② 松闸/抱闸原理</strong></td>
+<td>接线通电 → 观察松闸 → 拨动转轴自由旋转 → 断电 → 观察抱闸（附测试题）</td>
+<td>接线 A1/A2 → 电源键 → 转轴 → 电源键</td>
+</tr>
+<tr>
+<td><strong>③ 气隙调节与塞尺测量</strong></td>
+<td>故障设置（摩擦片磨损）→ 塞尺测出气隙范围 → 旋钮调回 0.8mm → 塞尺复核</td>
+<td>故障设置 → 塞尺测量 → 调节旋钮 → 复测</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>九、常见故障与处理</h2>
+<table>
+<thead>
+<tr>
+<th>故障现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通电后不能松闸 / 松闸不彻底</td>
+<td>工作气隙过大，电磁吸力不足；线圈供电电压过低</td>
+<td>调整工作气隙至 0.8mm；检查 DC24V 供电与接线</td>
+</tr>
+<tr>
+<td>松闸后摩擦片异响 / 转轴拖滞</td>
+<td>释放间隙不足（气隙过小）；摩擦片变形</td>
+<td>调大气隙至标准值；检查摩擦片</td>
+</tr>
+<tr>
+<td>抱闸效果差，制动力不足</td>
+<td>摩擦片磨损（气隙自动增大）；摩擦面油污</td>
+<td>更换摩擦片并调整气隙；清洁摩擦面</td>
+</tr>
+<tr>
+<td>气隙自动变大（无人工调节）</td>
+<td>摩擦片磨损（本仿真中磨损 0.5mm 使气隙 0.8→1.3mm）</td>
+<td>更换摩擦片，磨损量归零后气隙自动恢复</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>本文档依据 <code>sys01-brake</code> 仿真平台的 3 个操作流程编写，与仿真演示一一对应，可作为拆装与间隙调整实训的参考资料。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg8-2-3.html">电磁制动器的拆装及间隙的调整（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电磁制动器的拆装及间隙的调整</footer>
+</body>
+</html>

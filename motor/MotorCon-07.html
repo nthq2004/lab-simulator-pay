@@ -281,11 +281,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new B.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="典型控制电路7-备用自动切换控制电路">
 <meta name="twitter:description" content="典型控制电路7-备用自动切换控制电路。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "典型控制电路7-备用自动切换控制电路", "item": "https://wangaijun.click/motor/MotorCon-07"}]}, {"@type": "LearningResource", "name": "典型控制电路7-备用自动切换控制电路", "description": "典型控制电路7-备用自动切换控制电路。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/motor/MotorCon-07", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "典型控制电路7-备用自动切换控制电路", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/electrical.html">电子电气技能库</a> › <span>典型控制电路7-备用自动切换控制电路</span></div><p style="margin:6px 0 0">典型控制电路7-备用自动切换控制电路。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/典型控制电路7-备用自动切换控制电路.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -345,7 +347,142 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new B.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>典型控制电路7——备用自动切换控制电路</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>理解两台电动机<strong>互为备用</strong>的自动切换电路：一台&quot;运行&quot;、一台&quot;备用&quot;，运行机故障停机时备用机自动投入；</li>
+<li>掌握由压力继电器 KPL、中间继电器 KA、时间继电器 KT 组成的<strong>压力自动控制</strong>逻辑；</li>
+<li>掌握&quot;运 / 备&quot;选择开关与<strong>对方运行输出常闭触点互锁</strong>的实现方法；</li>
+<li>学会在仿真平台上完成接线、投运、故障设置与备用切换的全过程。</li>
+</ol>
+<h2>二、主电路（页 1）</h2>
+<p><img src="docs/docs-img/standby-auto-transfer-main.png" alt="图 1 主电路：两台电动机各一路三相电源"></p>
+<p>两台电动机<strong>各自一路三相电源</strong>，互不干扰：</p>
+<p>三相电源 → 空气开关 <strong>QF</strong> → 接触器主触头 <strong>KM</strong> → 热继电器发热元件 <strong>FR</strong> → 电动机 <strong>M</strong>（U2/V2/W2 星形短接）。</p>
+<p>每台电动机旁另画其<strong>控制执行回路</strong>（控制电源取自第 2、第 3 根火线）：</p>
+<p><code>FR 常闭触头 → KA0 常开触点 → KM 线圈</code>，线圈回路与<strong>控制变压器 TC（380 V / 220 V）一次侧并联</strong>；变压器二次侧引至控制回路端子 <strong>1 / 2</strong>（2# 机为 <strong>3 / 4</strong>），供第 2 页使用。因此：<strong>KA0 触点闭合 → KM 线圈得电 → 电动机起动</strong>。</p>
+<p>页 1 右下角的<strong>双泵运行组件</strong>（图 2）直观显示两台泵的并联运行：每条支路自左向右为截止阀 → 泵 → 压力开关 → 单向阀；左端一根水平管从中间引入后分上下两路，右端两路汇合后从中间引出。</p>
+<p><img src="docs/docs-img/standby-auto-transfer-pump-unit.png" alt="图 2 双泵运行组件"></p>
+<p>泵运行时叶轮转动、泵体填绿，管路变橙色虚线滚动，单向阀钢球填充；关闭截止阀则该支路停止流动。</p>
+<h2>三、控制电路（页 2）</h2>
+<p><img src="docs/docs-img/standby-auto-transfer-control.png" alt="图 3 控制电路：两组完全对称的控制回路"></p>
+<p>每组控制回路分<strong>交流段</strong>与<strong>直流段</strong>：</p>
+<ul>
+<li><strong>交流段</strong>：端子 1 → <strong>SA11（手 / 自）</strong>→ 停止按钮 <strong>SB11</strong> → 起动按钮 <strong>SB12</strong>（并联 KA10 自锁触点）→ <strong>KA10 线圈</strong> → 端子 2。
+打「自」后：SA11 → <strong>SA12（运 / 备）</strong> → KA12 常开触点 → KA10 线圈。</li>
+<li><strong>直流段</strong>：桥式整流 <strong>KZ</strong> + 电容滤波，<code>+</code> / <code>−</code> 母线上依次接 <strong>7 个端子</strong>：整流器、电容、KA11、KA12、KA13、KT12、KT11。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>名称</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KA11</td>
+<td>自动起动继电器</td>
+<td>压力低（KPL 常开未闭合）时经 KA13 常闭吸合，起动指令的第一环</td>
+</tr>
+<tr>
+<td>KT11</td>
+<td>起动延时（15 s）</td>
+<td>线圈直接接直流母线（端子 7），母线上电即计时，15 s 到后才允许 KA12 吸合</td>
+</tr>
+<tr>
+<td>KA12</td>
+<td>运行输出继电器</td>
+<td>延时到后吸合，输出&quot;运行&quot;指令</td>
+</tr>
+<tr>
+<td>KA13</td>
+<td>停止执行继电器</td>
+<td>KT12 延时到后吸合，切断 KA11</td>
+</tr>
+<tr>
+<td>KT12</td>
+<td>停止延时（10 s）</td>
+<td>电动机运行即计时，压力恢复后延时停止</td>
+</tr>
+</tbody></table>
+<h2>四、压力自动控制原理</h2>
+<p>压力继电器 <strong>KPL</strong>（整定 0.30 MPa，压力<strong>高</strong>时其常开触点闭合）按各自测压点动作：KPL1 取 1# 泵出口，KPL2 取 2# 泵出口，互不影响。</p>
+<ol>
+<li><strong>压力低</strong>（KPL 常开断开）→ KA11 经 KA13 常闭触点吸合；KT11 线圈直接跨接在直流母线端子 7 上，<strong>母线上电即开始计时</strong>，15 s 到达后其常开触点闭合 → KA12 吸合；</li>
+<li>KA12 常开触点 → KA10 吸合 → 页 1 的 KA0 触点闭合 → <strong>KM 线圈得电，电动机起动</strong>；</li>
+<li>泵运行后压力以 0.12 MPa/s 上升（上限 0.60 MPa）。压力超过整定值 → KPL 常开闭合，<strong>KA11 经 KPL 常开保持</strong>；同时 KM 常开触点使 <strong>KT12 计时 10 s</strong> → KA13 吸合；</li>
+<li>压力再次<strong>降到整定值以下</strong>（用油、泄漏）→ KPL 常开断开 → KA11 失去保持而释放（此时 KA13 已吸合、其常闭已断开）→ KA12、KA10、KM 依次释放，<strong>运行机停止</strong>。</li>
+</ol>
+<p><img src="docs/docs-img/standby-auto-transfer-autostart.png" alt="图 4 1# 机自动起动：KA11、KA12、KA10 吸合，P1 升到 0.60 MPa，KT12 正在计时（剩余 5.3 s）"></p>
+<h2>五、备用自动切换原理</h2>
+<p>&quot;备&quot;位回路在 SA12 之后<strong>串入对方的&quot;自动起动&quot;继电器常闭触点</strong>（1# 组串 KA21 常闭，2# 组串 KA11 常闭），再经 KA12 常开触点去 KA10：</p>
+<ul>
+<li>对方<strong>运行中</strong>（KA21 吸合）→ 常闭断开 → 备用机<strong>不能</strong>投入；</li>
+<li>对方<strong>已停止</strong>（KA21 释放）→ 常闭闭合 → 备用机<strong>自动投入</strong>。</li>
+</ul>
+<p>同时，KA12 的自保持回路还串入<strong>对方 KM 的常闭触点</strong>。于是切换过程为：</p>
+<blockquote>
+<p>运行机压力下降 → KPL 断开 → 运行机的 KA11 释放 → 备用机的互锁常闭闭合 → 备用机 KA10、KM 吸合投入 → 备用机 KM 常闭断开 → <strong>运行机 KA12 失去自保持</strong> → 运行机停机。</p>
+</blockquote>
+<p>即&quot;<strong>先投后切</strong>&quot;：备用机先建立运行，运行机才退出，避免两台同时运行或同时停止。</p>
+<h2>六、实验流程（6 步）</h2>
+<ol>
+<li><strong>自动接线</strong>：点工具栏「自动接线」，接好主电路与控制电路的全部导线；</li>
+<li><strong>合闸</strong>：回第 1 页，合上 QF1、QF2；</li>
+<li><strong>设档位</strong>：第 2 页把 <strong>SA12 打「运行」、SA22 打「备用」，SA11、SA21 打「自动」</strong>；</li>
+<li><strong>观察自动起动</strong>：1# 经 KT11（15 s）延时自动起动，压力升到 0.60 MPa；KM1 吸合后其常开触点使 KT12 开始 10 s 停止计时（图 4）；</li>
+<li><strong>设故障</strong>：工具栏「故障设置」→ 勾选「1# 泵出口管路泄漏」→ 应用。1# 泵出口压力以 0.01 MPa/s 下降，<strong>约 30 s 降到 0.30 MPa 以下</strong>，随后 <strong>2# 备用机自动投入、1# 运行机停机</strong>（图 5）；</li>
+<li><strong>复位与换机</strong>：按 <strong>SB13</strong> 解除 1# 的自动停止（复位），把 <strong>SA12 切「备用」、SA22 切「运行」</strong>，2# 成为运行机（图 6）。此时 1# 的 KA11、KA12 因本机压力仍低（0.15 MPa）会重新吸合，但「备」位回路串的 KA21 常闭已断开，KA10 不会吸合、KM1 不会再次起动——互锁在画面上直接可见。</li>
+</ol>
+<p><img src="docs/docs-img/standby-auto-transfer-leak.png" alt="图 5 泄漏故障：P1 降到 0.23 MPa 并显示"泄漏"，KA20 吸合、2# 机投入"></p>
+<p><img src="docs/docs-img/standby-auto-transfer-final.png" alt="图 6 切换完成：SA12 在"备"、SA22 在"运"，2# 机带压运行"></p>
+<h2>七、常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合闸后约 15 s 电动机自行起动</td>
+<td>SA11 / SA21 停在「自」位（KT11 延时一到就起动）</td>
+<td>先打「手」位，需要自动时才打「自」</td>
+</tr>
+<tr>
+<td>备用机始终不投入</td>
+<td>对方机仍在运行（互锁常闭断开）；或备用组 SA 未打「自·备」</td>
+<td>确认对方已停止、档位正确</td>
+</tr>
+<tr>
+<td>压力已降到整定值以下仍不停机</td>
+<td>KT12 未计时（KM 常开触点未接通）、KA13 未吸合，KA11 仍经 KA13 常闭保持</td>
+<td>检查 KT12 支路与 KA13 回路</td>
+</tr>
+<tr>
+<td>备用切换后原运行机不停</td>
+<td>对方 KM 常闭触点未串入 KA12 自保持回路</td>
+<td>检查跨组互锁接线</td>
+</tr>
+<tr>
+<td>1# 已切「备」仍不再起动</td>
+<td>这是正常现象：2# 运行中 KA21 吸合，其常闭断开「备」位回路</td>
+<td>需人工换机时按 SB13 复位后互换 SA 档位</td>
+</tr>
+</tbody></table>
+<h2>八、小结</h2>
+<ul>
+<li>压力自动控制由 <strong>KPL → KA11 → KT11（15 s）→ KA12 → KA10 → KM</strong> 逐级完成，起动有延时、停止也有延时，避免压力波动造成频繁起停；</li>
+<li>备用自动切换靠<strong>两道互锁</strong>：对方 KA 常闭（禁止同时运行）＋ 对方 KM 常闭（投入后切断原运行机）；</li>
+<li>教学中可用「1# 泵出口管路泄漏」故障，让学生观察压力下降 → 延时 → 切换 → 停机的完整因果链。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/典型控制电路7-备用自动切换控制电路.html">本文网页版（实验文档全文）</a> · <a href="../topics/electrical.html">电子电气技能库</a> · <a href="InductionMotor.html">InductionMotor</a> · <a href="MotorCon-01.html">MotorCon-01</a> · <a href="MotorCon-02.html">MotorCon-02</a></p>
+</div>
     </div>
   </div>
 </div>

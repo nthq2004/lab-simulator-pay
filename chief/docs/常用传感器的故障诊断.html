@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>常用传感器的故障诊断</title>
+<meta name="description" content="适用对象：大管轮专业 · 项目 6.1 常用传感器的故障诊断 配套仿真平台含四条自动演示流程，本文重点讲解流程 2 / 3 / 4（PT100 短路、PT100 断路、温度变送器输出断路），并归纳传感器、变送器故障诊断与排除的一般方法。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/chief/docs/%E5%B8%B8%E7%94%A8%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,大管轮,轮机工程,船舶主机,适任评估,常用传感器的故障诊断">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="常用传感器的故障诊断">
+<meta property="og:description" content="适用对象：大管轮专业 · 项目 6.1 常用传感器的故障诊断 配套仿真平台含四条自动演示流程，本文重点讲解流程 2 / 3 / 4（PT100 短路、PT100 断路、温度变送器输出断路），并归纳传感器、变送器故障诊断与排除的一般方法。…">
+<meta property="og:url" content="https://wangaijun.click/chief/docs/%E5%B8%B8%E7%94%A8%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="常用传感器的故障诊断">
+<meta name="twitter:description" content="适用对象：大管轮专业 · 项目 6.1 常用传感器的故障诊断 配套仿真平台含四条自动演示流程，本文重点讲解流程 2 / 3 / 4（PT100 短路、PT100 断路、温度变送器输出断路），并归纳传感器、变送器故障诊断与排除的一般方法。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "常用传感器的故障诊断", "item": "https://wangaijun.click/chief/docs/%E5%B8%B8%E7%94%A8%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD"}]}, {"@type": "Article", "headline": "常用传感器的故障诊断", "description": "适用对象：大管轮专业 · 项目 6.1 常用传感器的故障诊断 配套仿真平台含四条自动演示流程，本文重点讲解流程 2 / 3 / 4（PT100 短路、PT100 断路、温度变送器输出断路），并归纳传感器、变送器故障诊断与排除的一般方法。…", "url": "https://wangaijun.click/chief/docs/%E5%B8%B8%E7%94%A8%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD", "inLanguage": "zh-CN", "articleSection": "大管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/chief.html">大管轮评估项目</a> › <span>常用传感器的故障诊断</span></nav>
+  <a class="to-sim" href="../dg6-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>常用传感器的故障诊断</h1>
+<blockquote>
+<p>适用对象：大管轮专业 · 项目 6.1　常用传感器的故障诊断
+配套仿真平台含四条自动演示流程，本文重点讲解<strong>流程 2 / 3 / 4</strong>（PT100 短路、PT100 断路、温度变送器输出断路），并归纳<strong>传感器、变送器故障诊断与排除的一般方法</strong>。
+四条流程：① 冷却水温度控制系统运行　② PT100 短路故障排除　③ PT100 断路故障排除　④ 温度变送器输出断路故障排除。</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>在船舶与工业过程控制中，<strong>温度、压力、流量、液位</strong>等被测量大多先由<strong>传感器</strong>转换为电参量（电阻、电压），再由<strong>变送器</strong>转换成统一的 <strong>4～20mA 标准电流信号</strong>，送往调节器（PID）或监控系统。因此，&quot;传感器 + 变送器&quot;这条<strong>检测回路</strong>一旦故障，调节器拿到的就是错误信息，轻则控制品质变差，重则引起设备损坏（例如温度测点故障导致冷却失控）。</p>
+<p>本工程以<strong>柴油机冷却水温度控制系统</strong>为对象：PT100 测冷却水温度 → 温度变送器输出 4～20mA → PID 调节器 → 三通调节阀改变冷却水量 → 稳定冷却水温度。系统为<strong>反作用式（REV）</strong>：温度偏高时开大阀门、加大冷却。</p>
+<p>本实验的目标是掌握一套通用的诊断思路：<strong>看现象 → 断电源 → 分段测 → 定故障 → 换元件 → 复核 → 投自动</strong>，并能在软件中完整复现 PT100 短路、PT100 断路与变送器输出断路三种故障的判断与排除过程。</p>
+<hr>
+<h2>二、传感器 / 变送器故障诊断的一般方法</h2>
+<h3>2.1 先读懂 4～20mA 这根&quot;信号轴&quot;</h3>
+<p>标准 4～20mA 信号是有&quot;语言&quot;的：<strong>4mA 对应量程下限（零点）、20mA 对应量程上限（满量程）</strong>。围绕这根轴，故障会表现为几段特殊电流：</p>
+<table>
+<thead>
+<tr>
+<th>回路电流</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0mA（≈0）</td>
+<td>回路<strong>断路</strong>：变送器输出断线、供电引脚悬空</td>
+</tr>
+<tr>
+<td>3.6mA</td>
+<td>传感器<strong>短路</strong>（阻值 0），输出跌到零点以下</td>
+</tr>
+<tr>
+<td>3.8 ～ 20.5mA</td>
+<td><strong>正常信号区</strong>（本系统低温饱和 ～ 超温最大）</td>
+</tr>
+<tr>
+<td>21.6mA</td>
+<td>传感器<strong>断路</strong>（阻值 ∞），变送器输出上冲超出满量程</td>
+</tr>
+</tbody></table>
+<p><img src="docs-img/current-criteria.svg" alt="图 1　4～20mA 回路电流与故障判据"></p>
+<p>本系统 PID 的判据为：<strong>低于 3.7mA 判短路、高于 21.0mA 判断路、回路电流近乎为 0 判输出断路</strong>。这样，用同一根电流轴就能区分三种故障。</p>
+<h3>2.2 通用诊断步骤（先判断、后动手）</h3>
+<p><img src="docs-img/diagnosis-flow.svg" alt="图 2　传感器 / 变送器故障诊断通用流程"></p>
+<ol>
+<li><strong>观察现象</strong>：监控主机报警、PID 的 PV 显示（<code>LLLL</code> / <code>HHHH</code> / 正常）、输入电流表读数，先缩小范围；</li>
+<li><strong>安全隔离</strong>：断开 24V 电源、停止加热/主机，严禁带电拆接线；</li>
+<li><strong>目视查线</strong>：检查接线端子是否松动、脱落，供电是否正常；</li>
+<li><strong>分段测量</strong>：用万用表<strong>测传感器阻值</strong>、<strong>测回路电流/电压</strong>，把&quot;传感器—变送器—回路&quot;逐段分开验证；</li>
+<li><strong>定位故障</strong>：判断是短路、断路、接线错误还是供电丢失；</li>
+<li><strong>更换/修复</strong>：更换合格的传感器，或修复变送器、接线；</li>
+<li><strong>恢复回路</strong>：按三线制复接，复电并观察回路电流恢复正常；</li>
+<li><strong>消音确认</strong>：对已恢复的报警消音、确认，清除画面残留报警；</li>
+<li><strong>投入自动并验证</strong>：PID 切回 AUTO，确认 PV 跟随 SV（偏差小于 10℃）、报警已消闪。</li>
+</ol>
+<h3>2.3 常见传感器故障类型</h3>
+<ul>
+<li><strong>短路</strong>：元件内部或引线短接，阻值趋于 0；</li>
+<li><strong>断路</strong>：元件或引线断开，阻值趋于无穷；</li>
+<li><strong>零点漂移 / 量程偏差</strong>：变送器标定漂移，指示整体偏置或斜率变化（可用标准电阻校验）；</li>
+<li><strong>接线错误</strong>：三线制未按规定短接、极性接反；</li>
+<li><strong>供电丢失</strong>：变送器电源引脚悬空——<strong>只要 P、N 任一脚悬空，变送器即不显示、不工作</strong>。</li>
+</ul>
+<h3>2.4 三段分区诊断法</h3>
+<p>把检测回路分成三段，逐段用万用表验证，是现场最实用的方法：</p>
+<table>
+<thead>
+<tr>
+<th>分区</th>
+<th>测量对象</th>
+<th>工具与档位</th>
+<th>正常判据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传感器侧</td>
+<td>PT100 两端/三端电阻</td>
+<td>万用表 200Ω / 200kΩ 档</td>
+<td>约 100～138.5Ω（0～100℃）</td>
+</tr>
+<tr>
+<td>变送器侧</td>
+<td>变送器 P、N 供电电压</td>
+<td>万用表 直流 200V 档</td>
+<td>约 24V</td>
+</tr>
+<tr>
+<td>回路侧</td>
+<td>4～20mA 回路电流</td>
+<td>电流表 / 万用表 mA 档</td>
+<td>随温度在 4～20mA 之间</td>
+</tr>
+</tbody></table>
+<p>诊断时&quot;从现象出发、向源头倒推&quot;：先看电流表落在哪一段（0 / 偏低 / 正常 / 偏高），再决定去测传感器还是测供电，避免盲目拆线。</p>
+<blockquote>
+<p>注意：两线制变送器 <strong>P、N 电源引脚只要有一脚悬空，变送器就不显示、不工作</strong>，此时回路电流为 0，容易被误判为&quot;元件损坏&quot;。因此&quot;测电压确认供电、测电流确认回路&quot;两步缺一不可。</p>
+</blockquote>
+<hr>
+<h2>三、系统组成与检测回路</h2>
+<p><img src="docs-img/sensor-system.svg" alt="图 3　冷却水温度控制系统组成与检测回路原理"></p>
+<p>检测回路为：<strong>PT100（<code>pt</code>）→ 温度变送器（<code>ttrans</code>）→ 输入电流表（<code>ampmeter</code>）→ PID 输入（pi1/ni1）</strong>；控制回路为 <strong>PID 输出（po1/no1）→ 三通调节阀（<code>valve</code>）→ 冷却水量</strong>；RS485 把 PID 数据送到监控主机产生趋势曲线与报警。PT100 采用<strong>三线制</strong>（l / m / r），在变送器端 <strong>M、R 短接</strong>，以消除引线电阻的影响。</p>
+<p><img src="docs-img/pt100-measure.svg" alt="图 4　PT100 三线制接线与万用表测量判断"></p>
+<blockquote>
+<p>用万用表电阻档测量 PT100 时，<strong>红（v）、黑（com）表笔正接、反接均可</strong>；正常约 100～138.5Ω，短路约 0Ω，断路显示 <code>O.L</code>，表笔悬空也显示 <code>O.L</code>。</p>
+</blockquote>
+<hr>
+<h2>四、流程 2：PT100 短路故障排除</h2>
+<p><strong>故障现象</strong>：PT100 内部短路（阻值降为 0），变送器输出跌到 <strong>3.6mA</strong>（低于 4mA 零点）；PID 判为欠量程，监控主机报**「PT100 传感器短路」**。</p>
+<p><strong>操作与排查（共 11 步）</strong>：</p>
+<ol>
+<li>识别 PT100、温度变送器、PID、三通调节阀与监控主机；</li>
+<li>一键接好线路并启动系统，使 PID 自动、PV 与 SV 偏差小于 10℃；</li>
+<li>在【故障设置】中勾选**「PT100 传感器短路」**并应用（该步骤会停留约 3s，等待报警触发）；</li>
+<li>查看监控报警，<strong>消音、确认</strong>；</li>
+<li>PID 切到<strong>手动 MAN</strong>，阀位控制在 60～70%；</li>
+<li><strong>断开温度变送器电源与 PT100 接线</strong>，准备用万用表检测；</li>
+<li>万用表置 <strong>200Ω 档</strong>测量 PT100，读数约为 <strong>0Ω</strong>，确认短路；</li>
+<li>在【故障设置】中取消勾选并应用（相当于<strong>更换 PT100</strong>），万用表读数恢复到约 100Ω 以上；</li>
+<li>移开表笔、万用表置 OFF，<strong>按三线制复接 PT100 并恢复 PID 输入回路</strong>，回路电流恢复大于 4mA，对已恢复的报警消音、确认；</li>
+<li>系统切回 <strong>AUTO</strong>，确认偏差小于 10℃、报警已消闪；</li>
+<li>完成知识考核。</li>
+</ol>
+<blockquote>
+<p>判据要点：<strong>电流低于 3.7mA（本故障为 3.6mA）即判短路</strong>。更换后必须用万用表复核阻值、再复查回路电流，方可投入自动。</p>
+</blockquote>
+<hr>
+<h2>五、流程 3：PT100 断路故障排除</h2>
+<p><strong>故障现象</strong>：PT100 元件或引线断路（阻值趋于无穷），变送器输出<strong>上冲至 21.6mA</strong>（高于超温最大输出 20.5mA）；PID 判为超量程，监控主机报**「PT100 传感器断路」<strong>，并</strong>抑制温度过高（HH）报警**，避免与真实超温混淆。</p>
+<p><strong>操作与排查（共 11 步）</strong>：</p>
+<ol>
+<li>识别主要部件；</li>
+<li>一键启动系统并稳定；</li>
+<li>在【故障设置】中勾选**「PT100 传感器断路」**并应用；</li>
+<li>查看监控报警，<strong>消音、确认</strong>；</li>
+<li>PID 切<strong>手动 MAN</strong>，阀位 60～70%；</li>
+<li><strong>断开变送器电源与 PT100 接线</strong>；</li>
+<li>万用表置 <strong>200kΩ 档</strong>测 PT100，显示 <strong><code>O.L</code>（溢出）</strong>，确认断路；</li>
+<li>取消故障并应用（更换 PT100），把万用表转到 <strong>200Ω 档</strong>，读数恢复到约 100Ω 以上；</li>
+<li>移开表笔、复接 PT100 与输入回路，电流恢复大于 4mA，消音、确认；</li>
+<li>切回 <strong>AUTO</strong> 并确认稳定；</li>
+<li>完成知识考核。</li>
+</ol>
+<blockquote>
+<p>判据要点：<strong>电流高于 21.0mA（本故障为 21.6mA）即判断路</strong>。断路时若同时报&quot;温度过高&quot;会误导判断，因此系统按&quot;电流超量程&quot;优先判为传感器断路并抑制 HH。</p>
+</blockquote>
+<hr>
+<h2>六、流程 4：温度变送器输出断路故障排除</h2>
+<p><strong>故障现象</strong>：变送器供电正常（约 24V），但<strong>输出回路断路</strong>，回路电流为 <strong>0mA</strong>；PID 判为输入开路，监控主机报**「温度变送器输出断路」**。两线制变送器靠回路电流工作，电流为 0 时 PV 失效，PID 会误判温度偏低而加大输出。</p>
+<p><strong>操作与排查（共 11 步）</strong>：</p>
+<ol>
+<li>识别温度变送器、电流表、PID 与数字万用表；</li>
+<li>一键启动系统并稳定；</li>
+<li>在【故障设置】中勾选**「温度变送器输出断路」**并应用；</li>
+<li>查看监控报警，<strong>消音、确认</strong>；</li>
+<li>PID 切<strong>手动 MAN</strong>，阀位 60～70%；</li>
+<li>万用表置<strong>直流 200V 档</strong>测变送器电压，约 <strong>24V</strong>，说明<strong>供电正常</strong>（据此排除电源故障）；</li>
+<li>观察<strong>输入回路电流表为 0mA</strong>，确认输出回路断路；</li>
+<li>断开变送器输出接线，在【故障设置】中取消勾选并应用，<strong>修复断路故障</strong>；</li>
+<li>接通变送器电源与信号回路，<strong>电流表恢复大于 4mA</strong>；</li>
+<li>系统切回 <strong>AUTO</strong> 并确认稳定；</li>
+<li>完成知识考核。</li>
+</ol>
+<blockquote>
+<p>判据要点：<strong>回路电流近乎为 0 即判输出断路</strong>。诊断时先&quot;测电压&quot;确认供电、再&quot;看电流&quot;锁定断路，两步即可把&quot;电源故障&quot;与&quot;输出回路故障&quot;区分开。</p>
+</blockquote>
+<hr>
+<h2>七、三种故障对比与快速判据</h2>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>传感器阻值</th>
+<th>回路电流</th>
+<th>监控报警</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PT100 短路</td>
+<td>≈0Ω</td>
+<td>3.6mA（&lt;3.7）</td>
+<td>PT100 传感器短路</td>
+<td>更换 PT100，复接三线制</td>
+</tr>
+<tr>
+<td>PT100 断路</td>
+<td>∞（O.L）</td>
+<td>21.6mA（&gt;21.0）</td>
+<td>PT100 传感器断路（抑制 HH）</td>
+<td>更换 PT100，复接三线制</td>
+</tr>
+<tr>
+<td>变送器输出断路</td>
+<td>正常</td>
+<td>0mA</td>
+<td>温度变送器输出断路</td>
+<td>检查/恢复 4～20mA 回路，或更换变送器</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>记忆口诀：<strong>&quot;零断、低短、高断&quot;</strong>——回路电流为 0 是输出断路，低于零点（3.6mA）是传感器短路，高于满量程（21.6mA）是传感器断路。</p>
+</blockquote>
+<hr>
+<h2>八、通用排除方法要点</h2>
+<ol>
+<li><strong>先断电源、后操作</strong>，严禁带电拆接线；</li>
+<li><strong>先测传感器、再测回路</strong>：用万用表电阻档直接判断传感器好坏，是最快的定位手段；</li>
+<li><strong>四线制/三线制要规范</strong>：三线制必须把 M、R 短接，否则会引入引线电阻误差；</li>
+<li><strong>换件后要复核</strong>：更换传感器后应重新测量阻值、复查回路电流（4～20mA），确认无误再投自动；</li>
+<li><strong>报警要闭环</strong>：故障恢复后对监控报警<strong>消音、确认</strong>，避免残留报警影响判断；</li>
+<li><strong>区分&quot;真超温&quot;与&quot;测点故障&quot;</strong>：测点断路（电流上冲）与真实温度过高都可能使 PV 偏高，本系统按电流是否超量程来区分。</li>
+</ol>
+<hr>
+<h2>九、思考与练习</h2>
+<ol>
+<li>为什么标准信号用 <strong>4mA</strong> 而不是 0mA 作零点？这样能区分哪些故障？</li>
+<li>若量程为 0～100℃，测得回路电流为 12mA，对应温度是多少？</li>
+<li>PT100 短路、断路时变送器输出分别约为多少 mA？PID 会分别如何误判？</li>
+<li>变送器供电电压正常但回路电流为 0，故障在供电侧还是输出回路？如何用万用表两步确认？</li>
+<li>为什么表笔悬空时万用表在欧姆/二极管档应显示 <code>O.L</code> 而不是 0？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的操作流程 2 / 3 / 4 编写，与自动演示一一对应，可作为常用传感器、变送器故障诊断与排除的实训参考资料。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dg6-1.html">常用传感器的故障诊断（交互式仿真）</a></li>
+      <li><a href="./PLC%E7%A8%8B%E5%BA%8F%E7%9A%84%E4%B8%8A%E4%BC%A0%E4%B8%8E%E4%B8%8B%E8%BD%BD.html">PLC程序的上传与下载</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95%E5%8F%8A%E5%AE%89%E4%BF%9D%E6%B5%8B%E8%AF%95.html">主机遥控系统的功能测试及安保测试</a></li>
+      <li><a href="./%E5%88%86%E6%B2%B9%E6%9C%BA%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E6%93%8D%E4%BD%9C%E7%A8%8B%E5%BA%8F%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">分油机自动控制操作程序及故障处理</a></li>
+      <li><a href="./%E5%88%B6%E5%86%B7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8F%8A%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86.html">制冷系统的自动控制、安全保护及故障处理</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：常用传感器的故障诊断</footer>
+</body>
+</html>

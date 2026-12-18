@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电站1.2 正确使用便携式和固定式接地设备</title>
+<meta name="description" content="一、实验目的 1. 认识低压配电系统中固定式保护接地设备（接地母排、PE 端子、保护接地线）的组成与作用。 2. 认识便携式临时接地线（三相短路接地线）的结构与正确使用方法。 3. 掌握固定接地与临时接地的区别，理解&quot;先接接地端、后挂导体端&quot;的安全规程。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E4%BE%BF%E6%90%BA%E5%BC%8F%E5%92%8C%E5%9B%BA%E5%AE%9A%E5%BC%8F%E6%8E%A5%E5%9C%B0%E8%AE%BE%E5%A4%87">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,电站1.2 正确使用便携式和固定式接地设备">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电站1.2 正确使用便携式和固定式接地设备">
+<meta property="og:description" content="一、实验目的 1. 认识低压配电系统中固定式保护接地设备（接地母排、PE 端子、保护接地线）的组成与作用。 2. 认识便携式临时接地线（三相短路接地线）的结构与正确使用方法。 3. 掌握固定接地与临时接地的区别，理解&amp;quot;先接接地端、后挂导体端&amp;quot;的安全规程。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E4%BE%BF%E6%90%BA%E5%BC%8F%E5%92%8C%E5%9B%BA%E5%AE%9A%E5%BC%8F%E6%8E%A5%E5%9C%B0%E8%AE%BE%E5%A4%87">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电站1.2 正确使用便携式和固定式接地设备">
+<meta name="twitter:description" content="一、实验目的 1. 认识低压配电系统中固定式保护接地设备（接地母排、PE 端子、保护接地线）的组成与作用。 2. 认识便携式临时接地线（三相短路接地线）的结构与正确使用方法。 3. 掌握固定接地与临时接地的区别，理解&amp;quot;先接接地端、后挂导体端&amp;quot;的安全规程。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "电站1.2 正确使用便携式和固定式接地设备", "item": "https://wangaijun.click/ethird/docs/%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E4%BE%BF%E6%90%BA%E5%BC%8F%E5%92%8C%E5%9B%BA%E5%AE%9A%E5%BC%8F%E6%8E%A5%E5%9C%B0%E8%AE%BE%E5%A4%87"}]}, {"@type": "Article", "headline": "电站1.2 正确使用便携式和固定式接地设备", "description": "一、实验目的 1. 认识低压配电系统中固定式保护接地设备（接地母排、PE 端子、保护接地线）的组成与作用。 2. 认识便携式临时接地线（三相短路接地线）的结构与正确使用方法。 3. 掌握固定接地与临时接地的区别，理解&quot;先接接地端、后挂导体端&quot;的安全规程。…", "url": "https://wangaijun.click/ethird/docs/%E6%AD%A3%E7%A1%AE%E4%BD%BF%E7%94%A8%E4%BE%BF%E6%90%BA%E5%BC%8F%E5%92%8C%E5%9B%BA%E5%AE%9A%E5%BC%8F%E6%8E%A5%E5%9C%B0%E8%AE%BE%E5%A4%87", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>电站1.2 正确使用便携式和固定式接地设备</span></nav>
+  <a class="to-sim" href="../dz1-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电站1.2 正确使用便携式和固定式接地设备</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识低压配电系统中固定式保护接地设备（接地母排、PE 端子、保护接地线）的组成与作用。</li>
+<li>认识便携式临时接地线（三相短路接地线）的结构与正确使用方法。</li>
+<li>掌握固定接地与临时接地的区别，理解&quot;先接接地端、后挂导体端&quot;的安全规程。</li>
+<li>理解带电挂接地线及带接地线合闸的危险性，树立安全操作意识。</li>
+</ol>
+<h2>二、实验原理</h2>
+<h3>1. 保护接地的基本概念</h3>
+<p>电力系统中，凡人体易触及的金属外壳、柜体、柜门等导电部分，都必须通过保护接地（PE）与大地可靠连接，形成等电位连接。当设备绝缘损坏使外壳带电时，PE 线提供低阻抗泄放通路，产生足够大的故障电流使保护装置动作、切断电源，从而防止人身触电。接地是低压配电系统最基本的防触电措施之一，其核心是&quot;等电位&quot;——把可能带电的外壳电位牢牢锁定在地电位上。</p>
+<h3>2. 固定式接地设备的组成</h3>
+<p>本实验的固定式接地系统由以下四部分组成：</p>
+<p><strong>（1）接地母排</strong></p>
+<p>接地母排是独立于柜外的铜母线排，整条母排等电位，是本装置保护接地的总汇集点和接地参考点（0V）。其上的接线柱 PE1～PE4 在电气上属于同一节点，控制箱、电机的所有保护接地都经它汇入大地。</p>
+<p><img src="docs-img/pe-busbar.png" alt="接地母排"></p>
+<p><strong>（2）控制箱接地排（箱内 PE 铜排）</strong></p>
+<p>控制箱内部端子区下方设有一段黄绿双色的导铜排，称为控制箱接地排。箱内的 PE 端子组（pe1～pe4）、箱体 PE 点、柜门 PE 点全部与该铜排同电位，构成箱体内部的保护接地网络。箱内各级设备外壳（接触器、热继电器、控制回路金属件等）的接地均汇集于此。</p>
+<p><img src="docs-img/pe-bar.png" alt="控制箱接地排与 PE 端子组"></p>
+<p><strong>（3）箱体与柜门 PE 端子</strong></p>
+<p>控制箱箱体本身经一根黄绿固定线接至接地排，保证箱体金属框架可靠接地。柜门是可活动的部件，若用硬导线连接会随柜门反复开合而疲劳断裂，因此柜门采用<strong>柔性黄绿软线</strong>与箱内 PE 端子连接，使柜门在任何开合状态下始终与接地系统保持等电位。凡人体可触及的箱体、柜门金属部分都必须可靠接地，这是防止外壳意外带电伤人的关键。</p>
+<p><img src="docs-img/pe-body.png" alt="箱体 PE 端子">　<img src="docs-img/pe-door.png" alt="柜门 PE 端子（柔性黄绿软线）"></p>
+<p><strong>（4）固定接地线（PE 保护线）</strong></p>
+<p>国家标准规定，保护接地线必须采用<strong>黄绿双色</strong>绝缘线，严禁使用蓝色、红色等相线颜色替代。固定接地线把电机机座上的 PE 端子、接地母排的 PE 端子与控制箱 PE 端子永久可靠地连接在一起，例如本系统中母排 PE2 与电机 PE1 之间的黄绿接线。固定接地线属永久性固定接线，日常运行中不作拆除。</p>
+<p><img src="docs-img/pe2-fixed-cable.png" alt="固定接地线（母排 PE2/PE3 接线柱黄绿线头）"></p>
+<p><img src="docs-img/motor-pe-wide.png" alt="电机 PE 端子（黄绿固定线连接处）"></p>
+<h3>3. 便携式临时接地线（三相短路接地线）</h3>
+<p>临时接地线用于停电检修作业，由三个相接线夹、一个接地线夹、绝缘操作手柄及连接软线组成。其电气特性是：三个相接线夹（p1/p2/p3）与接地夹（gnd）在内部零电阻短接。挂线时，将三个相接线夹分别夹持在停电设备的三相导线上，接地夹夹持在接地母排上——这样三相导线被短接并可靠接地，可泄放线路上残留的感应电荷、静电与装置未放尽的电荷，并防止检修期间突然来电危及检修人员安全。</p>
+<p><img src="docs-img/lv-gnd-cable.png" alt="便携式临时接地线（三相短路接地线）"></p>
+<h3>4. 短路保护与合闸脱扣原理</h3>
+<p>低压断路器具备短路速断保护。正常运行中三相电源分别独立供电、互不同电位；一旦入口三相进线被临时接地线短接（相邻两相并入同一节点即形成相间短路），断路器检测到短路电流立即脱扣跳闸。本仿真平台完整模拟了这一物理过程：</p>
+<ul>
+<li><strong>未拆接地线合闸</strong>：入口三相已被短接，断路器带短路合闸，合闸瞬间即短路速断脱扣，手柄跳至中间脱扣位。</li>
+<li><strong>带电挂接地线</strong>：正在运行（合闸状态）时误将临时接地线挂上任意两相，保护装置约 50ms 内自动脱扣跳闸。</li>
+</ul>
+<p>两种操作都会使断路器触点断开、接触器释放，须先复位分闸并拆除接地线后方可重新合闸。本仿真中这一机理用于演示&quot;带短路合闸&quot;与&quot;带电挂接地线&quot;两类危险工况，帮助学生直观理解短路保护的速断动作。</p>
+<h2>三、实验器材</h2>
+<p>电机控制箱（含电源开关 QF、空气开关、接触器、热继电器、起动/停止按钮及排端组）、接地母排、三相异步电机、固定黄绿接地线（预接线）、低压便携式临时接地线、仿真连线工具。</p>
+<p><img src="docs-img/mc-box.png" alt="电机控制箱整体（打开状态）"></p>
+<h2>四、实验操作步骤</h2>
+<p><strong>步骤 1 · 识别接地母排</strong>：在画布上找到独立铜母线排，观察整条母排结构与 PE1～PE4 四个接线柱，理解其&quot;整条等电位、装置接地参考点&quot;的作用。</p>
+<p><strong>步骤 2 · 识别控制箱接地排</strong>：打开控制箱，找到端子区下方黄绿铜排及 PE 端子组，认识箱内保护接地网络的汇集点。</p>
+<p><strong>步骤 3 · 识别箱体与柜门 PE 端子</strong>：在箱体下方找到箱体 PE 端子（黄绿色）；在柜门内侧找到经柔性黄绿软线连接的柜门 PE 端子，观察软线连接方式，理解活动部件须采用柔性导线而不宜用硬导线的道理。</p>
+<p><strong>步骤 4 · 识别电机 PE 端子</strong>：在电机机座上找到黄绿 PE 端子，确认其经固定黄绿线接至控制箱 PE1，使电机外壳可靠接地。</p>
+<p><strong>步骤 5 · 识别固定接地线</strong>：找到接地母排 PE2 与电机 PE1 之间的黄绿双色固定接线，认识 PE 保护线的颜色标识；固定接地为永久连接，日常不拆除。</p>
+<p><strong>步骤 6 · 识别便携式临时接地线</strong>：找到低压便携式临时接地线，观察三个相接线夹（p1/p2/p3）、接地线夹、绝缘操作手柄及连接软线的结构，理解&quot;三线夹内部短接汇于接地端&quot;的电气模型。</p>
+<p><strong>步骤 7 · 安全操作仿真验证</strong>：</p>
+<ol>
+<li>合闸运行中，将临时接地线任意两个相线夹挂到控制箱入口三相进线（接地夹可不接地）——断路器立即脱扣跳闸，手柄弹至脱扣位、接触器释放，演示&quot;带电挂接地线&quot;的危险。</li>
+<li>点击脱扣手柄将其复位分闸，拆除接地线后再合闸，断路器正常合闸送电，反证&quot;带接地线合闸必短路速断脱扣&quot;的机理。</li>
+<li>再按规范流程操作一遍：先断开电源开关并确认停电，然后按&quot;<strong>先接接地端、后挂导体端</strong>&quot;的顺序挂设临时接地线；拆除时顺序相反（<strong>先拆导体端、后拆接地端</strong>），保证人体始终不触及未接地的导体。</li>
+</ol>
+<p><strong>步骤 8 · 测试题</strong>：完成接地母排特点、箱体/柜门 PE 连接作用、固定接地线颜色与作用、临时接地线作用及操作顺序等测试题，巩固本节知识点。</p>
+<h2>五、注意事项</h2>
+<ol>
+<li>保护接地线必须采用<strong>黄绿双色</strong>标准绝缘线，禁止以相线颜色线（蓝、红、黑）替代。</li>
+<li>柜门、箱体、电机外壳等一切人体可触及的金属部分必须可靠保护接地。</li>
+<li><strong>严禁</strong>带接地线合闸：带短路合闸会损坏断路器，并危及操作人员安全。</li>
+<li><strong>严禁</strong>带电挂接地线：相当于人工制造相间短路，产生的电弧与故障电流极其危险。</li>
+<li>挂设临时接地线必须&quot;先接地端、后导体端&quot;，拆除时顺序相反，这是检修作业保证人身安全的标准规程。</li>
+</ol>
+<h2>六、实验报告要求</h2>
+<ol>
+<li>画出本实验固定式接地系统的连接示意图（控制箱 PE 网络、接地母排、电机 PE 端子）。</li>
+<li>说明固定接地线（PE 线）与便携式临时接地线的区别（用途、结构、颜色、拆装要求）。</li>
+<li>叙述&quot;先接接地端、后挂导体端&quot;的原因，并说明带电挂线及带线合闸的危害。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz1-2.html">正确使用便携式和固定式接地设备（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电站1.2 正确使用便携式和固定式接地设备</footer>
+</body>
+</html>

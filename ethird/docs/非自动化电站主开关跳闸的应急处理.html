@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非自动化电站主开关跳闸的应急处理</title>
+<meta name="description" content="一、训练概述 船舶非自动化电站由两台同步发电机组、框架式空气断路器（主开关 ACB）、三相汇流排及馈电支路组成，如图 1 所示。正常航行时一台机组承担全船负荷，另一台作为备用；高峰或机动航行时可两机并联运行。每台机组配有遥控面板，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E9%9D%9E%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,非自动化电站主开关跳闸的应急处理">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="非自动化电站主开关跳闸的应急处理">
+<meta property="og:description" content="一、训练概述 船舶非自动化电站由两台同步发电机组、框架式空气断路器（主开关 ACB）、三相汇流排及馈电支路组成，如图 1 所示。正常航行时一台机组承担全船负荷，另一台作为备用；高峰或机动航行时可两机并联运行。每台机组配有遥控面板，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E9%9D%9E%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="非自动化电站主开关跳闸的应急处理">
+<meta name="twitter:description" content="一、训练概述 船舶非自动化电站由两台同步发电机组、框架式空气断路器（主开关 ACB）、三相汇流排及馈电支路组成，如图 1 所示。正常航行时一台机组承担全船负荷，另一台作为备用；高峰或机动航行时可两机并联运行。每台机组配有遥控面板，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "非自动化电站主开关跳闸的应急处理", "item": "https://wangaijun.click/ethird/docs/%E9%9D%9E%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86"}]}, {"@type": "Article", "headline": "非自动化电站主开关跳闸的应急处理", "description": "一、训练概述 船舶非自动化电站由两台同步发电机组、框架式空气断路器（主开关 ACB）、三相汇流排及馈电支路组成，如图 1 所示。正常航行时一台机组承担全船负荷，另一台作为备用；高峰或机动航行时可两机并联运行。每台机组配有遥控面板，…", "url": "https://wangaijun.click/ethird/docs/%E9%9D%9E%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>非自动化电站主开关跳闸的应急处理</span></nav>
+  <a class="to-sim" href="../dz3-3-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>非自动化电站主开关跳闸的应急处理</h1>
+<h2>一、训练概述</h2>
+<p>船舶非自动化电站由两台同步发电机组、框架式空气断路器（主开关 ACB）、三相汇流排及馈电支路组成，如图 1 所示。正常航行时一台机组承担全船负荷，另一台作为备用；高峰或机动航行时可两机并联运行。每台机组配有遥控面板，可在集控室完成起动、停机、合闸、分闸与调速操作；数字同步表配合待并机选择开关，用于手动并车时监测相位差、指示合闸时机。</p>
+<p><img src="docs-img/main-switch-trip-system.svg" alt="图 1 电站系统组成示意图"></p>
+<p>主开关是发电机与汇流排之间的唯一通道，一旦保护动作跳闸，其所属机组即与电网脱离；若在网机组全部退出，便造成全船失电（俗称&quot;黑船&quot;），直接威胁航行安全。本训练通过仿真操作，掌握五类典型故障导致主开关跳闸后的应急处理方法。</p>
+<h2>二、主开关的保护功能</h2>
+<p>本工程主开关具备以下保护功能，动作后均使开关分闸、机组与电网脱离：</p>
+<table>
+<thead>
+<tr>
+<th>保护类型</th>
+<th>动作条件</th>
+<th>延时</th>
+<th>跳闸后机组状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>失压脱扣</td>
+<td>母线失电、控制电源失压</td>
+<td>瞬时</td>
+<td>视故障而定</td>
+</tr>
+<tr>
+<td>过载保护</td>
+<td>输出功率超过额定 120%</td>
+<td>15 s</td>
+<td>不停机</td>
+</tr>
+<tr>
+<td>逆功率保护</td>
+<td>原动机故障被拖转，逆功率超过 8 kW</td>
+<td>5 s</td>
+<td>不停机（并网时）</td>
+</tr>
+<tr>
+<td>欠压保护</td>
+<td>输出电压低于约 50% 额定值</td>
+<td>2 s</td>
+<td>不停机</td>
+</tr>
+<tr>
+<td>短路保护</td>
+<td>汇流排干线短路</td>
+<td>瞬时</td>
+<td>视故障而定</td>
+</tr>
+<tr>
+<td>非同期保护</td>
+<td>相位差处于 60°～270° 非允许区强行合闸</td>
+<td>瞬时</td>
+<td>不停机</td>
+</tr>
+</tbody></table>
+<p>理解&quot;哪些故障跳闸后发电机仍在运行&quot;是应急处置的关键：过载、欠压、逆功率、短路保护只跳开关，机组本体未必停机；而原动机机械故障（超速、滑油低压、冷却水温高）会使发电机单机运行时直接停机，故障未排除前无法再次起动。</p>
+<h2>三、五类故障跳闸的应急处理</h2>
+<h3>1. 原动机机械故障跳闸</h3>
+<p>超速、滑油低压或冷却水温高等机械故障触发原动机保护：单机运行时发电机立即停机，母线失压，主开关失压脱扣跳闸，全船失电。应急处理：立即起动备用机组，合闸恢复供电并接通重要负载；随后排查机械故障原因。特别注意：故障未排除前该机组无法再次起动，严禁反复强行起动。</p>
+<h3>2. 过载跳闸</h3>
+<p>单机运行负荷过大（如突然投入大功率负载）时，过载保护经 15 s 延时动作。跳闸后负载随主开关脱离电网，但发电机并未停机，母线电压恢复正常。因此可以直接按遥控面板&quot;合闸&quot;按钮（待合闸弹簧重新储能完成）恢复供电，随后注意控制负荷，避免再次过载；条件允许时起动备用机组并车，由两机分担负荷。</p>
+<h3>3. 逆功率跳闸</h3>
+<p>两机并联运行中，一台机组原动机发生机械故障后被电网倒拖为电动机运行，向电网吸收功率形成逆功率，逆功率保护经 5 s 延时将其主开关跳闸；该机原来承担的负荷全部转移到另一台机组，若超过其过载整定值，过载保护再经 15 s 延时跳闸，最终全船失电。应急处理：迅速起动备用机组恢复供电；排除原动机故障后重新并车，并注意调整两机频率使负荷均衡分配，运行中加强监视原动机状态，防止此类连锁跳闸再次发生。</p>
+<h3>4. 欠压跳闸</h3>
+<p>调压器（AVR）故障使发电机输出电压跌落至约 50% 额定值时，欠压保护经 2 s 延时跳闸，发电机仍在运行但电压不合格。应急处理的首要目标仍是尽快恢复供电：迅速起动备用机组合闸接通重要负载；查明欠压原因（AVR、励磁回路）可与之并行开展，切不可因等待排查而延误恢复供电。</p>
+<h3>5. 汇流排短路跳闸</h3>
+<p>汇流排干线短路电流巨大，短路保护瞬时动作，两台主开关同时跳闸、全船失电。短路是电站最严重的故障，处理时必须查明并排除短路点（绝缘老化损坏、进水受潮、误操作、检修遗留导电物等），确认汇流排绝缘正常后方可合闸恢复供电，严禁在原因不明时强行合闸，否则将扩大事故、损坏设备。若因保护选择性配合不当造成非故障段主开关误跳闸，应优先恢复非故障支路供电，同时隔离故障支路，事后校核各级保护整定值与动作时限。</p>
+<h2>四、全船失电的应急处理总原则</h2>
+<p>综合上述五类故障，全船失电的应急处置遵循统一顺序，如图 2 所示：</p>
+<p><img src="docs-img/main-switch-trip-recovery-flow.svg" alt="图 2 全船失电应急处理流程图"></p>
+<p><strong>第一步，尽快恢复供电</strong>：起动备用发电机组，合闸接通重要负载，保障船舶航行与设备安全，这一步优先于一切原因排查。<strong>第二步，查明原因并排除</strong>：借助报警信息与故障现象区分跳闸原因，按第三节所述分类处置；处理后核对保护整定值，恢复电网正常运行。</p>
+<h2>五、仿真训练操作要点</h2>
+<p>本工程提供五个训练流程，分别对应上述五类故障，均含自动演示、单步演示、演练与评估四种模式。操作要点如下：</p>
+<ol>
+<li><strong>设置故障</strong>：点击工具栏&quot;故障设置&quot;按钮，在面板中勾选对应故障项并应用，观察保护动作过程；</li>
+<li><strong>机组遥控操作</strong>：按住遥控面板&quot;起动&quot;按钮起动发电机，等待合闸弹簧储能完成（约 2～3 s），再按住&quot;合闸&quot;按钮合闸；分闸同理；</li>
+<li><strong>手动并车</strong>：将同步表选择开关切至待并机档位，调节待并机转速使其频率略高于电网（正频差约 0.3 Hz），观察同步表相位差进入允许区后合闸并车；</li>
+<li><strong>负荷转移与加载</strong>：微调两机设定频率使功率均衡分配；在&quot;三相可调负载&quot;上先设定功率值，再按&quot;加载&quot;按钮投入负荷；</li>
+<li><strong>验证处理效果</strong>：训练模式按步骤操作，系统自动检测每步是否完成；评估模式记录答题与操作成绩。</li>
+</ol>
+<p>通过反复演练，学员应达到：见到跳闸现象能快速判断原因类别，按正确顺序恢复供电，杜绝强行合闸等违章操作。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz3-3-1.html">非自动化电站主开关跳闸的应急处理（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：非自动化电站主开关跳闸的应急处理</footer>
+</body>
+</html>

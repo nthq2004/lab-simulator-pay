@@ -220,11 +220,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电磁阀驱动电路的仿真">
 <meta name="twitter:description" content="电磁阀驱动电路的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "电磁阀驱动电路的仿真", "item": "https://wangaijun.click/ethird/dg3-1"}]}, {"@type": "LearningResource", "name": "电磁阀驱动电路的仿真", "description": "电磁阀驱动电路的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/dg3-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电磁阀驱动电路的仿真", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/ethird.html">电子员评估项目</a> › <span>电磁阀驱动电路的仿真</span></div><p style="margin:6px 0 0">电磁阀驱动电路的仿真。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电磁阀驱动电路的仿真.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -284,7 +286,109 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电磁阀驱动电路的仿真</h1>
+<h2>一、电路组成</h2>
+<p>本仿真工程搭建了一个由三极管开关驱动的电磁阀小系统，主要元件如下：</p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>位号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电位端子</td>
+<td>PT1</td>
+<td>+24V，替代主回路直流电源</td>
+</tr>
+<tr>
+<td>电位端子</td>
+<td>PT2</td>
+<td>+3V，替代基极偏置电源</td>
+</tr>
+<tr>
+<td>电磁阀</td>
+<td>SV</td>
+<td>线圈内阻 500Ω，串入主回路；右侧截止阀上下为管路口</td>
+</tr>
+<tr>
+<td>三极管</td>
+<td>Q1</td>
+<td>NPN，放大倍数 100，实现开关作用</td>
+</tr>
+<tr>
+<td>开关</td>
+<td>SB</td>
+<td>单级开关，接通/断开基极偏置支路</td>
+</tr>
+<tr>
+<td>电阻</td>
+<td>RL</td>
+<td>1kΩ，基极限流电阻</td>
+</tr>
+<tr>
+<td>接地</td>
+<td>GND1</td>
+<td>发射极参考地</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/sv-circuit.svg" alt="驱动电路组成"></p>
+<h2>二、电路原理</h2>
+<h3>1. 主回路（集电极回路）</h3>
+<p>24V 电位端子 → 电磁阀线圈（500Ω）→ 三极管 C→E → 接地。
+线圈串联在集电极回路中，其流过电流即为回路电流 <code>Ic ≈ (24 − Vce) / 500</code>。</p>
+<h3>2. 控制回路（基极支路）</h3>
+<p>3V 电位端子 → 开关 SB → 限流电阻 RL（1kΩ）→ 三极管基极。
+开关合上时，基极电流约为 <code>Ib ≈ (3 − 0.7) / 1k ≈ 2.3mA</code>。</p>
+<h3>3. 电磁阀吸合特性</h3>
+<p>电磁阀采用电流迟滞控制：</p>
+<ul>
+<li>线圈电流 <strong>＞ 30mA</strong> 时电磁阀吸合，截止阀上下管路口连通，阀体三角形填充蓝色，线圈外框变红加粗；</li>
+<li>电流 <strong>＜ 20mA</strong> 时电磁阀释放，管路截止，阀体恢复白底、线圈外框恢复黑色。</li>
+</ul>
+<h2>三、三极管两种状态</h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>条件</th>
+<th>Vce 读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>截止</td>
+<td>发射结未正偏（SB 断开，Ib=0）</td>
+<td>Vce ≈ 24V（电源电压全部降在管子两端）</td>
+</tr>
+<tr>
+<td>饱和</td>
+<td>发射结正偏、集电结正偏（Ib 足够大）</td>
+<td>Vce ≈ 0.1～0.2V（管压降很小）</td>
+</tr>
+</tbody></table>
+<p>开关 SB 合上后，Ib≈2.3mA，而饱和所需基极电流仅约 0.5mA（β=100、Ic≈48mA），
+故三极管进入<strong>饱和状态</strong>，回路电流约 48mA，满足吸合条件。</p>
+<h2>四、操作流程（自动演示步骤）</h2>
+<ol>
+<li><strong>控制回路接线</strong>：3V 电源 → 开关 SB → 限流电阻 RL → 三极管基极；</li>
+<li><strong>主回路接线</strong>：24V 电源 → 电磁阀线圈 → 三极管 C-E → 接地；</li>
+<li><strong>测量</strong>：调出数字万用表（工具栏&quot;选择仪表&quot;→ 勾选 → 关闭），先指向 200V 档并转动档位开关至直流 200V 档，红表笔接集电极、黑表笔接发射极；开关未合时测得 Vce ≈ 24V，管子处于截止状态，测量后断开表笔；</li>
+<li><strong>合上 SB</strong>：三极管饱和导通，线圈电流约 48mA＞30mA，电磁阀吸合（阀体变蓝、线圈外框变红）；</li>
+<li><strong>再次测量</strong>：Vce ≈ 0.1V，管子处于饱和状态，测量后断开表笔；</li>
+<li>归纳三极管饱和条件：发射结正偏、集电结正偏。</li>
+</ol>
+<h2>五、思考与拓展</h2>
+<ul>
+<li>为什么用 24V/3V 电位端子替代直流电源能简化仿真电路？</li>
+<li>若把 RL 改为 10kΩ，基极电流还有多大？电磁阀能否吸合？</li>
+<li>若断开电磁阀线圈的接地端（或主回路任一导线），Vce 读数如何变化？为什么？</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电磁阀驱动电路的仿真.html">本文网页版（实验文档全文）</a> · <a href="../topics/ethird.html">电子员评估项目</a> · <a href="dg1.html">dg1</a> · <a href="dg10.html">dg10</a> · <a href="dg11.html">dg11</a></p>
+</div>
     </div>
   </div>
 </div>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风油切断装置的功能实验</title>
+<meta name="description" content="对象：船舶机舱风油应急切断装置（风机、燃油泵/滑油泵应急切断） 配套仿真：本工程单页仿真（操作与原理演示屏 + 部分动力负载屏 + 风机/油泵控制屏） 一、装置的应用与系统关系 机舱火灾的燃烧三要素中，可燃物是燃油与滑油，助燃物是通风机送入的大量空气。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E9%A3%8E%E6%B2%B9%E5%88%87%E6%96%AD%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,风油切断装置的功能实验">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="风油切断装置的功能实验">
+<meta property="og:description" content="对象：船舶机舱风油应急切断装置（风机、燃油泵/滑油泵应急切断） 配套仿真：本工程单页仿真（操作与原理演示屏 + 部分动力负载屏 + 风机/油泵控制屏） 一、装置的应用与系统关系 机舱火灾的燃烧三要素中，可燃物是燃油与滑油，助燃物是通风机送入的大量空气。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E9%A3%8E%E6%B2%B9%E5%88%87%E6%96%AD%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="风油切断装置的功能实验">
+<meta name="twitter:description" content="对象：船舶机舱风油应急切断装置（风机、燃油泵/滑油泵应急切断） 配套仿真：本工程单页仿真（操作与原理演示屏 + 部分动力负载屏 + 风机/油泵控制屏） 一、装置的应用与系统关系 机舱火灾的燃烧三要素中，可燃物是燃油与滑油，助燃物是通风机送入的大量空气。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "风油切断装置的功能实验", "item": "https://wangaijun.click/third/docs/%E9%A3%8E%E6%B2%B9%E5%88%87%E6%96%AD%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C"}]}, {"@type": "Article", "headline": "风油切断装置的功能实验", "description": "对象：船舶机舱风油应急切断装置（风机、燃油泵/滑油泵应急切断） 配套仿真：本工程单页仿真（操作与原理演示屏 + 部分动力负载屏 + 风机/油泵控制屏） 一、装置的应用与系统关系 机舱火灾的燃烧三要素中，可燃物是燃油与滑油，助燃物是通风机送入的大量空气。…", "url": "https://wangaijun.click/third/docs/%E9%A3%8E%E6%B2%B9%E5%88%87%E6%96%AD%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>风油切断装置的功能实验</span></nav>
+  <a class="to-sim" href="../dq9-3-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>风油切断装置的功能实验</h1>
+<blockquote>
+<p>对象：船舶机舱风油应急切断装置（风机、燃油泵/滑油泵应急切断）
+配套仿真：本工程单页仿真（操作与原理演示屏 + 部分动力负载屏 + 风机/油泵控制屏）</p>
+</blockquote>
+<h2>一、装置的应用与系统关系</h2>
+<p>机舱火灾的燃烧三要素中，<strong>可燃物</strong>是燃油与滑油，<strong>助燃物</strong>是通风机送入的大量空气。风油切断装置的作用，就是在火情确认后<strong>同时切断机舱通风与燃油/滑油供给</strong>：风机停转使火区缺氧、烟气不再被吹散；油泵停转使压力油路失去油源，避免火焰被油雾持续&quot;喂料&quot;。因此它是机舱火灾处置中先于施放灭火剂的<strong>前置动作</strong>。</p>
+<p><img src="docs-img/wind-fuel-cutoff-interlock.svg" alt="图 1 风油切断装置与火警系统、CO₂ 释放系统的关系"></p>
+<p><strong>与火灾自动报警系统（FAS）的关系。</strong> 探测器（感烟、感温）或手动报警按钮报警后，控制器在驾驶台/消防控制室发出声光报警并显示火警区域。报警信号本身<strong>不直接</strong>切断风油——必须由值班人员确认火情后，就近按下风油切断按钮。这样既避免误报警造成全船失电，又保证动作由人负责。部分船舶设有&quot;火警确认后自动输出切断&quot;的联动方式，但同样以人工确认为前提。</p>
+<p><strong>与 CO₂ 固定灭火系统的关系。</strong> 机舱 CO₂ 释放设有 20~60 s 延时（供人员撤离、确认风油切断）。若风机未停，释放的 CO₂ 会被通风迅速稀释、吹散到舱外；若油泵未停，燃烧会因持续供油而复燃。因此风油切断与 CO₂ 释放构成<strong>联锁</strong>：切断未到位（风机、油泵断路器未跳闸）时，CO₂ 释放回路被闭锁。</p>
+<p><strong>与主配电板、发电机的关系。</strong> 燃油泵是主机与柴油发电机的&quot;燃油供给末端&quot;。当机舱燃油泵全部停止，主辅机随即<strong>断油停机</strong>，主配电板汇流排失电，全船负荷（包括照明、辅机）随之停电。这是风油切断最重要的<strong>次生后果</strong>，也是实验中必须让学员看到的联锁现象：此时即使把塑壳断路器重新合闸，负载仍然没有电。</p>
+<h2>二、装置的组成</h2>
+<p><img src="docs-img/wind-fuel-cutoff-composition.svg" alt="图 2 风油切断装置组成与相互关系"></p>
+<p>装置由四部分组成：</p>
+<ol>
+<li><strong>风油切断控制屏</strong>（两处，功能完全相同）：消防控制室屏与驾驶台屏，各设 4 路自锁式方形按钮——机舱风机 ESS-1F、机舱油泵 ESS-1P、住舱风机 ESS-2F、泵房风机 ESS-2F，每路配一只动作指示灯。按钮&quot;按下自锁、再按弹出&quot;。其中三只风机按钮同属风机切断回路（KA1），按任意一路都会令三台风机一起跳闸。</li>
+<li><strong>风油切断工作原理图（MIMIC）</strong>：24 V 直流控制回路的展开图，上方为风机切断电路（KA1），下方为油泵切断电路（KA2），每组含两条并联按钮支路、中间继电器、三副常开辅助触头和三只分励脱扣器线圈。</li>
+<li><strong>部分动力负载屏</strong>：3×3 共 9 只塑壳断路器（MCCB），第 1 排为三台风机、第 2 排为三台油泵，第 3 排为厨房变压器（PT-1，优先脱扣）、主空压机（HEF-1，高泡释放联锁）、主海水泵（SQ4，顺序起动）等一般负载，它们不受风油切断控制，但会随全船失电而停运。柜顶设主汇流排带电指示。</li>
+<li><strong>风机/油泵控制屏</strong>：左为控制面板（RUNNING、POWER 指示窗，START/STOP 按钮，MAN/AUT 转换旋钮），右为机组符号（风机为四叶桨，油泵为两只啮合齿轮）。</li>
+</ol>
+<h2>三、工作原理</h2>
+<p><img src="docs-img/wind-fuel-cutoff-circuit.svg" alt="图 3 风油切断控制回路原理（以风机回路为例）"></p>
+<p><strong>1. 弱电控强电。</strong> 按钮回路是 24 V 直流小电流回路，动力回路是 380 V 大电流回路，两者通过&quot;中间继电器 + 分励脱扣器&quot;间接联系，既不把 380 V 引入操作屏，又能同时控制多台断路器。</p>
+<p><strong>2. 两个地点并联。</strong> 消防控制室与驾驶台的同功能按钮<strong>并联</strong>接在同一回路上：只要任一地点按下，回路即接通；未按下的那一路保持断开（仿真中只有被按下的那一路开关触头闭合）。</p>
+<p><strong>3. 中间继电器放大触点数量。</strong> 一只按钮只能通断一条支路，而风机回路要同时脱扣三台开关。按钮闭合 → KA1 线圈得电吸合 → KA1 的三副常开辅助触头同时闭合，每一副再串入一路分励脱扣器回路。</p>
+<p><strong>4. 分励脱扣器使 MCCB 跳闸。</strong> 分励脱扣器（SR）是塑壳断路器的&quot;外部跳闸线圈&quot;，得电即释放脱扣机构，开关手柄从 ON 位跳到 <strong>TRIP</strong> 位，主触头断开、负荷失电。TRIP 位与手动分闸（OFF）不同：它表示&quot;被保护或外部命令跳闸&quot;，复位时必须先把手柄拉到 OFF 位再合闸。</p>
+<p><strong>5. 自锁与复归。</strong> 按钮按下即自锁并点亮指示灯；此时脱扣回路持续带电，<strong>任何一台开关只要合闸就立即再次跳闸</strong>。必须先把按钮弹出（再按一次），脱扣回路失电，才能复位合闸、重新起动机组。</p>
+<p><strong>6. 油泵回路的特殊联锁。</strong> 油泵切断回路（KA2）动作后三台油泵同时跳闸；燃油泵全停导致发电机断油停机，主配电板汇流排失电。此时负载屏汇流排指示由绿转红，所有负载<strong>合闸也无电</strong>，风机、油泵按 START 均不能起动。恢复须按&quot;弹出按钮 → 重新起动发电机组建压（仿真中点击汇流排指示）→ 断路器复位合闸 → 手动起动&quot;的顺序进行。</p>
+<p><strong>7. 与断路器自身保护的区别。</strong> 过载、短路由断路器自身保护脱扣，属&quot;故障跳闸&quot;；风油切断是外部命令跳闸，断路器本身无故障。两者手柄都停在 TRIP 位，但原因与复位后的处理不同——这是故障分析中必须区分的内容。</p>
+<h2>四、符号与铭牌含义</h2>
+<p><img src="docs-img/wind-fuel-cutoff-loadpanel.svg" alt="图 4 部分动力负载屏与铭牌含义"></p>
+<table>
+<thead>
+<tr>
+<th>铭牌</th>
+<th>含义</th>
+<th>本工程对应负荷</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ESS-1F</code></td>
+<td>Emergency Stop Switch，应急切断，F = Fan 风机</td>
+<td>1#机舱风机、2#机舱风机、舵机房风机（同组）</td>
+</tr>
+<tr>
+<td><code>ESS-1P</code></td>
+<td>应急切断，P = Pump 油泵</td>
+<td>1#滑油泵、1#燃油泵、1#增压泵（同组）</td>
+</tr>
+<tr>
+<td><code>PT-1</code></td>
+<td>Preferential Trip 优先脱扣（第 1 组）</td>
+<td>1#厨房变压器：发电机过载时优先脱扣切除的次要负载</td>
+</tr>
+<tr>
+<td><code>HEF-1</code></td>
+<td>High Expansion Foam 消防高泡释放（第 1 组）</td>
+<td>1#主空压机：高泡系统释放时被切断联锁，防止气源干扰释放</td>
+</tr>
+<tr>
+<td><code>SQ4</code></td>
+<td>Sequential Start 顺序起动（第 4 路）</td>
+<td>1#主海水泵：按顺序起动次序第 4 投入的负荷</td>
+</tr>
+</tbody></table>
+<p>铭牌<strong>配色</strong>帮助识别：ESS 类为红色（应急切断），PT 为黄色（优先脱扣），SQ 为绿色（顺序起动），HEF 为蓝色（消防高泡释放）。</p>
+<p>图中其它缩写：<strong>MCCB</strong> 塑壳断路器（手柄 ON / TRIP / OFF 三位置）；<strong>KA</strong> 中间继电器；<strong>SR</strong> 分励脱扣器；<strong>QF</strong> 开关位号。同一排开关铭牌相同，表示它们由同一路切断回路联动——一台动作台台跳闸，仿真中则用内部位置键逐台判定，以便模拟&quot;某一路分励脱扣器断线&quot;的故障。</p>
+<h2>五、功能实验步骤</h2>
+<p><img src="docs-img/wind-fuel-cutoff-flow.svg" alt="图 5 风油切断装置功能实验流程"></p>
+<p><strong>流程一：装置组成与识读（8 步）。</strong> 依次识别机舱风机应急切断按钮、驾驶台的机舱油泵应急切断按钮、中间继电器 KA1、1#机舱风机塑壳断路器、1#滑油泵塑壳断路器、风机面板 START 按钮、MAN/AUT 转换旋钮、油泵面板 STOP 按钮。要求能说出部件位置、名称与作用。</p>
+<p><strong>流程二：操作与原理演示（7 步）。</strong></p>
+<ol>
+<li>合上 1#机舱风机（ESS-1F）与 1#滑油泵（ESS-1P）断路器，按 START 起动，观察 RUNNING 灯亮、桨叶/齿轮转动、POWER 灯亮。</li>
+<li>在消防控制室按下「机舱风机应急切断」：原理图中<strong>只有上方那副按钮触头闭合</strong>（下方驾驶台触头仍断开）→ KA1 线圈变色得电 → 三副辅助触头闭合。</li>
+<li>观察三只风机断路器全部跳至 TRIP 位，风机停转、POWER 与 RUNNING 灯灭——验证&quot;弱电控强电&quot;。</li>
+<li>再按一次按钮使其弹出，断路器复位 OFF 后再合闸，按 START 风机恢复运行（说明切断未复归时&quot;合闸即跳闸&quot;）。</li>
+<li>在驾驶台按下「机舱油泵应急切断」：油泵跳闸停转；同时燃油泵全停使发电机停机，负载屏汇流排指示转红（失电），原本运行的风机也随之停转。</li>
+<li>合上油泵断路器（手柄在 ON 位）再按 START：POWER 灯不亮、油泵仍不能起动——&quot;开关合闸但汇流排无电&quot;。</li>
+<li>点击负载屏汇流排指示「重新建压」恢复供电，油泵重新起动；最后完成一道选择题，巩固&quot;按钮→中间继电器→分励脱扣器→MCCB 跳闸&quot;的动作链。</li>
+</ol>
+<p><strong>流程三：回路故障分析（6 步）。</strong></p>
+<ol>
+<li>在故障设置界面勾选「风机切断回路中间继电器 KA1 线圈断线」并应用。</li>
+<li>起动风机后按下切断按钮：按钮已自锁、回路已接通，但 KA1 不吸合、三副触头不闭合，风机照常运行。</li>
+<li>取消该故障：断线恢复的瞬间回路接通，三台风机立即跳闸——说明断线属&quot;隐性故障&quot;，平时不影响运行，只在需要动作时暴露。</li>
+<li>改设「2# 风机分励脱扣器线圈断线」，复位按钮与断路器后再次按下按钮。</li>
+<li>观察 1#、3# 风机跳闸而 2# 风机仍在合闸位：分励回路&quot;单路失效&quot;，该台风机失去应急切断保护，必须及时检修。</li>
+<li>完成一道选择题，巩固&quot;中间继电器断线属隐性故障、分励脱扣器单路失效只影响该台开关&quot;的判断。</li>
+</ol>
+<h2>六、思考与注意</h2>
+<ol>
+<li>为什么风油切断按钮要设在消防控制室与驾驶台<strong>两处并联</strong>，而不是串联？</li>
+<li>风机与油泵为什么要分设 KA1、KA2 两个继电器回路？若合并成一路会有什么后果？</li>
+<li>若某台风机断路器分励脱扣器线圈断线，平时如何发现？（提示：可通过定期试验按钮检查，注意试验会实际跳闸）</li>
+<li>操作注意：切断动作后必须先弹出按钮再复位合闸；油泵回路动作会造成全船失电，实验中应先确认其他设备状态再操作。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq9-3-2.html">风油切断装置的功能实验（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：风油切断装置的功能实验</footer>
+</body>
+</html>

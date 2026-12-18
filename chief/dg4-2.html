@@ -214,11 +214,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="温控器最小系统功能测试">
 <meta name="twitter:description" content="温控器最小系统功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "温控器最小系统功能测试", "item": "https://wangaijun.click/chief/dg4-2"}]}, {"@type": "LearningResource", "name": "温控器最小系统功能测试", "description": "温控器最小系统功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/chief/dg4-2", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "温控器最小系统功能测试", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/chief.html">大管轮评估项目</a> › <span>温控器最小系统功能测试</span></div><p style="margin:6px 0 0">温控器最小系统功能测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/温控器最小系统功能测试.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -278,7 +280,213 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>温控器最小系统功能测试</h1>
+<blockquote>
+<p>适用对象：数字式温控仪表（PID 调节器）＋两线制温度变送器（PT100，4～20mA）
+配套仿真平台（本工程）含三个自动演示流程，本文所述操作均可在软件中逐一演示：
+① 数字式温控器最小系统运行　② 温控系统阶跃响应　③ 温控系统输入回路断线故障响应</p>
+</blockquote>
+<hr>
+<h2>一、概述</h2>
+<p>数字式温控器最小系统是过程控制中最典型的<strong>闭环控制系统</strong>：由温度变送器检测被控温度，PID 调节器将测量值 PV 与设定值 SV 比较后按控制规律输出，经继电器控制<strong>加热器</strong>或<strong>散热风扇</strong>，从而把烘箱温度稳定在设定值。</p>
+<p>本实验的目标是：<strong>① 认识检测回路与执行回路 → ② 完成全部接线 → ③ 起动系统并投入自动 → ④ 做设定值阶跃、观察加/减继电器动作 → ⑤ 设置并排除输入回路断线故障</strong>。</p>
+<h3>1.1 基本原理</h3>
+<p>烘箱内的 <strong>PT100</strong> 阻值随温度变化，温度变送器把它线性转换成 <strong>4～20mA</strong> 标准电流：</p>
+<pre><code>R = 100 + 0.3851 × t(℃)          I = 4mA + 16mA × (t / 量程)
+</code></pre>
+<p>PID 输入为 4～20mA（对应测量值 PV）。本系统中 PID 工作于 <strong>PWM（脉宽调制）分程控制</strong>：</p>
+<pre><code>加热占空比 heatPWM = (OUT − 50%) / 50%      冷却占空比 coolPWM = (50% − OUT) / 50%
+</code></pre>
+<p>即 OUT=100% 时加热连续 100% 输出；偏差变小、OUT 向 50% 靠近时，占空比按比例减小，输出为<strong>脉宽调制</strong>的方波；OUT=50% 时加热、冷却均停止。</p>
+<h3>1.2 安全提示</h3>
+<ul>
+<li>接线、插拔前先<strong>断开 24V 电源</strong>，养成先断电、后操作的习惯；</li>
+<li>烘箱高温，停机后待温度下降再触碰；</li>
+<li>检修前先<strong>切断加热主回路</strong>，确认加热器已停止工作。</li>
+</ul>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs/docs-img/tc-composition.svg" alt="图1 温控器最小系统组成与原理"></p>
+<p>系统由<strong>检测回路</strong>、<strong>执行回路</strong>和<strong>监控</strong>三部分组成，以 PID 调节器为核心。</p>
+<h3>2.1 检测回路（温度 → 4～20mA）</h3>
+<p>烘箱 PT100（<code>oven</code>，三线制 l/m/r）→ 温度变送器（<code>ttrans</code>）→ 电流表（<code>ampmeter</code>）→ PID 4～20mA 输入（<code>pid</code> pi1/ni1）。</p>
+<blockquote>
+<p>要点：变送器 P(+)/N(−) 为两线制输出端；电流表串联显示回路电流，可据此反推温度。</p>
+</blockquote>
+<h3>2.2 执行回路（PWM 输出 → 继电器 → 加热/散热）</h3>
+<ul>
+<li>加热支路：PID CH1（po1/no1）→ 加继电器（<code>rplus</code>）线圈 → COM-NO 接通 → 烘箱加热器（heater_l/r）；</li>
+<li>冷却支路：PID CH2（po2/no2）→ 减继电器（<code>rminus</code>）线圈 → COM-NO 接通 → 烘箱散热风扇（fan_l/r）。</li>
+</ul>
+<blockquote>
+<p>要点：仅当温度偏高（PV&gt;SV）时减继电器才可能吸合；继电器触点把 24V 送到加热器/风扇，占空比越高，平均功率越大。</p>
+</blockquote>
+<h3>2.3 监控</h3>
+<p>PID RS485（b1/a1）→ 监控主机（<code>monitor</code>）b1/a1。监控主机显示温度趋势曲线与报警：<strong>黄色曲线为 CH1 加热 PWM 波形、蓝色曲线为 CH2 冷却 PWM 波形</strong>。</p>
+<hr>
+<h2>三、接线</h2>
+<p><img src="docs/docs-img/tc-wiring.svg" alt="图2 接线与端口对照"></p>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th align="center">根数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 电源与共地</td>
+<td align="center">3</td>
+<td>PID VCC/GND → 24V 电源 p/n；gnd → 电源 n（共地）</td>
+</tr>
+<tr>
+<td>② 温度检测</td>
+<td align="center">6</td>
+<td>PT100 l→ttrans l；oven r→ttrans m/r（短接）；pid pi1→电流表 p；电流表 n→ttrans p；ttrans n→pid ni1</td>
+</tr>
+<tr>
+<td>③ CH1 加热</td>
+<td align="center">4</td>
+<td>pid po1/no1→加继电器线圈；COM→加热器左；NO→加热器右</td>
+</tr>
+<tr>
+<td>④ CH2 冷却</td>
+<td align="center">4</td>
+<td>pid po2/no2→减继电器线圈；COM→风扇左；NO→风扇右</td>
+</tr>
+<tr>
+<td>⑤ RS485</td>
+<td align="center">2</td>
+<td>pid b1/a1 → monitor b1/a1</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>也可点击工具栏【自动接线】一键完成全部 19 根。演示时每接一根线前，都会先用箭头圈出<strong>对应端口</strong>，再逐根动画接线。</p>
+</blockquote>
+<hr>
+<h2>四、数字式温控器最小系统运行（流程 1）</h2>
+<ol>
+<li><strong>识别</strong>烘箱、温度变送器、PID、加减继电器、监控主机、24V 电源与电流表；</li>
+<li>按①②③④⑤顺序接好全部 19 根线（或【自动接线】）；</li>
+<li>按【电源键】上电，确认 PID 处于<strong>手动 MAN、输出 50% 中位</strong>，并把控制方式设为<strong>分程控制</strong>；</li>
+<li>把烘箱<strong>加热器、风扇控制旋钮由“就地”转为“遥控”</strong>；</li>
+<li>对监控主机<strong>消音、确认</strong>；</li>
+<li>把 PID 切换为<strong>自动 AUTO</strong>，系统自动调节直至 PV 与 SV 偏差小于 10℃。</li>
+</ol>
+<blockquote>
+<p>说明：PID 的设定值在“右键 → 参数设置”对话框中修改，演示会完整展示“弹出对话框 → 改参数 → 点击保存”的过程。</p>
+</blockquote>
+<hr>
+<h2>五、温控系统阶跃响应（流程 2）</h2>
+<p><img src="docs/docs-img/tc-pwm.svg" alt="图3 PID 分程 PWM 输出特性"></p>
+<ol>
+<li>通过【起动系统】一键接线、上电，使 PID 自动运行、系统稳定；</li>
+<li>在参数界面把 <strong>SV 调到 80℃</strong>：温度偏低，OUT 增大 → <strong>加继电器吸合、加热器工作</strong>，温度上升；</li>
+<li>在参数界面把 <strong>SV 调到 50℃</strong>：温度偏高，OUT 减小 → <strong>减继电器吸合、散热风扇工作</strong>，温度下降。</li>
+</ol>
+<blockquote>
+<p>观察要点：偏差较大时输出为 100% 连续加热；随着温度接近设定值，输出变为<strong>脉宽调制</strong>（黄色/蓝色曲线呈方波），占空比逐渐减小直至温度稳定。</p>
+</blockquote>
+<hr>
+<h2>六、温控系统输入回路断线故障响应（流程 3）</h2>
+<p><strong>故障现象</strong>：温度变送器回路断路后回路电流为 0，PID 显示 <code>LLLL</code>，误判温度过低而以最大功率加热，最终<strong>系统温度超高</strong>。</p>
+<p><strong>排查步骤</strong>：</p>
+<ol>
+<li>起动系统并使之稳定；</li>
+<li>在【故障设置】中勾选“温度变送器回路断路”并应用；</li>
+<li>观察电流表为 0、PID 显示 <code>LLLL</code>；</li>
+<li>在监控主机上<strong>消音、确认</strong>报警（“温度变送器输入断路”）；</li>
+<li>观察烘箱温度持续升高、超过报警上限；</li>
+<li>断开/停止加热，在【故障设置】中取消勾选并应用以<strong>修复故障</strong>；</li>
+<li>修复后 PID 测得实际温度超高，<strong>以最大散热功率输出</strong>，系统迅速降温；</li>
+<li>完成知识考核。</li>
+</ol>
+<blockquote>
+<p>注意：断线属于“低于量程下限”信号，处理时应先<strong>停止加热</strong>再排查，避免温度失控。</p>
+</blockquote>
+<hr>
+<h2>七、常见现象与处理</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PID 显示 <code>LLLL</code>、电流 0mA</td>
+<td>变送器回路断路</td>
+<td>检查②组接线；在故障界面修复</td>
+</tr>
+<tr>
+<td>PID 显示 <code>HHHH</code>、电流 &gt;20mA</td>
+<td>变送器接线错误/短路</td>
+<td>检查 PT100 三线制 l/m/r 接线</td>
+</tr>
+<tr>
+<td>加继电器不吸合</td>
+<td>CH1 未接线；未上电；未转遥控</td>
+<td>检查③组接线、电源与烘箱旋钮</td>
+</tr>
+<tr>
+<td>继电器频繁通断（脉冲）</td>
+<td>正常 PWM 调节</td>
+<td>属正常现象，占空比随偏差变化</td>
+</tr>
+<tr>
+<td>温度始终上不去</td>
+<td>加热器未转遥控/继电器未通</td>
+<td>检查④熔断、⑤组与烘箱遥控状态</td>
+</tr>
+<tr>
+<td>监控主机报警</td>
+<td>断线或温度超高</td>
+<td>消音、确认后按故障流程处理</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>八、三个流程速查</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>内容</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>① 最小系统运行</strong></td>
+<td>接线并投入自动</td>
+<td>接线 19 根 → 上电 → PID 手动 50% → 分程 → 烘箱遥控 → 转 AUTO</td>
+</tr>
+<tr>
+<td><strong>② 阶跃响应</strong></td>
+<td>观察加热/散热动作</td>
+<td>起动系统 → SV=80（加热）→ SV=50（散热）</td>
+</tr>
+<tr>
+<td><strong>③ 断线故障</strong></td>
+<td>判断并排除断线</td>
+<td>设故障 → 电流 0/<code>LLLL</code> → 消音确认 → 超温 → 修复 → 最大冷却降温</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>九、思考与练习</h2>
+<ol>
+<li>为什么温度变送器采用 4mA 而不是 0mA 作为零点？断线时 PID 会如何误判？</li>
+<li>若量程为 0～100℃，测得回路电流为 12mA，对应温度是多少？</li>
+<li>PID 的 OUT=75% 时，加热占空比是多少？OUT=25% 时冷却占空比是多少？</li>
+<li>为什么偏差较大时输出为 100% 连续，而偏差变小时变为脉宽调制？</li>
+<li>若把设定值从 80℃ 直接改为 50℃，先动作的是加继电器还是减继电器？为什么？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真平台的三个操作流程编写，与自动演示一一对应，可作为数字式温控器接线、参数整定与故障排除的实训参考资料。</em></p>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/温控器最小系统功能测试.html">本文网页版（实验文档全文）</a> · <a href="../topics/chief.html">大管轮评估项目</a> · <a href="dg1-1-3.html">dg1-1-3</a> · <a href="dg1-1-4.html">dg1-1-4</a> · <a href="dg10-2.html">dg10-2</a></p>
+</div>
     </div>
   </div>
 </div>

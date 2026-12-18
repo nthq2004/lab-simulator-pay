@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主开关保护功能测试</title>
+<meta name="description" content="以船用空气断路器（ACB）为被试对象，借助断路器保护特性测试仪，对其电子脱扣器的过载、短路、欠压、逆功率保护特性进行模拟测试与动作时间测量。 --- 一、实验目的 1. 掌握断路器保护特性测试仪的组成与工作原理；…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主开关保护功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主开关保护功能测试">
+<meta property="og:description" content="以船用空气断路器（ACB）为被试对象，借助断路器保护特性测试仪，对其电子脱扣器的过载、短路、欠压、逆功率保护特性进行模拟测试与动作时间测量。 --- 一、实验目的 1. 掌握断路器保护特性测试仪的组成与工作原理；…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主开关保护功能测试">
+<meta name="twitter:description" content="以船用空气断路器（ACB）为被试对象，借助断路器保护特性测试仪，对其电子脱扣器的过载、短路、欠压、逆功率保护特性进行模拟测试与动作时间测量。 --- 一、实验目的 1. 掌握断路器保护特性测试仪的组成与工作原理；…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主开关保护功能测试", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "主开关保护功能测试", "description": "以船用空气断路器（ACB）为被试对象，借助断路器保护特性测试仪，对其电子脱扣器的过载、短路、欠压、逆功率保护特性进行模拟测试与动作时间测量。 --- 一、实验目的 1. 掌握断路器保护特性测试仪的组成与工作原理；…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E5%BC%80%E5%85%B3%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主开关保护功能测试</span></nav>
+  <a class="to-sim" href="../dz6.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主开关保护功能测试</h1>
+<blockquote>
+<p>以船用空气断路器（ACB）为被试对象，借助断路器保护特性测试仪，对其电子脱扣器的<strong>过载、短路、欠压、逆功率</strong>保护特性进行模拟测试与动作时间测量。</p>
+</blockquote>
+<hr>
+<h2>一、实验目的</h2>
+<ol>
+<li>掌握断路器保护特性测试仪的组成与工作原理；</li>
+<li>理解<strong>一次大电流注入法</strong>与<strong>二次小电流注入法</strong>的区别及适用场合；</li>
+<li>学会用<strong>移相法</strong>与<strong>降压法</strong>模拟逆功率、欠压故障，并测量保护动作时间；</li>
+<li>熟悉&quot;自动接线 → 整定注入 → 观察跳闸 → 复位重合&quot;的标准化操作流程。</li>
+</ol>
+<hr>
+<h2>二、系统组成</h2>
+<p>本实验涉及&quot;信号源—互感器—保护装置—被控开关&quot;四类设备，它们通过电气连线构成完整的测试回路。理解各部件在回路中的角色及信号流向，是掌握测试方法的前提。</p>
+<h3>2.1 系统组成与信号关系</h3>
+<p>实验系统由断路器保护特性测试仪、被试主开关、电流互感器（CT）、电压互感器（PT）、电子脱扣器及 DC 24 V 控制电源等构成，如图 1 所示。</p>
+<p><img src="docs-img/system-composition.svg" alt="图 1 系统组成原理图"></p>
+<p>测试仪是整个实验的<strong>信号源</strong>：它可向被试主回路注入一次大电流，或向电子脱扣器直接注入模拟二次小电流，同时输出可调线电压。CT 把主回路大电流按变比（本模型 100 A/5 A，变比 20）变换为小信号；PT 把线电压按变比（400 V/100 V，变比 4）变换为电压信号，二者共同送入电子脱扣器。脱扣器按整定的保护判据判断故障，经延时后输出脱扣信号，驱动主开关跳闸。测试仪同时通过主开关的常开辅助触点感知触头状态，在触头断开的瞬间停止计时，从而测得并显示<strong>跳闸时间</strong>。</p>
+<p>系统中各部件的作用可概括为：测试仪提供可调、可控的电流与电压激励，是实验的&quot;标准源&quot;；CT、PT 完成一次侧大电量到二次侧小电量的按比例变换，兼起隔离作用；电子脱扣器完成采样、还原、比较、延时与决策；主开关是执行元件，接收脱扣信号后分闸；DC 24 V 电源为脱扣线圈、储能电机与测试仪提供工作电源；接地则保证测量回路有统一的参考电位。</p>
+<h3>2.2 测试仪的操作面板</h3>
+<p>测试仪面板由四只旋钮、四只按钮和一块液晶屏组成，如图 2 所示。</p>
+<p><img src="docs-img/tester-composition.svg" alt="图 2 测试仪操作面板"></p>
+<ul>
+<li><strong>一次电流</strong>旋钮（0～2000 A）：整定一次注入电流幅值；</li>
+<li><strong>二次电流</strong>旋钮（0～20 A）：整定二次注入电流幅值；</li>
+<li><strong>电流相位</strong>旋钮（0～350°）：整定向量的相位，用于逆功率模拟；</li>
+<li><strong>线电压</strong>旋钮（0～450 V）：整定输出电压，用于欠压模拟；</li>
+<li><strong>一次起动/停止</strong>按钮：控制一次大电流的注入与切除；</li>
+<li><strong>二次起动/停止</strong>按钮：控制二次电流/线电压的注入与切除；</li>
+<li><strong>液晶屏（LCD）</strong>：实时显示电流、电压、有功功率及跳闸时间。</li>
+</ul>
+<hr>
+<h2>三、断路器保护特性测试仪的工作原理</h2>
+<h3>3.1 一次大电流注入法</h3>
+<p>一次大电流注入法直接在<strong>主回路</strong>中通入可控大电流，检验主开关真实的保护特性，如图 3 所示。</p>
+<p><img src="docs-img/primary-injection.svg" alt="图 3 一次大电流注入原理"></p>
+<p>测试仪输出的三相大电流经 out1～out3 流入主开关进线 T1/T2/T3，穿过主触头后由出线 L1/L2/L3 经 r1～r3 回流，形成闭合回路。其中 W 相回路串入 CT 原边，CT 副边电流接入电子脱扣器的 i+/i-。脱扣器按变比把副边电流还原为原边值（I 原 = I 副 × 20），与整定值比较：当电流达到过载整定值（1.2×In = 120 A）时经延时脱扣；达到短路整定值（2×In = 200 A）时迅速脱扣。本实验中一次电流分别整定为 <strong>140 A（过载）</strong> 与 <strong>300 A（短路）</strong>。</p>
+<p>该方法最接近真实故障工况，电流大、发热明显，适合验证性实验；缺点是接线粗重、能耗高、大电流下有一定安全风险。</p>
+<p>从物理过程看，一次注入的大电流真实流经主触头与母线，CT 原边磁场随电流变化，副边感应出与之成比例的小电流，脱扣器据此&quot;感知&quot;主回路的电流状态。因此一次测试不仅能校验脱扣器整定值，还能同时检验主回路的载流能力与 CT 采样的正确性。</p>
+<h3>3.2 二次小电流注入法</h3>
+<p>二次小电流注入法<strong>不经过主回路</strong>，而是直接向电子脱扣器的电流采样回路注入标准二次电流，如图 4 所示。</p>
+<p><img src="docs-img/secondary-injection.svg" alt="图 4 二次小电流注入原理"></p>
+<p>操作时先拆下 CT 副边至脱扣器 i+/i- 的接线，再把测试仪的二次电流输出 iout1/iout2 直接接入 i+/i-；同时保留 PT 电压通道。测试仪输出的二次电流经脱扣器按同一变比还原为原边值：注入 <strong>7 A</strong> 相当于原边 140 A（过载），注入 <strong>15 A</strong> 相当于原边 300 A（短路）。由于注入电流小、接线简单、无需主回路通大电流，这种方法安全方便，是现场校验脱扣器整定值最常用的手段，但无法反映主回路本身（触头、母线）的发热与状态。</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>一次大电流注入法</th>
+<th>二次小电流注入法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>注入位置</td>
+<td>主回路</td>
+<td>脱扣器采样回路</td>
+</tr>
+<tr>
+<td>电流大小</td>
+<td>大（可达数千安）</td>
+<td>小（数安）</td>
+</tr>
+<tr>
+<td>是否需拆 CT 副边</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>能否检验主回路</td>
+<td>能</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>安全性与便捷性</td>
+<td>较低、较繁</td>
+<td>高、便捷</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>型式试验、验收</td>
+<td>现场整定校验</td>
+</tr>
+</tbody></table>
+<h3>3.3 逆功率模拟（移相法）</h3>
+<p>逆功率保护用于防止发电机从电网吸收有功功率（如原动机失速、并车异常）。模拟逆功率最常用的方法是<strong>移相法</strong>：保持注入电流幅值不变，只改变电流与电压之间的相位差，如图 5 所示。</p>
+<p><img src="docs-img/reverse-power.svg" alt="图 5 逆功率相位分析"></p>
+<p>当电流滞后电压 100° 时，功率因数 cosφ = cos100° ≈ −0.17 &lt; 0，有功功率 P = U·I·cosφ 变为<strong>负值</strong>，即逆功率。电子脱扣器以滑动窗口计算平均有功功率，当其低于 −10%·Pr 的整定值时开始计时，经延时（本模型 8 s）后脱扣。本实验将二次电流整定为 5 A（对应原边额定 100 A）、相位 100°，即可稳定复现逆功率工况而不会触发过流保护。</p>
+<p>需要特别注意的是，逆功率判据比较的是<strong>有功功率的方向</strong>而非大小，因此模拟时必须保持电流幅值在额定附近（1×In），仅改变相位；若同时增大电流，可能先触发过载或短路保护，得到的是保护优先级中更高一级的动作，而非逆功率脱扣。</p>
+<h3>3.4 欠压模拟（降压法）</h3>
+<p>欠压保护用于在发电机端电压过低时切除机组或负荷，防止电动机堵转、机组失步与系统电压崩溃。模拟方法十分直接：<strong>降低线电压</strong>，如图 6 所示。</p>
+<p><img src="docs-img/undervoltage.svg" alt="图 6 欠压保护动作特性"></p>
+<p>正常运行电压为 400 V，脱扣器欠压整定值为 75%·Un = 300 V。把测试仪&quot;线电压&quot;旋钮调至 <strong>280 V</strong>，低于整定阈值，脱扣器经延时（本模型 3 s）后动作，主开关跳闸。测试仪在旋钮调整时自动启动欠压时间测量：主开关闭合期间累计计时，触头断开瞬间停表并显示跳闸时间，便于直观读出动作延时。</p>
+<p>欠压保护之所以必须带延时，是为了躲过电动机启动、大负荷投切等引起的短时电压跌落，避免不必要的误跳闸；只有当电压持续低于阈值超过整定时间，才判定为真正的欠压故障。</p>
+<h3>3.5 电子脱扣器的保护判据</h3>
+<p>电子脱扣器是整套系统的&quot;大脑&quot;，其判据按优先级依次为：</p>
+<table>
+<thead>
+<tr>
+<th>保护类型</th>
+<th>判据</th>
+<th>本模型整定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>特大短路</td>
+<td>I ≥ 5×In</td>
+<td>瞬时</td>
+</tr>
+<tr>
+<td>短路</td>
+<td>I ≥ 2×In</td>
+<td>0.4 s</td>
+</tr>
+<tr>
+<td>过载</td>
+<td>I ≥ 1.2×In</td>
+<td>15 s</td>
+</tr>
+<tr>
+<td>欠压</td>
+<td>U &lt; 75%·Un</td>
+<td>3 s</td>
+</tr>
+<tr>
+<td>逆功率</td>
+<td>P &lt; −10%·Pr</td>
+<td>8 s</td>
+</tr>
+</tbody></table>
+<p>超阈值后计时，达到整定延时即置脱扣位，经 t1/t2 输出 24 V 脱扣信号使主开关跳闸；故障消失后需<strong>手动复位</strong>才能重新合闸。</p>
+<p>上述判据的执行依赖一条完整的信号链：采样 → 还原 → 比较 → 计时 → 输出。脱扣器先将 i+/i- 上的副边电量乘以 CT 变比、将 u+/u- 上的副边电压乘以 PT 变比，还原为一次值，再与整定值比较；为防止电网波动与测量噪声造成误动，过流、欠压等判据均设有一定延时，并采用滑动窗口求有效值与平均功率，保证结果稳定可靠。判据之间存在优先级：电流类判据优先于欠压与逆功率，因此模拟某种故障时应避免同时越限。</p>
+<hr>
+<h2>四、实验流程</h2>
+<p>四个实验均遵循相同的四段节奏，如图 7 所示。</p>
+<p><img src="docs-img/experiment-flow.svg" alt="图 7 实验流程总览"></p>
+<p>每个实验的通用操作要点如下：</p>
+<ol>
+<li><strong>接线</strong>：点击工具栏&quot;自动接线&quot;完成标准接线；二次类实验还需撤销 CT 副边接线并接入二次电流；</li>
+<li><strong>合闸</strong>：主开关需先储能再合闸，合闸后常开辅助触点闭合，测试仪才能感知&quot;计时起点&quot;；</li>
+<li><strong>整定与注入</strong>：按目标故障类型设定电流、相位或电压，再点击起动按钮注入；</li>
+<li><strong>观察与记录</strong>：注视液晶屏，待显示跳闸时间后记录数据；</li>
+<li><strong>复位</strong>：停止注入、复位脱扣器，方可重新合闸进行下一轮测试。</li>
+</ol>
+<h3>实验一：一次大电流故障实验</h3>
+<ol>
+<li>自动接线并合上主开关；</li>
+<li>将一次电流调到 <strong>140 A</strong>，点击&quot;一次 起动&quot;，触发过载，观察液晶屏至显示跳闸时间；</li>
+<li>点击&quot;一次 停止&quot;，复位电子脱扣器，重新合上主开关；</li>
+<li>将一次电流调到 <strong>300 A</strong>，点击&quot;一次 起动&quot;，触发短路，观察跳闸时间。</li>
+</ol>
+<p><strong>观察与分析</strong>：140 A 时过载保护经较长延时动作，300 A 时短路保护迅速动作，可见电流越大动作越快，体现了反时限保护特性。</p>
+<h3>实验二：二次小电流故障实验</h3>
+<ol>
+<li>自动接线后<strong>撤销 CT 副边接线、接入二次电流</strong>，合上主开关；</li>
+<li>将二次电流调到 <strong>7 A</strong>，点击&quot;二次 起动&quot;，触发过载，观察跳闸时间；</li>
+<li>点击&quot;二次 停止&quot;，复位电子脱扣器，重新合上主开关；</li>
+<li>将二次电流调到 <strong>15 A</strong>，点击&quot;二次 起动&quot;，触发短路，观察跳闸时间。</li>
+</ol>
+<p><strong>观察与分析</strong>：二次 7 A、15 A 经变比还原后与原边 140 A、300 A 等效，测得的跳闸时间应与一次测试基本一致，说明二次注入法能以小信号等效替代一次大电流测试。</p>
+<h3>实验三：逆功率保护模拟实验</h3>
+<ol>
+<li>自动接线后撤销 CT 副边接线、接入二次电流，合上主开关；</li>
+<li>将二次电流调到 <strong>5 A</strong>、电流相位调到 <strong>100°</strong>，点击&quot;二次 起动&quot;，触发逆功率，观察跳闸时间；</li>
+<li>点击&quot;二次 停止&quot;，复位电子脱扣器，重新合上主开关；</li>
+<li>完成测试题：逆功率保护测试方法的种类（移相法等）。</li>
+</ol>
+<p><strong>观察与分析</strong>：电流幅值保持额定、相位超过 90° 后有功功率反向，脱扣器按逆功率整定延时动作，验证了移相法模拟逆功率的有效性。</p>
+<h3>实验四：欠压保护模拟实验</h3>
+<ol>
+<li>自动接线并合上主开关；</li>
+<li>将线电压减少到 <strong>280 V</strong>，触发欠压，观察液晶屏至显示跳闸时间；</li>
+<li>恢复电压到 <strong>400 V</strong>，复位电子脱扣器，重新合上主开关；</li>
+<li>完成测试题：发电机为什么要实施欠压保护。</li>
+</ol>
+<p><strong>观察与分析</strong>：电压降至阈值以下并持续整定延时后脱扣，恢复电压并复位后可重新合闸，说明欠压保护具有延时确认、需手动复位的特点。</p>
+<hr>
+<h2>五、思考题</h2>
+<ol>
+<li>一次大电流注入法与二次小电流注入法各有什么优缺点？现场校验脱扣器时为何优先采用二次注入？</li>
+<li>逆功率模拟中为何要&quot;保持电流幅值不变、只改变相位&quot;？若同时改变幅值会出现什么问题？</li>
+<li>欠压保护的动作时间为何需要延时？若取消延时会带来什么后果？</li>
+<li>脱扣器动作后为什么要先复位再重新合闸？</li>
+<li>若主开关未合闸就注入二次电流，测试仪为什么无法测出跳闸时间？由此说明辅助触点在测试回路中的作用。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz6.html">主开关保护功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主开关保护功能测试</footer>
+</body>
+</html>

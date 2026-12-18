@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动化电站主开关跳闸的应急处理</title>
+<meta name="description" content="一、训练概述 船舶电站是全船动力与照明的心脏，主开关（ACB）一旦跳闸即造成全船失电（黑船），直接威胁航行安全。本训练以自动化电站为对象，通过仿真平台完成&quot;起机供电→投入自动→触发故障→观察保护动作→恢复供电&quot;的完整应急处置流程，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,自动化电站主开关跳闸的应急处理">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="自动化电站主开关跳闸的应急处理">
+<meta property="og:description" content="一、训练概述 船舶电站是全船动力与照明的心脏，主开关（ACB）一旦跳闸即造成全船失电（黑船），直接威胁航行安全。本训练以自动化电站为对象，通过仿真平台完成&amp;quot;起机供电→投入自动→触发故障→观察保护动作→恢复供电&amp;quot;的完整应急处置流程，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自动化电站主开关跳闸的应急处理">
+<meta name="twitter:description" content="一、训练概述 船舶电站是全船动力与照明的心脏，主开关（ACB）一旦跳闸即造成全船失电（黑船），直接威胁航行安全。本训练以自动化电站为对象，通过仿真平台完成&amp;quot;起机供电→投入自动→触发故障→观察保护动作→恢复供电&amp;quot;的完整应急处置流程，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "自动化电站主开关跳闸的应急处理", "item": "https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86"}]}, {"@type": "Article", "headline": "自动化电站主开关跳闸的应急处理", "description": "一、训练概述 船舶电站是全船动力与照明的心脏，主开关（ACB）一旦跳闸即造成全船失电（黑船），直接威胁航行安全。本训练以自动化电站为对象，通过仿真平台完成&quot;起机供电→投入自动→触发故障→观察保护动作→恢复供电&quot;的完整应急处置流程，…", "url": "https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%94%B5%E7%AB%99%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>自动化电站主开关跳闸的应急处理</span></nav>
+  <a class="to-sim" href="../dz3-3-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>自动化电站主开关跳闸的应急处理</h1>
+<h2>一、训练概述</h2>
+<p>船舶电站是全船动力与照明的心脏，主开关（ACB）一旦跳闸即造成全船失电（黑船），直接威胁航行安全。本训练以自动化电站为对象，通过仿真平台完成&quot;起机供电→投入自动→触发故障→观察保护动作→恢复供电&quot;的完整应急处置流程，达到以下目标：</p>
+<ol>
+<li>掌握主开关失压、欠压、短路、逆功率等保护的动作条件与现象；</li>
+<li>理解船舶电站自动控制模块的失电自动恢复逻辑与短路闭锁逻辑；</li>
+<li>树立&quot;恢复供电优先、查明原因并行&quot;的应急处置原则，以及短路故障&quot;人工确认、严禁强送&quot;的安全意识。</li>
+</ol>
+<p><img src="docs-img/auto-system.svg" alt="图 1 自动化电站系统组成"></p>
+<h2>二、系统组成</h2>
+<p>本电站为两机一控式自动化电站（图 1），各设备作用如下：</p>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>代号</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同步发电机 ×2</td>
+<td>gen1 / gen2</td>
+<td>额定 400 V / 50 Hz / 80 kW，向汇流排供电</td>
+</tr>
+<tr>
+<td>船用主开关 ×2</td>
+<td>qf1 / qf2</td>
+<td>具备失压、过载、短路、逆功率保护及合闸弹簧储能机构</td>
+</tr>
+<tr>
+<td>机组遥控面板 ×2</td>
+<td>genpanel / genpanel2</td>
+<td>起动、停止、合闸、分闸、调速，接受自动模块通信命令</td>
+</tr>
+<tr>
+<td>电站自动控制模块</td>
+<td>auto_ctl</td>
+<td>母线采样、失电/短路检测、备用顺序管理、自动起动机组与自动合闸</td>
+</tr>
+<tr>
+<td>三相汇流排</td>
+<td>bus1</td>
+<td>全船电网母线，AC 380 V / 50 Hz</td>
+</tr>
+<tr>
+<td>三相可调负载</td>
+<td>load3</td>
+<td>0～70 kW 有功负荷，用于功率分配试验</td>
+</tr>
+<tr>
+<td>QF3 照明支路</td>
+<td>acb_l</td>
+<td>白炽灯×3，模拟基础照明负载</td>
+</tr>
+</tbody></table>
+<p>自动控制模块面板设有<strong>模式旋钮（手动/自动）</strong>、<strong>备用顺序旋钮（1-2-3）</strong>、LCD 状态显示与&quot;自动&quot;指示灯。只有旋钮置于&quot;自动&quot;档且模块有电时，自动功能才投入运行。</p>
+<h2>三、自动电站的控制逻辑</h2>
+<p><strong>（1）备用顺序管理。</strong> 模块按备用顺序旋钮（默认 1-2-3）对机组排队。任一机组带原动机故障（超速、滑油低压、水温高）或 AVR 欠压故障时，即被标记为&quot;不可用&quot;，自动功能逐台查找时将其<strong>自动跳过</strong>，直接选用下一台可用机组。</p>
+<p><strong>（2）失电自动恢复。</strong> 母线失电后，模块经约 3 s 延时确认（防止瞬时扰动误动作），随即按备用顺序向可用机组的遥控面板发出起动命令；待发电机建压、合闸弹簧储能完成后，再延时发出合闸命令，自动恢复供电，全程无需人工干预。</p>
+<p><strong>（3）短路闭锁。</strong> 模块检测到系统中的短路标记时，立即<strong>阻塞自动模式</strong>：&quot;自动&quot;指示灯熄灭，既不自动起动机组也不自动合闸，防止对短路点反复送电扩大事故。此时必须转回&quot;手动&quot;档，人工查明并隔离短路点后方可恢复。</p>
+<p><img src="docs-img/auto-recovery-flow.svg" alt="图 2 失电自动恢复与短路闭锁流程"></p>
+<h2>四、三种跳闸场景对比</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>触发故障</th>
+<th>保护动作</th>
+<th>发电机状态</th>
+<th>恢复方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机械故障跳闸</td>
+<td>1# 机冷却水温高</td>
+<td>温高保护停机→母线失压，失压脱扣跳闸</td>
+<td><strong>立即停机</strong></td>
+<td>自动识别 1# 机故障并跳过，自动起动 2# 机、自动合闸</td>
+</tr>
+<tr>
+<td>欠压故障跳闸</td>
+<td>1# 机 AVR 故障</td>
+<td>电压跌至约 50%，欠压保护延时约 2 s 跳闸</td>
+<td><strong>不停机</strong>（仅开关分闸）</td>
+<td>同上，1# 机因欠压被判定不可用</td>
+</tr>
+<tr>
+<td>干线短路跳闸</td>
+<td>汇流排短路</td>
+<td>短路保护瞬时跳闸（两台同时分闸）</td>
+<td>不停机</td>
+<td><strong>自动模式被闭锁</strong>，不自动恢复；转手动排查后人工恢复</td>
+</tr>
+</tbody></table>
+<p>对比可见：机械故障跳闸与欠压跳闸属&quot;失电类故障&quot;，自动电站能自动恢复供电；短路属&quot;设备类故障&quot;，必须人工确认短路点已隔离、汇流排绝缘正常后才能送电——若未排除短路即强行合闸或拨回自动档，将再次对短路点送电，扩大设备损坏甚至引发火灾。</p>
+<h2>五、仿真训练操作要点</h2>
+<ol>
+<li><strong>建立初始工况</strong>：点击工具栏&quot;自动接线&quot;完成全船接线并复位；按住 1# 遥控面板&quot;起动&quot;按钮起机，观察建压及&quot;合闸弹簧储能&quot;过程（约 3 s），再按&quot;合闸&quot;向汇流排供电。</li>
+<li><strong>投入自动模式</strong>：将自动控制模块模式旋钮由&quot;手动&quot;转至&quot;自动&quot;，确认&quot;自动&quot;指示灯点亮、备用顺序保持 1-2-3。</li>
+<li><strong>触发故障</strong>：打开故障设置面板，按训练项目勾选&quot;1#机冷却水温高故障&quot;（或&quot;1#机欠压故障&quot;、&quot;汇流排干线短路故障&quot;）并应用。</li>
+<li><strong>观察与记录</strong>：依次观察发电机状态、主开关分合状态、自动模块 LCD 与指示灯变化，记录&quot;失电检测→起动 2#机→建压储能→自动合闸&quot;各环节时长；短路项目中观察自动模式闭锁及转手动后的恢复操作。</li>
+<li><strong>完成测试题</strong>：结合观察结果回答流程末尾的测试题，检验对自动恢复逻辑与安全原则的掌握程度。</li>
+</ol>
+<h2>六、思考与讨论</h2>
+<ol>
+<li>全船失电后，自动化电站按什么顺序处理？为何要先恢复供电、再查明原因？</li>
+<li>1# 机欠压故障跳闸后，自动电站为什么起动 2# 机而不恢复 1# 机？&quot;不可用机组&quot;如何判定？</li>
+<li>干线短路后自动模式为什么被闭锁？恢复送电前必须完成哪几项检查？未排除短路强行合闸有何后果？</li>
+</ol>
+<blockquote>
+<p><strong>安全提示</strong>：自动化电站可以代替人工完成&quot;失电恢复&quot;，但<strong>永远不能代替人对短路故障的判断</strong>。任何自动功能都是手段，&quot;查明原因、确认安全&quot;始终是恢复送电的前提。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz3-3-2.html">自动化电站主开关跳闸的应急处理（交互式仿真）</a></li>
+      <li><a href="./K%E5%9E%8B%E7%83%AD%E7%94%B5%E5%81%B6%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">K型热电偶的测试与接线</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：自动化电站主开关跳闸的应急处理</footer>
+</body>
+</html>

@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import quote
 
 DEFAULT_BASE = "https://wangaijun.click/"
 
@@ -40,7 +41,6 @@ SKIP_DIRS = {
     "workers",
     "lib",
     "tools",
-    "docs",
     "assets",
     "temp",
 }
@@ -80,8 +80,8 @@ def canonical_for(rel):
     if rel == "index.html":
         return BASE
     if rel.endswith("/index.html"):
-        return BASE + rel[: -len("index.html")]
-    return BASE + (rel[:-5] if rel.endswith(".html") else rel)
+        return BASE + quote(rel[: -len("index.html")], safe="/")
+    return BASE + quote(rel[:-5] if rel.endswith(".html") else rel, safe="/")
 
 
 def sync_canonical(rel, url):

@@ -231,11 +231,13 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="电气线路图和控制箱识别">
 <meta name="twitter:description" content="电气线路图和控制箱识别。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电气线路图和控制箱识别", "item": "https://wangaijun.click/third/dq1-1"}]}, {"@type": "LearningResource", "name": "电气线路图和控制箱识别", "description": "电气线路图和控制箱识别。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/third/dq1-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "电气线路图和控制箱识别", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/third.html">三管轮评估项目</a> › <span>电气线路图和控制箱识别</span></div><p style="margin:6px 0 0">电气线路图和控制箱识别。三管轮评估项目：轮机工程三管轮适任评估的交互仿真：分油机、辅锅炉、空压机、泵系与船舶电站等设备操作训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/电气线路图和控制箱识别.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -295,7 +297,191 @@ LOOP`,xr:.74,fill:`#c00`},{label:`COM`,xr:.9,fill:`#222`}],o=10*e,s=n-30*e;a.for
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>电气线路图和控制箱识别</h1>
+<p>本工程用一张<strong>电动机连续控制（自锁）线路图</strong>和一只<strong>电机起动控制箱实物图</strong>，训练&quot;读图 → 说清逻辑 → 认设备 → 会测量&quot;的完整技能链。全部元件同屏显示，不需要翻页。</p>
+<h2>一、线路的组成</h2>
+<p><img src="docs/docs-img/circuit-main.svg" alt="图 1 主电路与控制回路"></p>
+<p><strong>主电路</strong>把三相 380V/50Hz 电源送到电动机：</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>元件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>电源 U/V/W/N</td>
+<td>三相四线电源</td>
+</tr>
+<tr>
+<td>2</td>
+<td>断路器 QF</td>
+<td>电源开关 + 短路、过载保护</td>
+</tr>
+<tr>
+<td>3</td>
+<td>接触器主触头 KM1</td>
+<td>执行元件，接通/断开电动机大电流</td>
+</tr>
+<tr>
+<td>4</td>
+<td>热继电器发热元件 FR</td>
+<td>串在主回路中检测电动机电流</td>
+</tr>
+<tr>
+<td>5</td>
+<td>电动机 M</td>
+<td>三相笼型异步电动机，10 kW、1440 r/min</td>
+</tr>
+</tbody></table>
+<p><strong>控制回路</strong>从主电路 L3 取电，经 FU4 送控制变压器 TC（380/220V）降压后，在副边 s1、s2 之间依次串联：</p>
+<blockquote>
+<p>s2 → 停止按钮 <strong>SB1</strong>（常闭）→ 起动按钮 <strong>SB2</strong> ∥ 接触器常开辅助触头 <strong>KM1</strong> → 线圈 <strong>KM1</strong> → 热继电器常闭触头 <strong>FR</strong> → 熔断器 <strong>FU5</strong> → s1</p>
+</blockquote>
+<p>其中 SB2 与 KM1 常开辅助触头并联，是自锁环节；FR 常闭触头串在回路末端，是过载保护的执行环节。</p>
+<h2>二、控制逻辑（自锁）</h2>
+<p><img src="docs/docs-img/circuit-selflock.svg" alt="图 2 自锁回路的两个工作状态"></p>
+<ol>
+<li>合上 QF，控制回路带电；此时 SB2 断开、KM1 未吸合，线圈不得电。</li>
+<li>按住 SB2：回路接通，线圈 KM1 得电 → 主触头闭合（电动机起动）→ 常开辅助触头同时闭合。</li>
+<li>松开 SB2：按钮断开，但电流改经已闭合的 KM1 常开辅助触头继续供给线圈 → <strong>电动机连续运行</strong>，这就是自锁。</li>
+<li>按下 SB1：控制回路断开，线圈失电 → 主触头、自锁触头全部复位，电动机停转。</li>
+<li>电动机过载时：FR 发热元件受热弯曲，推动 FR 常闭触头断开 → 线圈失电 → 主触头断开，实现过载保护。</li>
+</ol>
+<h2>三、控制箱实物识别</h2>
+<p><img src="docs/docs-img/circuit-panel.svg" alt="图 3 控制箱实物与电气符号对照"></p>
+<p>控制箱按 3×3 排列九格（中间一格空位），每一格都可点击识别：</p>
+<table>
+<thead>
+<tr>
+<th>格子</th>
+<th>元件</th>
+<th>图上符号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>①</td>
+<td>空气开关</td>
+<td>QF（断路器）</td>
+</tr>
+<tr>
+<td>②</td>
+<td>熔断器</td>
+<td>FU4、FU5</td>
+</tr>
+<tr>
+<td>③</td>
+<td>接触器</td>
+<td>KM1（主触头 + 线圈）</td>
+</tr>
+<tr>
+<td>④</td>
+<td>辅助触头</td>
+<td>KM1 常开（自锁）/ 常闭</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>—</td>
+<td>空位</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>起动按钮（绿）</td>
+<td>SB2（常开）</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td>热继电器</td>
+<td>FR（发热元件 + 常闭触头）</td>
+</tr>
+<tr>
+<td>⑧</td>
+<td>时间继电器</td>
+<td>KT1（线圈 + 延时触点）</td>
+</tr>
+<tr>
+<td>⑨</td>
+<td>停止按钮（红）</td>
+<td>SB1（常闭）</td>
+</tr>
+</tbody></table>
+<p>识别要点：看<strong>外形</strong>（拨动手柄、三对触头、双金属片、刻度旋钮、按钮颜色）和<strong>位号标牌</strong>，再与线路图上的符号一一对应。</p>
+<h2>四、操作步骤</h2>
+<p><img src="docs/docs-img/circuit-sequence.svg" alt="图 4 操作步骤"></p>
+<ol>
+<li><strong>接线</strong>：主回路 14 根、控制回路 11 根，共 25 根（工具栏「自动接线」可一次完成）。</li>
+<li><strong>合上 QF</strong>：点击断路器触头，控制回路带电。</li>
+<li><strong>按 SB2 起动</strong>：线圈得电、主触头闭合、常开触头自锁。</li>
+<li><strong>按 SB1 停止</strong>：线圈失电、触头全部复位。</li>
+<li><strong>断开 QF</strong>：再次点击手柄，主电路断电。</li>
+</ol>
+<p>工具栏另有：<strong>起动系统</strong>（自动接线 + 合闸）、<strong>5 点步进</strong>（接线 → 合闸 → 起动 → 停止 → 分闸，每点一次前进一步）、<strong>故障设置</strong>、<strong>选择仪表</strong>、<strong>重置系统</strong>。系统初始化时<strong>不预接线</strong>，需要时再接线。</p>
+<h2>五、测量接触器线圈电压</h2>
+<ol>
+<li>接线、合闸，并<strong>按住 SB2</strong> 使线圈保持吸合（松开则线圈失电，电压会消失）。</li>
+<li>工具栏「选择仪表」→ 勾选<strong>数字万用表</strong> → 关闭。</li>
+<li>万用表切到 <strong>交流 500V 档</strong>；红表笔接线圈 <strong>A2</strong>、黑表笔接 <strong>A1</strong>。</li>
+<li>读数约 <strong>220V</strong>（仿真约 218～220V），说明控制变压器副边电压与线圈电压正常。</li>
+</ol>
+<h2>六、故障设置与处理</h2>
+<p><img src="docs/docs-img/circuit-faults.svg" alt="图 5 两处接触不良故障"></p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>现象</th>
+<th>排查</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线圈 A1 端子接触不良</td>
+<td>按 SB2 不吸合（或吸合即释放），线圈两端无 220V</td>
+<td>ACV 档测 A1—A2；查 A1 到 FR 是否断线/松动</td>
+<td>断电后紧固 A1 端子</td>
+</tr>
+<tr>
+<td>常开 COM 端子接触不良</td>
+<td>按 SB2 能起动，松开即停机（自锁失效）</td>
+<td>断电，RES 档测 COM—NO（按下接触器时应导通）</td>
+<td>紧固 COM 端子，恢复自锁</td>
+</tr>
+</tbody></table>
+<p>设置方法：工具栏「故障设置」→ 勾选故障项 → 「应用设置」；修复时取消勾选后同样点「应用设置」。</p>
+<h2>七、演示与考核</h2>
+<p>任务下拉框提供三个操作项目，配合四种运行模式：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 读懂电气控制图</td>
+<td>接线后逐项识别线圈、主触头、辅助触头、断路器、熔断器、热继电器、时间继电器、按钮、控制变压器，含测试题</td>
+</tr>
+<tr>
+<td>2. 解释控制逻辑关系</td>
+<td>接线合闸 → 按 SB2 观察得电与自锁 → 按 SB1 观察复位，含测试题</td>
+</tr>
+<tr>
+<td>3. 电机控制箱实物识别</td>
+<td>在控制箱上识别各元件，并测量接触器线圈电压</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>自动演示</strong>：按流程逐个&quot;箭头指向 → 执行 → 停留观察&quot;。</li>
+<li><strong>单步演示</strong>：每点一次执行一步，便于讲解。</li>
+<li><strong>演练 / 评估</strong>：由系统检查学员的每一步操作是否正确。</li>
+</ul>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/电气线路图和控制箱识别.html">本文网页版（实验文档全文）</a> · <a href="../topics/third.html">三管轮评估项目</a> · <a href="dq1-2.html">dq1-2</a> · <a href="dq10-1.html">dq10-1</a> · <a href="dq10-2.html">dq10-2</a></p>
+</div>
     </div>
   </div>
 </div>

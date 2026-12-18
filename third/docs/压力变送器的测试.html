@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>压力变送器的测试</title>
+<meta name="description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.2 压力变送器的测试 配套仿真含一条流程：压力变送器好坏的判别（13 步），与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，可先看演示、再动手演练。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E5%8E%8B%E5%8A%9B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,压力变送器的测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="压力变送器的测试">
+<meta property="og:description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.2 压力变送器的测试 配套仿真含一条流程：压力变送器好坏的判别（13 步），与平台&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式一一对应，可先看演示、再动手演练。…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E5%8E%8B%E5%8A%9B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="压力变送器的测试">
+<meta name="twitter:description" content="适用对象：船舶电气 / 自动化专业 项目 7.1.2 压力变送器的测试 配套仿真含一条流程：压力变送器好坏的判别（13 步），与平台&amp;quot;自动演示 / 单步演示 / 演练 / 评估&amp;quot;四种模式一一对应，可先看演示、再动手演练。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "压力变送器的测试", "item": "https://wangaijun.click/third/docs/%E5%8E%8B%E5%8A%9B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "压力变送器的测试", "description": "适用对象：船舶电气 / 自动化专业 项目 7.1.2 压力变送器的测试 配套仿真含一条流程：压力变送器好坏的判别（13 步），与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，可先看演示、再动手演练。…", "url": "https://wangaijun.click/third/docs/%E5%8E%8B%E5%8A%9B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>压力变送器的测试</span></nav>
+  <a class="to-sim" href="../dq7-1-2.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>压力变送器的测试</h1>
+<blockquote>
+<p>适用对象：船舶电气 / 自动化专业　项目 7.1.2　压力变送器的测试
+配套仿真含一条流程：<strong>压力变送器好坏的判别（13 步）</strong>，与平台&quot;自动演示 / 单步演示 / 演练 / 评估&quot;四种模式一一对应，可先看演示、再动手演练。</p>
+</blockquote>
+<hr>
+<h2>一、项目概述</h2>
+<p>压力变送器把管路压力转换成标准电流信号送入监控系统，它的好坏直接决定压力显示与保护动作是否可信。船用两线制压力变送器的输出是 <strong>4～20mA</strong>：4mA 对应量程下限（零点）、20mA 对应量程上限，中间严格线性。</p>
+<p>本项目的任务是用最简单的台架——<strong>24V 电源 + 回路电阻 + 电流表 + 气瓶/截止阀/减压阀</strong>——给一只 0～1.0MPa 的变送器&quot;做体检&quot;：先接气路、再接电路，然后从零点开始逐点加压，用电流表读数判断它是否合格。</p>
+<hr>
+<h2>二、系统组成</h2>
+<p><img src="docs-img/press-transmitter-system.svg" alt="图 1　压力变送器测试系统的组成"></p>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>代号</th>
+<th>作用与关键参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直流电源</td>
+<td><code>dcpower</code></td>
+<td>24V，面板电源键控制通断，LCD 显示输出电压</td>
+</tr>
+<tr>
+<td>回路电阻</td>
+<td><code>varires</code></td>
+<td>500Ω 限流电阻，限制回路最大电流、保护变送器</td>
+</tr>
+<tr>
+<td>压力变送器</td>
+<td><code>ptr</code></td>
+<td>两线制，0～1.0MPa → 4～20mA；P(+) 为电源正端、N(−) 为信号回端，LCD 显示压力</td>
+</tr>
+<tr>
+<td>电流表</td>
+<td><code>ampmeter</code></td>
+<td>量程 0～20mA，串在回路中直接读出 4～20mA</td>
+</tr>
+<tr>
+<td>气瓶</td>
+<td><code>cab</code></td>
+<td>压力源，约 2.0MPa</td>
+</tr>
+<tr>
+<td>截止阀</td>
+<td><code>stopvalve</code></td>
+<td>转动手柄控制气源通断</td>
+</tr>
+<tr>
+<td>减压/稳压阀</td>
+<td><code>pressreg</code></td>
+<td>输出压力 = min(输入压力, 设定压力)，设定压力在「参数设置」中修改</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>减压阀的<strong>设定压力</strong>就是加在变送器上的&quot;标准压力&quot;，它是判断读数是否正确的唯一基准。</p>
+</blockquote>
+<hr>
+<h2>三、两线制 4～20mA 原理</h2>
+<p><img src="docs-img/press-transmitter-signal.svg" alt="图 2　两线制 4～20mA 原理与量程对应关系"></p>
+<p>变送器内部把压力经敏感元件、放大与线性化处理后，由 V/I 转换电路变成电流输出：</p>
+<p><strong>I = 4 + 16 × p / p<sub>max</sub></strong>（mA）</p>
+<ul>
+<li>0MPa → 4mA，0.25MPa → 8mA，0.50MPa → 12mA，0.75MPa → 16mA，1.0MPa → 20mA；</li>
+<li>供电与信号共用同一对导线，<strong>电流大小就是信号</strong>，所以回路里任何一处断开，电流都会立刻归零；</li>
+<li>4mA 是&quot;存活电流&quot;：它同时证明电源、导线、变送器三者都完好。</li>
+</ul>
+<hr>
+<h2>四、操作流程（13 步）</h2>
+<p><img src="docs-img/press-transmitter-flow.svg" alt="图 3　压力变送器好坏判别的操作流程（13 步）"></p>
+<h3>4.1 接气路（第 1～3 步）</h3>
+<p>按 <strong>气瓶 → 截止阀 → 减压阀 → 变送器输入口</strong> 的顺序逐段接管。气路必须先接完再通气，避免带压接管。</p>
+<h3>4.2 接电路（第 4～7 步）</h3>
+<p>按 <strong>24V(+) → 回路电阻 → 变送器 P(+) → 变送器 N(−) → 电流表 → 24V(−)</strong> 接成串联回路。注意变送器是<strong>串联元件</strong>，不是并联；P、N 两端不可接反接错，更不可把电流表并联在电源上。</p>
+<h3>4.3 通电、通气（第 8～9 步）</h3>
+<p>按下电源键，变送器 LCD 点亮并显示 <strong>0.000MPa</strong>，电流表应指 <strong>4.00mA</strong>；再转动截止阀手柄送入气压，减压阀的输入显示约 2.0MPa，输出仍为 0（设定压力未加）。</p>
+<h3>4.4 步进校验（第 10～13 步）</h3>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>通过「参数设置」把设定压力改为</th>
+<th>理论电流</th>
+<th>LCD 应显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>0.25MPa</td>
+<td>8mA</td>
+<td>0.250MPa</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0.50MPa</td>
+<td>12mA</td>
+<td>0.500MPa</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.75MPa</td>
+<td>16mA</td>
+<td>0.750MPa</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1.00MPa</td>
+<td>20mA</td>
+<td>1.000MPa</td>
+</tr>
+</tbody></table>
+<p>每改一次压力，都要<strong>等读数稳定</strong>再记录。四点偏差均不超过 ±0.2mA、且 LCD 数值与电流同步变化，即可判定变送器合格。</p>
+<blockquote>
+<p>工具栏「5 点步进」可按 0.25→0.5→0.75→1.0→0 自动循环切换设定压力，便于快速复核五个点。</p>
+</blockquote>
+<hr>
+<h2>五、读数判读与故障处理</h2>
+<p><img src="docs-img/press-transmitter-diagnosis.svg" alt="图 4　读数判读与故障排查流程"></p>
+<table>
+<thead>
+<tr>
+<th>读数现象</th>
+<th>判断</th>
+<th>原因与处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>零压 4.00mA，加压后线性升高</td>
+<td>正常</td>
+<td>四点复核偏差 ≤0.2mA 即可投用</td>
+</tr>
+<tr>
+<td><strong>0mA</strong>、LCD 黑屏</td>
+<td>回路断路</td>
+<td>电源未开、导线松脱、变送器内部开路；用 DC 电压档逐段测电压定位</td>
+</tr>
+<tr>
+<td>有 4mA，<strong>加压后数值不变</strong></td>
+<td>气路无压</td>
+<td>截止阀未开、管路未接、减压阀设定为 0</td>
+</tr>
+<tr>
+<td>电流能变但<strong>偏离理论值</strong></td>
+<td>零点/量程偏差或漏压</td>
+<td>重新校准零点与满度，检查各接口是否漏气、端子是否拧紧</td>
+</tr>
+<tr>
+<td>电流 &gt;20.5mA 或 &lt;3.8mA</td>
+<td>变送器/LCD 报故障</td>
+<td>检查供电与量程设置，必要时换表</td>
+</tr>
+</tbody></table>
+<p>在「故障设置」中勾选 <strong>压力变送器开路（断路）</strong> 并应用，可复现&quot;电流归零 + LCD 黑屏&quot;的典型故障；取消勾选即修复。</p>
+<hr>
+<h2>六、操作要点</h2>
+<ol>
+<li><strong>先接线、后通电</strong>，任何拆改接线前必须先按下电源键断开 24V；</li>
+<li><strong>变送器串联、电流表串联</strong>，严禁把电流表并联在电源两端；</li>
+<li><strong>先零压、后加压</strong>：确认 4mA 零点正常，再逐点加压；</li>
+<li><strong>压力值与电流要成对记录</strong>，否则无法判断是否线性；</li>
+<li><strong>读数要等稳定</strong>：气路充压、电路滤波都需要时间，读数跳动时不要下结论；</li>
+<li><strong>判断分工况</strong>：4mA 有、加压不变 → 查气路；0mA → 查电路；能变但偏差大 → 查校准与漏压。</li>
+</ol>
+<hr>
+<h2>七、思考与练习</h2>
+<ol>
+<li>一变送器量程为 0～1.0MPa，测得回路电流 14mA，此时压力约为多少？</li>
+<li>为什么两线制变送器断线后电流会变成 0mA？这与&quot;低于 4mA 判故障&quot;是否一致？</li>
+<li>电流表读数稳定在 4mA，把减压阀设定压力从 0 改到 0.5MPa 后读数仍是 4mA，可能是什么原因？</li>
+<li>四点校验中 25%、75% 两点正常，50% 点偏低 0.9mA，是否说明变送器不合格？应如何处理？</li>
+<li>用万用表 DC 电压档如何快速判断断路点在电源侧还是变送器内部？</li>
+</ol>
+<hr>
+<p><em>本文档依据本工程仿真的 13 步操作流程编写，与「自动演示」步骤一一对应，可作为压力变送器校验与故障判断的实训参考。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq7-1-2.html">压力变送器的测试（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：压力变送器的测试</footer>
+</body>
+</html>

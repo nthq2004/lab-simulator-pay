@@ -281,11 +281,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new V.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="典型控制电路6-小车自动往返控制">
 <meta name="twitter:description" content="典型控制电路6-小车自动往返控制。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子电气技能库", "item": "https://wangaijun.click/topics/electrical.html"}, {"@type": "ListItem", "position": 3, "name": "典型控制电路6-小车自动往返控制", "item": "https://wangaijun.click/motor/MotorCon-06"}]}, {"@type": "LearningResource", "name": "典型控制电路6-小车自动往返控制", "description": "典型控制电路6-小车自动往返控制。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/motor/MotorCon-06", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "典型控制电路6-小车自动往返控制", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/electrical.html">电子电气技能库</a> › <span>典型控制电路6-小车自动往返控制</span></div><p style="margin:6px 0 0">典型控制电路6-小车自动往返控制。船舶电机与电气控制：三相异步电动机起动、正反转、降压起动与保护电路的交互仿真与故障排查。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/典型控制电路6-小车自动往返控制.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -345,7 +347,98 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new V.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>典型控制电路6-小车自动往返控制</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>掌握三相异步电动机正反转控制电路的组成与自锁、互锁环节的作用。</li>
+<li>认识行程（限位）开关的结构与触头动作规律，理解其在生产机械<strong>限位保护</strong>和<strong>自动往返</strong>中的应用。</li>
+<li>能按图接线、操作并分析小车自动往返的工作过程。</li>
+</ol>
+<h2>二、装置组成</h2>
+<p>实验装置由电路和机械两部分组成（图 1）：</p>
+<ul>
+<li><strong>小车控制组件</strong>：地面、左墙（装限位开关 A）、右墙（装限位开关 B）和小车。小车由电动机经传动机构拖动，可在地面上左右往复运动，车轮随位移滚动。</li>
+<li><strong>主回路</strong>：三相电源 → 电源开关 QF → KM1（正转）/KM2（反转）主触头 → 热继电器 FR → 三相电动机。</li>
+<li><strong>控制回路</strong>：控制变压器 220 V 二次侧 → 熔断器 → 停止按钮 SB1 → 起动按钮与接触器触头组成的正反转支路 → 两只接触器线圈 → 热继电器常闭触头 → 熔断器 → 回到变压器。</li>
+<li><strong>行程开关</strong>：SQA（左端）、SQB（右端），每只各带<strong>一对常开触头</strong>和<strong>一对常闭触头</strong>，装在电路上，动作由小车碰撞决定。</li>
+</ul>
+<p><img src="docs/docs-img/carriage-reciprocation-composition.svg" alt="图 1 组成原理"></p>
+<h2>三、电路分析</h2>
+<h3>3.1 主回路</h3>
+<p>两只接触器的主触头并联接在电动机定子上：<strong>KM1 吸合时三相相序为 U-V-W，电动机正转，小车向右</strong>；<strong>KM2 吸合时调换两相，电动机反转，小车向左</strong>。两只主触头严禁同时闭合，否则电源相间短路。</p>
+<h3>3.2 控制回路</h3>
+<p>控制回路见图 2，由两条并联支路组成：</p>
+<ul>
+<li><strong>正转支路</strong>：SB1 →（SB2 ∥ KM1 自锁触头 ∥ SQA 常开触头）→ KM2 常闭触头（互锁）→ <strong>SQB 常闭触头</strong>（右端限位）→ KM1 线圈。</li>
+<li><strong>反转支路</strong>：SB1 →（SB3 ∥ KM2 自锁触头 ∥ SQB 常开触头）→ KM1 常闭触头（互锁）→ <strong>SQA 常闭触头</strong>（左端限位）→ KM2 线圈。</li>
+<li>两线圈的另一端汇合后 → FR 常闭触头 → 熔断器 → 变压器。</li>
+</ul>
+<p>三个要点：</p>
+<ol>
+<li><strong>自锁</strong>：KM1、KM2 各自的常开辅助触头并联在自己的起动按钮两端，松手后线圈经自锁触头继续得电。</li>
+<li><strong>互锁</strong>：正转支路串入 KM2 的常闭触头、反转支路串入 KM1 的常闭触头，保证任意时刻只有一只接触器吸合。</li>
+<li><strong>限位</strong>：<strong>SQB 常闭触头串在正转（KM1）线圈回路中</strong>，小车到右端即断开正转；<strong>SQA 常闭触头串在反转（KM2）线圈回路中</strong>，小车到左端即断开反转。两只限位开关的<strong>常开触头分别并联在 KM1、KM2 的自锁触头两端</strong>，用于自动换向。</li>
+</ol>
+<p><img src="docs/docs-img/carriage-reciprocation-control.svg" alt="图 2 控制回路"></p>
+<h2>四、行程（限位）开关</h2>
+<p>限位开关的触头画法与按钮类似，只是<strong>动触臂上多画一个小三角</strong>：一条边与动触臂重合，另一条边垂直于动触臂（图 3）。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>常开触头</th>
+<th>常闭触头</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未动作（小车离开）</td>
+<td>断开</td>
+<td>闭合</td>
+</tr>
+<tr>
+<td>动作（小车压住挡块）</td>
+<td>闭合</td>
+<td>断开</td>
+</tr>
+</tbody></table>
+<p>小车压上限位开关时，开关的<strong>舌片缩短</strong>（表示被压入），电路中的两只触头同时动作。</p>
+<p><img src="docs/docs-img/carriage-reciprocation-switch-symbol.svg" alt="图 3 行程开关触头符号"></p>
+<h2>五、自动往返工作过程</h2>
+<ol>
+<li>按 SB2 → KM1 吸合并自锁 → 电动机正转 → 小车向右；</li>
+<li>小车撞到 B：<strong>B 常闭触头断开</strong> → KM1 释放、电动机停转，小车停住；同时 <strong>B 常开触头闭合</strong>；</li>
+<li>B 的常开触头与 KM2 自锁触头并联，闭合后等效于按下 SB3 → <strong>KM2 吸合并自锁</strong> → 电动机反转 → 小车向左；</li>
+<li>小车撞到 A：A 常闭断开（KM2 释放）、A 常开闭合（KM1 吸合）→ 小车再向右……</li>
+</ol>
+<p>如此循环，无需人工操作按钮，即实现<strong>自动往返</strong>（图 4）。按 SB1 可随时停车。</p>
+<p><img src="docs/docs-img/carriage-reciprocation-flow.svg" alt="图 4 自动往返动作流程"></p>
+<h2>六、实验步骤</h2>
+<p><strong>流程 1：行程开关（限位开关）特性</strong>（常开触头不接线）</p>
+<ol>
+<li>自动接线，合上电源开关 QF；</li>
+<li>按 SB2，电动机正转，观察小车向右移动；小车碰撞限位开关 B 后停住（B 常闭触头切断 KM1，电动机断电，小车顶在 B 处不能继续前进）；</li>
+<li>完成测试题：小车到达最右端自动停止的原因；</li>
+<li>按 SB3，电动机反转，观察小车向左移动、限位开关 B 的舌片复位。</li>
+</ol>
+<p><strong>流程 2：小车自动往返接线与控制</strong></p>
+<ol>
+<li>自动接线，合上电源开关 QF；</li>
+<li>把 SQA、SQB 的常开触头分别并联到 KM1、KM2 自锁触头的两端（接到自锁触头，不是按钮）；</li>
+<li>按 SB2，小车向右 → 撞 B 自动换向向左 → 撞 A 自动换向向右，观察往复运动；</li>
+<li>完成测试题：常开触头在自动往返中的作用。</li>
+</ol>
+<h2>七、思考题</h2>
+<ol>
+<li>若把 SQA 的常开触头接到 SB2 的两端，控制效果是否改变？为什么？</li>
+<li>小车到达极限位置后仍被顶住，此时若同时按住 SB2 与 SB3，会不会发生短路？为什么？</li>
+<li>热继电器 FR 的常闭触头串在两只线圈的公共回路中有什么好处？</li>
+<li>若左端限位开关失效（常闭触头不能断开），可能出现什么后果？应如何防止？</li>
+</ol>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/典型控制电路6-小车自动往返控制.html">本文网页版（实验文档全文）</a> · <a href="../topics/electrical.html">电子电气技能库</a> · <a href="InductionMotor.html">InductionMotor</a> · <a href="MotorCon-01.html">MotorCon-01</a> · <a href="MotorCon-02.html">MotorCon-02</a></p>
+</div>
     </div>
   </div>
 </div>

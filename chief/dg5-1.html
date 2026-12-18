@@ -271,11 +271,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new I.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="主机遥控系统的功能测试及安保测试">
 <meta name="twitter:description" content="主机遥控系统的功能测试及安保测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的功能测试及安保测试", "item": "https://wangaijun.click/chief/dg5-1"}]}, {"@type": "LearningResource", "name": "主机遥控系统的功能测试及安保测试", "description": "主机遥控系统的功能测试及安保测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/chief/dg5-1", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "主机遥控系统的功能测试及安保测试", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/chief.html">大管轮评估项目</a> › <span>主机遥控系统的功能测试及安保测试</span></div><p style="margin:6px 0 0">主机遥控系统的功能测试及安保测试。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/主机遥控系统的功能测试及安保测试.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -335,7 +337,408 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new I.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>主机遥控系统的功能测试及安保测试</h1>
+<h2>一、概述</h2>
+<p>本仿真以 <strong>AC 600 主机遥控系统</strong> 与 <strong>K-Chief 600 监视报警系统</strong> 为原型，串联了<strong>备车 → 冲车/慢转 → 起动 → 调速 → 安全保护</strong>的完整链路。
+驾驶台、集控室、机旁三块面板共享同一套主机模型，任一处操作都会即时反映到其余各处。五条教学流程分别对应五个环节：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>流程</th>
+<th>对应功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>主机的起动功能测试</td>
+<td>备车条件与起动空气系统</td>
+</tr>
+<tr>
+<td>2</td>
+<td>主机的调速功能测试</td>
+<td>控制权转移与车钟调速</td>
+</tr>
+<tr>
+<td>3</td>
+<td>主机超速保护实验</td>
+<td>转速检测与超速停车</td>
+</tr>
+<tr>
+<td>4</td>
+<td>主机滑油低压保护实验</td>
+<td>压力开关与自动停车（SHD）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>曲轴箱油雾浓度高保护实验</td>
+<td>自动减速（SLD）与越控</td>
+</tr>
+</tbody></table>
+<h3>共性原理</h3>
+<p><strong>① 控制位置</strong>：<code>BRIDGE / ECR / LOCAL</code> 三处互斥，<strong>只有持有控制权的位置才能操车</strong>，其它位置拨车钟只移动手柄。
+转移需两步：一方按目标位置（GIVE）→ 对方按自己位置（TAKE），且<strong>两侧车钟差 ≤1 rpm</strong>（转机旁按档位差 ≤2）。</p>
+<p><strong>② 车钟与给定</strong>：11 档车钟（NAV FULL 68、FULL 57、HALF 41、SLOW 27、DEAD SLOW 21、STOP 0、
+倒车 −21…−55 rpm）决定车令 <code>rpmCmd</code>，再经限制环节得到调速器给定 <code>SETP</code>，实际转速 <code>rpm</code> 追随 <code>SETP</code>：</p>
+<ul>
+<li>加速 2 rpm/s、减速 3 rpm/s；</li>
+<li>57↔68 rpm 之间走 Load Up / Load Down 程序（分钟级）；</li>
+<li>30～37 rpm 临界转速禁区自动避让；</li>
+<li>最低稳定转速 21 rpm（车令低于 21 时给定保持 21，STOP 除外）；</li>
+<li>主机惯性最大约 4.5 rpm/s（限制全部取消时也不会瞬变）。</li>
+</ul>
+<p><strong>③ 备车条件（状态链）</strong>：三条判据逐级点亮，任一条存在都算&quot;不能起动&quot;：</p>
+<table>
+<thead>
+<tr>
+<th>判据</th>
+<th>含义</th>
+<th>消除条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Engine Tripped</strong></td>
+<td>停机原因：主机滑油系统未投入（<code>MAIN L.O.</code> / <code>T/C LUB.OIL</code>）、缸套水进口压力未建立（<code>J.C.F.W.</code>）、液压控制油未建压（<code>EICU A/B</code>）</td>
+<td>对应子系统恢复运行即自动消失</td>
+</tr>
+<tr>
+<td><strong>Engine Blocked</strong></td>
+<td>主起动阀不在工作位 / 空气分配器不在工作位 / 控制空气被卸放 / 盘车机合上</td>
+<td>器具逐项回工作位</td>
+</tr>
+<tr>
+<td><strong>Start air pressure low</strong></td>
+<td>起动空气 &lt; <strong>2 MPa</strong></td>
+<td>空压机补气到 2 MPa 以上</td>
+</tr>
+</tbody></table>
+<p>三条全清 + 辅助鼓风机运行 + HPS 动力泵建压 + <strong>副车钟不在 FWE（完车）</strong> → <code>Ready for Start</code>。
+<code>Start Blocked</code> 与 <code>Engine not ready ECS</code> 恒同步点亮。</p>
+<p><strong>④ 故障停车锁存</strong>：安保停车（滑油低低压、缸套水进口低压等）与超速停车动作后，即使故障原因消失也不会
+自动解除，须由人把<strong>控制权位置</strong>的车钟（机旁为调速手柄）<strong>拉回 STOP</strong> 才复位、恢复备车。</p>
+<p><strong>⑤ 扫气与辅助机械</strong>：扫气箱压力 = 增压器（每 10 rpm +0.02 MPa）+ 鼓风机（运行 0.04 / 停止 0.001 MPa）；
+遥控下 &lt;0.03 MPa 起鼓风机、&gt;0.08 MPa 停。机带液压泵 20 rpm 以上建压（28 MPa），电动 HPS 泵遥控时&quot;停机投运、20 rpm 以上停&quot;。</p>
+<p><strong>⑥ 副车钟（航行工况）</strong>：<code>At Sea / Standby / FWE</code> 由驾驶台与集控台<strong>两步回令</strong>切换
+（一方发起、另一方回令）；<code>At Sea</code> 要求车钟在 NAV FULL，<code>FWE</code> 要求主起动阀与空气分配器都关闭。
+At Sea 与 Standby 都属可操作工况，FWE（完车）时机具全部关闭，不能算备车完成。</p>
+<p><img src="docs/docs-img/dg5-1-chain.svg" alt="图 1 主机遥控链路与备车状态链"></p>
+<hr>
+<h2>二、流程 1：主机的起动功能测试（8 步）</h2>
+<p><strong>目的</strong>：验证从完车（FWE）状态备车、安全起动主机的全过程，理解&quot;备车—冲车—慢转—试车&quot;逻辑。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>原理与看点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>驾控台点 <strong>Engine State</strong></td>
+<td>三组灯：STATE / START FAIL-BLOCK / ENGINE NOT READY，判断主机为何不能起动</td>
+</tr>
+<tr>
+<td>2</td>
+<td>气动页：主起动阀置<strong>工作</strong>、空气分配器置<strong>工作位</strong>、接通<strong>控制空气</strong></td>
+<td>三者是起动联锁的硬条件；阻塞/锁闭时主起动阀无法开启，控制空气不导通则电磁阀无动力</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>驾驶台按 Standby 发起备车、集控台按 Standby 回令</strong></td>
+<td>副车钟两步回令由 FWE 转入 <strong>Standby</strong>；此时 <code>Start Blocked</code> 复位、<code>Ready for Start</code> 亮 —— <strong>没有这一步主机不能起动</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>机旁起动开关打<strong>慢转</strong>，再回<strong>自动</strong></td>
+<td>慢转电磁阀得电，起动空气把主机以约 5 rpm 缓慢盘转，用于长时间停机后预润滑、检查有无卡阻</td>
+</tr>
+<tr>
+<td>5</td>
+<td>机旁起动开关打<strong>冲车</strong>，再回<strong>自动</strong></td>
+<td>起动电磁阀 A 得电，吹除气缸内积油积水，转速升到约 20 rpm 并保持</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ME 主机页确认鼓风机、HPS 泵、压力正常，关闭示功阀</td>
+<td>扫气压力 0.040 MPa、液压 28.0 MPa；示功阀只在测取示功图时开启，正常运转应关闭</td>
+</tr>
+<tr>
+<td>7</td>
+<td>机旁调速手柄推到<strong>正向慢速</strong>试车，回 STOP</td>
+<td>车令→起动程序（起动空气转车约 3 s）→升速；停机后转速按惯性回落</td>
+</tr>
+<tr>
+<td>8</td>
+<td>机旁调速手柄推<strong>反向慢速</strong>试车，回 STOP</td>
+<td>验证换向：倒车车令时起动空气<strong>反向</strong>转车，转速为负值</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>机旁起动旋钮与调速手柄只在<strong>控制权在机旁</strong>时才输出信号；第 1 步复位会把控制权放回机旁、副车钟复位成 FWE。</p>
+</blockquote>
+<p><img src="docs/docs-img/dg5-1-start-curve.svg" alt="图 2 起动功能试验的转速曲线"></p>
+<hr>
+<h2>三、流程 2：主机的调速功能测试（9 步）</h2>
+<p><strong>目的</strong>：演练&quot;机旁 → 集控室 → 驾驶台&quot;的控制权转移与车钟调速、副车钟工况切换。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>原理与看点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>气动页三项置工作位</td>
+<td>同流程 1 第 2 步</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>驾驶台按 Standby 发起、集控台按 Standby 回令</strong></td>
+<td>同流程 1 第 3 步：备车完成，主机进入可操作状态</td>
+</tr>
+<tr>
+<td>3</td>
+<td>机旁按 <strong>ECR</strong></td>
+<td>控制权在机旁时，按目标位置即发出 GIVE 请求（目标灯闪烁、蜂鸣器响）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>集控台按 <strong>ECR</strong> 接管，再按 <strong>Bridge</strong> 移交</td>
+<td>接管要求两侧车钟差 ≤1 rpm；接管后本位置车钟对齐当前给定，LEVER 不跳变</td>
+</tr>
+<tr>
+<td>5</td>
+<td>驾驶台按 <strong>Bridge</strong> 接管</td>
+<td>完成 LOCAL → ECR → BRIDGE 的链式转移</td>
+</tr>
+<tr>
+<td>6</td>
+<td>车钟推 <strong>SLOW</strong></td>
+<td>车令 27 rpm，按 2 rpm/s 加速限制升速</td>
+</tr>
+<tr>
+<td>7</td>
+<td>车钟推 <strong>FULL</strong></td>
+<td>车令 57 rpm；SETP 显示正在执行的限制（Accel. Lim.）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>车钟推 <strong>NAV FULL</strong></td>
+<td>57→68 rpm 走 Load Up 程序，转速缓慢爬升</td>
+</tr>
+<tr>
+<td>9</td>
+<td>驾驶台按 <strong>At Sea</strong> 发起、集控台按 <strong>At Sea</strong> 回令</td>
+<td>一步完成海上航行工况切换（要求车钟已在 NAV FULL）</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/dg5-1-control-mode.svg" alt="图 3 控制权转移与副车钟切换"></p>
+<hr>
+<h2>四、流程 3：主机超速保护实验（6 步）</h2>
+<p><strong>原理</strong>：双探头（Pickup 1/2）+ 双回路（SYS.1/2）构成转速检测与超速保护，动作值由 <strong>Overspeed Level</strong>
+设定（默认 78 rpm，高于额定 68 rpm）。实际转速超过动作值 → 切断燃油、主机停车并<strong>锁存</strong>，
+报警 <code>OVERSPEED SYS.1/2 - SW BACKUP, SHUTDN</code>；须把车钟拉回 STOP 复位后才能重新起动。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点击<strong>起动系统</strong></td>
+<td>主机进入海上全速运行（68 rpm），控制权在驾驶台；实验设定值复位为 78 rpm</td>
+</tr>
+<tr>
+<td>2</td>
+<td>集控台 Safety System → <strong>RPM Detector</strong></td>
+<td>打开转速检测页（本实验在集控台 ACP 完成）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>观察 78 rpm &gt; 实际 68 rpm</td>
+<td>动作值高于实际转速，保护不动作</td>
+</tr>
+<tr>
+<td>4</td>
+<td>把 <strong>Overspeed Level 改为 60 rpm</strong></td>
+<td>动作值低于实际转速 → 保护<strong>立即</strong>动作（燃油切断、主机停车、Engine Tripped）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>驾控台消音 + <strong>ACK</strong></td>
+<td>故障仍在，停车未复位，报警转黄（已确认）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>集控台把动作值<strong>改回 78 rpm</strong> → 回驾驶台<strong>把车钟手柄拉回 STOP</strong></td>
+<td>超速保护条件先消失，但<strong>停车仍锁存</strong>；车钟到 STOP 才解除停车、清除报警、恢复备车</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>要点：把设定值改到实际转速以下等价于让主机超速；<strong>超速条件消失不等于停车复位</strong> —— 停车动作必须由人
+把车钟拉回 STOP 才能解除（与流程 4 的自动停车同一条规则）。</p>
+</blockquote>
+<hr>
+<h2>五、流程 4：主机滑油低压保护实验（6 步）</h2>
+<p><strong>原理</strong>：主滑油进口压力由 <strong>YT1226 压力继电器</strong>监视，下限（动作值）与上限（复位值）由机身两颗螺钉整定
+（给定值 % 与幅差 % 换算）。压力低于下限 → <strong>NC 触点闭合</strong> → K-Chief 测点 <code>ME-LO-PR-SW</code> 报警
+（A 级、SHD 安保、延时 6 s）→ 延时到未越控即<strong>自动停车</strong>：燃油切断、Engine Tripped，报警栏
+<code>MAIN L.O. LOW-LOW PRESS, SHUTDN</code>。压力升过上限（越过幅差）报警转&quot;已恢复&quot;，
+但<strong>停车锁存，须把车钟拉回 STOP 才解除</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点击<strong>起动系统</strong></td>
+<td>主机全速运行、滑油泵运行，作为实验初始状态</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第 11 页把压力开关取压切到<strong>手摇泵</strong></td>
+<td>便于人工&quot;制造&quot;低压，不动真实油路</td>
+</tr>
+<tr>
+<td>3</td>
+<td>手摇泵降压到 <strong>0.14 MPa</strong></td>
+<td>低于下限 0.15 MPa → NC 触点闭合</td>
+</tr>
+<tr>
+<td>4</td>
+<td>回驾控台等安保延时 → 自动停车，消音 + ACK</td>
+<td>观察停车动作与报警；此时车钟仍在全速位</td>
+</tr>
+<tr>
+<td>5</td>
+<td>升压到 <strong>0.21 MPa</strong>（越过上限 0.20）开关复位，取压切回滑油管路</td>
+<td>报警转&quot;已恢复&quot;，但停车仍锁存</td>
+</tr>
+<tr>
+<td>6</td>
+<td>驾驶台车钟拉回 <strong>STOP</strong></td>
+<td>解除自动停车、清 Engine Tripped、恢复备车</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>六、流程 5：曲轴箱油雾浓度高保护实验（5 步）</h2>
+<p><strong>原理</strong>：曲轴箱油雾浓度高是可燃油雾爆炸的前兆，属<strong>自动减速（Slow Down）<strong>保护：越限先给出
+<code>OIL MIST HIGH IN CRANKCASE, SLOWDN</code> 预报警（面板弹出 <code>SLOW DOWN ACTIVE / CANCELLABLE</code>），
+在 <code>Param. Change → Safety</code> 设定的</strong>延时（默认 6 s）<strong>内未越控 → 执行减速：SETP 压到 40 rpm，
+主机按 3 rpm/s 降速，报警栏追加 <code>SLOWDOWN ACTIVE</code>。
+减速动作</strong>锁存</strong>：即使故障消失，也要把车令降到 <strong>40 rpm 以下</strong>才复位；延时内按 Cancel SLD 可暂停本次减速。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点击<strong>起动系统</strong></td>
+<td>全速运行，控制权在驾驶台</td>
+</tr>
+<tr>
+<td>2</td>
+<td>故障设置界面勾选「<strong>曲轴箱油雾浓度高</strong>」并应用</td>
+<td>6 s 后自动减速（本次不越控）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>驾控台消音 + ACK</td>
+<td>报警转黄，故障仍在</td>
+</tr>
+<tr>
+<td>4</td>
+<td>故障设置界面<strong>取消勾选</strong>并应用</td>
+<td>油雾浓度恢复正常，减速原因清除（动作仍锁存）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>车钟拉 <strong>SLOW</strong>（27 rpm &lt; 40）</td>
+<td>解除减速锁存，报警清除</td>
+</tr>
+</tbody></table>
+<p><img src="docs/docs-img/dg5-1-protections.svg" alt="图 4 三项安全保护实验对照"></p>
+<hr>
+<h2>七、附录：主要参数</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>车钟档位（正车）</td>
+<td>NAV FULL 68 / FULL 57 / HALF 41 / SLOW 27 / DEAD SLOW 21 / STOP 0 rpm</td>
+</tr>
+<tr>
+<td>加速 / 减速限制</td>
+<td>2 rpm/s / 3 rpm/s</td>
+</tr>
+<tr>
+<td>Load Up / Load Down</td>
+<td>57→68 rpm / 3 min，68→57 rpm / 2 min</td>
+</tr>
+<tr>
+<td>临界转速禁区</td>
+<td>30～37 rpm</td>
+</tr>
+<tr>
+<td>最低稳定转速</td>
+<td>21 rpm</td>
+</tr>
+<tr>
+<td>起动空气低限</td>
+<td>2 MPa（低于即 <code>START AIR PRESSURE LOW</code>，禁止起动）</td>
+</tr>
+<tr>
+<td>备车完成条件</td>
+<td>无 Engine Tripped / 无 Engine Blocked / 起动空气 ≥2 MPa / 鼓风机运行 / HPS 建压 / 副车钟不在 FWE</td>
+</tr>
+<tr>
+<td>故障停车复位</td>
+<td>车钟（控制权位置）拉回 STOP（≤0.5 rpm）</td>
+</tr>
+<tr>
+<td>扫气箱压力</td>
+<td>遥控：&lt;0.03 MPa 起鼓风机、&gt;0.08 MPa 停</td>
+</tr>
+<tr>
+<td>超速动作值</td>
+<td>78 rpm</td>
+</tr>
+<tr>
+<td>滑油压力开关</td>
+<td>下限 0.15 MPa、上限 0.20 MPa（可整定）</td>
+</tr>
+<tr>
+<td>安全保护延时</td>
+<td>自动停车 / 自动减速均默认 6 s（<code>Param. Change → Safety</code> 可改）</td>
+</tr>
+<tr>
+<td>减速锁存复位线</td>
+<td>车令 &lt; 40 rpm</td>
+</tr>
+</tbody></table>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/主机遥控系统的功能测试及安保测试.html">本文网页版（实验文档全文）</a> · <a href="../topics/chief.html">大管轮评估项目</a> · <a href="dg1-1-3.html">dg1-1-3</a> · <a href="dg1-1-4.html">dg1-1-4</a> · <a href="dg10-2.html">dg10-2</a></p>
+</div>
     </div>
   </div>
 </div>

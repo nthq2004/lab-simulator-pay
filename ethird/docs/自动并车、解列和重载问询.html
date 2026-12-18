@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动并车、解列和重载问询</title>
+<meta name="description" content="一、工程概述 本工程面向船舶电站自动化系统，以两台同步发电机组、船用框架式空气断路器、汇流排、自动化电站控制器（ShipAutoControl）及重载询问控制面板（侧推器）等设备构成一套完整的船舶电站仿真教学环境。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%B9%B6%E8%BD%A6%E3%80%81%E8%A7%A3%E5%88%97%E5%92%8C%E9%87%8D%E8%BD%BD%E9%97%AE%E8%AF%A2">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,自动并车 解列和重载问询">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="自动并车、解列和重载问询">
+<meta property="og:description" content="一、工程概述 本工程面向船舶电站自动化系统，以两台同步发电机组、船用框架式空气断路器、汇流排、自动化电站控制器（ShipAutoControl）及重载询问控制面板（侧推器）等设备构成一套完整的船舶电站仿真教学环境。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%B9%B6%E8%BD%A6%E3%80%81%E8%A7%A3%E5%88%97%E5%92%8C%E9%87%8D%E8%BD%BD%E9%97%AE%E8%AF%A2">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自动并车、解列和重载问询">
+<meta name="twitter:description" content="一、工程概述 本工程面向船舶电站自动化系统，以两台同步发电机组、船用框架式空气断路器、汇流排、自动化电站控制器（ShipAutoControl）及重载询问控制面板（侧推器）等设备构成一套完整的船舶电站仿真教学环境。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "自动并车、解列和重载问询", "item": "https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%B9%B6%E8%BD%A6%E3%80%81%E8%A7%A3%E5%88%97%E5%92%8C%E9%87%8D%E8%BD%BD%E9%97%AE%E8%AF%A2"}]}, {"@type": "Article", "headline": "自动并车、解列和重载问询", "description": "一、工程概述 本工程面向船舶电站自动化系统，以两台同步发电机组、船用框架式空气断路器、汇流排、自动化电站控制器（ShipAutoControl）及重载询问控制面板（侧推器）等设备构成一套完整的船舶电站仿真教学环境。…", "url": "https://wangaijun.click/ethird/docs/%E8%87%AA%E5%8A%A8%E5%B9%B6%E8%BD%A6%E3%80%81%E8%A7%A3%E5%88%97%E5%92%8C%E9%87%8D%E8%BD%BD%E9%97%AE%E8%AF%A2", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>自动并车、解列和重载问询</span></nav>
+  <a class="to-sim" href="../dz2-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>自动并车、解列和重载问询</h1>
+<h2>一、工程概述</h2>
+<p>本工程面向船舶电站自动化系统，以两台同步发电机组、船用框架式空气断路器、汇流排、自动化电站控制器（ShipAutoControl）及重载询问控制面板（侧推器）等设备构成一套完整的船舶电站仿真教学环境。学员可通过<strong>自动演示、单步演示、演练、评估</strong>四种教学模式，掌握船舶电站自动并车、自动解列、故障自动换机/切换以及大功率负载重载问询的工作原理与典型操作流程。</p>
+<p>工程核心特点：</p>
+<ul>
+<li><strong>自动化电站</strong>不直接驱动发电机与主开关，而是通过通信命令控制各发电机组遥控面板，由面板经既有电气机制驱动机组，贴近实船控制架构。</li>
+<li>自动控制模块具备<strong>失电自动起动、自动并车、自动解列、自动调频</strong>四大功能。</li>
+<li>内置 6 种典型故障场景，支持Ⅰ级降级故障（不停机）与Ⅱ级严重故障（跳闸失电）的自动处置演示。</li>
+<li>侧推器重载问询面板演示&quot;询问 → 等待 → 并车 → 允许 → 起动&quot;的大功率负载安全接入流程。</li>
+</ul>
+<h2>二、系统组成</h2>
+<table>
+<thead>
+<tr>
+<th>设备</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1#/2# 同步发电机组</td>
+<td>主电源，额定 80kW / 400V / 50Hz</td>
+</tr>
+<tr>
+<td>主开关 QF1、QF2</td>
+<td>船用框架式空气断路器，实现并网与解列</td>
+</tr>
+<tr>
+<td>汇流排</td>
+<td>各机组的公共母线，向负载供电</td>
+</tr>
+<tr>
+<td>自动化电站控制器</td>
+<td>自动起动、并车、解列、调频控制中枢</td>
+</tr>
+<tr>
+<td>发电机遥控面板</td>
+<td>接收控制器命令，实际驱动机组和断路器</td>
+</tr>
+<tr>
+<td>三相可调负载</td>
+<td>模拟电网负荷，用于触发并车/解列</td>
+</tr>
+<tr>
+<td>重载询问面板（侧推器）</td>
+<td>大功率负载起动前的询问交互界面</td>
+</tr>
+<tr>
+<td>失压脱扣电源</td>
+<td>主开关失压脱扣控制电源</td>
+</tr>
+</tbody></table>
+<h2>三、核心教学技能点</h2>
+<h3>1. 失电自动起动</h3>
+<p>自动化电站处于<strong>自动模式</strong>时，一旦检测到母线失电，按备用顺序（1-2-3 或 2-1-3）自动起动第一台备用机组，待建压储能完毕后自动合闸向母线供电。</p>
+<h3>2. 自动并车</h3>
+<p>单机在网运行、负载超过并车阈值（单机额定功率的 50%）时，电站自动起动下一台机组，经<strong>自动同期</strong>后合闸并入电网，并自动均分负荷。</p>
+<h3>3. 自动解列与停机</h3>
+<p>多机在网、负载低于解列阈值（低载运行）时，电站延时自动将<strong>最后并入</strong>的机组分闸解列，随后自动停机，保持最少机组在网经济运行。</p>
+<h3>4. 故障自动换机（Ⅰ级故障）</h3>
+<p>Ⅰ级故障（如滑油低压、冷却水温高）属<strong>报警级降级故障</strong>：故障机组不停机、主开关不跳闸，由自动化电站检测后执行&quot;备用机组自动并车 → 负荷全部转移 → 自动解列故障机组 → 自动停机&quot;的带电换机流程，保证供电不中断。</p>
+<h3>5. 断电自动切换（Ⅱ级故障）</h3>
+<p>Ⅱ级故障（如欠压、汇流排短路）导致机组跳闸、母线失电时，自动化电站按备用顺序自动起动备用机组并合闸，<strong>快速恢复供电</strong>。</p>
+<h3>6. 重载问询</h3>
+<p>侧推器等大功率负载起动前先向电站发出<strong>询问请求</strong>：单机在网时电站应答&quot;等待&quot;（黄灯）并强制自动并车备用机组，待并车成功、容量充足后改答&quot;允许&quot;（绿灯），负载方可起动，从而避免起动冲击导致电网过载甚至失电。</p>
+<h2>四、典型操作任务</h2>
+<h3>任务一：发电机组的自动并车、自动解列</h3>
+<ol>
+<li>自动接线，起动 1# 发电机并合闸供电；</li>
+<li>将电站切换为<strong>自动运行模式</strong>；</li>
+<li>将负载有功功率设为 50kW 并点击&quot;加载&quot;→ 观察 2# 机组自动起动、自动并车、自动均分负荷；</li>
+<li>卸载负载 → 观察 2# 自动转移负荷、自动解列、自动停机。</li>
+</ol>
+<h3>任务二：Ⅰ级故障自动化电站带电换机</h3>
+<ol>
+<li>自动接线，1# 机单机供电并将电站切至自动模式；</li>
+<li>设置 1# 机Ⅰ级故障（滑油低压 / 冷却水温高）；</li>
+<li>观察电站自动起动 2# 机组并车转移负荷、解列并停掉故障机组，1# 停机告警。</li>
+</ol>
+<h3>任务三：Ⅱ级故障自动化电站断电切换</h3>
+<ol>
+<li>自动接线，1# 机单机供电并将电站切至自动模式；</li>
+<li>设置 1# 机欠压故障（Ⅱ级）；</li>
+<li>观察 1# 跳闸、母线失电，电站按备用顺序自动起动 2# 并合闸恢复供电。</li>
+</ol>
+<h3>任务四：重载问询功能实操</h3>
+<ol>
+<li>自动接线，将电站切至自动模式，观察失电自动起动 1# ；</li>
+<li>勾选&quot;重载询问面板&quot;调出面板，选择开关切至&quot;重载问询&quot;模式；</li>
+<li>第 1 次按下&quot;起动/询问&quot;按钮 → 观察回应灯变黄（等待）、2# 自动并车、并车后回应灯变绿（允许）；</li>
+<li>再次按下按钮 → 侧推器负载起动，两台机组自动均分；</li>
+<li>按下&quot;停止&quot;按钮 → 重载退出、2# 自动解列停机，1# 继续单机供电。</li>
+</ol>
+<h2>五、故障场景清单</h2>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>等级</th>
+<th>处置类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1#机Ⅰ级故障</td>
+<td>Ⅰ级</td>
+<td>带电自动换机</td>
+</tr>
+<tr>
+<td>1#机超速故障</td>
+<td>Ⅰ级</td>
+<td>带电自动换机</td>
+</tr>
+<tr>
+<td>1#机滑油低压故障</td>
+<td>Ⅰ级</td>
+<td>带电自动换机</td>
+</tr>
+<tr>
+<td>1#机冷却水温高故障</td>
+<td>Ⅰ级</td>
+<td>带电自动换机</td>
+</tr>
+<tr>
+<td>1#机欠压故障</td>
+<td>Ⅱ级</td>
+<td>跳闸 + 备用机自动恢复供电</td>
+</tr>
+<tr>
+<td>汇流排干线短路故障</td>
+<td>Ⅱ级</td>
+<td>跳闸 + 备用机自动恢复供电</td>
+</tr>
+</tbody></table>
+<h2>六、操作提示</h2>
+<ul>
+<li>进入任务前请先在下拉框选择对应流程，再选择教学模式。</li>
+<li>自动演示模式由系统逐步演示并闪烁箭头指示操作位置；演练/评估模式需学员自行操作。</li>
+<li>观察并车过程请重点留意：<strong>同步合闸瞬间</strong>、负荷均分情况、回应指示灯颜色变化（黄→绿）。</li>
+<li>故障演示建议按&quot;Ⅰ级先于Ⅱ级&quot;的顺序体验，对比两种故障处置的差异。</li>
+</ul>
+<p><em>本文档用于指导本仿真工程的教学使用，与工程各流程一一对应。</em></p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dz2-3.html">自动并车、解列和重载问询（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：自动并车、解列和重载问询</footer>
+</body>
+</html>

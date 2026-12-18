@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电源电路仿真</title>
+<meta name="description" content="本工程仿真一台单相直流稳压电源：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 +5 V 直流输出。 画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/third/docs/%E7%94%B5%E6%BA%90%E7%94%B5%E8%B7%AF%E4%BB%BF%E7%9C%9F">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,三管轮,轮机工程,船舶辅机,适任评估,电源电路仿真">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电源电路仿真">
+<meta property="og:description" content="本工程仿真一台单相直流稳压电源：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 +5 V 直流输出。 画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），…">
+<meta property="og:url" content="https://wangaijun.click/third/docs/%E7%94%B5%E6%BA%90%E7%94%B5%E8%B7%AF%E4%BB%BF%E7%9C%9F">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电源电路仿真">
+<meta name="twitter:description" content="本工程仿真一台单相直流稳压电源：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 +5 V 直流输出。 画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "三管轮评估项目", "item": "https://wangaijun.click/topics/third.html"}, {"@type": "ListItem", "position": 3, "name": "电源电路仿真", "item": "https://wangaijun.click/third/docs/%E7%94%B5%E6%BA%90%E7%94%B5%E8%B7%AF%E4%BB%BF%E7%9C%9F"}]}, {"@type": "Article", "headline": "电源电路仿真", "description": "本工程仿真一台单相直流稳压电源：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 +5 V 直流输出。 画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），…", "url": "https://wangaijun.click/third/docs/%E7%94%B5%E6%BA%90%E7%94%B5%E8%B7%AF%E4%BB%BF%E7%9C%9F", "inLanguage": "zh-CN", "articleSection": "三管轮评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/third.html">三管轮评估项目</a> › <span>电源电路仿真</span></nav>
+  <a class="to-sim" href="../dq2-2-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电源电路仿真</h1>
+<p>本工程仿真一台<strong>单相直流稳压电源</strong>：把 AC 220 V 市电，经降压、整流、滤波、稳压，变成稳定的 <strong>+5 V</strong> 直流输出。
+画布上是一条可以真实测量、真实读数的电源电路（左侧为交流电源、熔断器、控制变压器、整流桥、滤波电容、7805 与负载），
+工具栏「选择仪表」可调出三路示波器、数字万用表等仪表——先接探头看波形，再接表笔读电压，
+&quot;四级环节 + 四个测点&quot;就是本工程的全部训练内容。全部内容同屏显示，不需要翻页。</p>
+<h2>一、电源电路的四个环节</h2>
+<p><img src="docs-img/power-supply-circuit.svg" alt="图 1 单相直流稳压电源的组成"></p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>元件</th>
+<th>作用</th>
+<th>本工程数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压</td>
+<td>控制变压器 T</td>
+<td>把 220 V 降到安全低电压</td>
+<td>220 V → 12 V</td>
+</tr>
+<tr>
+<td>整流</td>
+<td>整流桥 VD1～VD4</td>
+<td>利用单向导电性把交流变成单向脉动直流</td>
+<td>峰约 17 V 的脉动波</td>
+</tr>
+<tr>
+<td>滤波</td>
+<td>C1 47 µF、C2 22 µF</td>
+<td>充电储能，平滑脉动电压</td>
+<td>≈17 V 接近平滑</td>
+</tr>
+<tr>
+<td>稳压</td>
+<td>7805</td>
+<td>输入、负载变化时把输出钉住</td>
+<td>5.0 V</td>
+</tr>
+</tbody></table>
+<p>C2 紧靠 7805 输出端，负责滤除高频纹波；RL（200 Ω）是负载。四只二极管的接法决定了整流方式：
+<strong>两两轮流导通</strong>才是桥式整流，接错一只就变成半波整流，输出脉动立刻变粗。</p>
+<h2>二、逐级看波形</h2>
+<p><img src="docs-img/power-supply-flow.svg" alt="图 2 四个环节与对应波形"></p>
+<p>沿电流方向逐级比较波形，是排查电源故障最快的方法：</p>
+<ul>
+<li><strong>变压器副边应是正弦波</strong>（12 V 有效值，峰约 17 V）；不是正弦，说明变压器或电源本身有问题。</li>
+<li><strong>整流桥输出应是单方向的脉动波</strong>，频率是输入的两倍；出现半波，说明桥中有一只二极管开路。</li>
+<li><strong>电容两端应被&quot;填平&quot;</strong>（峰约 17 V），只剩很小的纹波；纹波和整流后一样粗，说明电容失效或容量不足。</li>
+<li><strong>7805 输出应是平直的 5 V</strong>；若只有十几伏或随负载抖动，说明稳压环节失效。</li>
+</ul>
+<h2>三、用示波器与数字万用表检测</h2>
+<p><img src="docs-img/power-supply-measure.svg" alt="图 3 三路示波器与数字万用表的接法"></p>
+<p>演示与练习都按真实操作顺序进行：<strong>「选择仪表」勾选仪表 → 逐根接探头/表笔（动画接线）→ 按 CHx 档调档位 → 等读数稳定 → 记录</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>测点</th>
+<th>仪表与档位</th>
+<th>正常读数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变压器原边 p1–p2</td>
+<td>示波器 CH1，100 V/格</td>
+<td>220 V 正弦，峰约 311 V</td>
+</tr>
+<tr>
+<td>变压器副边 s1–s2</td>
+<td>示波器 CH2，5 V/格</td>
+<td>12 V 同相正弦，峰约 17 V</td>
+</tr>
+<tr>
+<td>滤波电容 C1 两端</td>
+<td>示波器 CH3，5 V/格</td>
+<td>≈17 V 平滑直流</td>
+</tr>
+<tr>
+<td>负载 RL 两端</td>
+<td>数字万用表 DCV 20 档</td>
+<td>5.04 V</td>
+</tr>
+</tbody></table>
+<p>档位选择的口诀是&quot;<strong>峰约占 3～4 格</strong>&quot;：档位选大了波形挤成一条线，选小了波形顶到边框被切掉。
+本工程自动演示时会先采样峰值，再自动按「CHx 档」挑到合适档位，学员可对着屏幕上的档位标注复核。
+示波器的地夹必须接在被测点的公共端（本电路为 GND），否则波形会叠加共模电压而失真。</p>
+<h2>四、验证&quot;稳压&quot;</h2>
+<p><img src="docs-img/power-supply-regulate.svg" alt="图 4 输入与负载变化，输出仍为 5 V"></p>
+<p>改参数一律走<strong>参数配置界面</strong>（右键元件 →「参数设置」→ 改值 → 点「保存」），修改后重新观察读数：</p>
+<ul>
+<li>电源电压 220 V → <strong>240 V</strong>：整流滤波电压跟着升高，万用表读数仍是 <strong>5.04 V</strong>。</li>
+<li>负载电阻 200 Ω → <strong>300 Ω</strong>：输出电流由 25 mA 降到 17 mA，读数仍是 <strong>5.04 V</strong>。</li>
+</ul>
+<p>这就是稳压的含义：7805 自动调整自身的管压降，把输入侧多出来的电压&quot;吃掉&quot;。
+只有当输入跌破 7 V 左右（例如滤波电容失效、变压器副边电压过低）时，输出才会跟着跌落——
+这条界线，正是判断故障在稳压器之前还是之后的分界点。</p>
+<h2>五、两个操作项目</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+<th>考核点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 识别电源电路中的元器件</td>
+<td>依次点出控制变压器、整流二极管、三端稳压器、滤波电容、负载电阻，并完成两道测试题</td>
+<td>能否按外形与符号认出各元件、说出四个环节</td>
+</tr>
+<tr>
+<td>2. 电源电路工作过程分析</td>
+<td>自动接线 → 合闸 → 示波器看三级波形 → 万用表读输出 → 填 5 V → 改电压 240 V → 改负载 300 Ω → 测试题</td>
+<td>会不会接探头与选档、能不能用读数证明&quot;输出稳定&quot;</td>
+</tr>
+</tbody></table>
+<h2>六、注意事项</h2>
+<ol>
+<li><strong>先接线后上电</strong>：电源键在交流电源面板上，合闸前先确认主电路已按图接好。</li>
+<li><strong>测量前先选档</strong>：数字表测直流输出用 DCV 20 档；用电阻档去测带电电路，读数必然不准。</li>
+<li><strong>换测点先收线</strong>：探头/表笔移到别的元件前，先把原来的线撤掉，避免多点并联。</li>
+<li><strong>读数要等稳定</strong>：滤波电容充电需要时间，波形与读数稳定后再记录数值。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../dq2-2-1.html">电源电路仿真（交互式仿真）</a></li>
+      <li><a href="./%E4%B8%BB%E5%BC%80%E5%85%B3%E8%B7%B3%E9%97%B8%E7%9A%84%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">主开关跳闸的应急处理</a></li>
+      <li><a href="./%E4%B8%BB%E6%8E%A8%E8%BF%9B%E8%A3%85%E7%BD%AE%E7%9A%84%E5%AE%89%E5%85%A8%E4%BF%9D%E6%8A%A4%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95.html">主推进装置的安全保护功能测试</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AF%86%E5%9B%BE.html">主机气动操纵系统的识图</a></li>
+      <li><a href="./%E4%B8%BB%E6%9C%BA%E8%87%AA%E5%8A%A8%E5%87%8F%E9%80%9F%E5%92%8C%E8%87%AA%E5%8A%A8%E5%81%9C%E8%BD%A6%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D%E7%A8%8B%E5%BA%8F.html">主机自动减速和自动停车后的恢复程序</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电源电路仿真</footer>
+</body>
+</html>

@@ -243,11 +243,13 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new z.Circle({x:n.cx,y:n.c
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="发电机起动失败故障的原因分析">
 <meta name="twitter:description" content="发电机起动失败故障的原因分析。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "大管轮评估项目", "item": "https://wangaijun.click/topics/chief.html"}, {"@type": "ListItem", "position": 3, "name": "发电机起动失败故障的原因分析", "item": "https://wangaijun.click/chief/dg5-2-3"}]}, {"@type": "LearningResource", "name": "发电机起动失败故障的原因分析", "description": "发电机起动失败故障的原因分析。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/chief/dg5-2-3", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "发电机起动失败故障的原因分析", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <!-- seo:end -->
 </head>
 
 <body>
 
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../index.html">首页</a> › <a href="../topics/chief.html">大管轮评估项目</a> › <span>发电机起动失败故障的原因分析</span></div><p style="margin:6px 0 0">发电机起动失败故障的原因分析。大管轮评估项目：轮机工程大管轮适任评估的交互仿真：主机遥控、发电机负荷分配、起动失败与安全保护等实操训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/发电机起动失败故障的原因分析.html">实验文档</a></p></div></noscript>
 <!-- Markdown 实验文档预览层 -->
 <div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <style>
@@ -307,7 +309,112 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new z.Circle({x:n.cx,y:n.c
       <ul id="docTocList"></ul>
     </nav>
     <div id="docContent">
-      <p style="text-align:center;color:#9a937f;padding:60px 0;font-size:15px;">加载实验文档中...</p>
+      <div class="doc-inline" data-doc-inline="1">
+<h1>发电机起动失败故障的原因分析</h1>
+<blockquote>
+<p>配套仿真：第 1 页「副机起动和调速系统的功能测试」（机旁控制面板 + 遥控操作 + 机组模型 + 起动联锁与执行模块 + 起动时序与趋势 + 燃油和调速系统）。
+机组额定参数：1500 r/min、400 V、50 Hz；有差调速调差 5 %（75 r/min，满载 1425 r/min。面板悬停提示仍写“满载 1410 / 每 100 kW 降 9”，实际模型按 75 r/min 计算，读数以 1425 为准）。</p>
+</blockquote>
+<h2>一、柴油发电机组的起动流程</h2>
+<p><strong>① 起动联锁：8 个条件必须同时满足</strong>，任一不满足则起动指令被闭锁——机组毫无反应，既不转车，也不产生&quot;起动失败&quot;信号。</p>
+<table>
+<thead>
+<tr>
+<th>联锁条件</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>盘车机构脱开</td>
+<td>脱开</td>
+</tr>
+<tr>
+<td>停机手柄在工作位</td>
+<td>WORK 位</td>
+</tr>
+<tr>
+<td>安保已复位</td>
+<td>无跳闸锁存、无急停</td>
+</tr>
+<tr>
+<td>起动空气压力正常</td>
+<td>≥ 2.0 MPa（瓶压 28 bar）</td>
+</tr>
+<tr>
+<td>燃油压力正常</td>
+<td>≥ 0.6 MPa（泵后 0.65 MPa）</td>
+</tr>
+<tr>
+<td>滑油压力正常</td>
+<td>≥ 2.0 bar（预润滑泵 5.13 bar）</td>
+</tr>
+<tr>
+<td>断路器分闸</td>
+<td>分闸</td>
+</tr>
+<tr>
+<td>转速低于发火转速</td>
+<td>&lt; 120 r/min</td>
+</tr>
+</tbody></table>
+<p><strong>② 起动执行链（气路，逐级动作）</strong>：起动指令 → 起动电磁阀得电 → 主起动阀打开（约 1 s 后）→ 空气分配器按发火顺序把起动空气送入各缸（再过约 1 s）→ 曲轴转动 → 越过发火转速后燃油投入 → 发火。</p>
+<p><strong>③ 起动时序与分段供油</strong>：停止 → 准备好 → 起动 → 起动空气投入 → 曲轴转动（30 r/min）→ 燃油投入（120 r/min）→ 发火（200 r/min，起动电磁阀断电）→ 怠速（600 → 1200 r/min）→ 稳定（1500 r/min，约 48 s）。供油分段为：30 % 起动油量保持 6 s → 设定 600 r/min 保持 10 s → 怠速 1200 r/min 保持 15 s → 稳定 1500 r/min。</p>
+<p><img src="docs/docs-img/genset-start-sequence.svg" alt="图 1 起动流程与时序"></p>
+<h2>二、起动失败的常见原因</h2>
+<p>按&quot;卡在流程哪一段&quot;分类，比按设备分类更容易现场定位：</p>
+<table>
+<thead>
+<tr>
+<th>卡住的阶段</th>
+<th>典型原因</th>
+<th>现场确认点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不进流程、按起动无反应</td>
+<td>联锁任一项不满足：盘车机啮合、停机手柄在 STOP、安保未复位、起动空气低、燃油压力低、滑油压力低、断路器合闸、转速未停稳</td>
+<td>8 个联锁灯，红灯即不满足项</td>
+</tr>
+<tr>
+<td>起动空气投入但曲轴不转</td>
+<td>起动电磁阀回路断线、气动控制阀故障（主起动阀不开）、空气分配器不动作、起动空气截止或压力不足</td>
+<td>执行链三级灯依次点亮情况</td>
+</tr>
+<tr>
+<td>曲轴转但升不到发火转速</td>
+<td>起动空气大量流失（主起动阀阀后管路泄漏、接头漏气）、起动空气压力偏低、各缸起动阀漏气</td>
+<td>转速停在数十转、燃油量始终 0 %</td>
+</tr>
+<tr>
+<td>越过发火转速后转速回落</td>
+<td>燃油侧：滤器脏堵 / 燃油压力不足、燃油泵停、速闭阀或刺破阀动作；调速侧：调速器故障、执行器（油门拉杆）失控、齿条卡涩</td>
+<td>燃油压力读数、喷油量（齿条）读数</td>
+</tr>
+<tr>
+<td>起动过程被中止</td>
+<td>安保动作（超速、滑油低压、冷却水高温、急停）、控制方式在闭锁位（BLOCK）</td>
+<td>跳闸灯、报警栏、控制方式旋钮</td>
+</tr>
+</tbody></table>
+<h2>三、起动失败故障的判定方法</h2>
+<p><strong>第一步：分清&quot;没进流程&quot;还是&quot;进了流程失败&quot;。</strong> 按起动后先看「准备起动」灯：灯不亮说明联锁未全部满足，此时机组<strong>没有进入起动流程</strong>，不会点亮「起动失败」灯；灯亮但机组起不来，才属于真正的起动失败（时序灯会动、随后「起动失败」灯亮）。这一步决定了后面查联锁还是查执行链。</p>
+<p><strong>第二步：联锁不满足时逐项核对。</strong> 依次点「盘车机构 → 停机手柄 → 安保复位 → 起动空气压力 → 滑油压力 → 燃油压力 → 断路器 → 转速」各项，屏幕上会给出该条件的实测值与&quot;满足 / 不满足&quot;；绿灯为满足、红灯为不满足。本例中燃油滤器脏堵后燃油入口压力由 0.65 MPa 降到 0.36 MPa，低于 0.60 MPa 门槛，故「燃油压力正常」一项红灯，其余七项绿灯。</p>
+<p><strong>第三步：已进入流程时按时序分段判定。</strong> 盯住三样东西——<strong>起动时序灯</strong>（现在停在哪一段）、<strong>执行链指示灯</strong>（电磁阀 / 主起动阀 / 空气分配器 / 各缸是否依次点亮）、<strong>转速与燃油量读数</strong>，即可把故障锁定到单一环节：</p>
+<p><img src="docs/docs-img/genset-start-diagnosis.svg" alt="图 2 起动失败判定流程"></p>
+<ul>
+<li>执行链第 1 级（起动电磁阀）就不亮且灯变红 → 电磁阀回路断线；第 2 级不动作 → 主起动阀（气动控制阀）故障。</li>
+<li>执行链三级全亮、曲轴能转，但转速只到约 95 r/min、始终不投油 → 起动空气侧（阀后管路泄漏、空气不足）。</li>
+<li>转速越过 120 r/min、进入「燃油投入」后转速又回落、喷油量回到 0 % → 燃油或调速侧；若燃油压力正常，则为调速器 / 执行器故障。</li>
+<li><strong>重起次数是重要的区分依据</strong>：控制器对&quot;发火后转速回落&quot;一类故障会<strong>自动重新起动，最多 3 次</strong>，三次都失败才输出起动失败信号；而&quot;曲轴转速上不去 / 电磁阀断线&quot;一类属空气通路故障，<strong>直接输出起动失败，不做重复起动</strong>。</li>
+</ul>
+<p><strong>第四步：处理与验证。</strong> 定位到原因后按对应环节处理（清洁 / 更换滤器、紧固或更换泄漏管段、检修电磁阀回路、更换调速器执行机构等），在「故障设置」中取消该故障，按「复位」清除起动失败与跳闸锁存，再按「起动」验证：准备起动灯亮、执行链三级依次点亮、时序灯按 9 段推进、转速稳定在 1500 r/min，即判定故障已排除。</p>
+<blockquote>
+<p>记忆要点：<strong>联锁不合格 → 没反应；空气侧故障 → 转不起来或升不到发火转速；燃油 / 调速侧故障 → 发火后又掉速。</strong> 三句话即可覆盖绝大多数起动失败。</p>
+</blockquote>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/发电机起动失败故障的原因分析.html">本文网页版（实验文档全文）</a> · <a href="../topics/chief.html">大管轮评估项目</a> · <a href="dg1-1-3.html">dg1-1-3</a> · <a href="dg1-1-4.html">dg1-1-4</a> · <a href="dg10-2.html">dg10-2</a></p>
+</div>
     </div>
   </div>
 </div>
