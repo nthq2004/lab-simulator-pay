@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="600" fill="#ffffff"/>
+
+  <text x="520" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#1a252f">PT100 与温度变送器接线 · 接线步骤与读数</text>
+
+  <!-- 器件框 -->
+  <g stroke="#3a4a5a" stroke-width="1.8">
+    <rect x="30" y="70" width="220" height="100" rx="10" fill="#fff1f1"/>
+    <rect x="290" y="70" width="140" height="100" rx="10" fill="#f4f4f4"/>
+    <rect x="470" y="70" width="290" height="130" rx="10" fill="#eefaf0"/>
+    <rect x="800" y="70" width="200" height="100" rx="10" fill="#f4f4f4"/>
+    <rect x="290" y="330" width="250" height="140" rx="10" fill="#fff8ec"/>
+  </g>
+
+  <g text-anchor="middle" fill="#1a252f">
+    <text x="140" y="100" font-size="15" font-weight="700">直流 24V 电源</text>
+    <text x="140" y="130" font-size="12">24.0V（红正黑负）</text>
+
+    <text x="360" y="100" font-size="15" font-weight="700">直流电流表</text>
+    <text x="360" y="130" font-size="12">0～20 mA</text>
+
+    <text x="615" y="100" font-size="15" font-weight="700">三线制温度变送器</text>
+    <text x="615" y="128" font-size="12">输入 L / M / R（接 PT100）</text>
+    <text x="615" y="152" font-size="12">输出 4～20 mA（0～100℃）</text>
+    <text x="540" y="190" font-size="12" font-weight="700">L</text>
+    <text x="620" y="190" font-size="12" font-weight="700">M</text>
+    <text x="700" y="190" font-size="12" font-weight="700">R</text>
+
+    <text x="900" y="100" font-size="15" font-weight="700">可变电阻</text>
+    <text x="900" y="130" font-size="12">初始 250Ω</text>
+
+    <text x="415" y="364" font-size="15" font-weight="700">PT100 铂电阻</text>
+    <text x="415" y="390" font-size="12">三线制 L（红）/ T（蓝）/ R（蓝）</text>
+    <text x="415" y="414" font-size="12">R = 100 + 0.3851 t（Ω）</text>
+    <text x="415" y="438" font-size="12">探头插入恒温水浴</text>
+    <text x="340" y="344" font-size="12" font-weight="700">L</text>
+    <text x="420" y="344" font-size="12" font-weight="700">T</text>
+    <text x="500" y="344" font-size="12" font-weight="700">R</text>
+  </g>
+
+  <!-- 供电回路 -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M250,110 L290,110" stroke="#d9534f" stroke-width="2.4"/>
+    <path d="M430,110 L470,110" stroke="#d9534f" stroke-width="2.4"/>
+    <path d="M470,150 L455,150 L455,225 L785,225 L785,110 L800,110" stroke="#333" stroke-width="2.4"/>
+    <path d="M1000,110 L1022,110 L1022,255 L140,255 L140,170" stroke="#333" stroke-width="2.4"/>
+  </g>
+
+  <!-- PT100 三线 -->
+  <g fill="none" stroke="#2f6fb2" stroke-width="2.2">
+    <path d="M340,330 L540,200"/>
+    <path d="M420,330 L620,200"/>
+    <path d="M500,330 L700,200"/>
+  </g>
+
+  <!-- 步骤编号 -->
+  <g font-size="13" font-weight="700" fill="#1a252f" text-anchor="middle">
+    <circle cx="270" cy="88" r="11" fill="#fff3cd" stroke="#b8860b" stroke-width="1.4"/>
+    <text x="270" y="93">1</text>
+    <circle cx="450" cy="88" r="11" fill="#fff3cd" stroke="#b8860b" stroke-width="1.4"/>
+    <text x="450" y="93">2</text>
+    <circle cx="600" cy="240" r="11" fill="#fff3cd" stroke="#b8860b" stroke-width="1.4"/>
+    <text x="600" y="245">3</text>
+    <circle cx="400" cy="275" r="11" fill="#fff3cd" stroke="#b8860b" stroke-width="1.4"/>
+    <text x="400" y="280">4</text>
+    <circle cx="318" cy="318" r="11" fill="#dcebff" stroke="#2f6fb2" stroke-width="1.4"/>
+    <text x="318" y="323">5</text>
+    <circle cx="398" cy="318" r="11" fill="#dcebff" stroke="#2f6fb2" stroke-width="1.4"/>
+    <text x="398" y="323">6</text>
+    <circle cx="478" cy="318" r="11" fill="#dcebff" stroke="#2f6fb2" stroke-width="1.4"/>
+    <text x="478" y="323">7</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <g font-size="12.5" fill="#44505c">
+    <text x="40" y="512">接线步骤：① DC24V+ → 电流表 P　② 电流表 N → 变送器 P　③ 变送器 N → 250Ω　④ 250Ω → DC24V−</text>
+    <text x="40" y="534">⑤ PT100 L → 变送器 L　⑥ PT100 T → 变送器 M　⑦ PT100 R → 变送器 R（变送器 L、R 端子已对调，便于平行接线）</text>
+    <text x="40" y="560">读数对应：20℃ → 107.7Ω / 7.2mA　25℃ → 109.6Ω / 8.0mA　50℃ → 119.3Ω / 12.0mA</text>
+    <text x="40" y="582">换算：R = 100 + 0.3851 t（Ω）　　I = 4 + 16 × (R − 100) / 38.51（mA）</text>
+  </g>
+</svg>
