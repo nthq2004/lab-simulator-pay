@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""C9：按评估科目/技能库生成 5 个「专题页」topics/*.html，并在首页每个分区第一排卡片上方加「查看专题页 →」链接。
+"""C9：按评估科目/技能库生成 5 个「专题页」topics/*.html，并在首页每个分区最后一排卡片下方（左下角）加「查看专题页 →」链接。
 
 - 数据来源：index.html 里 5 个分区的卡片列表（href + 卡片文字）。
 - 每个专题页：面包屑、H1、简介、分组清单、每个条目的描述（取该页 meta description）。
@@ -187,25 +187,30 @@ def main():
         ).write(page)
         print("topics/%s.html" % fname, len(items), "项")
 
-    # 2) 首页：删除旧的 section-more 段落，然后在每个分区 .links（第一排卡片）之前插入
-    #    链接样式写在 index.html 的 CSS 里（.section-more），与 .links 等宽左对齐。
+    # 2) 首页：删除旧的 section-more 段落，然后在每个分区 .links 的闭合 </div> 之后（最后一排卡片下方）插入
+    #    链接样式写在 index.html 的 CSS 里（.section-more），与 .links 等宽左对齐（左下角）。
     import re as _re
 
-    idx = _re.sub(r'\n?<p class="section-more"[\s\S]*?</p>\n?', "", idx)
+    idx = _re.sub(r'[ \t]*<p class="section-more"[\s\S]*?</p>[ \t]*\n?', "", idx)
+    # 归一化：上一版把 <div class="page"> 与 <div class="links"> 挤在同一行，这里拆回两行
+    idx = _re.sub(
+        r'(class="page[^"]*")><div class="links">', r'\1>\n<div class="links">', idx
+    )
 
-    LINKS_OPEN = '<div class="links">'
     for sec_id, fname, h1, lead, groups in SECTIONS:
         pos, cards_html = section_cards(idx, sec_id)
         if pos < 0:
             continue
-        ins = pos - len(LINKS_OPEN)
-        if ins < 0 or idx[ins:pos] != LINKS_OPEN:
+        end_of_cards = pos + len(cards_html)
+        close = idx.find("</div>", end_of_cards)
+        if close < 0:
             continue
         n = len(CARD_RE.findall(cards_html))
         link = (
-            '<p class="section-more"><a href="topics/%s.html">查看「%s」专题页（%d 项）→</a></p>\n'
+            '\n<p class="section-more"><a href="topics/%s.html">查看「%s」专题页（%d 项）→</a></p>'
             % (fname, html.escape(h1), n)
         )
+        ins = close + len("</div>")
         idx = idx[:ins] + link + idx[ins:]
 
     io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="").write(
