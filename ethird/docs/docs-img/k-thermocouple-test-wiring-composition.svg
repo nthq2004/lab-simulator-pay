@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="600" viewBox="0 0 1060 600" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1060" height="600" fill="#ffffff"/>
+
+  <text x="530" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#1a252f">K 型热电偶的测试与接线 · 装置组成与接线关系</text>
+
+  <!-- 器件框 -->
+  <g stroke="#3a4a5a" stroke-width="1.8">
+    <rect x="30" y="70" width="220" height="100" rx="10" fill="#fff1f1"/>
+    <rect x="290" y="70" width="140" height="100" rx="10" fill="#f4f4f4"/>
+    <rect x="470" y="70" width="320" height="160" rx="10" fill="#eefaf0"/>
+    <rect x="830" y="70" width="190" height="100" rx="10" fill="#f4f4f4"/>
+    <rect x="30" y="330" width="220" height="120" rx="10" fill="#f2f8ff"/>
+    <rect x="290" y="330" width="270" height="140" rx="10" fill="#fff8ec"/>
+    <rect x="780" y="330" width="240" height="140" rx="10" fill="#f4f4f4"/>
+  </g>
+
+  <g text-anchor="middle" fill="#1a252f">
+    <text x="140" y="100" font-size="15" font-weight="700">直流 24V 电源</text>
+    <text x="140" y="130" font-size="12">输出 24.0V（红正黑负）</text>
+    <text x="140" y="152" font-size="12">电源键控制通断</text>
+
+    <text x="360" y="100" font-size="15" font-weight="700">直流电流表</text>
+    <text x="360" y="130" font-size="12">量程 0～20 mA</text>
+    <text x="360" y="152" font-size="12">串接在回路中</text>
+
+    <text x="630" y="100" font-size="15" font-weight="700">温度变送器（两输入端）</text>
+    <text x="630" y="128" font-size="12">输入：T+ / T−（接热电偶 R / L）</text>
+    <text x="630" y="152" font-size="12">冷端补偿：T = E/α + 20℃（冷端 20℃）</text>
+    <text x="630" y="176" font-size="12">输出：4～20 mA（量程 0～100℃）</text>
+    <text x="630" y="200" font-size="12">电源：DC 24V 二线制回路</text>
+    <text x="630" y="222" font-size="12">I = 4 + 16 × T / 100（mA）</text>
+
+    <text x="925" y="100" font-size="15" font-weight="700">可变电阻 250Ω</text>
+    <text x="925" y="130" font-size="12">采样（负载）电阻</text>
+
+    <text x="140" y="358" font-size="15" font-weight="700">恒温水浴（恒温槽）</text>
+    <text x="140" y="386" font-size="12">温度设定 20～100℃</text>
+    <text x="140" y="410" font-size="12">加热电源开关 / 槽温显示</text>
+    <text x="140" y="434" font-size="12">加热盘管，水温 20℃ 起</text>
+
+    <text x="425" y="364" font-size="15" font-weight="700">K 型热电偶（两线制）</text>
+    <text x="425" y="390" font-size="12">R（红，正极）/ L（黑，负极）</text>
+    <text x="425" y="414" font-size="12">E = α·Δt，α ≈ 0.041 mV/℃</text>
+    <text x="425" y="438" font-size="12">热偶丝内阻 ≈ 0.5Ω</text>
+    <text x="380" y="344" font-size="12" font-weight="700">R</text>
+    <text x="460" y="344" font-size="12" font-weight="700">L</text>
+
+    <text x="900" y="358" font-size="15" font-weight="700">数字万用表</text>
+    <text x="900" y="386" font-size="12">通断档 / 直流毫伏档</text>
+    <text x="900" y="412" font-size="12">红表笔 V · 黑表笔 COM</text>
+    <text x="900" y="438" font-size="12">测热偶丝通断与热电势</text>
+  </g>
+
+  <!-- 端子标注 -->
+  <text x="480" y="106" font-size="12" font-weight="700" fill="#1a252f">P</text>
+  <text x="780" y="146" font-size="12" font-weight="700" fill="#1a252f" text-anchor="end">N</text>
+  <text x="574" y="244" font-size="12" font-weight="700" fill="#1a252f">T+</text>
+  <text x="664" y="244" font-size="12" font-weight="700" fill="#1a252f">T−</text>
+
+  <!-- 供电回路：+ 侧（红）、− 侧回线（黑） -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M250,110 L290,110" stroke="#d9534f" stroke-width="2.4"/>
+    <path d="M430,110 L470,110" stroke="#d9534f" stroke-width="2.4"/>
+    <path d="M790,150 L810,150 L810,110 L830,110" stroke="#333" stroke-width="2.4"/>
+    <path d="M1020,110 L1038,110 L1038,275 L140,275 L140,170" stroke="#333" stroke-width="2.4"/>
+  </g>
+
+  <!-- 热电偶 R / L → 变送器 T+ / T−（绿虚线：流程 2） -->
+  <g fill="none" stroke="#2e8b57" stroke-width="2" stroke-dasharray="6 5">
+    <path d="M380,330 L380,290 L560,290 L560,230"/>
+    <path d="M460,330 L460,300 L650,300 L650,230"/>
+  </g>
+
+  <!-- 水浴 → 热电偶（橙虚线） -->
+  <path d="M250,390 L290,390" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+
+  <!-- 万用表 ↔ 热电偶（灰虚线） -->
+  <path d="M780,410 L560,410" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
+  <text x="670" y="402" text-anchor="middle" font-size="11.5" fill="#5b6470">红表笔接 R、黑表笔接 L</text>
+
+  <!-- 底部说明 -->
+  <g font-size="12.5" fill="#44505c">
+    <text x="40" y="512">注：恒温水浴通过水温耦合热偶热端；万用表用于测通断与热电势；变送器把热电势（冷端补偿后）转换为 4～20 mA 电流。</text>
+    <text x="40" y="536">回路：DC24V+ → 电流表 P→N → 变送器 P→N → 250Ω → DC24V−；电流表读数即变送器输出电流。</text>
+    <text x="40" y="560">绿色虚线：K 型热电偶 R（红）→ 变送器 T+、L（黑）→ 变送器 T−（两线制，无需三线补偿）。</text>
+  </g>
+</svg>
