@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f2d3d">图 2  温度传感器（PT100）的校对原理与过程</text>
+
+  <!-- 流程步骤 -->
+  <rect x="40" y="70" width="180" height="88" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="1.8"/>
+  <text x="130" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">① 插入两插槽</text>
+  <text x="130" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">插槽1：PT100（被校）</text>
+  <text x="130" y="138" text-anchor="middle" font-size="12" fill="#2c3e50">插槽2：标准铂电阻温度计</text>
+  <line x1="222" y1="114" x2="246" y2="114" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="250,114 238,107 238,121" fill="#475569"/>
+
+  <rect x="255" y="70" width="150" height="88" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="1.8"/>
+  <text x="330" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">② 校验仪选档</text>
+  <text x="330" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">MEASURE 面板</text>
+  <text x="330" y="138" text-anchor="middle" font-size="12" fill="#2c3e50">按 RTD → Pt100 档</text>
+  <line x1="407" y1="114" x2="431" y2="114" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="435,114 423,107 423,121" fill="#475569"/>
+
+  <rect x="440" y="70" width="180" height="88" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="1.8"/>
+  <text x="530" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">③ 接线</text>
+  <text x="530" y="120" text-anchor="middle" font-size="12" fill="#c0392b">PT100 的 L → V·Ω·RTD</text>
+  <text x="530" y="138" text-anchor="middle" font-size="12" fill="#2471a3">PT100 的 R → COM</text>
+  <line x1="622" y1="114" x2="646" y2="114" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="650,114 638,107 638,121" fill="#475569"/>
+
+  <rect x="655" y="70" width="160" height="88" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="1.8"/>
+  <text x="735" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">④ 设定校准点</text>
+  <text x="735" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">输入 40 / 60 / 80 / 100</text>
+  <text x="735" y="138" text-anchor="middle" font-size="12" fill="#2c3e50">回车生效 · 打开电源</text>
+  <line x1="817" y1="114" x2="841" y2="114" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="845,114 833,107 833,121" fill="#475569"/>
+
+  <rect x="850" y="70" width="150" height="88" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="1.8"/>
+  <text x="925" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">⑤ 稳定读数</text>
+  <text x="925" y="120" text-anchor="middle" font-size="12" fill="#2c3e50">读标准值 t标</text>
+  <text x="925" y="138" text-anchor="middle" font-size="12" fill="#2c3e50">读被校示值 t示</text>
+
+  <!-- 公式框 -->
+  <rect x="40" y="190" width="450" height="150" rx="8" fill="#f7fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="60" y="220" font-size="15" font-weight="bold" fill="#1f2d3d">原理公式</text>
+  <text x="60" y="250" font-size="14" fill="#2c3e50">PT100：R(t) = 100 + 0.3851 t（Ω）   （0~850℃）</text>
+  <text x="60" y="278" font-size="14" fill="#2c3e50">校验仪换算：t示 = (R − 100) ÷ 0.3851</text>
+  <text x="60" y="306" font-size="14" fill="#2c3e50">示值误差：δ = t示 − t标</text>
+  <text x="60" y="330" font-size="12" fill="#64748b">0℃：100Ω   50℃：119.3Ω   100℃：138.5Ω</text>
+
+  <!-- 接线示意 -->
+  <rect x="520" y="190" width="480" height="150" rx="8" fill="#f7fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="540" y="220" font-size="15" font-weight="bold" fill="#1f2d3d">PT100 三线制接线（被校传感器）</text>
+  <line x1="560" y1="260" x2="700" y2="260" stroke="#e74c3c" stroke-width="3"/>
+  <text x="630" y="252" text-anchor="middle" font-size="12" fill="#c0392b">L（红）</text>
+  <line x1="560" y1="290" x2="700" y2="290" stroke="#3498db" stroke-width="3"/>
+  <text x="630" y="282" text-anchor="middle" font-size="12" fill="#2471a3">T（蓝）—— 同色补偿线</text>
+  <line x1="560" y1="320" x2="700" y2="320" stroke="#3498db" stroke-width="3"/>
+  <text x="630" y="312" text-anchor="middle" font-size="12" fill="#2471a3">R（蓝）</text>
+  <rect x="720" y="236" width="60" height="100" rx="6" fill="#e2e8f0" stroke="#475569"/>
+  <text x="750" y="264" text-anchor="middle" font-size="12" fill="#1f2d3d">校验仪</text>
+  <text x="750" y="286" text-anchor="middle" font-size="12" fill="#c0392b">V·Ω·RTD</text>
+  <text x="750" y="306" text-anchor="middle" font-size="12" fill="#1f2d3d">COM</text>
+  <line x1="700" y1="260" x2="720" y2="260" stroke="#e74c3c" stroke-width="2.5"/>
+  <line x1="700" y1="320" x2="780" y2="320" stroke="#3498db" stroke-width="2.5"/>
+  <polyline points="780,320 800,320 800,300 770,300" fill="none" stroke="#3498db" stroke-width="2.5"/>
+  <text x="880" y="282" text-anchor="middle" font-size="12" fill="#64748b">T 与 R 内部短接</text>
+  <text x="880" y="304" text-anchor="middle" font-size="12" fill="#64748b">测量 L–R 间阻值</text>
+
+  <!-- 数据表示例 -->
+  <rect x="40" y="370" width="960" height="160" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="60" y="398" font-size="15" font-weight="bold" fill="#1f2d3d">记录表（示例：PT100 随机叠加 0.1%~0.3% 测量误差）</text>
+  <!-- 表头 -->
+  <rect x="60" y="412" width="920" height="30" fill="#e2e8f0"/>
+  <text x="190" y="432" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">校准点 / ℃</text>
+  <text x="420" y="432" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">标准温度计 t标 / ℃</text>
+  <text x="650" y="432" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">校验仪示值 t示 / ℃</text>
+  <text x="880" y="432" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">示值误差 δ / ℃</text>
+  <!-- 数据行 -->
+  <text x="190" y="468" text-anchor="middle" font-size="13" fill="#2c3e50">40</text>
+  <text x="420" y="468" text-anchor="middle" font-size="13" fill="#2c3e50">40.00</text>
+  <text x="650" y="468" text-anchor="middle" font-size="13" fill="#2c3e50">40.6</text>
+  <text x="880" y="468" text-anchor="middle" font-size="13" fill="#c0392b">+0.6</text>
+  <text x="190" y="492" text-anchor="middle" font-size="13" fill="#2c3e50">60</text>
+  <text x="420" y="492" text-anchor="middle" font-size="13" fill="#2c3e50">60.00</text>
+  <text x="650" y="492" text-anchor="middle" font-size="13" fill="#2c3e50">60.8</text>
+  <text x="880" y="492" text-anchor="middle" font-size="13" fill="#c0392b">+0.8</text>
+  <text x="190" y="516" text-anchor="middle" font-size="13" fill="#2c3e50">80</text>
+  <text x="420" y="516" text-anchor="middle" font-size="13" fill="#2c3e50">80.00</text>
+  <text x="650" y="516" text-anchor="middle" font-size="13" fill="#2c3e50">80.7</text>
+  <text x="880" y="516" text-anchor="middle" font-size="13" fill="#c0392b">+0.7</text>
+  <text x="530" y="548" text-anchor="middle" font-size="12" fill="#64748b">各点误差随机变化；误差超限时按偏差修正或更换传感器</text>
+</svg>

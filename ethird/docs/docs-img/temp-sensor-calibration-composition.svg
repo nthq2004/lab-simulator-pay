@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f2d3d">图 1  温度传感器的校对 · 装置组成</text>
+
+  <!-- 干式电阻炉 -->
+  <rect x="50" y="220" width="400" height="180" rx="10" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="250" y="252" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4f73">干式电阻炉（温度校准炉）</text>
+  <text x="70" y="280" font-size="13" fill="#2c3e50">· 精确设定温度：输入框输入数值，按回车生效</text>
+  <text x="70" y="302" font-size="13" fill="#2c3e50">· 设定 + / - 按钮：每次 ±1℃</text>
+  <text x="70" y="324" font-size="13" fill="#2c3e50">· 电源开关、炉膛温度显示（0~300℃）</text>
+  <text x="70" y="346" font-size="13" fill="#2c3e50">· 两个插槽：同一炉膛温度场</text>
+  <!-- 插槽 -->
+  <rect x="180" y="356" width="70" height="40" rx="4" fill="#2f3b44" stroke="#11161a" stroke-width="1.5"/>
+  <text x="215" y="381" text-anchor="middle" font-size="12" fill="#ffffff">插槽 1</text>
+  <rect x="300" y="356" width="70" height="40" rx="4" fill="#2f3b44" stroke="#11161a" stroke-width="1.5"/>
+  <text x="335" y="381" text-anchor="middle" font-size="12" fill="#ffffff">插槽 2</text>
+  <text x="215" y="414" text-anchor="middle" font-size="12" fill="#2c3e50">PT100</text>
+  <text x="335" y="414" text-anchor="middle" font-size="12" fill="#2c3e50">标准温度计</text>
+
+  <!-- PT100 -->
+  <rect x="80" y="80" width="220" height="100" rx="8" fill="#fff4e5" stroke="#d97706" stroke-width="2"/>
+  <text x="190" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">PT100 铂电阻（被校）</text>
+  <text x="190" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">三线制：L（红）、T、R（蓝）</text>
+  <text x="190" y="150" text-anchor="middle" font-size="12" fill="#2c3e50">R = 100 + 0.3851t（Ω）</text>
+  <text x="190" y="168" text-anchor="middle" font-size="12" fill="#b45309">随机叠加 0.1%~0.3% 测量误差</text>
+  <line x1="190" y1="180" x2="190" y2="218" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="190,220 183,206 197,206" fill="#d97706"/>
+
+  <!-- 标准铂电阻温度计 -->
+  <rect x="320" y="80" width="240" height="100" rx="8" fill="#e8f7ee" stroke="#15803d" stroke-width="2"/>
+  <text x="440" y="108" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">标准铂电阻温度计</text>
+  <text x="440" y="130" text-anchor="middle" font-size="12" fill="#2c3e50">探头与 PT100 相同</text>
+  <text x="440" y="150" text-anchor="middle" font-size="12" fill="#2c3e50">上部 3 根线接数字液晶显示屏</text>
+  <text x="440" y="168" text-anchor="middle" font-size="12" fill="#15803d">精确显示温度（0.01℃）</text>
+  <line x1="335" y1="180" x2="335" y2="354" stroke="#15803d" stroke-width="0" />
+  <line x1="440" y1="180" x2="352" y2="354" stroke="#15803d" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polygon points="346,360 356,348 366,358" fill="#15803d"/>
+
+  <!-- 过程校验仪 -->
+  <rect x="560" y="80" width="430" height="320" rx="10" fill="#f3f6f8" stroke="#475569" stroke-width="2"/>
+  <text x="775" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">过程校验仪（MEASURE 面板）</text>
+  <rect x="590" y="126" width="370" height="70" rx="5" fill="#cadcb0" stroke="#444" stroke-width="1.5"/>
+  <text x="606" y="148" font-size="12" fill="#1a3a0a">MEASURE</text>
+  <text x="606" y="171" font-size="23" font-weight="bold" font-family="Consolas,monospace" fill="#1a3a0a">RTD  Pt100    40.6 ℃</text>
+  <text x="606" y="192" font-size="11" fill="#1a3a0a">按 RTD 键切到 RTD 测量档</text>
+  <!-- 按键示意 -->
+  <rect x="590" y="220" width="110" height="32" rx="4" fill="#1a4e8a"/>
+  <text x="645" y="241" text-anchor="middle" font-size="12" fill="#ffffff">MEAS / SOURCE</text>
+  <rect x="715" y="220" width="80" height="32" rx="4" fill="#3a3a3a"/>
+  <text x="755" y="241" text-anchor="middle" font-size="12" fill="#ffff00">RTD</text>
+  <!-- 端子 -->
+  <circle cx="650" cy="340" r="8" fill="#c00" stroke="#333"/>
+  <text x="634" y="372" text-anchor="end" font-size="12" fill="#2c3e50">V·Ω·RTD</text>
+  <circle cx="820" cy="340" r="8" fill="#111" stroke="#333"/>
+  <text x="836" y="372" text-anchor="start" font-size="12" fill="#2c3e50">COM</text>
+  <!-- 接线 -->
+  <polyline points="270,180 270,205 470,205 470,450 650,450 650,348" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+  <text x="370" y="197" text-anchor="middle" font-size="12" fill="#c0392b">L（红）→ V·Ω·RTD</text>
+  <polyline points="100,180 40,180 40,470 820,470 820,348" fill="none" stroke="#3498db" stroke-width="2.5"/>
+  <text x="720" y="462" text-anchor="middle" font-size="12" fill="#2471a3">R（蓝）→ COM</text>
+  <text x="775" y="330" text-anchor="middle" font-size="12" fill="#64748b">测 PT100 阻值并换算为温度</text>
+  <text x="775" y="424" text-anchor="middle" font-size="12" fill="#2c3e50">t示 = (R − 100) ÷ 0.3851</text>
+  <text x="520" y="534" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">同一温度场：标准温度计给出标准值 t标，校验仪给出被校示值 t示，δ = t示 − t标</text>
+</svg>

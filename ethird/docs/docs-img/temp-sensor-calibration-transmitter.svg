@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f2d3d">图 3  温度变送器的校对原理与过程</text>
+
+  <!-- 信号链 -->
+  <rect x="40" y="90" width="190" height="110" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="135" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">标准电阻源</text>
+  <text x="135" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">校验仪 SOURCE 侧</text>
+  <text x="135" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">Ω / RTD 档</text>
+  <text x="135" y="182" text-anchor="middle" font-size="12" fill="#64748b">输入标准阻值 R(t)</text>
+  <line x1="232" y1="145" x2="276" y2="145" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="280,145 268,138 268,152" fill="#475569"/>
+  <text x="256" y="136" text-anchor="middle" font-size="11" fill="#475569">L/M/R</text>
+
+  <rect x="285" y="90" width="210" height="110" rx="8" fill="#fff4e5" stroke="#d97706" stroke-width="2"/>
+  <text x="390" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">温度变送器</text>
+  <text x="390" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">输入：三线制热电阻</text>
+  <text x="390" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">输出：4~20mA（P / N）</text>
+  <text x="390" y="182" text-anchor="middle" font-size="12" fill="#b45309">零位 / 满度可调</text>
+  <line x1="497" y1="145" x2="541" y2="145" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="545,145 533,138 533,152" fill="#475569"/>
+  <text x="521" y="136" text-anchor="middle" font-size="11" fill="#475569">4~20mA</text>
+
+  <rect x="550" y="90" width="180" height="110" rx="8" fill="#e8f7ee" stroke="#15803d" stroke-width="2"/>
+  <text x="640" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">标准电流表</text>
+  <text x="640" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">校验仪 MEASURE 侧</text>
+  <text x="640" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">mA 测量档</text>
+  <text x="640" y="182" text-anchor="middle" font-size="12" fill="#15803d">读输出电流 I测</text>
+  <line x1="732" y1="145" x2="776" y2="145" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="780,145 768,138 768,152" fill="#475569"/>
+
+  <rect x="785" y="90" width="210" height="110" rx="8" fill="#f3f6f8" stroke="#475569" stroke-width="2"/>
+  <text x="890" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">DC 24V 电源</text>
+  <text x="890" y="140" text-anchor="middle" font-size="12" fill="#2c3e50">为二线制回路供电</text>
+  <text x="890" y="160" text-anchor="middle" font-size="12" fill="#2c3e50">P(+) → 电流表 → 变送器</text>
+  <text x="890" y="182" text-anchor="middle" font-size="12" fill="#2c3e50">→ 24V 负端（闭合回路）</text>
+
+  <!-- 回路回线 -->
+  <polyline points="890,200 890,240 640,240 640,200" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="765" y="230" text-anchor="middle" font-size="11" fill="#64748b">回流（串联回路）</text>
+
+  <!-- 公式 -->
+  <rect x="40" y="270" width="450" height="120" rx="8" fill="#f7fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="60" y="300" font-size="15" font-weight="bold" fill="#1f2d3d">变换与误差公式（量程 0~100℃）</text>
+  <text x="60" y="330" font-size="14" fill="#2c3e50">理论输出：I理 = 4 + 16 × t ÷ 100（mA）</text>
+  <text x="60" y="358" font-size="14" fill="#2c3e50">每 1℃ 对应 0.16mA：0℃→4mA，100℃→20mA</text>
+  <text x="60" y="382" font-size="12" fill="#64748b">注：不同量程按量程端点线性换算</text>
+
+  <!-- 表格 -->
+  <rect x="520" y="270" width="480" height="250" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="540" y="286" width="440" height="30" fill="#e2e8f0"/>
+  <text x="620" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">输入温度 / ℃</text>
+  <text x="760" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">标准电阻 / Ω</text>
+  <text x="900" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">理论电流 / mA</text>
+  <text x="620" y="342" text-anchor="middle" font-size="13" fill="#2c3e50">0</text>
+  <text x="760" y="342" text-anchor="middle" font-size="13" fill="#2c3e50">100.0</text>
+  <text x="900" y="342" text-anchor="middle" font-size="13" fill="#2c3e50">4.0</text>
+  <text x="620" y="374" text-anchor="middle" font-size="13" fill="#2c3e50">25</text>
+  <text x="760" y="374" text-anchor="middle" font-size="13" fill="#2c3e50">109.6</text>
+  <text x="900" y="374" text-anchor="middle" font-size="13" fill="#2c3e50">8.0</text>
+  <text x="620" y="406" text-anchor="middle" font-size="13" fill="#2c3e50">50</text>
+  <text x="760" y="406" text-anchor="middle" font-size="13" fill="#2c3e50">119.3</text>
+  <text x="900" y="406" text-anchor="middle" font-size="13" fill="#2c3e50">12.0</text>
+  <text x="620" y="438" text-anchor="middle" font-size="13" fill="#2c3e50">75</text>
+  <text x="760" y="438" text-anchor="middle" font-size="13" fill="#2c3e50">128.9</text>
+  <text x="900" y="438" text-anchor="middle" font-size="13" fill="#2c3e50">16.0</text>
+  <text x="620" y="470" text-anchor="middle" font-size="13" fill="#2c3e50">100</text>
+  <text x="760" y="470" text-anchor="middle" font-size="13" fill="#2c3e50">138.5</text>
+  <text x="900" y="470" text-anchor="middle" font-size="13" fill="#2c3e50">20.0</text>
+  <text x="540" y="506" font-size="12" fill="#64748b">回差检查：同一输入正、反行程各测一次</text>
+
+  <text x="520" y="548" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">逐点比较 ΔI = I测 − I理；超差时先调零位（4mA），再调满度（20mA）</text>
+</svg>

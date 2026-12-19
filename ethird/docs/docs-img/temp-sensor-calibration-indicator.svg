@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="560" fill="#ffffff"/>
+  <text x="520" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1f2d3d">图 4  温度显示仪表的校对原理与过程</text>
+
+  <!-- 信号源 -->
+  <rect x="60" y="90" width="260" height="150" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="190" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4f73">过程校验仪（SOURCE 侧）</text>
+  <text x="190" y="144" text-anchor="middle" font-size="12" fill="#2c3e50">输出标准信号：4~20mA</text>
+  <text x="190" y="164" text-anchor="middle" font-size="12" fill="#2c3e50">或 RTD/电阻模拟</text>
+  <text x="190" y="188" text-anchor="middle" font-size="12" fill="#64748b">屏幕显示：SOURCE  12.00 mA</text>
+  <text x="190" y="210" text-anchor="middle" font-size="12" fill="#64748b">按键切换 SOURCE 面板 / mA 档</text>
+
+  <line x1="324" y1="165" x2="404" y2="165" stroke="#475569" stroke-width="2.5"/>
+  <polygon points="408,165 396,158 396,172" fill="#475569"/>
+  <text x="366" y="154" text-anchor="middle" font-size="12" fill="#c0392b">+（正极）</text>
+  <text x="366" y="186" text-anchor="middle" font-size="12" fill="#2471a3">−（负极）</text>
+
+  <!-- 显示仪表 -->
+  <rect x="420" y="90" width="330" height="180" rx="8" fill="#f3f6f8" stroke="#475569" stroke-width="2"/>
+  <text x="585" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">温度显示仪表（被校）</text>
+  <rect x="460" y="136" width="250" height="66" rx="4" fill="#14211d" stroke="#0a0f0d" stroke-width="1.5"/>
+  <text x="585" y="180" text-anchor="middle" font-size="30" font-weight="bold" font-family="Consolas,monospace" fill="#7cffb2">50.3 ℃</text>
+  <text x="585" y="224" text-anchor="middle" font-size="12" fill="#2c3e50">接收 4~20mA，量程 0~100℃ 线性显示</text>
+  <text x="585" y="244" text-anchor="middle" font-size="12" fill="#64748b">端子：+ / −（二线制回路供电型需串 24V）</text>
+
+  <line x1="754" y1="165" x2="820" y2="165" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="850" y="160" font-size="12" fill="#64748b">比较显示值</text>
+  <text x="850" y="182" font-size="12" fill="#64748b">t示 与理论值 t理</text>
+
+  <!-- 公式 -->
+  <rect x="60" y="290" width="450" height="130" rx="8" fill="#f7fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="80" y="320" font-size="15" font-weight="bold" fill="#1f2d3d">误差与精度判定（量程 0~100℃）</text>
+  <text x="80" y="350" font-size="14" fill="#2c3e50">理论显示：t理 = (I − 4) ÷ 16 × 100（℃）</text>
+  <text x="80" y="378" font-size="14" fill="#2c3e50">示值误差：δ = t示 − t理</text>
+  <text x="80" y="406" font-size="14" fill="#2c3e50">引用误差：γ = δ ÷ 量程 × 100%　（0.5 级要求 |γ| ≤ 0.5%）</text>
+
+  <rect x="540" y="290" width="460" height="230" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="560" y="306" width="420" height="30" fill="#e2e8f0"/>
+  <text x="630" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">输入电流 / mA</text>
+  <text x="760" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">理论显示 / ℃</text>
+  <text x="890" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">示例示值 / ℃</text>
+  <text x="630" y="362" text-anchor="middle" font-size="13" fill="#2c3e50">4</text>
+  <text x="760" y="362" text-anchor="middle" font-size="13" fill="#2c3e50">0</text>
+  <text x="890" y="362" text-anchor="middle" font-size="13" fill="#2c3e50">0.1</text>
+  <text x="630" y="394" text-anchor="middle" font-size="13" fill="#2c3e50">8</text>
+  <text x="760" y="394" text-anchor="middle" font-size="13" fill="#2c3e50">25</text>
+  <text x="890" y="394" text-anchor="middle" font-size="13" fill="#2c3e50">25.2</text>
+  <text x="630" y="426" text-anchor="middle" font-size="13" fill="#2c3e50">12</text>
+  <text x="760" y="426" text-anchor="middle" font-size="13" fill="#2c3e50">50</text>
+  <text x="890" y="426" text-anchor="middle" font-size="13" fill="#2c3e50">50.3</text>
+  <text x="630" y="458" text-anchor="middle" font-size="13" fill="#2c3e50">16</text>
+  <text x="760" y="458" text-anchor="middle" font-size="13" fill="#2c3e50">75</text>
+  <text x="890" y="458" text-anchor="middle" font-size="13" fill="#2c3e50">75.4</text>
+  <text x="630" y="490" text-anchor="middle" font-size="13" fill="#2c3e50">20</text>
+  <text x="760" y="490" text-anchor="middle" font-size="13" fill="#2c3e50">100</text>
+  <text x="890" y="490" text-anchor="middle" font-size="13" fill="#2c3e50">100.5</text>
+  <text x="560" y="514" font-size="12" fill="#64748b">同一输入正、反行程各测一次，检查回差</text>
+
+  <text x="520" y="548" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">超差时先调零点（4mA → 0℃），再调满度（20mA → 100℃），反复复查</text>
+</svg>

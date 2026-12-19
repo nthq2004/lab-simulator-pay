@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>温度传感器的校对</title>
+<meta name="description" content="一、实验目的 1. 掌握温度传感器（热电阻）校对的原理与控制室仪表校对的通用方法； 2. 学会使用干式电阻炉、标准铂电阻温度计和过程校验仪； 3. 掌握温度变送器、温度显示仪表的校对过程与误差计算。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%A0%A1%E5%AF%B9">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,温度传感器的校对">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="温度传感器的校对">
+<meta property="og:description" content="一、实验目的 1. 掌握温度传感器（热电阻）校对的原理与控制室仪表校对的通用方法； 2. 学会使用干式电阻炉、标准铂电阻温度计和过程校验仪； 3. 掌握温度变送器、温度显示仪表的校对过程与误差计算。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%A0%A1%E5%AF%B9">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="温度传感器的校对">
+<meta name="twitter:description" content="一、实验目的 1. 掌握温度传感器（热电阻）校对的原理与控制室仪表校对的通用方法； 2. 学会使用干式电阻炉、标准铂电阻温度计和过程校验仪； 3. 掌握温度变送器、温度显示仪表的校对过程与误差计算。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "温度传感器的校对", "item": "https://wangaijun.click/ethird/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%A0%A1%E5%AF%B9"}]}, {"@type": "Article", "headline": "温度传感器的校对", "description": "一、实验目的 1. 掌握温度传感器（热电阻）校对的原理与控制室仪表校对的通用方法； 2. 学会使用干式电阻炉、标准铂电阻温度计和过程校验仪； 3. 掌握温度变送器、温度显示仪表的校对过程与误差计算。…", "url": "https://wangaijun.click/ethird/docs/%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8%E7%9A%84%E6%A0%A1%E5%AF%B9", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>温度传感器的校对</span></nav>
+  <a class="to-sim" href="../zdh3-4-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>温度传感器的校对</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>掌握温度传感器（热电阻）校对的原理与控制室仪表校对的通用方法；</li>
+<li>学会使用干式电阻炉、标准铂电阻温度计和过程校验仪；</li>
+<li>掌握温度变送器、温度显示仪表的校对过程与误差计算。</li>
+</ol>
+<p><img src="docs-img/temp-sensor-calibration-composition.svg" alt="图 1 装置组成"></p>
+<h2>二、校对的基本原理</h2>
+<p>校对（校准）就是把被校仪表与标准器置于同一条件下、输入同一量值，比较两者示值，求出示值误差：</p>
+<blockquote>
+<p>δ = x示 − x标；引用误差 γ = δ ÷ 量程 × 100%</p>
+</blockquote>
+<p>校准点一般取量程的 0%、25%、50%、75%、100%，或用常用工作点（如 40、60、80、100℃）；温度类量值须待温度稳定后读数，正、反行程各测一次可检查回差。</p>
+<h2>三、温度传感器的校对</h2>
+<p><img src="docs-img/temp-sensor-calibration-sensor.svg" alt="图 2 温度传感器校对原理与过程"></p>
+<p><strong>原理</strong>：铂热电阻 PT100 的阻值随温度升高而增大，0～850℃ 内近似为
+<code>R(t) = 100 + 0.3851 t</code>（Ω），即 0℃ 为 100Ω、100℃ 为 138.5Ω。校对时把被测 PT100 与标准铂电阻温度计分别插入干式电阻炉的两个插槽，使二者处于同一炉膛温度场；炉温稳定到校准点后，以标准铂电阻温度计（配数字液晶显示，精确到 0.01℃）的示值 t标 作标准值，用过程校验仪 <strong>MEASURE 面板 RTD（Pt100）档</strong> 测得 PT100 阻值并换算为被校示值
+<code>t示 = (R − 100) ÷ 0.3851</code>，则示值误差 δ = t示 − t标。</p>
+<p><strong>过程</strong>：</p>
+<ol>
+<li>电阻炉断电，两只探头分别插入插槽 1（PT100）和插槽 2（标准铂电阻温度计）；</li>
+<li>从「选择仪表」调出过程校验仪，确认在 MEASURE 面板，按 <strong>RTD</strong> 键选 Pt100 测量档；</li>
+<li>接线：PT100 的红色 L 端接校验仪 <strong>V·Ω·RTD</strong> 端，R 端接 <strong>COM</strong> 端（T 为同色补偿线，与 R 内部短接）；</li>
+<li>在设定输入框输入 40（<strong>回车生效</strong>），打开电源开关；炉温升至 40℃ 稳定后，记录标准温度计示值 t标 与校验仪示值 t示；</li>
+<li>依次校对 <strong>60、80、100℃</strong> 各点，每点待温度稳定后读数，记录并计算误差。</li>
+</ol>
+<p>本例中 PT100 随机叠加 0.1%～0.3% 的测量误差，示值略高于标准值且各点偏差不同：</p>
+<table>
+<thead>
+<tr>
+<th>校准点 / ℃</th>
+<th>标准值 t标 / ℃</th>
+<th>校验仪示值 t示 / ℃</th>
+<th>误差 δ / ℃</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40</td>
+<td>40.00</td>
+<td>40.6</td>
+<td>+0.6</td>
+</tr>
+<tr>
+<td>60</td>
+<td>60.00</td>
+<td>60.8</td>
+<td>+0.8</td>
+</tr>
+<tr>
+<td>80</td>
+<td>80.00</td>
+<td>80.7</td>
+<td>+0.7</td>
+</tr>
+<tr>
+<td>100</td>
+<td>100.00</td>
+<td>100.4</td>
+<td>+0.4</td>
+</tr>
+</tbody></table>
+<p>误差超限时应按偏差修正，或判定传感器不合格。</p>
+<h2>四、温度变送器的校对</h2>
+<p><img src="docs-img/temp-sensor-calibration-transmitter.svg" alt="图 3 温度变送器校对原理与过程"></p>
+<p><strong>原理</strong>：温度变送器把热电阻信号线性变换为标准电流信号 4～20mA，与量程（0～100℃）一一对应：</p>
+<blockquote>
+<p>I理 = 4 + 16 × t ÷ 100（mA），即 0℃→4mA、25℃→8mA、50℃→12mA、75℃→16mA、100℃→20mA</p>
+</blockquote>
+<p>每 1℃ 对应 0.16mA。校对时用标准电阻源（过程校验仪 SOURCE 侧 Ω/RTD 档）代替传感器，向变送器输入与温度对应的标准阻值；输出回路串标准电流表（校验仪 MEASURE 侧 mA 档）与 DC 24V 电源，读取输出电流 I测，与理论值比较得 ΔI = I测 − I理。</p>
+<p><strong>过程</strong>：</p>
+<ol>
+<li>校验仪 SOURCE 侧选 Ω 或 RTD 档，按校准点 t 输出标准阻值（见下表），接入变送器输入端（L、M、R 三线制）；</li>
+<li>变送器输出 P(+) → 标准电流表 → 负载 → DC 24V 负端，构成闭合回路并通电预热；</li>
+<li>依次输入 0、25、50、75、100℃ 对应阻值，待稳定后读输出电流，与 4、8、12、16、20mA 比较；</li>
+<li>计算各点误差 ΔI，超差时先调零点（4mA），再调满度（20mA），并做正反行程检查回差；</li>
+<li>带传感器整套校准时，则用标准温度源给传感器控温，直接比对输出电流。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>温度 / ℃</th>
+<th>输入标准电阻 / Ω</th>
+<th>理论输出电流 / mA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>100.0</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>25</td>
+<td>109.6</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>50</td>
+<td>119.3</td>
+<td>12.0</td>
+</tr>
+<tr>
+<td>75</td>
+<td>128.9</td>
+<td>16.0</td>
+</tr>
+<tr>
+<td>100</td>
+<td>138.5</td>
+<td>20.0</td>
+</tr>
+</tbody></table>
+<h2>五、温度显示仪表的校对</h2>
+<p><img src="docs-img/temp-sensor-calibration-indicator.svg" alt="图 4 温度显示仪表校对原理与过程"></p>
+<p><strong>原理</strong>：温度显示仪表（二次仪表）接收 4～20mA 或热电阻信号，按量程标度显示温度。校对时用过程校验仪 <strong>SOURCE 侧 mA 档</strong>输出标准电流代替变送器，输入显示仪表，仪表应按量程显示对应温度：t理 = (I − 4) ÷ 16 × 100（℃）。逐点比较 t示 与 t理，得 δ = t示 − t理 与引用误差 γ = δ ÷ 量程 × 100%，如 0.5 级仪表要求 |γ| ≤ 0.5%。</p>
+<p><strong>过程</strong>：</p>
+<ol>
+<li>校验仪选 SOURCE、mA 档，按极性接入显示仪表电流输入端（−/+）；二线制回路供电型仪表需串入 DC 24V 电源；</li>
+<li>依次输出 4、8、12、16、20mA，理论显示应为 0、25、50、75、100℃；</li>
+<li>每点稳定后读取仪表示值，填入记录表并计算 δ 与 γ（示例：12mA 时示值 50.3℃，δ = +0.3℃，γ = 0.3%）；</li>
+<li>超差时先调零点（4mA 对应 0℃）、再调满度（20mA 对应 100℃），反复复查至合格；</li>
+<li>同一输入正、反行程各测一次，检查回差。</li>
+</ol>
+<h2>六、注意事项</h2>
+<ul>
+<li>探头必须插到位，被校传感器与标准温度计分别放入两个插槽，读数前炉温须稳定；</li>
+<li>校准点应覆盖量程（0%、25%、50%、75%、100%），重要仪表加测常用工作点；</li>
+<li>校验仪在校对传感器时用 MEASURE/RTD 档，在校对变送器、显示仪表时用 SOURCE 档输出标准信号；</li>
+<li>接线注意端子与极性，测量电阻、RTD 前确认回路无外加电压；</li>
+<li>记录每次的标准值、被校值与误差，依据误差判断合格、修正或更换。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh3-4-1.html">温度传感器的校对（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：温度传感器的校对</footer>
+</body>
+</html>
