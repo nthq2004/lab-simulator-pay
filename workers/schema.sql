@@ -42,6 +42,12 @@ CREATE TABLE IF NOT EXISTS payment_requests (
   FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
+-- 访问人次统计：k='total' 为总访问人次，k='day:YYYY-MM-DD' 为北京时间当日访问人次
+CREATE TABLE IF NOT EXISTS visits (
+  k TEXT PRIMARY KEY,
+  n INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
 CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);

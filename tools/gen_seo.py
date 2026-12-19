@@ -310,6 +310,8 @@ def build_block(title, desc, kw, url, include_desc=True, ld=None):
     ]
     if ld:
         lines.append('<script type="application/ld+json">%s</script>' % ld)
+    # 访问人次统计：每个页面加载 /visit.js，向 Worker 上报一次访问（首页显示总/今日访问人次）
+    lines.append('<script src="/visit.js" defer></script>')
     lines.append(SEO_CLOSE)
     return "\n".join(lines)
 

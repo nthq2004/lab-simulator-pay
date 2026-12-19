@@ -26,7 +26,11 @@ async function ensureDbTables(env) {
     "created_at TEXT DEFAULT (datetime('now'))," +
     "FOREIGN KEY (user_id) REFERENCES users(id)" +
     ");" +
-    "CREATE INDEX IF NOT EXISTS idx_messages_created_at ON messages(created_at);"
+    "CREATE INDEX IF NOT EXISTS idx_messages_created_at ON messages(created_at);" +
+    "CREATE TABLE IF NOT EXISTS visits (" +
+    "k TEXT PRIMARY KEY," +
+    "n INTEGER NOT NULL DEFAULT 0" +
+    ");"
   );
   dbInitialized = true;
 }
@@ -863,6 +867,34 @@ async function handleAdminReject(request, env) {
 }
 
 // ====================================================================
+// 访问人次统计
+// ====================================================================
+
+// 北京时间（UTC+8）的日期，用于「今日访问」的限额键
+function cnDateStr() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+// POST /api/visit —— 每次页面访问 +1（总访问 +1、今日访问 +1），并返回最新数值
+async function handleVisit(request, env) {
+  const dayKey = 'day:' + cnDateStr();
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO visits (k, n) VALUES ('total', 0)"),
+    env.DB.prepare("UPDATE visits SET n = n + 1 WHERE k = 'total'"),
+    env.DB.prepare("INSERT OR IGNORE INTO visits (k, n) VALUES (?, 0)").bind(dayKey),
+    env.DB.prepare("UPDATE visits SET n = n + 1 WHERE k = ?").bind(dayKey),
+  ]);
+  const totalRow = await env.DB.prepare("SELECT n FROM visits WHERE k = 'total'").first();
+  const todayRow = await env.DB.prepare("SELECT n FROM visits WHERE k = ?").bind(dayKey).first();
+  return json({
+    success: true,
+    total: totalRow ? totalRow.n : 0,
+    today: todayRow ? todayRow.n : 0,
+    date: dayKey.slice(4),
+  });
+}
+
+// ====================================================================
 // 入口
 // ====================================================================
 
@@ -916,6 +948,8 @@ export default {
           return handleAdminMessages(request, env);
         case '/api/admin/message':
           return handleAdminMessageDetail(request, env);
+        case '/api/visit':
+          return handleVisit(request, env);
         default:
           return json({ success: false, message: '未找到路由' }, 404);
       }
