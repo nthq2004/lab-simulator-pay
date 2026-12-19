@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>气动差压变送器的使用与测试</title>
+<meta name="description" content="一、实验目的 1. 认识单杠杆式气动差压变送器的结构与气路接口； 2. 理解差压 → 挡板/喷嘴 → 气动放大 → 输出气压的转换原理； 3. 掌握三阀组投运顺序及零点、量程调整方法； 4. 学会用气动定值器、调压阀和气压表对变送器进行测试与校准。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%B0%94%E5%8A%A8%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,气动差压变送器的使用与测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="气动差压变送器的使用与测试">
+<meta property="og:description" content="一、实验目的 1. 认识单杠杆式气动差压变送器的结构与气路接口； 2. 理解差压 → 挡板/喷嘴 → 气动放大 → 输出气压的转换原理； 3. 掌握三阀组投运顺序及零点、量程调整方法； 4. 学会用气动定值器、调压阀和气压表对变送器进行测试与校准。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%B0%94%E5%8A%A8%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="气动差压变送器的使用与测试">
+<meta name="twitter:description" content="一、实验目的 1. 认识单杠杆式气动差压变送器的结构与气路接口； 2. 理解差压 → 挡板/喷嘴 → 气动放大 → 输出气压的转换原理； 3. 掌握三阀组投运顺序及零点、量程调整方法； 4. 学会用气动定值器、调压阀和气压表对变送器进行测试与校准。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "气动差压变送器的使用与测试", "item": "https://wangaijun.click/ethird/docs/%E6%B0%94%E5%8A%A8%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "气动差压变送器的使用与测试", "description": "一、实验目的 1. 认识单杠杆式气动差压变送器的结构与气路接口； 2. 理解差压 → 挡板/喷嘴 → 气动放大 → 输出气压的转换原理； 3. 掌握三阀组投运顺序及零点、量程调整方法； 4. 学会用气动定值器、调压阀和气压表对变送器进行测试与校准。…", "url": "https://wangaijun.click/ethird/docs/%E6%B0%94%E5%8A%A8%E5%B7%AE%E5%8E%8B%E5%8F%98%E9%80%81%E5%99%A8%E7%9A%84%E4%BD%BF%E7%94%A8%E4%B8%8E%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>气动差压变送器的使用与测试</span></nav>
+  <a class="to-sim" href="../zdh3-3-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>气动差压变送器的使用与测试</h1>
+<h2>一、实验目的</h2>
+<ol>
+<li>认识单杠杆式气动差压变送器的结构与气路接口；</li>
+<li>理解差压 → 挡板/喷嘴 → 气动放大 → 输出气压的转换原理；</li>
+<li>掌握三阀组投运顺序及零点、量程调整方法；</li>
+<li>学会用气动定值器、调压阀和气压表对变送器进行测试与校准。</li>
+</ol>
+<h2>二、装置组成</h2>
+<table>
+<thead>
+<tr>
+<th>器件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>气动差压变送器</td>
+<td>单杠杆式，4 个气压接口：气源 P、输出 O、正压室 H、负压室 L；差压量程 0～0.5 MPa（量程滑块 0.2～0.5 MPa 可调），输出 0.02～0.1 MPa；含调零旋钮与量程滑块</td>
+</tr>
+<tr>
+<td>三阀组</td>
+<td>高压阀 vH、低压阀 vL、平衡阀 vE，用于变送器投运与隔离</td>
+</tr>
+<tr>
+<td>调压阀 1 / 2</td>
+<td>输出压力 = min(进气压力, 设定压力)，右击「参数设置」修改设定值</td>
+</tr>
+<tr>
+<td>三通接头</td>
+<td>工艺三通：右口进气，上口到高压支路，下口到低压支路；分配三通：把截止阀后的气源分一路给气动定值器</td>
+</tr>
+<tr>
+<td>截止阀</td>
+<td>点击手柄通断气源</td>
+</tr>
+<tr>
+<td>气瓶</td>
+<td>试验台气源，压力 2 MPa</td>
+</tr>
+<tr>
+<td>气动定值器</td>
+<td>输出 0.14 MPa 可调标准气源，供变送器气源输入 P</td>
+</tr>
+<tr>
+<td>气压表</td>
+<td>量程 0～0.2 MPa，测量变送器输出接口 O 的输出气压</td>
+</tr>
+</tbody></table>
+<h2>三、原理要点</h2>
+<ul>
+<li><strong>测量原理</strong>：Δp = p(H) − p(L)。差压作用在下方膜盒上，经单杠杆（中部为支点）传到
+上端挡板/喷嘴；喷嘴背压经气动放大器放大后输出标准气压。输出气压又反馈到杠杆中部的
+波纹管，构成力平衡，使输出与差压成线性关系。</li>
+<li><strong>理想特性</strong>：量程 0～0.5 MPa 对应输出 0.02～0.1 MPa；
+经调零、调量程后，Δp = 0.1 MPa → 0.020 MPa、Δp = 0.5 MPa → 0.100 MPa。
+气源由气动定值器供给，须先接通 0.14 MPa 气源，变送器才有输出。</li>
+<li><strong>调零</strong>：弹簧右侧的调零旋钮使输出特性整体上下平移（只改变零点）；
+<strong>调量程</strong>：波纹管左侧的白色滑块沿杠杆上下移动——<strong>上移量程增大</strong>（同一差压输出减小）、
+下移量程减小。调零与调量程互相影响，需交替微调。</li>
+<li><strong>三阀组投运顺序</strong>：先开平衡阀 vE（高低压室连通保护膜片）→ 开高压阀 vH、低压阀 vL
+→ 关平衡阀 vE；停运时顺序相反。</li>
+</ul>
+<h2>四、实验操作</h2>
+<ol>
+<li><strong>气路连接</strong>：气瓶 → 截止阀 → 分配三通 → 工艺三通；工艺三通上口 → 调压阀 1 → 三阀组 inh，
+下口 → 调压阀 2 → 三阀组 inl；三阀组 outh/outl → 变送器 H/L；分配三通上口 → 气动定值器
+→ 变送器气源 P；变送器输出 O → 气压表。（也可点「自动接线」一次接好。）</li>
+<li><strong>通气检查</strong>：打开截止阀，定值器输出 0.14 MPa；零差压时气压表应指示 0.020 MPa。</li>
+<li><strong>投运</strong>：按「开 vE → 开 vH、vL → 关 vE」操作三阀组。</li>
+<li><strong>调零与调量程</strong>：<ul>
+<li>高压侧 0.400 MPa、低压侧 0.300 MPa（Δp = 0.1 MPa），输出约 0.036 MPa；
+按住调零旋钮使气压表回到 <strong>0.020 MPa</strong>。</li>
+<li>高压侧升至 0.800 MPa（Δp = 0.5 MPa），输出约 0.084 MPa；
+按住量程滑块向下移动（减小量程）使输出回到 <strong>0.100 MPa</strong>。</li>
+<li>回到 0.1 MPa 重新调零、再回 0.5 MPa 复调量程，反复直至两点同时满足。</li>
+</ul>
+</li>
+<li><strong>5 点步进</strong>：依次取差压 0、0.125、0.25、0.375、0.5 MPa，核对输出
+0.020、0.040、0.060、0.080、0.100 MPa 的线性关系。</li>
+</ol>
+<h2>五、注意事项</h2>
+<ul>
+<li>接通/断开管路应在无压或隔离状态下进行，所加差压不得超过量程 0.5 MPa。</li>
+<li>调零旋钮上/下半区按住可连续微调；量程滑块可直接上下拖动调节（上移增大、下移减小）。</li>
+<li>调压阀与气动定值器的设定压力在其右键菜单「参数设置」中修改。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh3-3-1.html">气动差压变送器的使用与测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：气动差压变送器的使用与测试</footer>
+</body>
+</html>
