@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590" font-family="Microsoft YaHei, SimHei, Arial, sans-serif">
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c56d6"/>
+    </marker>
+    <marker id="arrLp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5aa0e0"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="590" fill="#ffffff"/>
+
+  <text x="24" y="34" font-size="22" font-weight="bold" fill="#1b2430">主机遥控气动操纵系统（AC 20 简化图）总览</text>
+
+  <!-- 1. 气源链 -->
+  <rect x="24" y="56" width="160" height="50" rx="8" fill="#eef6ff" stroke="#1c56d6" stroke-width="2"/>
+  <text x="104" y="78" text-anchor="middle" font-size="14" fill="#1b2430">起动空气</text>
+  <text x="104" y="96" text-anchor="middle" font-size="12" fill="#1b2430">3.0 MPa</text>
+  <line x1="184" y1="81" x2="210" y2="81" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="212" y="56" width="112" height="50" rx="8" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+  <text x="268" y="86" text-anchor="middle" font-size="14" fill="#1b2430">手动截止阀</text>
+  <line x1="324" y1="81" x2="350" y2="81" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="352" y="56" width="150" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="427" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">减压阀 59</text>
+  <text x="427" y="96" text-anchor="middle" font-size="12" fill="#0d47a1">3.0 → 0.7 MPa</text>
+  <line x1="502" y1="81" x2="528" y2="81" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="530" y="56" width="100" height="50" rx="8" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+  <text x="580" y="86" text-anchor="middle" font-size="14" fill="#1b2430">单向阀</text>
+  <line x1="630" y1="81" x2="656" y2="81" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="658" y="56" width="210" height="50" rx="8" fill="#e0f2fe" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="763" y="78" text-anchor="middle" font-size="14" fill="#1b2430">控制空气 0.7 MPa</text>
+  <text x="763" y="96" text-anchor="middle" font-size="12" fill="#1b2430">（7 bar 控制气源）</text>
+
+  <!-- 控制空气引至控制气路 -->
+  <path d="M763 106 L763 124 L104 124 L104 148" fill="none" stroke="#5aa0e0" stroke-width="2" marker-end="url(#arrLp)"/>
+  <text x="440" y="119" text-anchor="middle" font-size="12" fill="#3b78b5">控制空气送往各控制支路</text>
+
+  <!-- 2. 控制与起动气路 -->
+  <rect x="24" y="150" width="160" height="58" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="104" y="175" text-anchor="middle" font-size="13" fill="#1b2430">控制气源阀</text>
+  <text x="104" y="193" text-anchor="middle" font-size="12" fill="#3b78b5">0.7 MPa 常供</text>
+  <line x1="184" y1="179" x2="210" y2="179" stroke="#5aa0e0" stroke-width="3" marker-end="url(#arrLp)"/>
+
+  <rect x="212" y="150" width="170" height="58" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="297" y="175" text-anchor="middle" font-size="13" fill="#1b2430">盘车机联锁阀 115</text>
+  <text x="297" y="193" text-anchor="middle" font-size="12" fill="#3b78b5">盘车机脱开 → 通</text>
+  <line x1="382" y1="179" x2="408" y2="179" stroke="#5aa0e0" stroke-width="3" marker-end="url(#arrLp)"/>
+
+  <rect x="410" y="150" width="150" height="58" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="485" y="175" text-anchor="middle" font-size="13" fill="#1b2430">慢转电磁阀 28</text>
+  <text x="485" y="193" text-anchor="middle" font-size="12" fill="#3b78b5">慢转 / 起动指令</text>
+  <line x1="560" y1="179" x2="586" y2="179" stroke="#5aa0e0" stroke-width="3" marker-end="url(#arrLp)"/>
+
+  <rect x="588" y="150" width="160" height="58" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="668" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d47a1">双座止回阀 29</text>
+  <text x="668" y="193" text-anchor="middle" font-size="12" fill="#0d47a1">（或门阀）</text>
+  <line x1="748" y1="179" x2="774" y2="179" stroke="#5aa0e0" stroke-width="3" marker-end="url(#arrLp)"/>
+
+  <rect x="776" y="150" width="140" height="58" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="846" y="175" text-anchor="middle" font-size="13" fill="#1b2430">起动控制阀 27</text>
+  <text x="846" y="193" text-anchor="middle" font-size="12" fill="#3b78b5">（两位五通）</text>
+  <line x1="916" y1="179" x2="942" y2="179" stroke="#5aa0e0" stroke-width="3" marker-end="url(#arrLp)"/>
+
+  <rect x="944" y="150" width="210" height="58" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="1049" y="175" text-anchor="middle" font-size="13" fill="#1b2430">主起动阀 / 慢转起动阀</text>
+  <text x="1049" y="193" text-anchor="middle" font-size="12" fill="#3b78b5">并联在起动空气主管</text>
+
+  <!-- 起动空气主管到空气分配器 -->
+  <path d="M1049 208 L1049 242 L124 242 L124 263" fill="none" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+  <text x="560" y="236" text-anchor="middle" font-size="13" fill="#1c56d6">起动空气主管</text>
+
+  <!-- 3. 起动执行链 -->
+  <rect x="24" y="265" width="210" height="60" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="129" y="291" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">空气分配器 118</text>
+  <text x="129" y="309" text-anchor="middle" font-size="12" fill="#0d47a1">手动两位两通：工作→通 / 切断→断</text>
+  <line x1="234" y1="295" x2="252" y2="295" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="254" y="265" width="200" height="60" rx="8" fill="#ffffff" stroke="#1c56d6" stroke-width="2"/>
+  <text x="354" y="291" text-anchor="middle" font-size="14" fill="#1b2430">气缸起动阀</text>
+  <text x="354" y="309" text-anchor="middle" font-size="12" fill="#3b78b5">由起动空气推动</text>
+  <line x1="454" y1="295" x2="472" y2="295" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <rect x="474" y="265" width="170" height="60" rx="8" fill="#ffffff" stroke="#1c56d6" stroke-width="2"/>
+  <text x="559" y="291" text-anchor="middle" font-size="14" fill="#1b2430">主机气缸</text>
+  <text x="559" y="309" text-anchor="middle" font-size="12" fill="#3b78b5">起动 / 运行</text>
+
+  <!-- 4. 其他支路 -->
+  <text x="24" y="364" font-size="15" font-weight="bold" fill="#1b2430">操纵、换向、停车与延时支路（蓝框为流程 1 需识别的 7 只阀件）</text>
+
+  <rect x="24" y="378" width="222" height="78" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="135" y="404" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">80 两位五通阀</text>
+  <text x="135" y="425" text-anchor="middle" font-size="12" fill="#0d47a1">操纵地点选择：集控 / 驾控</text>
+
+  <rect x="264" y="378" width="222" height="78" rx="8" fill="#ffffff" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="375" y="404" text-anchor="middle" font-size="14" fill="#1b2430">63 起动阀 / 64 停车阀</text>
+  <text x="375" y="425" text-anchor="middle" font-size="12" fill="#3b78b5">集控台车钟手柄控制</text>
+
+  <rect x="504" y="378" width="236" height="78" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="622" y="404" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">10 / 11 气控两位三通阀</text>
+  <text x="622" y="425" text-anchor="middle" font-size="12" fill="#0d47a1">10 正车、11 倒车 → 换向凸轮</text>
+
+  <rect x="758" y="378" width="196" height="78" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="856" y="400" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">84 电磁两位三通阀</text>
+  <text x="856" y="419" text-anchor="middle" font-size="12" fill="#0d47a1">停车断油（弹簧复位）</text>
+  <text x="856" y="437" text-anchor="middle" font-size="12" fill="#0d47a1">另有 127 安保停车电磁阀</text>
+
+  <rect x="972" y="378" width="184" height="78" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="1064" y="404" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d47a1">32 单向节流阀</text>
+  <text x="1064" y="425" text-anchor="middle" font-size="12" fill="#0d47a1">正向自由 / 反向节流</text>
+
+  <!-- 5. 图例 -->
+  <rect x="24" y="492" width="30" height="18" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="64" y="506" font-size="13" fill="#1b2430">蓝框：流程 1「气动阀件的识别」的 7 只阀件（29 / 32 / 59 / 80 / 84 / 10 / 118）</text>
+
+  <line x1="24" y1="532" x2="66" y2="532" stroke="#1c56d6" stroke-width="4"/>
+  <text x="74" y="537" font-size="13" fill="#1b2430">起动空气（3.0 MPa）</text>
+  <line x1="264" y1="532" x2="306" y2="532" stroke="#5aa0e0" stroke-width="2"/>
+  <text x="314" y="537" font-size="13" fill="#1b2430">控制空气（0.7 MPa）</text>
+  <text x="510" y="537" font-size="13" fill="#1b2430">单向节流阀 32：用于油气并进延时（约 3 s）</text>
+
+  <text x="24" y="568" font-size="12" fill="#555555">注：本图为 AC 20 气动操纵系统（简化版，仿真第 4 页）的功能示意，实际管路走向以仿真界面为准。</text>
+</svg>

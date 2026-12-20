@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" viewBox="0 0 940 420" font-family="Microsoft YaHei, SimHei, Arial, sans-serif">
+  <defs>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e67e22"/>
+    </marker>
+    <marker id="arrBlue2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c56d6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="420" fill="#ffffff"/>
+  <text x="20" y="30" font-size="19" font-weight="bold" fill="#1b2430">单电控、弹簧复位、常闭型两位三通电磁阀（P 进口 / A 工作口 / R 排气口）</text>
+
+  <!-- 断电状态 -->
+  <rect x="20" y="50" width="440" height="300" rx="12" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.5"/>
+  <text x="240" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b4f72">断电状态（弹簧复位 · 常闭）</text>
+
+  <rect x="150" y="140" width="170" height="95" rx="10" fill="#ffffff" stroke="#1b2430" stroke-width="2.5"/>
+  <text x="252" y="224" text-anchor="middle" font-size="13" fill="#6b7785">阀芯 · 弹簧复位</text>
+
+  <!-- R 口（上） -->
+  <circle cx="235" cy="118" r="17" fill="#f3f4f6" stroke="#1b2430" stroke-width="2"/>
+  <text x="235" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b2430">R</text>
+  <line x1="235" y1="135" x2="235" y2="140" stroke="#1b2430" stroke-width="2"/>
+  <text x="262" y="123" font-size="12" fill="#333">R 排气口</text>
+
+  <!-- P 口（下左） -->
+  <circle cx="185" cy="262" r="17" fill="#e0f2fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="185" y="268" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">P</text>
+  <line x1="185" y1="245" x2="185" y2="235" stroke="#1b2430" stroke-width="2"/>
+  <line x1="177" y1="214" x2="193" y2="230" stroke="#d32f2f" stroke-width="3"/>
+  <line x1="193" y1="214" x2="177" y2="230" stroke="#d32f2f" stroke-width="3"/>
+  <text x="185" y="293" text-anchor="middle" font-size="12" fill="#333">P 压缩空气进口（封闭）</text>
+
+  <!-- A 口（右） -->
+  <circle cx="370" cy="200" r="17" fill="#e0f2fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="370" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">A</text>
+  <line x1="320" y1="200" x2="353" y2="200" stroke="#1b2430" stroke-width="2"/>
+  <text x="370" y="233" text-anchor="middle" font-size="12" fill="#333">A 工作气口</text>
+
+  <!-- 阀内排气通路 A → R -->
+  <path d="M318 196 L250 196 L250 158" fill="none" stroke="#e67e22" stroke-width="4" marker-end="url(#arrOrange)"/>
+  <text x="284" y="185" text-anchor="middle" font-size="12" fill="#b9580c">排气</text>
+
+  <text x="240" y="318" text-anchor="middle" font-size="12.5" fill="#333">复位弹簧使阀芯保持关闭位：P 口封闭，A 与 R 相通，工作气路排气。</text>
+
+  <!-- 通电状态 -->
+  <rect x="480" y="50" width="440" height="300" rx="12" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.5"/>
+  <text x="700" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#1b4f72">通电状态（电磁力换位 · 工作）</text>
+
+  <rect x="610" y="140" width="170" height="95" rx="10" fill="#ffffff" stroke="#1b2430" stroke-width="2.5"/>
+  <text x="695" y="160" text-anchor="middle" font-size="12" fill="#6b7785">阀芯换位（线圈得电）</text>
+
+  <!-- R 口（上，已关闭） -->
+  <circle cx="695" cy="118" r="17" fill="#f3f4f6" stroke="#1b2430" stroke-width="2"/>
+  <text x="695" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b2430">R</text>
+  <line x1="695" y1="135" x2="695" y2="140" stroke="#1b2430" stroke-width="2"/>
+  <line x1="688" y1="126" x2="702" y2="138" stroke="#d32f2f" stroke-width="3"/>
+  <line x1="702" y1="126" x2="688" y2="138" stroke="#d32f2f" stroke-width="3"/>
+  <text x="722" y="123" font-size="12" fill="#333">R 排气口（关闭）</text>
+
+  <!-- P 口（下左） -->
+  <circle cx="645" cy="262" r="17" fill="#e0f2fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="645" y="268" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">P</text>
+  <line x1="645" y1="245" x2="645" y2="235" stroke="#1c56d6" stroke-width="4"/>
+  <text x="645" y="293" text-anchor="middle" font-size="12" fill="#333">P 压缩空气进口</text>
+
+  <!-- A 口（右） -->
+  <circle cx="830" cy="200" r="17" fill="#e0f2fe" stroke="#1565c0" stroke-width="2"/>
+  <text x="830" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#0d47a1">A</text>
+  <line x1="780" y1="200" x2="813" y2="200" stroke="#1c56d6" stroke-width="4"/>
+  <text x="830" y="233" text-anchor="middle" font-size="12" fill="#333">A 工作气口</text>
+
+  <!-- 阀内通路 P → A -->
+  <path d="M645 232 L645 200 L776 200" fill="none" stroke="#1c56d6" stroke-width="4" marker-end="url(#arrBlue2)"/>
+  <text x="692" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#1c56d6">P → A</text>
+
+  <text x="700" y="317" text-anchor="middle" font-size="12.5" fill="#333">电磁力经推杆带动阀芯换位：P 与 A 相通，R 关闭，</text>
+  <text x="700" y="335" text-anchor="middle" font-size="12.5" fill="#333">压缩空气进入工作气路；失电后自动复位（失效安全）。</text>
+
+  <text x="470" y="392" text-anchor="middle" font-size="12.5" fill="#555">P：压缩空气进口　　A：工作气口（接气动执行元件或下游控制回路）　　R：排气口（通大气）</text>
+</svg>

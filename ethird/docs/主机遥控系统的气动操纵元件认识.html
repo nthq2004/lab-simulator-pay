@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的气动操纵元件认识</title>
+<meta name="description" content="本仿真工程以 AC 20 主机遥控系统的气动操纵系统简化图（第 4 页）为对象，设置了三条操作流程：1. 气动阀件的识别、2. 减压阀的维护和拆装、3. 电磁阀的维护和拆装。在工具栏下拉框选择流程后，可用「自动演示 / 单步演示」观看，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E5%85%83%E4%BB%B6%E8%AE%A4%E8%AF%86">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的气动操纵元件认识">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的气动操纵元件认识">
+<meta property="og:description" content="本仿真工程以 AC 20 主机遥控系统的气动操纵系统简化图（第 4 页）为对象，设置了三条操作流程：1. 气动阀件的识别、2. 减压阀的维护和拆装、3. 电磁阀的维护和拆装。在工具栏下拉框选择流程后，可用「自动演示 / 单步演示」观看，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E5%85%83%E4%BB%B6%E8%AE%A4%E8%AF%86">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的气动操纵元件认识">
+<meta name="twitter:description" content="本仿真工程以 AC 20 主机遥控系统的气动操纵系统简化图（第 4 页）为对象，设置了三条操作流程：1. 气动阀件的识别、2. 减压阀的维护和拆装、3. 电磁阀的维护和拆装。在工具栏下拉框选择流程后，可用「自动演示 / 单步演示」观看，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的气动操纵元件认识", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E5%85%83%E4%BB%B6%E8%AE%A4%E8%AF%86"}]}, {"@type": "Article", "headline": "主机遥控系统的气动操纵元件认识", "description": "本仿真工程以 AC 20 主机遥控系统的气动操纵系统简化图（第 4 页）为对象，设置了三条操作流程：1. 气动阀件的识别、2. 减压阀的维护和拆装、3. 电磁阀的维护和拆装。在工具栏下拉框选择流程后，可用「自动演示 / 单步演示」观看，…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%B0%94%E5%8A%A8%E6%93%8D%E7%BA%B5%E5%85%83%E4%BB%B6%E8%AE%A4%E8%AF%86", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的气动操纵元件认识</span></nav>
+  <a class="to-sim" href="../zdh4-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的气动操纵元件认识</h1>
+<p>本仿真工程以 AC 20 主机遥控系统的气动操纵系统简化图（第 4 页）为对象，设置了三条操作流程：<strong>1. 气动阀件的识别</strong>、<strong>2. 减压阀的维护和拆装</strong>、<strong>3. 电磁阀的维护和拆装</strong>。在工具栏下拉框选择流程后，可用「自动演示 / 单步演示」观看，或用「演练 / 评估」自行操作。</p>
+<p><img src="docs-img/remote-pneumatic-valve-overview.svg" alt="图 1 气动操纵系统总览"></p>
+<h2>一、气动阀件的识别</h2>
+<h3>原理</h3>
+<p>气动操纵系统以压缩空气为工作介质传递操纵指令（图 1）。起动空气 3.0 MPa 经手动截止阀、减压阀 59 降为 0.7 MPa 控制空气，再经控制气源阀、盘车机联锁阀 115 送往各支路：操纵地点由 80 号阀选择（集控 / 驾控），集控台起动 / 停车由 63 / 64 号阀控制，换向由 10 / 11 号气控阀控制，停车由 84 / 127 号电磁阀控制。满足盘车机脱开、控制空气正常、换向一致等条件后，起动空气经主起动阀、慢转起动阀、空气分配器 118、气缸起动阀进入气缸，推动主机起动。各阀件均采用标准气动图形符号。</p>
+<h3>七只识别阀件</h3>
+<ul>
+<li><strong>29 双座止回阀（或门阀）</strong>：上、下两路进气任一路有气，出口即有气，实现两路指令的“或”逻辑。</li>
+<li><strong>32 单向节流阀</strong>：正向经单向阀自由通过，反向只能经节流孔缓慢泄放，形成延时。</li>
+<li><strong>59 减压阀</strong>：把 3.0 MPa 起动空气减为 0.7 MPa 控制空气并稳压。</li>
+<li><strong>80 两位五通阀</strong>：选择操纵地点，上位集控、下位驾控。</li>
+<li><strong>84 电磁两位三通阀</strong>：停车电磁阀，得电换位输出控制空气使主机停车断油，失电弹簧复位。</li>
+<li><strong>10 气控两位三通阀</strong>：正车控制阀，由换向车钟气压推动换位，控制换向凸轮；11 号为倒车控制阀。</li>
+<li><strong>118 手动两位两通阀</strong>：空气分配器阀，手动切换通 / 断，起动空气经它送往气缸起动阀。</li>
+</ul>
+<h3>操作步骤</h3>
+<ol>
+<li>在工具栏下拉框选择「1. 气动阀件的识别」，选择操作模式（自动演示 / 单步演示 / 演练 / 评估）。</li>
+<li>流程共 14 步：按“识别阀件 → 填空”交替进行，顺序为 29 → 32 → 59 → 80 → 84 → 10 → 118。</li>
+<li>识别步：点击图中对应阀件（演练 / 评估须点中阀件，自动演示会闪烁箭头并模拟点击）。</li>
+<li>填空步：在卡片中输入阀门类型（如 29 填“双座止回阀”或“或门阀”，84 填“电磁两位三通阀”或“两位三通阀”，118 填“手动两位两通阀”或“两位两通阀”），回车提交，答对后进入下一步。</li>
+</ol>
+<h2>二、减压阀的维护和拆装</h2>
+<p><img src="docs-img/remote-pneumatic-valve-reduce.png" alt="图 2 减压阀原理图"></p>
+<p><strong>作用与原理</strong>：减压阀 59 将高压起动空气减为稳定的 0.7 MPa 控制空气。调节旋钮压缩调整弹簧，弹簧力作用于膜片 / 活塞；出口压力经先导孔反馈到膜片下方。出口压力偏高时阀芯关小，偏低时阀口开大，自动保持出口压力恒定；膜片上方的泄漏气由排气孔排出。</p>
+<p><strong>操作步骤</strong>（流程 2 共 6 道测试题，选中答案提交后即可查看解析）：</p>
+<ol>
+<li>下拉框选择「2. 减压阀的维护和拆装」，按题目阅读原理图与选项。</li>
+<li>题目依次考核：主要作用 → 工作原理 → 负载流量增大、输出压力降低时膜片和活塞的移动方向（反馈减小，弹簧推动膜片、活塞下移，阀芯开度增大，压力回升）→ 拆卸前注意 → 拆卸顺序 → 出口压力持续缓慢升高的原因。</li>
+<li>拆卸前必须先切断气源，并将阀门及前后管路中的压缩空气完全泄放，确认压力表指示为零，严禁带压拆卸。</li>
+<li>拆卸顺序：准备工具与零件盘 → 切断气源、泄压到零 → 标记进 / 出气管，拆连接管路或接头、封堵接口，取下减压阀 → 依次拆上盖、调节弹簧、膜片组件、阀杆和阀芯、阀座、O 形密封圈及其他密封元件。</li>
+<li>出口压力持续缓慢升高多因阀芯与阀座密封不严：阀芯虽已关闭，高压空气仍从密封面间隙漏向出口，应检查并修复密封面。</li>
+</ol>
+<h2>三、电磁阀的维护和拆装</h2>
+<p><img src="docs-img/remote-pneumatic-valve-solenoid-appearance.png" alt="图 3 电磁阀外观图"></p>
+<p><strong>作用</strong>：电磁阀是电—气转换元件，接受遥控或安保系统的电信号，通断控制空气，驱动气动阀与执行元件，实现主机起动、换向、调速、停车及安全保护。</p>
+<p><strong>两位三通电磁阀原理</strong>（图 4、图 5）：它有三个气口——P 为压缩空气进口，A 为工作气口，R 为排气口。以单电控、弹簧复位、常闭型为例：断电时复位弹簧使阀芯保持关闭位，P 封闭、A 与 R 相通，工作气路排气；通电时线圈电磁力吸引动铁芯，经推杆带动阀芯换位，P 与 A 相通、R 关闭，压缩空气进入工作气路；失电后弹簧自动复位，属失效安全。</p>
+<p><img src="docs-img/remote-pneumatic-valve-solenoid-principle.png" alt="图 4 两位三通电磁阀工作原理图"></p>
+<p><img src="docs-img/remote-pneumatic-valve-solenoid-ports.svg" alt="图 5 P/A/R 气口状态示意"></p>
+<p><strong>维护与拆装要点</strong>：</p>
+<ul>
+<li>拆卸前：切断电磁阀控制电源并验电确认无电；关闭相关控制空气截止阀，确认无气压后再拆。</li>
+<li>拆卸顺序：准备工具与零件盘 → 断电验电、关阀泄压 → 标记电源线与气管，拆线、拆管并封堵接口，取下电磁阀 → 依次拆线圈（电磁头）及固定件、阀芯、复位弹簧和密封件；复装后通电通气试验。</li>
+<li>典型故障：线圈烧毁、断路或接线松动（通电不动作）；阀芯被水、油、杂质卡滞（动作迟缓或不到位）；密封圈老化（泄漏、串气）；复位弹簧疲劳（断电不复位）。</li>
+</ul>
+<p><strong>操作步骤</strong>（流程 3 共 6 道测试题，第 1 题配图 3，第 2、3 题配图 4）：</p>
+<ol>
+<li>下拉框选择「3. 电磁阀的维护和拆装」，逐题阅读题干与配图。</li>
+<li>按顺序考核：电磁阀的作用 → 两位三通阀的工作原理 → 单电控弹簧复位常闭型通电状态（P 与 A 相通，R 关闭，压缩空气进入工作气路）→ 拆卸前注意 → 拆卸顺序 → 典型故障。</li>
+<li>自动演示模式依次弹出题目并高亮正确答案与解析；演练 / 评估模式需自行选择选项，正确才进入下一步。</li>
+</ol>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-3.html">主机遥控系统的气动操纵元件认识（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的气动操纵元件认识</footer>
+</body>
+</html>
