@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的参数设置</title>
+<meta name="description" content="对象：MAN B&amp;W 主机 Kongsberg AutoChief C20（AC C20） 主机遥控系统。实船操作在集控室 AutoChief 控制面板（ACP）进行，不同船型、软件版本和授权等级下菜单名称与可调范围可能不同，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的参数设置">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的参数设置">
+<meta property="og:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AutoChief C20（AC C20） 主机遥控系统。实船操作在集控室 AutoChief 控制面板（ACP）进行，不同船型、软件版本和授权等级下菜单名称与可调范围可能不同，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的参数设置">
+<meta name="twitter:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AutoChief C20（AC C20） 主机遥控系统。实船操作在集控室 AutoChief 控制面板（ACP）进行，不同船型、软件版本和授权等级下菜单名称与可调范围可能不同，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的参数设置", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE"}]}, {"@type": "Article", "headline": "主机遥控系统的参数设置", "description": "对象：MAN B&amp;W 主机 Kongsberg AutoChief C20（AC C20） 主机遥控系统。实船操作在集控室 AutoChief 控制面板（ACP）进行，不同船型、软件版本和授权等级下菜单名称与可调范围可能不同，…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8F%82%E6%95%B0%E8%AE%BE%E7%BD%AE", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的参数设置</span></nav>
+  <a class="to-sim" href="../zdh4-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的参数设置</h1>
+<blockquote>
+<p>对象：MAN B&amp;W 主机 Kongsberg <strong>AutoChief C20（AC C20）</strong> 主机遥控系统。实船操作在集控室 AutoChief 控制面板（ACP）进行，不同船型、软件版本和授权等级下菜单名称与可调范围可能不同，具体以本船说明书、参数记录表和轮机长指令为准。</p>
+</blockquote>
+<h2>一、AutoChief C20 参数设置的方法与步骤</h2>
+<p><img src="docs-img/host-remote-param-method.svg" alt="图 1 AutoChief C20 参数设置流程"></p>
+<p>AutoChief C20 的 ACP 采用触摸屏与旋钮式多功能按钮（可旋转、可按下）。参数设置基本过程如下：</p>
+<ol>
+<li><strong>准备与确认</strong>：确认主机工况、海况和控制位置适合修改（重要参数宜在停车或备车状态进行）；取得轮机长许可并准备好参数依据；先记录原参数值，通知驾驶台。</li>
+<li><strong>取得修改权限</strong>：在 ACP 选择 <code>Misc</code>（Misc.）→ <code>User Access</code>，选择所需访问级别，弹出密码框后用旋钮输入密码并按 <code>OK</code>；该级别状态变为 <code>Active</code> 后才可修改相应画面。访问密码向 Kongsberg Maritime 申请，不同级别有登录超时限制。</li>
+<li><strong>调整轮机长最大转速/手动燃油限制</strong>：选择 <code>Limiters</code> 进入限速器画面，选择 <code>Set Limiter</code>；移到 <code>Manual RPM Limiter</code> 字段，按下旋钮激活字段，旋转旋钮调整转速限值，再按旋钮输入新值。<code>Manual Fuel Limiter</code>（手动燃油限制）用同样方法调整。<code>Lim. Curves</code> 画面用于监视扫气空气和转矩等限制曲线。</li>
+<li><strong>调整其他主机参数</strong>：选择 <code>Param. Change</code>（参数变更），进入 <code>Main Function Overview</code>（主功能总览），选择相应功能组（如 Start/Stop/Reversing 等），再在 <code>Sub Function Overview</code>（子功能总览）中选择参数页（如 Slow Turning 等）；选中要检查或修改的参数值，按下旋钮激活，旋转旋钮修改，再按旋钮确认生效。返回时用 <code>Sub Functions</code> / <code>Main Functions</code> 软键逐级退回。</li>
+<li><strong>复核与记录</strong>：回到参数/显示画面回读新值并核对；按需低负荷试运行，观察指示与报警；退出高权限登录，在轮机日志或参数变更记录中登记修改人、时间、原值、新值及依据。</li>
+</ol>
+<blockquote>
+<p>⚠ <code>Cancel SHD / SLD / Limits</code> 是临时越控保护，不改变限制参数；<code>Engine Data</code> 等主机固有数据在调试时设定，船上不可随意更改。教学模拟器的菜单层级、鼠标双击/保存方式和默认数值与实船不同，不能照搬。</p>
+</blockquote>
+<h2>二、主要限制项目的作用</h2>
+<p><img src="docs-img/host-remote-param-limiters.svg" alt="图 2 主要限制器与转速设定关系示意"></p>
+<ol>
+<li><strong>轮机长最大转速限制（Manual RPM limiter / Chief limiter）</strong>：由轮机长（或授权人员）在 ACP 的 <code>Limiters → Set Limiter</code> 中人工设定主机最大允许转速，可同时配合手动燃油限制限制最大燃油指数。当车钟给定超过该上限时限制器动作，使主机不超过允许的转速或负荷运行；常用于磨合期、故障降额、特定航线或节能运行。它属于人工上限，不能代替超速保护（Overspeed）。</li>
+<li><strong>程序负荷（Load Up / Load Down program）</strong>：在主机高负荷区按设定时间（min）缓慢增加或减小负荷。高负荷段热负荷、机械负荷大，若瞬间加满油会造成缸套、活塞热应力过大，增压器响应跟不上并排烟变差；负荷程序使负荷平缓过渡。时间过短保护不足，过长则机动性差；具体转速段与时间按本船参数表。</li>
+<li><strong>加减速速率限制（Acceleration / Deceleration rate limiter）</strong>：限制转速给定每秒变化多少转（rpm/s），即转速曲线的“斜率”。升速受加速速率限制、降速受减速速率限制，使调速器输出和主机转速逐步跟随车令，避免转速、油量和热负荷突变，保护曲轴、轴系和增压器。它作用于给定值，实际转速还受主机惯性和负荷影响。</li>
+<li><strong>临界转速限制（Critical speed limiter）</strong>：避开轴系扭转振动共振区。车令落入禁区时，升速自动避让到下限一侧、降速自动避让到上限一侧，使主机快速通过而不在共振区停留，防止轴系振动疲劳损坏。临界转速由发动机厂/轴系扭振计算给出，船上通常不得随意更改。</li>
+<li><strong>自动降速转速（Slow-down level）</strong>：安全系统发出 Slow Down（SLD）保护动作时的目标转速。当缸套水出口温度高、滑油进口温度高、曲轴箱油雾浓度高等故障出现并达到延时后，系统把转速给定压低到该值，使主机降速运行，既避免故障扩大又保留一定推进能力；故障消除并复位后恢复。它与最低稳定运行转速（MSRS）不同：MSRS 是正常运行的下限，自动降速转速是保护动作的目标值，可在授权范围内调整。</li>
+<li><strong>其他常见限制</strong>：扫气空气压力限制（按扫气压力限制燃油指数，防燃烧不良、冒黑烟）、转矩限制（防止低速大负荷时机械/热过载）、燃油指数限制（最大油门/负荷上限）、最低稳定运行转速限制（防低转速熄火）等。其参数一般由发动机厂匹配，船上只能在授权范围内调整。</li>
+</ol>
+<h2>三、设置注意事项</h2>
+<ul>
+<li>只修改说明书或轮机长允许调整的项目；发动机厂标定值、安全保护定值严禁随意改动。修改前记录原值，修改后回读确认。</li>
+<li>核对单位与量程（rpm、rpm/s、min、MPa/bar、%），防止把分钟当秒、把差值当绝对值。</li>
+<li>修改后观察限速器曲线/状态、报警和主机响应；发现异常立即恢复原值并报告。</li>
+<li>实船操作以本船 AutoChief C20 说明书和操作规程为准，教学模拟器仅用于演示。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-1.html">主机遥控系统的参数设置（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的参数设置</footer>
+</body>
+</html>

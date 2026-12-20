@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="450" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#123a5c">AutoChief C20（AC C20）参数设置流程（集控室 ACP）</text>
+
+    <!-- 左侧流程 -->
+    <g>
+      <g stroke="#2f6fa8" stroke-width="2" fill="none">
+        <line x1="300" y1="84" x2="300" y2="96"/>
+        <line x1="300" y1="138" x2="300" y2="150"/>
+        <line x1="300" y1="192" x2="300" y2="204"/>
+        <line x1="300" y1="246" x2="300" y2="258"/>
+        <line x1="300" y1="300" x2="300" y2="312"/>
+        <line x1="300" y1="354" x2="300" y2="366"/>
+      </g>
+      <g fill="#2f6fa8">
+        <polygon points="300,98 295,88 305,88"/>
+        <polygon points="300,152 295,142 305,142"/>
+        <polygon points="300,206 295,196 305,196"/>
+        <polygon points="300,260 295,250 305,250"/>
+        <polygon points="300,314 295,304 305,304"/>
+        <polygon points="300,368 295,358 305,358"/>
+      </g>
+
+      <rect x="40" y="56" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="75" font-size="13.5" font-weight="bold" fill="#123a5c">① 准备：确认主机/海况、轮机长许可与依据，记录原参数</text>
+
+      <rect x="40" y="110" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="129" font-size="13.5" font-weight="bold" fill="#123a5c">② 权限：Misc → User Access → 选级别 → 输入密码 → OK</text>
+
+      <rect x="40" y="164" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="183" font-size="13.5" font-weight="bold" fill="#123a5c">③ 入口：Limiters → Set Limiter；或 Param. Change → 功能组</text>
+
+      <rect x="40" y="218" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="237" font-size="13.5" font-weight="bold" fill="#123a5c">④ 查看/选参数：Main Function → Sub Function → 参数页</text>
+
+      <rect x="40" y="272" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="291" font-size="13.5" font-weight="bold" fill="#123a5c">⑤ 编辑：旋钮移到 Manual RPM Limiter 等字段，按一下激活</text>
+
+      <rect x="40" y="326" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="345" font-size="13.5" font-weight="bold" fill="#123a5c">⑥ 改值：旋转旋钮调值 → 再按旋钮输入/确认新值</text>
+
+      <rect x="40" y="380" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
+      <text x="52" y="399" font-size="13.5" font-weight="bold" fill="#123a5c">⑦ 复核：Sub Functions/Main Functions 返回，回读并试运行记录</text>
+    </g>
+
+    <!-- 右侧实船要点 -->
+    <g>
+      <rect x="610" y="60" width="258" height="360" rx="10" fill="#fff8e8" stroke="#d9a640" stroke-width="1.5"/>
+      <text x="626" y="88" font-size="15" font-weight="bold" fill="#8a5a00">AutoChief C20 实船要点</text>
+      <text x="626" y="116" font-size="12.5" fill="#5b4200">· 操作件：触摸屏 + 右旋/按压</text>
+      <text x="640" y="134" font-size="12.5" fill="#5b4200">多功能旋钮，不是鼠标双击</text>
+      <text x="626" y="162" font-size="12.5" fill="#5b4200">· Limiters → Set Limiter 内</text>
+      <text x="640" y="180" font-size="12.5" fill="#5b4200">可调 Manual RPM Limiter、</text>
+      <text x="640" y="198" font-size="12.5" fill="#5b4200">Manual Fuel Limiter</text>
+      <text x="626" y="226" font-size="12.5" fill="#5b4200">· 其他调速/主机参数走</text>
+      <text x="640" y="244" font-size="12.5" fill="#5b4200">Param. Change → Main/Sub</text>
+      <text x="640" y="262" font-size="12.5" fill="#5b4200">Function 两级画面</text>
+      <text x="626" y="290" font-size="12.5" fill="#5b4200">· Engine Data 调试时设定，</text>
+      <text x="640" y="308" font-size="12.5" fill="#5b4200">船上不可随意修改</text>
+      <text x="626" y="336" font-size="12.5" fill="#5b4200">· Cancel SHD / SLD / Limits</text>
+      <text x="640" y="354" font-size="12.5" fill="#5b4200">是临时越控，不改设定值</text>
+      <text x="626" y="382" font-size="12.5" fill="#5b4200">· 菜单名称/权限因版本、船型</text>
+      <text x="640" y="400" font-size="12.5" fill="#5b4200">而异，以本船说明书为准</text>
+    </g>
+
+    <text x="40" y="464" font-size="12.5" fill="#5b6b7a">注：本流程依据 Kongsberg AutoChief C20 操作说明整理（限速/燃油限制在 Limiters；</text>
+    <text x="40" y="484" font-size="12.5" fill="#5b6b7a">参数变更在 Param. Change）。教学模拟器界面与实船不同，不能照搬。</text>
+  </g>
+</svg>
