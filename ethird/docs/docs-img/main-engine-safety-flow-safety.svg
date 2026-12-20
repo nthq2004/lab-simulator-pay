@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" font-family="Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a2430">操作流程 1：主机安全保护装置的使用操作（AC 20 驾控台）</text>
+
+  <!-- ① 进入 Shut Down -->
+  <rect x="40" y="56" width="420" height="146" rx="10" fill="#f4f7fa" stroke="#4a7ab5" stroke-width="2"/>
+  <text x="60" y="82" font-size="14" font-weight="bold" fill="#1c4a7e">① 进入 Shut Down 页</text>
+  <text x="60" y="108" font-size="13" fill="#20303c">驾控台主菜单点 Safety System</text>
+  <text x="60" y="132" font-size="13" fill="#20303c">二级菜单点 Shut Down（自动停车项目）</text>
+  <text x="60" y="158" font-size="13" fill="#20303c">看各行的 Active / Cancelled / Loop fail 指示灯</text>
+  <text x="60" y="182" font-size="12.5" fill="#8a4d05">演示前先回到主界面并清除越控与报警</text>
+
+  <!-- ② 不可越控项 -->
+  <rect x="480" y="56" width="420" height="146" rx="10" fill="#fdeeee" stroke="#c0392b" stroke-width="2"/>
+  <text x="500" y="82" font-size="14" font-weight="bold" fill="#8c2418">② 识别不可越控项</text>
+  <text x="500" y="108" font-size="13" fill="#20303c">选中第 3 项 OVERSPEED FROM RPM UNIT</text>
+  <text x="500" y="132" font-size="13" fill="#20303c">该行没有 Cancelled 灯</text>
+  <text x="500" y="156" font-size="13" fill="#20303c">行尾不出现 Cancel SHD 按钮 → 不可越控</text>
+  <text x="500" y="182" font-size="12.5" fill="#8c2418">超速停车只能靠转速回落到允许值以下解除</text>
+
+  <!-- ③ 逐项越控 -->
+  <rect x="40" y="218" width="420" height="146" rx="10" fill="#eef6ee" stroke="#2e8b3d" stroke-width="2"/>
+  <text x="60" y="244" font-size="14" font-weight="bold" fill="#1c5c28">③ 逐项越控（可越控项）</text>
+  <text x="60" y="270" font-size="13" fill="#20303c">选中第 7 项 J.C.F.W. INLET LOW PRESS</text>
+  <text x="60" y="294" font-size="13" fill="#20303c">行尾出现 Cancel SHD 按钮</text>
+  <text x="60" y="318" font-size="13" fill="#20303c">点击 Cancel SHD → 该项 Cancelled 灯变红</text>
+  <text x="60" y="344" font-size="12.5" fill="#8a4d05">再点一次可还原（取消该项越控）</text>
+
+  <!-- ④ 总越控与复位 -->
+  <rect x="480" y="218" width="420" height="146" rx="10" fill="#fdf3e8" stroke="#c47a1c" stroke-width="2"/>
+  <text x="500" y="244" font-size="14" font-weight="bold" fill="#8a4d05">④ 总 Cancel SHD 与复位</text>
+  <text x="500" y="270" font-size="13" fill="#20303c">按控制台左侧 Cancel SHD → 所有可越控项一起越控</text>
+  <text x="500" y="294" font-size="13" fill="#20303c">再按一次 Cancel SHD → 取消越控</text>
+  <text x="500" y="318" font-size="13" fill="#20303c">按消音 → 按 ACK 确认报警</text>
+  <text x="500" y="344" font-size="12.5" fill="#8a4d05">报警栏清空、越控标记全部恢复</text>
+
+  <!-- ⑤ Slow Down 页 -->
+  <rect x="40" y="380" width="420" height="112" rx="10" fill="#eef3fd" stroke="#2b5cb8" stroke-width="2"/>
+  <text x="60" y="406" font-size="14" font-weight="bold" fill="#1c3f86">⑤ Slow Down 页：逐项与总越控</text>
+  <text x="60" y="432" font-size="13" fill="#20303c">选第 3 项 MAIN L.O.INLET TEMP HIGH</text>
+  <text x="60" y="456" font-size="13" fill="#20303c">点行尾 Cancel SLD 逐项越控</text>
+  <text x="60" y="478" font-size="13" fill="#20303c">再按总 Cancel SLD → 全部减速项一起越控</text>
+
+  <!-- ⑥ 取消与复位 -->
+  <rect x="480" y="380" width="420" height="112" rx="10" fill="#fdf3e8" stroke="#c47a1c" stroke-width="2"/>
+  <text x="500" y="406" font-size="14" font-weight="bold" fill="#8a4d05">⑥ 取消越控与消音复位</text>
+  <text x="500" y="432" font-size="13" fill="#20303c">再按一次 Cancel SLD → 取消自动减速越控</text>
+  <text x="500" y="456" font-size="13" fill="#20303c">按消音 → 按 ACK → 报警栏清空</text>
+  <text x="500" y="478" font-size="13" fill="#20303c">两页越控标记全部恢复</text>
+
+  <!-- 箭头 -->
+  <g stroke="#5b6a78" stroke-width="2" fill="none" marker-end="url(#ar4)">
+    <path d="M250 204 L250 214"/>
+    <path d="M690 204 L690 214"/>
+    <path d="M250 366 L250 376"/>
+    <path d="M690 366 L690 376"/>
+  </g>
+  <defs>
+    <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#5b6a78"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="506" width="860" height="38" rx="8" fill="#f4f7fa" stroke="#9fb4c9" stroke-width="1.5"/>
+  <text x="470" y="524" text-anchor="middle" font-size="12.5" fill="#20303c">越控按钮指示灯各面板独立，但报警与动作系统同步：任一位置按下都立即作用于主机；越控本身产生报警，需 ACK 确认。</text>
+  <text x="470" y="540" text-anchor="middle" font-size="12.5" fill="#20303c">越控不是修复：故障排除后应取消越控，使保护装置恢复投入。</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570" font-family="Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="960" height="570" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a2430">操作流程 3：主机滑油低压保护模拟实验（停止滑油泵触发保护）</text>
+
+  <!-- ① -->
+  <rect x="40" y="56" width="420" height="126" rx="10" fill="#f4f7fa" stroke="#4a7ab5" stroke-width="2"/>
+  <text x="60" y="82" font-size="14" font-weight="bold" fill="#1c4a7e">① 点击「起动系统」</text>
+  <text x="60" y="108" font-size="13" fill="#20303c">工具栏「起动系统」→ 主机进入驾控、海上航行状态</text>
+  <text x="60" y="132" font-size="13" fill="#20303c">控制权在驾控台（BRIDGE），副车钟 At Sea（SEA）</text>
+  <text x="60" y="156" font-size="13" fill="#20303c">主机稳定全速运行（68 rpm），此时 1# 滑油泵运行</text>
+
+  <!-- ② -->
+  <rect x="500" y="56" width="420" height="126" rx="10" fill="#eef6ee" stroke="#2e8b3d" stroke-width="2"/>
+  <text x="520" y="82" font-size="14" font-weight="bold" fill="#1c5c28">② 两台滑油泵方式改「手动」</text>
+  <text x="520" y="108" font-size="13" fill="#20303c">切到主机滑油系统页（第 11 页）</text>
+  <text x="520" y="132" font-size="13" fill="#20303c">点击 1#、2# 滑油泵方式旋钮：自动 → 手动</text>
+  <text x="520" y="156" font-size="13" fill="#20303c">防止停泵后备用泵自动投入</text>
+
+  <!-- ③ -->
+  <rect x="40" y="200" width="420" height="150" rx="10" fill="#fdeeee" stroke="#c0392b" stroke-width="2"/>
+  <text x="60" y="226" font-size="14" font-weight="bold" fill="#8c2418">③ 停止运行中的滑油泵 → 触发保护</text>
+  <text x="60" y="252" font-size="13" fill="#20303c">按运行泵的「停止」按钮（此时为 1# 滑油泵）</text>
+  <text x="60" y="276" font-size="13" fill="#20303c">滑油泵停转 → 滑油压力迅速下降</text>
+  <text x="60" y="300" font-size="13" fill="#20303c">辅机缺失延时 2.5 s → Engine Tripped</text>
+  <text x="60" y="324" font-size="13" fill="#20303c">K-Chief 滑油低压测点（ME-LO-P / ME-LO-PR-SW）→ 自动停车</text>
+  <text x="60" y="342" font-size="12.5" fill="#8c2418">主机转速快速降到 0，停油停车</text>
+
+  <!-- ④ -->
+  <rect x="500" y="200" width="420" height="150" rx="10" fill="#fdf3e8" stroke="#c47a1c" stroke-width="2"/>
+  <text x="520" y="226" font-size="14" font-weight="bold" fill="#8a4d05">④ 回驾控台观察、消音与应答</text>
+  <text x="520" y="252" font-size="13" fill="#20303c">报警栏出现滑油低压报警信息（SHUTDN）</text>
+  <text x="520" y="276" font-size="13" fill="#20303c">Engine Tripped / Eng. Not Ready，主机自动停车</text>
+  <text x="520" y="300" font-size="13" fill="#20303c">等安保动作延时全部结束后：按消音 → 按 ACK</text>
+  <text x="520" y="324" font-size="12.5" fill="#8a4d05">故障仍在 → 报警保留（已确认转黄），不会清除</text>
+
+  <!-- ⑤ -->
+  <rect x="40" y="376" width="420" height="128" rx="10" fill="#eef3fd" stroke="#2b5cb8" stroke-width="2"/>
+  <text x="60" y="402" font-size="14" font-weight="bold" fill="#1c3f86">⑤ 恢复滑油系统：先起动 1# 泵，再打自动</text>
+  <text x="60" y="428" font-size="13" fill="#20303c">回到主机滑油系统页，按 1# 滑油泵「起动」按钮</text>
+  <text x="60" y="452" font-size="13" fill="#20303c">1# 泵运行、滑油压力恢复（辅机缺失原因消失）</text>
+  <text x="60" y="476" font-size="13" fill="#20303c">再把 1#、2# 滑油泵方式旋钮打回「自动」</text>
+  <text x="60" y="496" font-size="12.5" fill="#1c3f86">顺序：先起 1# 泵，再把两台方式打回自动</text>
+
+  <!-- ⑥ -->
+  <rect x="500" y="376" width="420" height="128" rx="10" fill="#eef6ee" stroke="#2e8b3d" stroke-width="2"/>
+  <text x="520" y="402" font-size="14" font-weight="bold" fill="#1c5c28">⑥ 回驾控台：车钟拉回 STOP 复位</text>
+  <text x="520" y="428" font-size="13" fill="#20303c">控制权在驾控台，按住车钟手柄拉到 STOP</text>
+  <text x="520" y="452" font-size="13" fill="#20303c">自动停车解除，报警清除</text>
+  <text x="520" y="476" font-size="13" fill="#20303c">备车恢复（Eng. Ready），主机可重新起动</text>
+  <text x="520" y="496" font-size="12.5" fill="#1c5c28">故障停车锁存：不拉回 STOP 不会自动复位</text>
+
+  <!-- 箭头 -->
+  <g stroke="#5b6a78" stroke-width="2" fill="none" marker-end="url(#ar5)">
+    <path d="M250 182 L250 196"/>
+    <path d="M710 182 L710 196"/>
+    <path d="M250 350 L250 372"/>
+    <path d="M710 350 L710 372"/>
+    <path d="M460 263 L496 263"/>
+  </g>
+  <defs>
+    <marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#5b6a78"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="514" width="880" height="44" rx="8" fill="#f4f7fa" stroke="#9fb4c9" stroke-width="1.5"/>
+  <text x="480" y="533" text-anchor="middle" font-size="12.5" fill="#20303c">要点：停泵同时触发遥控侧「辅机缺失」保护（2.5 s）与 K-Chief 滑油低压测点安保动作，停车锁存后须人工把车钟拉回 STOP 复位；</text>
+  <text x="480" y="550" text-anchor="middle" font-size="12.5" fill="#20303c">恢复时严格按「先起动 1# 滑油泵 → 再把两台泵方式打回自动」顺序操作；主机停车时滑油系统与缸套水页面柴油机状态同步停车。</text>
+</svg>
