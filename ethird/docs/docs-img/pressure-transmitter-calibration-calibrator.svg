@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="700" fill="#ffffff"/>
+  <text x="40" y="34" font-size="21" font-weight="bold" fill="#1f2d3d">图 2  过程校验仪（726 型）的使用与 MEASURE-mA LOOP 接线</text>
+
+  <!-- 校验仪机身 -->
+  <rect x="60" y="60" width="320" height="520" rx="18" fill="#f5b81c" stroke="#b8860b" stroke-width="3"/>
+  <text x="82" y="92" font-size="20" font-weight="bold" fill="#1a1a1a">FLUKE</text>
+  <text x="310" y="88" text-anchor="end" font-size="17" font-weight="bold" fill="#1a1a1a">726</text>
+  <text x="310" y="104" text-anchor="end" font-size="9" fill="#1a1a1a">PRECISION CALIBRATOR</text>
+
+  <!-- 显示屏 -->
+  <rect x="80" y="120" width="280" height="170" rx="4" fill="#c8d8be" stroke="#111" stroke-width="2"/>
+  <text x="94" y="146" font-size="11" fill="#2b3a24">MEASURE  LOOP</text>
+  <text x="230" y="186" text-anchor="middle" font-size="32" font-family="monospace" font-weight="bold" fill="#1d2b16">12.00 LOOP</text>
+  <text x="94" y="226" font-size="11" fill="#2b3a24">MEASURE</text>
+  <text x="230" y="264" text-anchor="middle" font-size="25" font-family="monospace" font-weight="bold" fill="#1d2b16">12.00 mA LOOP</text>
+
+  <!-- 按键 -->
+  <rect x="86" y="306" width="56" height="28" rx="3" fill="#1e6b1e" stroke="#111"/>
+  <text x="114" y="324" text-anchor="middle" font-size="10" fill="#dfffe0">Power</text>
+  <rect x="152" y="306" width="72" height="28" rx="3" fill="#4a4a4a" stroke="#ffea58" stroke-width="2"/>
+  <text x="188" y="318" text-anchor="middle" font-size="8" fill="#ffffff">V mA</text>
+  <text x="188" y="329" text-anchor="middle" font-size="8" fill="#ffffff">LOOP</text>
+  <rect x="234" y="306" width="66" height="28" rx="3" fill="#4a4a4a" stroke="#111"/>
+  <text x="267" y="320" text-anchor="middle" font-size="8" fill="#c3f920">GAS</text>
+  <text x="267" y="330" text-anchor="middle" font-size="8" fill="#c3f920">pressure</text>
+
+  <rect x="86" y="346" width="56" height="58" rx="4" fill="#1a4e8a" stroke="#ffea58" stroke-width="2"/>
+  <text x="114" y="368" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">MEAS</text>
+  <line x1="92" y1="375" x2="136" y2="375" stroke="#88aadd"/>
+  <text x="114" y="392" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">SOURCE</text>
+  <rect x="152" y="346" width="66" height="28" rx="3" fill="#4a4a4a" stroke="#ffea58" stroke-width="2"/>
+  <text x="185" y="364" text-anchor="middle" font-size="10" fill="#ffff66">V  mA</text>
+  <rect x="228" y="346" width="72" height="28" rx="3" fill="#4a4a4a" stroke="#111"/>
+  <text x="264" y="364" text-anchor="middle" font-size="9" fill="#ffff66">PRESSURE</text>
+  <rect x="152" y="380" width="66" height="24" rx="3" fill="#4a4a4a" stroke="#111"/>
+  <text x="185" y="396" text-anchor="middle" font-size="9" fill="#ffff66">TC</text>
+  <rect x="228" y="380" width="72" height="24" rx="3" fill="#4a4a4a" stroke="#111"/>
+  <text x="264" y="396" text-anchor="middle" font-size="9" fill="#ffff66">RTD</text>
+
+  <!-- 底部接线柱 -->
+  <text x="100" y="494" text-anchor="middle" font-size="9" fill="#3a2a00">SOURCE / MEASURE</text>
+  <text x="292" y="494" text-anchor="middle" font-size="9" fill="#3a2a00">MEASURE</text>
+  <circle cx="118" cy="522" r="10" fill="#c00" stroke="#111" stroke-width="2"/><circle cx="118" cy="522" r="5" fill="#1a1a1a"/>
+  <circle cx="158" cy="522" r="10" fill="#c00" stroke="#111" stroke-width="2"/><circle cx="158" cy="522" r="5" fill="#1a1a1a"/>
+  <circle cx="198" cy="522" r="10" fill="#c00" stroke="#111" stroke-width="2"/><circle cx="198" cy="522" r="5" fill="#1a1a1a"/>
+  <circle cx="238" cy="522" r="10" fill="#222" stroke="#111" stroke-width="2"/><circle cx="238" cy="522" r="5" fill="#555"/>
+  <circle cx="298" cy="522" r="12" fill="#d40d0d" stroke="#111" stroke-width="2.2"/><circle cx="298" cy="522" r="5.5" fill="#1a1a1a"/>
+  <circle cx="344" cy="522" r="11" fill="#222" stroke="#111" stroke-width="2.2"/><circle cx="344" cy="522" r="5.5" fill="#555"/>
+  <text x="298" y="552" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a">V·mA LOOP</text>
+  <text x="344" y="552" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a1a1a">COM</text>
+
+  <!-- 按键说明（中部偏上，不与读数卡重叠） -->
+  <text x="420" y="126" font-size="13.5" font-weight="bold" fill="#c0392b">① 上排 V mA LOOP → LOOP</text>
+  <text x="420" y="147" font-size="12" fill="#334155">屏幕上方显示 MEASURE LOOP 与回路电流</text>
+  <text x="420" y="180" font-size="13.5" font-weight="bold" fill="#c0392b">② 下排 V mA → mA LOOP</text>
+  <text x="420" y="201" font-size="12" fill="#334155">MEAS/SOURCE 切到 MEASURE 面板后选档</text>
+  <text x="420" y="234" font-size="12" fill="#334155">MEASURE-mA LOOP 档内部提供 24V 回路供电，</text>
+  <text x="420" y="253" font-size="12" fill="#334155">同时测量回路电流（4~20mA）。</text>
+
+  <!-- 读数关系卡 -->
+  <rect x="420" y="282" width="320" height="186" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="436" y="308" font-size="14" font-weight="bold" fill="#1f4f73">读数关系（量程 0~1.0 MPa）</text>
+  <text x="436" y="332" font-size="13" fill="#1f2d3d">I(mA) = 4 + 16 × P ÷ Pmax</text>
+  <text x="436" y="358" font-size="12.5" fill="#334155">P = 0     MPa → 4.00 mA LOOP</text>
+  <text x="436" y="380" font-size="12.5" fill="#334155">P = 0.25 MPa → 8.00 mA LOOP</text>
+  <text x="436" y="402" font-size="12.5" fill="#334155">P = 0.5   MPa → 12.00 mA LOOP</text>
+  <text x="436" y="424" font-size="12.5" fill="#334155">P = 0.75 MPa → 16.00 mA LOOP</text>
+  <text x="436" y="446" font-size="12.5" fill="#334155">P = 1.0   MPa → 20.00 mA LOOP</text>
+
+  <!-- 压力变送器（接线柱在左侧）-->
+  <rect x="780" y="120" width="200" height="210" rx="12" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2.5"/>
+  <text x="880" y="112" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">压力变送器</text>
+  <rect x="808" y="130" width="144" height="30" rx="4" fill="#f1f2f6" stroke="#a4b0be"/>
+  <circle cx="880" cy="230" r="58" fill="#27ae60" stroke="#1e8449" stroke-width="4"/>
+  <circle cx="880" cy="230" r="48" fill="#000000"/>
+  <text x="880" y="236" text-anchor="middle" font-size="14" font-family="monospace" fill="#00ff00">0.500 MPa</text>
+  <circle cx="780" cy="174" r="7" fill="#e74c3c" stroke="#111"/>
+  <circle cx="780" cy="220" r="7" fill="#111" stroke="#e74c3c"/>
+  <text x="768" y="170" text-anchor="end" font-size="13" font-weight="bold" fill="#111">P(+)</text>
+  <text x="768" y="216" text-anchor="end" font-size="13" font-weight="bold" fill="#111">N(−)</text>
+  <text x="880" y="362" text-anchor="middle" font-size="12" fill="#475569">两线制：供电与信号共线</text>
+
+  <!-- 红/黑连线（绕开读数卡，从下方接入左侧端子） -->
+  <path d="M 298 534 L 298 590 L 706 590 L 706 174 L 780 174" fill="none" stroke="#e41c1c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 344 534 L 344 620 L 738 620 L 738 220 L 780 220" fill="none" stroke="#333333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="480" y="582" font-size="13" font-weight="bold" fill="#c0392b">红：V·mA LOOP(+) → P(+)</text>
+  <text x="480" y="644" font-size="13" font-weight="bold" fill="#1f2d3d">黑：COM(−) → N(−)</text>
+
+  <text x="40" y="682" font-size="12.5" fill="#334155">使用顺序：工具栏「选择仪表」调出过程校验仪 → MEAS/SOURCE 确认 MEASURE 面板 → V mA LOOP 选 LOOP（上排）→ V mA 选 mA LOOP（下排）。</text>
+</svg>

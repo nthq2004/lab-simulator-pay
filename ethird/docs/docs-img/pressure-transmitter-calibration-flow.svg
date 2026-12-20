@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="700" viewBox="0 0 1040 700" font-family="'Microsoft YaHei','SimHei',sans-serif">
+  <rect x="0" y="0" width="1040" height="700" fill="#ffffff"/>
+  <text x="40" y="34" font-size="21" font-weight="bold" fill="#1f2d3d">图 3  压力变送器的校对 · 气路接线与操作流程</text>
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#2c6f9e"/>
+    </marker>
+  </defs>
+
+  <!-- ── 气路 ── -->
+  <text x="40" y="86" font-size="14" font-weight="bold" fill="#2c3e50">气路：空气瓶 → 截止阀 → 调压阀 → 三通转换阀（a 调压阀侧）→ 压力变送器；压力校验台 → 三通转换阀（b 校验台侧）</text>
+
+  <rect x="40" y="104" width="112" height="66" rx="8" fill="#eaf1f8" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="96" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">空气瓶</text>
+  <text x="96" y="151" text-anchor="middle" font-size="12" fill="#334155">5 MPa</text>
+
+  <line x1="152" y1="137" x2="186" y2="137" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="190" y="104" width="104" height="66" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="242" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">截止阀</text>
+  <text x="242" y="151" text-anchor="middle" font-size="12" fill="#334155">打开：送气</text>
+
+  <line x1="294" y1="137" x2="326" y2="137" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="330" y="104" width="136" height="66" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="398" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">调压阀</text>
+  <text x="398" y="148" text-anchor="middle" font-size="12" fill="#334155">设定 0.5 MPa</text>
+  <text x="398" y="163" text-anchor="middle" font-size="10.5" fill="#64748b">输出 = min(输入, 设定)</text>
+
+  <line x1="466" y1="137" x2="486" y2="137" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="486" y="98" width="180" height="80" rx="8" fill="#e8f6ee" stroke="#1e8449" stroke-width="2.2"/>
+  <text x="576" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#145a32">三通转换阀</text>
+  <text x="576" y="137" text-anchor="middle" font-size="10.5" fill="#145a32">a 调压阀侧（默认）/ b 校验台侧</text>
+  <text x="576" y="153" text-anchor="middle" font-size="11" fill="#33691e">默认转到调压阀侧</text>
+  <text x="576" y="168" text-anchor="middle" font-size="10.5" fill="#33691e">公共口 c → 压力变送器</text>
+
+  <line x1="666" y1="137" x2="690" y2="137" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="694" y="104" width="190" height="66" rx="8" fill="#fff4e6" stroke="#b8860b" stroke-width="2"/>
+  <text x="789" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#7d5a00">压力变送器</text>
+  <text x="789" y="149" text-anchor="middle" font-size="12" fill="#5d4a00">0~1.0 MPa → 4~20 mA（两线制）</text>
+
+  <!-- 压力校验台 → 三通转换阀 b 侧 -->
+  <rect x="470" y="240" width="220" height="74" rx="8" fill="#eef2f5" stroke="#2c6f9e" stroke-width="2"/>
+  <text x="580" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4f73">压力校验台（被检表接口①）</text>
+  <text x="580" y="286" text-anchor="middle" font-size="11.5" fill="#334155">手压杆粗调 + 微调旋转手柄 + 泄压阀</text>
+  <text x="580" y="302" text-anchor="middle" font-size="11.5" fill="#334155">标准压力表（立柱伸出台面）</text>
+  <line x1="576" y1="240" x2="576" y2="182" stroke="#2c6f9e" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="586" y="212" font-size="12" font-weight="bold" fill="#2c6f9e">b 校验台侧</text>
+
+  <!-- 过程校验仪 → 压力变送器（电气） -->
+  <rect x="720" y="240" width="200" height="74" rx="8" fill="#fff8e1" stroke="#b8860b" stroke-width="2"/>
+  <text x="820" y="264" text-anchor="middle" font-size="14" font-weight="bold" fill="#7d5a00">过程校验仪</text>
+  <text x="820" y="284" text-anchor="middle" font-size="12" fill="#5d4a00">MEASURE-mA LOOP（24 V 回路）</text>
+  <text x="820" y="302" text-anchor="middle" font-size="11.5" fill="#5d4a00">V·mA LOOP(+)→P(+)；COM→N(−)</text>
+  <line x1="760" y1="240" x2="760" y2="176" stroke="#e41c1c" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="876" y1="240" x2="876" y2="176" stroke="#333333" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="702" y="210" font-size="11.5" fill="#c0392b">红→P(+)</text>
+  <text x="886" y="212" font-size="11.5" fill="#1f2d3d">黑→N(−)</text>
+
+  <!-- ── 操作流程 8 步 ── -->
+  <text x="40" y="366" font-size="16" font-weight="bold" fill="#1f2d3d">操作流程（操作项目：1. 压力变送器的校对）</text>
+
+  <g font-family="'Microsoft YaHei','SimHei',sans-serif">
+    <!-- 第 1 行 -->
+    <rect x="40" y="384" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="154" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">① 调出校验仪</text>
+    <text x="154" y="428" text-anchor="middle" font-size="11.5" fill="#334155">切到 MEASURE-mA LOOP</text>
+    <text x="154" y="448" text-anchor="middle" font-size="11" fill="#64748b">V mA LOOP→LOOP；V mA→mA LOOP</text>
+
+    <line x1="268" y1="423" x2="290" y2="423" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="294" y="384" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="408" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">② 接好线路</text>
+    <text x="408" y="428" text-anchor="middle" font-size="11.5" fill="#334155">动画接线：气路 5 根 + 校验仪 2 根</text>
+    <text x="408" y="448" text-anchor="middle" font-size="11" fill="#64748b">空气瓶→…→变送器；LOOP/COM→P/N</text>
+
+    <line x1="522" y1="423" x2="544" y2="423" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="548" y="384" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="662" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">③ 开截止阀、调压 0.5 MPa</text>
+    <text x="662" y="428" text-anchor="middle" font-size="11.5" fill="#334155">观察变送器显示 0.500 MPa</text>
+    <text x="662" y="448" text-anchor="middle" font-size="11" fill="#64748b">三通转换阀转到校验台侧（b）</text>
+
+    <line x1="776" y1="423" x2="798" y2="423" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="802" y="384" width="198" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="901" y="408" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">④ 点击泄压阀</text>
+    <text x="901" y="428" text-anchor="middle" font-size="11.5" fill="#334155">确保初始压力为 0</text>
+    <text x="901" y="448" text-anchor="middle" font-size="11" fill="#c0392b">校验仪显示 4 mA</text>
+
+    <!-- 第 2 行 -->
+    <rect x="40" y="492" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="154" y="516" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">⑤ 压力上升到 0.25 MPa</text>
+    <text x="154" y="536" text-anchor="middle" font-size="11.5" fill="#334155">手压杆点击 5 次（+0.05/次）</text>
+    <text x="154" y="556" text-anchor="middle" font-size="11.5" fill="#c0392b">观察输出电流 8 mA</text>
+
+    <line x1="268" y1="531" x2="290" y2="531" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="294" y="492" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="408" y="516" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">⑥ 压力上升到 0.5 MPa</text>
+    <text x="408" y="536" text-anchor="middle" font-size="11.5" fill="#334155">继续手压杆加压</text>
+    <text x="408" y="556" text-anchor="middle" font-size="11.5" fill="#c0392b">观察输出电流 12 mA</text>
+
+    <line x1="522" y1="531" x2="544" y2="531" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="548" y="492" width="228" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="662" y="516" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">⑦ 压力上升到 0.75 MPa</text>
+    <text x="662" y="536" text-anchor="middle" font-size="11.5" fill="#334155">继续手压杆加压</text>
+    <text x="662" y="556" text-anchor="middle" font-size="11.5" fill="#c0392b">观察输出电流 16 mA</text>
+
+    <line x1="776" y1="531" x2="798" y2="531" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="802" y="492" width="198" height="78" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+    <text x="901" y="516" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2d3d">⑧ 压力上升到 1.0 MPa</text>
+    <text x="901" y="536" text-anchor="middle" font-size="11.5" fill="#334155">满量程点</text>
+    <text x="901" y="556" text-anchor="middle" font-size="11.5" fill="#c0392b">观察输出电流 20 mA</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="600" width="960" height="72" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="56" y="626" font-size="13" fill="#1f2d3d">理论关系：I(mA) = 4 + 16 × P ÷ Pmax　　误差 δ = I测 − I理　　引用误差 γ = δ ÷ 16 × 100 %</text>
+  <text x="56" y="650" font-size="12.5" fill="#334155">校准点覆盖量程的 0%、25%、50%、75%、100%（对应 4、8、12、16、20 mA）；读数待校验仪与变送器示值稳定后记录。</text>
+</svg>
