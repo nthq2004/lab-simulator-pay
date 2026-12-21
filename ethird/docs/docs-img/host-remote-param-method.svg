@@ -29,19 +29,19 @@
       <text x="52" y="129" font-size="13.5" font-weight="bold" fill="#123a5c">② 权限：Misc → User Access → 选级别 → 输入密码 → OK</text>
 
       <rect x="40" y="164" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
-      <text x="52" y="183" font-size="13.5" font-weight="bold" fill="#123a5c">③ 入口：Limiters → Set Limiter；或 Param. Change → 功能组</text>
+      <text x="52" y="183" font-size="13.5" font-weight="bold" fill="#123a5c">③ 入口：Misc Menu → Param Change → Main Function Overview</text>
 
       <rect x="40" y="218" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
-      <text x="52" y="237" font-size="13.5" font-weight="bold" fill="#123a5c">④ 查看/选参数：Main Function → Sub Function → 参数页</text>
+      <text x="52" y="237" font-size="13.5" font-weight="bold" fill="#123a5c">④ 选功能组：Sub Function Overview → 点选子功能进参数页</text>
 
       <rect x="40" y="272" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
-      <text x="52" y="291" font-size="13.5" font-weight="bold" fill="#123a5c">⑤ 编辑：旋钮移到 Manual RPM Limiter 等字段，按一下激活</text>
+      <text x="52" y="291" font-size="13.5" font-weight="bold" fill="#123a5c">⑤ 编辑：双击右侧白色参数框（灰底只读框不可改）</text>
 
       <rect x="40" y="326" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
-      <text x="52" y="345" font-size="13.5" font-weight="bold" fill="#123a5c">⑥ 改值：旋转旋钮调值 → 再按旋钮输入/确认新值</text>
+      <text x="52" y="345" font-size="13.5" font-weight="bold" fill="#123a5c">⑥ 改值：输入新值 → 回车确认（Esc 取消）；翻页用 Next/Prev</text>
 
       <rect x="40" y="380" width="520" height="28" rx="5" fill="#eaf3fb" stroke="#2f6fa8" stroke-width="1.5"/>
-      <text x="52" y="399" font-size="13.5" font-weight="bold" fill="#123a5c">⑦ 复核：Sub Functions/Main Functions 返回，回读并试运行记录</text>
+      <text x="52" y="399" font-size="13.5" font-weight="bold" fill="#123a5c">⑦ 复核：Sub Functions / Main Functions / Home 返回并回读记录</text>
     </g>
 
     <!-- 右侧实船要点 -->
@@ -49,13 +49,13 @@
       <rect x="610" y="60" width="258" height="360" rx="10" fill="#fff8e8" stroke="#d9a640" stroke-width="1.5"/>
       <text x="626" y="88" font-size="15" font-weight="bold" fill="#8a5a00">AutoChief C20 实船要点</text>
       <text x="626" y="116" font-size="12.5" fill="#5b4200">· 操作件：触摸屏 + 右旋/按压</text>
-      <text x="640" y="134" font-size="12.5" fill="#5b4200">多功能旋钮，不是鼠标双击</text>
-      <text x="626" y="162" font-size="12.5" fill="#5b4200">· Limiters → Set Limiter 内</text>
-      <text x="640" y="180" font-size="12.5" fill="#5b4200">可调 Manual RPM Limiter、</text>
-      <text x="640" y="198" font-size="12.5" fill="#5b4200">Manual Fuel Limiter</text>
-      <text x="626" y="226" font-size="12.5" fill="#5b4200">· 其他调速/主机参数走</text>
-      <text x="640" y="244" font-size="12.5" fill="#5b4200">Param. Change → Main/Sub</text>
-      <text x="640" y="262" font-size="12.5" fill="#5b4200">Function 两级画面</text>
+      <text x="640" y="134" font-size="12.5" fill="#5b4200">多功能旋钮（实船不是鼠标）</text>
+      <text x="626" y="162" font-size="12.5" fill="#5b4200">· 参数查看/修改统一走</text>
+      <text x="640" y="180" font-size="12.5" fill="#5b4200">Misc Menu → Param Change</text>
+      <text x="640" y="198" font-size="12.5" fill="#5b4200">Main → Sub → 参数页</text>
+      <text x="626" y="226" font-size="12.5" fill="#5b4200">· 参数页：Page x of y + Tag；</text>
+      <text x="640" y="244" font-size="12.5" fill="#5b4200">白框可改，灰框只读；</text>
+      <text x="640" y="262" font-size="12.5" fill="#5b4200">模拟器双击改、回车确认</text>
       <text x="626" y="290" font-size="12.5" fill="#5b4200">· Engine Data 调试时设定，</text>
       <text x="640" y="308" font-size="12.5" fill="#5b4200">船上不可随意修改</text>
       <text x="626" y="336" font-size="12.5" fill="#5b4200">· Cancel SHD / SLD / Limits</text>
@@ -64,7 +64,7 @@
       <text x="640" y="400" font-size="12.5" fill="#5b4200">而异，以本船说明书为准</text>
     </g>
 
-    <text x="40" y="464" font-size="12.5" fill="#5b6b7a">注：本流程依据 Kongsberg AutoChief C20 操作说明整理（限速/燃油限制在 Limiters；</text>
-    <text x="40" y="484" font-size="12.5" fill="#5b6b7a">参数变更在 Param. Change）。教学模拟器界面与实船不同，不能照搬。</text>
+    <text x="40" y="470" font-size="12.5" fill="#5b6b7a">注：参数查看与修改统一走 Misc Menu → Param. Change（Main Function Overview → Sub Function Overview → 参数页）；</text>
+    <text x="40" y="492" font-size="12.5" fill="#5b6b7a">Limiters 菜单不再用于参数修改。教学模拟器界面与实船不同，不能照搬。</text>
   </g>
 </svg>
