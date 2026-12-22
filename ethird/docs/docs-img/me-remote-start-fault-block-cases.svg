@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="632" viewBox="0 0 1100 632">
+  <rect width="1100" height="632" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">起动闭锁（Start Blocked）典型原因与现象对照</text>
+
+    <!-- 表头 -->
+    <rect x="20" y="48" width="1060" height="40" rx="6" fill="#123a5c"/>
+    <g font-size="13.2" font-weight="bold" fill="#ffffff">
+      <text x="42" y="74">#</text>
+      <text x="74" y="74">故障 / 原因</text>
+      <text x="354" y="74">装置上的现象</text>
+      <text x="634" y="74">Engine State 指示</text>
+      <text x="884" y="74">处理要点</text>
+    </g>
+
+    <!-- 行数据 -->
+    <g font-size="12.4">
+      <!-- 1 -->
+      <rect x="20" y="90" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="118">1</text>
+      <text x="74" y="118">主空气瓶出口阀1未打开（或瓶内无气压）</text>
+      <text x="354" y="110">压力传感器测不到压力，</text>
+      <text x="354" y="127">起动空气压力 &lt; 2 MPa</text>
+      <text x="634" y="110" fill="#a61b1b">START FAIL/BLOCK：</text>
+      <text x="634" y="128" fill="#a61b1b">Start air pressure low</text>
+      <text x="884" y="110">打开出口阀1（压缩空气</text>
+      <text x="884" y="127">系统页），压力回到 3 MPa</text>
+      <!-- 2 -->
+      <rect x="20" y="136" width="1060" height="46" fill="#ffffff"/>
+      <text x="42" y="164">2</text>
+      <text x="74" y="164">转速探头1故障</text>
+      <text x="354" y="164">转速信号丢失 / 失真，起动闭锁</text>
+      <text x="634" y="164" fill="#a61b1b">START FAIL/BLOCK：RPM detector fail</text>
+      <text x="884" y="156">检查、更换探头，恢复</text>
+      <text x="884" y="173">转速信号回路</text>
+      <!-- 3 -->
+      <rect x="20" y="182" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="210">3</text>
+      <text x="74" y="210">主起动阀在「阻塞」位（不在工作位）</text>
+      <text x="354" y="210">起动空气被主起动阀隔断，不能转车</text>
+      <text x="634" y="210" fill="#a61b1b">Main start valve blocked</text>
+      <text x="884" y="210">气动操纵页按「工作」键</text>
+      <!-- 4 -->
+      <rect x="20" y="228" width="1060" height="46" fill="#ffffff"/>
+      <text x="42" y="256">4</text>
+      <text x="74" y="256">空气分配器在切断位（右位）</text>
+      <text x="354" y="256">起动空气送不到气缸起动阀</text>
+      <text x="634" y="256" fill="#a61b1b">Start air distributor blocked</text>
+      <text x="884" y="256">扳回空气分配器工作位</text>
+      <!-- 5 -->
+      <rect x="20" y="274" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="302">5</text>
+      <text x="74" y="302">盘车机未脱开（联锁）</text>
+      <text x="354" y="302">联锁机械阀切断控制气路</text>
+      <text x="634" y="302" fill="#a61b1b">Turning gear engaged</text>
+      <text x="884" y="302">脱开盘车机后再起动</text>
+      <!-- 6 -->
+      <rect x="20" y="320" width="1060" height="46" fill="#ffffff"/>
+      <text x="42" y="348">6</text>
+      <text x="74" y="348">控制空气被卸放（控制气源阀上位）</text>
+      <text x="354" y="340">控制空气 0.0 bar，</text>
+      <text x="354" y="357">气动先导阀无气、不能换向</text>
+      <text x="634" y="348" fill="#a61b1b">Control air vented（Engine State）</text>
+      <text x="884" y="340">控制气源阀扳到下位</text>
+      <text x="884" y="357">（导通，7 bar）</text>
+      <!-- 7 -->
+      <rect x="20" y="366" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="394">7</text>
+      <text x="74" y="394">辅机未投入：滑油压力低、缸套水进口</text>
+      <text x="354" y="386">安保 / 辅机联锁动作，</text>
+      <text x="354" y="403">燃油切断、主机关闭</text>
+      <text x="634" y="394" fill="#a61b1b">Engine Tripped（Shut Down 页原因亮）</text>
+      <text x="884" y="386">先恢复滑油泵 / 缸套水泵</text>
+      <text x="884" y="403">/ HPS 运行，再复位</text>
+      <!-- 8 -->
+      <rect x="20" y="412" width="1060" height="46" fill="#ffffff"/>
+      <text x="42" y="432">8</text>
+      <text x="74" y="432">液压控制油压力低（HPS 动力泵未运行）</text>
+      <text x="354" y="432">EICU A/B 不可越控停车原因成立</text>
+      <text x="634" y="432" fill="#a61b1b">Engine Tripped：EICU A/B SHUTDOWN</text>
+      <text x="884" y="432">起动 HPS 动力泵建压</text>
+      <!-- 9 -->
+      <rect x="20" y="458" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="486">9</text>
+      <text x="74" y="486">备车辅机未就绪：辅助鼓风机/HPS 未运行，</text>
+      <text x="354" y="478">备车条件不满足，</text>
+      <text x="354" y="495">状态条 Eng. Not Ready</text>
+      <text x="634" y="486" fill="#a61b1b">Engine not ready / Ready for Start 不亮</text>
+      <text x="884" y="478">投鼓风机/HPS；驾驶台操纵时</text>
+      <text x="884" y="495">副车钟由 FWE 切到 Standby</text>
+      <!-- 10 -->
+      <rect x="20" y="504" width="1060" height="46" fill="#ffffff"/>
+      <text x="42" y="532">10</text>
+      <text x="74" y="532">调速器断开（机旁锁定臂在应急、压紧手轮</text>
+      <text x="354" y="524">调速器不在控油，</text>
+      <text x="354" y="541">油门由手轮 B 控制</text>
+      <text x="634" y="532" fill="#a61b1b">Governor disconnected</text>
+      <text x="884" y="524">压紧手轮松开、锁定臂回遥控，</text>
+      <text x="884" y="541">把油门交回电动执行器</text>
+      <!-- 11 -->
+      <rect x="20" y="550" width="1060" height="46" fill="#f7f9fb"/>
+      <text x="42" y="578">11</text>
+      <text x="74" y="578">换向未完成（换向车钟在停车位 / 凸轮方向</text>
+      <text x="354" y="570">起动空气进不到气缸或</text>
+      <text x="354" y="587">凸轮方向与车令不一致</text>
+      <text x="634" y="578" fill="#a61b1b">Start Blocked（无单独列出的原因灯）</text>
+      <text x="884" y="570">换向车钟打到正/倒车，</text>
+      <text x="884" y="587">待凸轮换向到位（约 1 s）</text>
+    </g>
+
+    <text x="20" y="620" font-size="12.5" fill="#64748b">共同特征：起动程序尚未开始（主机不转车，转速保持 0），Start Blocked 立即亮红；排除原因后无需拉 STOP，重新推车钟即可起动。</text>
+  </g>
+</svg>

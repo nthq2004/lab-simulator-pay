@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的起动故障分析</title>
+<meta name="description" content="对象：MAN B&amp;W 主机 Kongsberg AC 20 / AC 600 主机遥控系统。本工程教学模拟器含两条操作流程：①「主机遥控起动闭锁故障的判别和排除」；②「主机遥控系统起动发火失败的判别和排除」。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B5%B7%E5%8A%A8%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的起动故障分析">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的起动故障分析">
+<meta property="og:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AC 20 / AC 600 主机遥控系统。本工程教学模拟器含两条操作流程：①「主机遥控起动闭锁故障的判别和排除」；②「主机遥控系统起动发火失败的判别和排除」。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B5%B7%E5%8A%A8%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的起动故障分析">
+<meta name="twitter:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AC 20 / AC 600 主机遥控系统。本工程教学模拟器含两条操作流程：①「主机遥控起动闭锁故障的判别和排除」；②「主机遥控系统起动发火失败的判别和排除」。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的起动故障分析", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B5%B7%E5%8A%A8%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90"}]}, {"@type": "Article", "headline": "主机遥控系统的起动故障分析", "description": "对象：MAN B&amp;W 主机 Kongsberg AC 20 / AC 600 主机遥控系统。本工程教学模拟器含两条操作流程：①「主机遥控起动闭锁故障的判别和排除」；②「主机遥控系统起动发火失败的判别和排除」。…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B5%B7%E5%8A%A8%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的起动故障分析</span></nav>
+  <a class="to-sim" href="../zdh4-5.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的起动故障分析</h1>
+<blockquote>
+<p>对象：MAN B&amp;W 主机 Kongsberg <strong>AC 20 / AC 600</strong> 主机遥控系统。本工程教学模拟器含两条操作流程：①「主机遥控起动闭锁故障的判别和排除」；②「主机遥控系统起动发火失败的判别和排除」。每条流程只设了<strong>两种典型故障</strong>（起动闭锁：主空气瓶出口阀1未打开、转速探头1故障；发火失败：高压油泵喷油器故障、空气分配器故障）。本文对两类故障的判别、分析与处理作系统归纳，并补充实船与模拟器中常见的更多例子，供举一反三。</p>
+</blockquote>
+<h2>一、先判别：起动闭锁还是发火失败</h2>
+<p><img src="docs-img/me-remote-start-fault-judge.svg" alt="图 1 主机遥控系统起动故障判别流程"></p>
+<p>判别关键是看<strong>起动程序是否已经开始</strong>（以驾控台 AC 20 的《Engine State》页、气动操纵系统页的转速与进气状态为准）：</p>
+<ol>
+<li><strong>推车钟到 NAV FULL 的一瞬间</strong>：若 <code>Start Blocked</code> 立即亮红、主机完全不转车（转速保持 0），属于<strong>起动闭锁</strong>。</li>
+<li><strong>若起动空气已带转</strong>（<code>Starting</code> 灯亮、转速离开 0）：起动程序已开始，接着看转速形态——<ul>
+<li>转速升到发火转速 <strong>25 rpm</strong> 后，起动空气切断、转速迅速跌回 0，自动重试：第 2、3 次起动 <code>Repeated Start</code> 灯亮，连续 3 次失败后 <code>Repeated Start</code> 熄灭、<code>3 Starts failed</code> 亮 → <strong>A 类发火失败</strong>（喷油 / 燃烧侧）。</li>
+<li>转速始终升不到 25 rpm（约停在 5 rpm 左右），超过最长起动时间（约 24 s）后 <code>Start too long</code> 亮 → <strong>B 类发火失败</strong>（起动空气侧）。</li>
+</ul>
+</li>
+<li>两种故障最终都会出现 <code>START FAIL/BLOCK, ACTIVE</code> 报警与 <code>Start Blocked</code>，不能只看这一条报警，要按上面两步区分。</li>
+</ol>
+<h2>二、起动闭锁（Start Blocked）的判别、分析与处理</h2>
+<p><strong>判别</strong>：车钟推离 STOP 后主机不转车、转速为 0，<code>Start Blocked</code> 立即亮；在 Engine State 页的 <code>START FAIL/BLOCK</code> 与 <code>ENGINE NOT READY</code> 栏查具体原因灯，并结合气动操纵系统页（主起动阀工作/阻塞灯、空气分配器阀位、控制空气压力、盘车机、调速器）和压缩空气系统页（起动空气压力）定位。</p>
+<p><img src="docs-img/me-remote-start-fault-block-cases.svg" alt="图 2 起动闭锁典型原因与现象对照"></p>
+<p><strong>典型例子</strong>（前两例为流程 1 演示的故障，其余为常见扩展例子）：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>故障 / 原因</th>
+<th>Engine State 指示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>主空气瓶出口阀1未打开（或瓶内无气）→ 压力传感器测不到压力，起动空气 &lt; 2 MPa（流程 1 故障 1；也可在压缩空气系统页手动关/开出口阀1 复现）</td>
+<td><code>Start air pressure low</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>转速探头1故障 → 转速信号丢失（流程 1 故障 2）</td>
+<td><code>RPM detector fail</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>主起动阀在「阻塞」位（不在工作位）</td>
+<td><code>Main start valve blocked</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>空气分配器在切断位（右位），起动空气到不了气缸起动阀</td>
+<td><code>Start air distributor blocked</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>盘车机未脱开，联锁机械阀切断控制气路</td>
+<td><code>Turning gear engaged</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>控制空气被卸放（控制气源阀上位），控制空气 0 bar、气动阀不能换向</td>
+<td><code>Control air vented</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>辅机未投入：主机滑油压力低、缸套冷却水进口压力低、液压控制油压力低（HPS 未建压）</td>
+<td><code>Engine Tripped</code>（Shut Down 页对应原因亮）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>备车辅机未就绪：辅助鼓风机 / HPS 未运行；或驾驶台操纵时副车钟在 FWE（完车）</td>
+<td><code>Engine not ready</code>、<code>Ready for Start</code> 不亮</td>
+</tr>
+<tr>
+<td>9</td>
+<td>调速器断开：机旁锁定臂在应急、压紧手轮压紧、手轮 B 接手油门拉杆</td>
+<td><code>Governor disconnected</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>换向未完成：换向车钟在停车位，或凸轮方向与车令不一致</td>
+<td><code>Start Blocked</code>（无单独原因灯）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>起动空气压力低于 2 MPa 整定值（含出口阀开度不足、泄漏）</td>
+<td><code>Start air pressure low</code></td>
+</tr>
+</tbody></table>
+<p><strong>分析</strong>：起动闭锁是<strong>起动前的联锁保护</strong>——空气压力、转速探头、主起动阀/空气分配器阀位、盘车机、控制空气、辅机运行、备车工况、调速器状态等任一条件不满足，遥控系统即不允许起动程序开始：不供起动空气、不喷油，转速始终为 0。闭锁本身是保护，应查明并排除原因，不得强行起动。</p>
+<p><strong>处理</strong>：</p>
+<ol>
+<li>按原因灯与各页指示定位：故障设置类故障在「故障设置」中取消勾选；装置类故障在对应页面手动恢复（开出口阀1、主起动阀按「工作」、空气分配器扳回工作位、脱开盘车机、控制气源阀扳到下位、起动滑油泵/缸套水泵/HPS 等）。</li>
+<li>驾控台按「消音」→ 按「ACK」复位报警（故障仍在时 ACK 只把报警转黄，不清除）。</li>
+<li>确认状态条 <code>Eng. Ready</code>、Engine State 的 <code>Ready for Start</code> 重新亮起，再推车钟起动主机。</li>
+<li>闭锁期间起动程序从未开始，一般<strong>不需要拉回 STOP</strong>；若报警转为 <code>START FAIL/BLOCK, NORMAL</code> 未确认，按 ACK 即可清除。</li>
+</ol>
+<h2>三、发火失败（3 Starts failed / Start too long）的判别、分析与处理</h2>
+<p><strong>判别</strong>：推车钟到 NAV FULL 后起动程序已经开始（起动空气带转、转速上升），但主机不能正常点燃并维持转速，按转速形态分两类：</p>
+<p><img src="docs-img/me-remote-start-fault-fire-cases.svg" alt="图 3 起动发火失败的两类过程与典型原因"></p>
+<ul>
+<li><strong>A 类（到发火转速后熄火）</strong>：转速升到 25 rpm，调速器判定发火、切断起动空气并给起动油量，但气缸不燃烧，转速迅速跌回 0；系统自动重新起动，第 2、3 次起动时 <code>Repeated Start</code> 亮；连续 3 次失败后 <code>Repeated Start</code> 熄灭、<code>3 Starts failed</code> 亮，同时 <code>Start Blocked</code> / <code>START FAIL/BLOCK, ACTIVE</code>。</li>
+<li><strong>B 类（始终达不到发火转速）</strong>：起动空气一直带转，转速只能升到约 5 rpm 而达不到 25 rpm；超过最长起动时间（约 24 s）后 <code>Start too long</code> 亮，同时 <code>Start Blocked</code> / <code>START FAIL/BLOCK, ACTIVE</code>。</li>
+</ul>
+<p><strong>典型例子</strong>（流程 2 演示的是 A 类第 1 例与 B 类第 1 例）：</p>
+<ul>
+<li><strong>A 类（喷油 / 燃烧侧）</strong>：<ol>
+<li><strong>高压油泵喷油器故障（不喷油）</strong>——到发火转速、起动空气切断后转速迅速下降，3 次起动失败（流程 2 故障 3）。</li>
+<li>燃油阀未开、泵顶泄油阀（128 号）有气泄油——实际喷油量为 0，现象与喷油器不喷油相同（气动页「实际喷油量」柱归零）。</li>
+<li>停车电磁阀 84 未失电，起动全程断油。</li>
+<li>调速器给定异常或调速器断开（机旁调油手轮接手），起动油量不足。</li>
+<li>低温、燃油黏度大、雾化不良，起动油量不足以点燃。</li>
+</ol>
+</li>
+<li><strong>B 类（起动空气侧）</strong>：<ol>
+<li><strong>空气分配器故障</strong>——起动空气分配不到气缸，始终达不到发火转速，超时 <code>Start too long</code>（流程 2 故障 4）。</li>
+<li>起动空气压力偏低（高于 2 MPa 不闭锁，但带转无力、转速爬升很慢）。</li>
+<li>气缸起动阀卡滞 / 漏气，主、辅起动阀开度不足，起动空气流量受限。</li>
+<li>凸轮换向未到位，车令方向与凸轮位置不一致。</li>
+<li>慢转程序或限速元件误动作，起动空气流量受限。</li>
+</ol>
+</li>
+</ul>
+<p><strong>分析</strong>：正常起动过程为「起动空气带转（0 → 25 rpm）→ 到达发火转速后 84/90 电磁阀失电、空气切断 → 调速器给 30 % 起动油量 → 燃烧维持并进入转速闭环」。若<strong>喷油侧</strong>故障（A 类），空气一断又无油燃烧，转速很快跌回 0，自动重试 3 次即判 <code>3 Starts failed</code> 并闭锁；若<strong>空气侧</strong>故障（B 类），起动空气带不动或分配不到气缸，转速始终低于发火转速，调速器保持「起动」不喷油，超时即判 <code>Start too long</code> 并闭锁。可见发火失败是「已进入起动但没点着/没维持住」，与起动闭锁「根本不让起动」本质不同。</p>
+<p><strong>处理</strong>：</p>
+<ol>
+<li>看 Engine State 与转速形态，判断 A 类还是 B 类；再到气动操纵系统页看高压油泵实际喷油量、84 阀、起动空气压力、空气分配器与气缸起动阀。</li>
+<li>驾控台按「消音」→ 按「ACK」复位报警（闭锁仍在时报警只转黄、不会消失）。</li>
+<li>修复故障：故障设置在「故障设置」中取消勾选，装置类故障手动排除。</li>
+<li><strong>把车钟手柄拉回 STOP</strong>：3 次起动失败与起动时间过长都会锁存，只有车钟回 STOP 才清除闭锁（<code>startFail / startTooLong</code> 清除、<code>Start Blocked</code> 解除），已应答的报警随之自动清除。</li>
+<li>确认 <code>Ready for Start</code> / <code>Eng. Ready</code> 后，再推到 NAV FULL 重新起动，观察转速升过 25 rpm 并持续上升、<code>Running</code> 灯亮。</li>
+</ol>
+<p>流程 2 第 3、6 步即按「修复故障 → 消音 → ACK → 拉回 STOP 复位 → 再推到 NAV FULL 起动主机」的顺序演示。</p>
+<h2>四、两种故障对比与操作要点</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>起动闭锁</th>
+<th>发火失败</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发生阶段</td>
+<td>起动程序开始前</td>
+<td>起动空气已带转之后</td>
+</tr>
+<tr>
+<td>主机转速</td>
+<td>始终为 0，不转车</td>
+<td>先到 25 rpm 后回落，或始终约 5 rpm</td>
+</tr>
+<tr>
+<td>关键指示</td>
+<td><code>Start Blocked</code> 立即亮；<code>Start air pressure low</code> / <code>RPM detector fail</code> / <code>Main start valve blocked</code> / …</td>
+<td><code>3 Starts failed</code>（<code>Repeated Start</code> 第 2、3 次亮后熄）或 <code>Start too long</code>；随后 <code>Start Blocked</code></td>
+</tr>
+<tr>
+<td>主要排查方向</td>
+<td>联锁、阀位、压力、探头、备车工况</td>
+<td>喷油燃烧侧（A 类）/ 起动空气侧（B 类）</td>
+</tr>
+<tr>
+<td>复位方法</td>
+<td>排除原因后消音 + ACK</td>
+<td>消音 + ACK + <strong>车钟拉回 STOP</strong> 复位闭锁，再重新起动</td>
+</tr>
+<tr>
+<td>更多例子</td>
+<td>出口阀1未开、转速探头故障、主起动阀阻塞、空气分配器切断位、盘车机未脱开、控制空气卸放、辅机未投入…</td>
+<td>喷油器不喷油、泄油阀泄油、84 阀未失电、空气分配器故障、起动空气偏低、起动阀卡滞…</td>
+</tr>
+</tbody></table>
+<h2>五、教学流程与扩展实验</h2>
+<ul>
+<li><strong>流程 1「主机遥控起动闭锁故障的判别和排除」</strong>：依次演示主空气瓶出口阀1未打开（→ <code>Start air pressure low</code>）与转速探头1故障（→ <code>RPM detector fail</code>）的判别和恢复。</li>
+<li><strong>流程 2「主机遥控系统起动发火失败的判别和排除」</strong>：演示高压油泵喷油器故障（→ 3 次起动失败）与空气分配器故障（→ <code>Start too long</code>）的判别和恢复，末步用测试题区分两类故障。</li>
+<li><strong>扩展实验</strong>：在「故障设置」中改用本文列出的其它例子，或在压缩空气系统页、主机遥控气动操纵系统页、主机滑油/缸套冷却水页手动制造同类故障，按图 1 的流程观察 Engine State 原因灯与转速曲线。</li>
+</ul>
+<blockquote>
+<p>说明：文中数值（发火转速 25 rpm、起动空气低限 2 MPa、最长起动时间约 24 s、连续 3 次起动尝试等）按教学模拟器设定；实船控制逻辑与定值以本船 AC 20 / AC 600 说明书和操作规程为准，教学模拟器仅用于演示。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-5.html">主机遥控系统的起动故障分析（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的起动故障分析</footer>
+</body>
+</html>

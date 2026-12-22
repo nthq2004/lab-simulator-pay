@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+  <rect width="1100" height="680" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#33475b"/>
+    </marker>
+  </defs>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">主机遥控系统起动故障判别流程</text>
+
+    <!-- A：请求起动 -->
+    <rect x="350" y="56" width="340" height="44" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.8"/>
+    <text x="520" y="83" text-anchor="middle" font-size="15" font-weight="bold">车钟推至 NAV FULL，请求起动主机</text>
+    <line x1="520" y1="100" x2="520" y2="112" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- D1：起动闭锁判断 -->
+    <polygon points="520,116 710,160 520,204 330,160" fill="#fff6e5" stroke="#d97706" stroke-width="1.8"/>
+    <text x="520" y="155" text-anchor="middle" font-size="14.5" font-weight="bold">Start Blocked 立即亮红</text>
+    <text x="520" y="175" text-anchor="middle" font-size="14.5" font-weight="bold">主机完全不转车？</text>
+
+    <!-- D1 是 → 起动闭锁 -->
+    <line x1="710" y1="160" x2="752" y2="160" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="728" y="150" text-anchor="middle" font-size="13" fill="#c0392b" font-weight="bold">是</text>
+    <rect x="760" y="98" width="304" height="140" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="774" y="119" font-size="14.5" font-weight="bold" fill="#a61b1b">起动闭锁（Start Blocked）</text>
+    <text x="774" y="140" font-size="12.8">· 对照 Engine State 页原因灯：</text>
+    <text x="774" y="158" font-size="12.5">Start air pressure low / RPM detector fail</text>
+    <text x="774" y="175" font-size="12.5">Main start valve blocked</text>
+    <text x="774" y="192" font-size="12.5">Start air distributor blocked</text>
+    <text x="774" y="209" font-size="12.5">Turning gear engaged / Control air vented</text>
+    <text x="774" y="227" font-size="12.5">· 主机不喷油、不转车，起动程序不开始</text>
+    <line x1="912" y1="238" x2="912" y2="256" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="760" y="260" width="304" height="66" rx="8" fill="#eef8ee" stroke="#2e8b57" stroke-width="1.8"/>
+    <text x="774" y="284" font-size="13.8" font-weight="bold" fill="#1f6b40">排除原因 → 消音 → ACK</text>
+    <text x="774" y="306" font-size="13.5">→ 重新推车钟，Ready for Start 亮后起动</text>
+
+    <!-- D1 否 → 起动空气带转 -->
+    <line x1="520" y1="204" x2="520" y2="232" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="534" y="223" font-size="13" fill="#1f6b40" font-weight="bold">否</text>
+    <rect x="350" y="236" width="340" height="44" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.8"/>
+    <text x="520" y="263" text-anchor="middle" font-size="14.5">起动空气带转：Starting 灯亮，转速上升</text>
+    <line x1="520" y1="280" x2="520" y2="292" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- D2：能否到发火转速 -->
+    <polygon points="520,296 710,340 520,384 330,340" fill="#fff6e5" stroke="#d97706" stroke-width="1.8"/>
+    <text x="520" y="335" text-anchor="middle" font-size="14.5" font-weight="bold">转速能升到</text>
+    <text x="520" y="355" text-anchor="middle" font-size="14.5" font-weight="bold">发火转速 25 rpm？</text>
+
+    <!-- D2 否 → Start too long -->
+    <line x1="330" y1="340" x2="326" y2="340" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="338" y="330" font-size="13" fill="#c0392b" font-weight="bold">否</text>
+    <rect x="38" y="296" width="284" height="96" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="52" y="319" font-size="14" font-weight="bold" fill="#a61b1b">起动时间过长（Start too long）</text>
+    <text x="52" y="341" font-size="12.6">· 转速始终升不到发火转速（约 5 rpm）</text>
+    <text x="52" y="359" font-size="12.6">· 超过最长起动时间 → Start too long 亮</text>
+    <text x="52" y="377" font-size="12.6">· 同时 Start Blocked、Engine not ready 亮</text>
+
+    <!-- D2 是 → 切断起动空气 -->
+    <line x1="520" y1="384" x2="520" y2="410" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="534" y="402" font-size="13" fill="#1f6b40" font-weight="bold">是</text>
+    <rect x="350" y="414" width="340" height="44" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.8"/>
+    <text x="520" y="441" text-anchor="middle" font-size="14.5">到 25 rpm 后起动空气切断，电子调速器转入喷油</text>
+    <line x1="520" y1="458" x2="520" y2="470" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- D3：能否维持燃烧 -->
+    <polygon points="520,474 710,518 520,562 330,518" fill="#fff6e5" stroke="#d97706" stroke-width="1.8"/>
+    <text x="520" y="513" text-anchor="middle" font-size="14.5" font-weight="bold">转速能维持并</text>
+    <text x="520" y="533" text-anchor="middle" font-size="14.5" font-weight="bold">继续上升？</text>
+
+    <!-- D3 否 → 3 次起动失败 -->
+    <line x1="330" y1="518" x2="326" y2="518" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="338" y="508" font-size="13" fill="#c0392b" font-weight="bold">否</text>
+    <rect x="38" y="466" width="284" height="110" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="52" y="489" font-size="14" font-weight="bold" fill="#a61b1b">3 次起动失败（3 Starts failed）</text>
+    <text x="52" y="511" font-size="12.6">· 迅速熄火，转速跌回 0 后自动重新起动</text>
+    <text x="52" y="529" font-size="12.6">· 第 2、3 次起动 Repeated Start 灯亮</text>
+    <text x="52" y="547" font-size="12.6">· 3 次失败后 Repeated Start 熄灭，</text>
+    <text x="52" y="565" font-size="12.6">  3 Starts failed 亮、Start Blocked 亮</text>
+
+    <!-- D3 是 → 起动成功 -->
+    <line x1="520" y1="562" x2="520" y2="592" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="534" y="582" font-size="13" fill="#1f6b40" font-weight="bold">是</text>
+    <rect x="370" y="596" width="300" height="46" rx="8" fill="#e6f6ea" stroke="#2e8b57" stroke-width="1.8"/>
+    <text x="520" y="624" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f6b40">起动成功：Running 灯亮，转速随车令上升</text>
+
+    <!-- 底部说明 -->
+    <rect x="760" y="466" width="304" height="176" rx="8" fill="#f5f7fa" stroke="#94a3b8" stroke-width="1.4"/>
+    <text x="774" y="490" font-size="13.5" font-weight="bold" fill="#123a5c">发火失败后的复归步骤</text>
+    <text x="774" y="512" font-size="12.8">① 故障设置中取消故障（或排除装置故障）</text>
+    <text x="774" y="532" font-size="12.8">② 驾控台按「消音」→ 按「ACK」复位报警</text>
+    <text x="774" y="552" font-size="12.8">③ 把车钟手柄拉回 STOP，复位起动闭锁</text>
+    <text x="774" y="572" font-size="12.8">   （3 次失败 / 超时闭锁必须拉 STOP 才清除）</text>
+    <text x="774" y="592" font-size="12.8">④ 重新推到 NAV FULL，主机正常起动</text>
+    <text x="774" y="618" font-size="12.2" fill="#64748b">起动闭锁与发火失败的最终表现都是</text>
+    <text x="774" y="634" font-size="12.2" fill="#64748b">Start Blocked，区别在于「起动程序是否已开始」。</text>
+  </g>
+</svg>

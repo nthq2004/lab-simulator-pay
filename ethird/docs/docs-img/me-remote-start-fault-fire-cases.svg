@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">起动发火失败的两类过程与典型原因</text>
+
+    <!-- ============ 左侧转速曲线示意 ============ -->
+    <rect x="30" y="50" width="580" height="500" rx="8" fill="#f9fbfd" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="320" y="74" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#123a5c">起动过程的转速变化（示意）</text>
+
+    <!-- 坐标轴 -->
+    <line x1="80" y1="490" x2="590" y2="490" stroke="#33475b" stroke-width="1.8"/>
+    <line x1="80" y1="490" x2="80" y2="100" stroke="#33475b" stroke-width="1.8"/>
+    <text x="66" y="494" text-anchor="end" font-size="12" fill="#475569">0</text>
+    <text x="66" y="344" text-anchor="end" font-size="12" fill="#475569">25</text>
+    <text x="66" y="254" text-anchor="end" font-size="12" fill="#475569">40</text>
+    <text x="50" y="90" text-anchor="end" font-size="12" fill="#475569">rpm</text>
+    <text x="575" y="508" text-anchor="end" font-size="12" fill="#475569">t（s）</text>
+
+    <!-- 发火转速 25 rpm 线 -->
+    <line x1="80" y1="340" x2="590" y2="340" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="586" y="332" text-anchor="end" font-size="12" fill="#475569">发火转速 25 rpm</text>
+
+    <!-- 正常起动曲线（绿） -->
+    <polyline points="130,490 263,340 340,256 500,256" fill="none" stroke="#2e8b57" stroke-width="2.6"/>
+    <circle cx="263" cy="340" r="4" fill="#2e8b57"/>
+    <text x="348" y="236" font-size="12.3" fill="#1f6b40" font-weight="bold">正常：到 25 rpm 发火后继续升速</text>
+
+    <!-- A 类：3 次起动失败（红） -->
+    <polyline points="130,490 247,340 255,490" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+    <polyline points="263,490 380,340 388,490" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+    <polyline points="397,490 513,340 521,490" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+    <circle cx="247" cy="340" r="3.6" fill="#c0392b"/>
+    <circle cx="380" cy="340" r="3.6" fill="#c0392b"/>
+    <circle cx="513" cy="340" r="3.6" fill="#c0392b"/>
+    <text x="100" y="526" font-size="12.3" fill="#a61b1b" font-weight="bold">A 类：每次到 25 rpm 后起动空气切断、迅速熄火回落</text>
+    <text x="100" y="544" font-size="12.0" fill="#a61b1b">→ 3 Starts failed（第 2、3 次 Repeated Start 亮，3 次失败后熄灭）</text>
+
+    <!-- B 类：始终达不到发火转速（橙） -->
+    <polyline points="130,490 180,460 500,460" fill="none" stroke="#d97706" stroke-width="2.4"/>
+    <text x="100" y="212" font-size="12.3" fill="#a35a00" font-weight="bold">B 类（橙线）：始终在 5 rpm 左右，达不到 25 rpm</text>
+    <text x="100" y="230" font-size="12.3" fill="#a35a00" font-weight="bold">→ 超时 Start too long</text>
+
+    <!-- 说明 -->
+    <text x="100" y="150" font-size="12.5" fill="#33475b">判据：</text>
+    <text x="100" y="170" font-size="12.3" fill="#33475b">· 能到发火转速、随后熄火 → 查「喷油 / 燃烧」侧</text>
+    <text x="100" y="190" font-size="12.3" fill="#33475b">· 升不到发火转速、转速低而平稳 → 查「起动空气」侧</text>
+
+    <!-- ============ 右侧：原因归类 ============ -->
+    <rect x="630" y="50" width="446" height="232" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.6"/>
+    <text x="646" y="78" font-size="14.5" font-weight="bold" fill="#a61b1b">A 类：到发火转速后维持不住（3 Starts failed）</text>
+    <text x="646" y="104" font-size="12.8">1. 高压油泵喷油器故障——喷油器不喷油（流程典型例）</text>
+    <text x="646" y="128" font-size="12.8">2. 燃油阀未开 / 泵顶泄油阀（128 号）有气泄油</text>
+    <text x="646" y="152" font-size="12.8">3. 停车电磁阀 84 未失电，起动全程断油</text>
+    <text x="646" y="176" font-size="12.8">4. 调速器给定异常、调速器断开（转速 / 油量不足）</text>
+    <text x="646" y="200" font-size="12.8">5. 低温、燃油黏度大雾化不良，起动油量不足以点燃</text>
+    <text x="646" y="230" font-size="12.3" fill="#a61b1b">现象：转速到 25 rpm → 空气切断 → 转速迅速降到 0，</text>
+    <text x="646" y="250" font-size="12.3" fill="#a61b1b">自动重试；连续 3 次失败 → Start Blocked，需拉 STOP 复位。</text>
+    <text x="646" y="270" font-size="12.3" fill="#475569">提示：气动页可看「实际喷油量」柱是否归零、84 阀是否得电。</text>
+
+    <rect x="630" y="296" width="446" height="224" rx="8" fill="#fff5e6" stroke="#d97706" stroke-width="1.6"/>
+    <text x="646" y="324" font-size="14.5" font-weight="bold" fill="#a35a00">B 类：始终达不到发火转速（Start too long）</text>
+    <text x="646" y="350" font-size="12.8">1. 空气分配器故障——起动空气分配不到气缸（流程典型例）</text>
+    <text x="646" y="374" font-size="12.8">2. 起动空气压力偏低（高于 2 MPa 不闭锁，但带转无力）</text>
+    <text x="646" y="398" font-size="12.8">3. 气缸起动阀卡滞 / 漏气，主、辅起动阀开度不足</text>
+    <text x="646" y="422" font-size="12.8">4. 凸轮换向未到位，车令方向与凸轮位置不一致</text>
+    <text x="646" y="446" font-size="12.8">5. 慢转程序 / 限速元件误投入，起动空气流量受限</text>
+    <text x="646" y="476" font-size="12.3" fill="#a35a00">现象：起动空气一直带转但转速升不上去（约 5 rpm），</text>
+    <text x="646" y="496" font-size="12.3" fill="#a35a00">超过最长起动时间 → Start too long 亮、Start Blocked 亮。</text>
+
+    <!-- 底部处理步骤 -->
+    <rect x="30" y="558" width="1046" height="70" rx="8" fill="#eef8ee" stroke="#2e8b57" stroke-width="1.6"/>
+    <text x="48" y="588" font-size="13.8" font-weight="bold" fill="#1f6b40">发火失败的通用处理：</text>
+    <text x="196" y="588" font-size="13.4">① 消音 → ② 按 ACK 复位报警 → ③ 修复 / 清除故障（故障设置）→</text>
+    <text x="48" y="612" font-size="13.4">④ 把车钟手柄拉回 STOP（复位起动闭锁，报警自动清除）→ ⑤ 重新推到 NAV FULL，观察起动成功、Running 灯亮。</text>
+  </g>
+</svg>
