@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的控制电磁阀测试</title>
+<meta name="description" content="一、实训目标 掌握 AC 20 主机遥控系统中 MEI / ESU 驱动电磁阀组的工作特性与起动电磁阀得电条件；熟练使用数字万用表按「先电压、后电阻」方法定位并排除起动电磁阀断线故障，规范完成报警消音确认、起动闭锁复位与重新起动。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%8E%A7%E5%88%B6%E7%94%B5%E7%A3%81%E9%98%80%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的控制电磁阀测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的控制电磁阀测试">
+<meta property="og:description" content="一、实训目标 掌握 AC 20 主机遥控系统中 MEI / ESU 驱动电磁阀组的工作特性与起动电磁阀得电条件；熟练使用数字万用表按「先电压、后电阻」方法定位并排除起动电磁阀断线故障，规范完成报警消音确认、起动闭锁复位与重新起动。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%8E%A7%E5%88%B6%E7%94%B5%E7%A3%81%E9%98%80%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的控制电磁阀测试">
+<meta name="twitter:description" content="一、实训目标 掌握 AC 20 主机遥控系统中 MEI / ESU 驱动电磁阀组的工作特性与起动电磁阀得电条件；熟练使用数字万用表按「先电压、后电阻」方法定位并排除起动电磁阀断线故障，规范完成报警消音确认、起动闭锁复位与重新起动。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的控制电磁阀测试", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%8E%A7%E5%88%B6%E7%94%B5%E7%A3%81%E9%98%80%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "主机遥控系统的控制电磁阀测试", "description": "一、实训目标 掌握 AC 20 主机遥控系统中 MEI / ESU 驱动电磁阀组的工作特性与起动电磁阀得电条件；熟练使用数字万用表按「先电压、后电阻」方法定位并排除起动电磁阀断线故障，规范完成报警消音确认、起动闭锁复位与重新起动。…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%8E%A7%E5%88%B6%E7%94%B5%E7%A3%81%E9%98%80%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的控制电磁阀测试</span></nav>
+  <a class="to-sim" href="../zdh4-9.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的控制电磁阀测试</h1>
+<h2>一、实训目标</h2>
+<p>掌握 AC 20 主机遥控系统中 MEI / ESU 驱动电磁阀组的工作特性与起动电磁阀得电条件；熟练使用数字万用表按「先电压、后电阻」方法定位并排除起动电磁阀断线故障，规范完成报警消音确认、起动闭锁复位与重新起动。</p>
+<h2>二、控制回路原理与故障机理</h2>
+<p>默认进入第 7 页「AC 20 主机遥控系统控制模块」，主要设备为驾驶台车钟与急停组件、MEI 主机接口单元、电磁阀组、ESU 主机安全单元和 DGU 数字调速器；它与第 1 页驾控台面板、第 4 页气动操纵系统实时共享状态。</p>
+<p>阀组含 6 只两位三通电磁阀：90 起动、84 停车、86 正车、88 倒车、28 慢转（MEI 驱动）和 127 应急停车（ESU 驱动），<strong>工作特性完全相同</strong>：线圈额定电阻均为 <strong>120 Ω</strong>，有驱动指令时驱动端子输出 <strong>DC 24 V</strong>。线圈真正得电须同时满足：</p>
+<ol>
+<li><strong>回路无断路</strong>：驱动端子与阀组接线柱的正、负两线分别接通且未短接；</li>
+<li><strong>线圈未断线</strong>：线圈电阻为正常 120 Ω；</li>
+<li><strong>电流足够</strong>：正常回路电流约 <code>24/120 ≈ 200 mA</code>（吸合阈值 50 mA，释放阈值 40 mA）。</li>
+</ol>
+<p>得电后阀芯换向（阀组内该阀线圈变红、工作格变绿、弹簧压缩），第 4 页对应阀同步动作，下游气路才导通。</p>
+<p><img src="docs-img/solenoid-control-circuit.svg" alt="图 1 起动电磁阀控制回路与测量原理"></p>
+<p><strong>正常起动</strong>：车钟推离停车位即产生起动指令，MEI 的 051/052 端子输出 24 V 驱动 90 起动阀；90 阀换向后起动空气送入气缸带转主机，转速到发火转速 <strong>25 rpm</strong> 后自动供油点火，90 阀与 84 阀失电，主机加速到车令转速。</p>
+<p><strong>断线故障闭锁</strong>：若回路断路或线圈断线（故障 8 使线圈开路、电阻无穷大），虽有起动指令和 24 V 端电压，但电流为 0，90 阀不换向、起动空气不入缸，主机达不到发火转速（起动中则熄火掉速）。起动尝试持续超过 <strong>24 s（仿真时间）</strong> 后触发 <code>Start too long</code> 并锁存 <code>startBlocked</code> <strong>起动闭锁</strong>（与空气分配器故障同一机制）。必须把控制权所在位置的车钟拉回停车位且主机静止才能复位闭锁。</p>
+<p><img src="docs-img/solenoid-control-start-logic.svg" alt="图 2 正常起动与断线故障闭锁逻辑"></p>
+<h2>三、测量与复位规范</h2>
+<ul>
+<li><strong>先测电压、后测电阻</strong>：测电压时外部线保持接通；测电阻前必须先断开外部连接线断电隔离，严禁带电切电阻档（会读数错误并烧表）。</li>
+<li><strong>先消音消闪、后拉停复位</strong>：报警后先点「消音」消声、点「确认（ACK）」消闪并观察记录，再将车钟拉回停车位；直接拉停会提前抹掉报警状态，导致演练判不过。</li>
+<li>红表笔接 <code>VΩ</code>、黑表笔接 <code>COM</code>；电阻测量完毕后收表笔并将旋钮打回 <code>OFF</code>。</li>
+</ul>
+<h2>四、标准操作流程讲解（七步）</h2>
+<p>在「请选择操作项目」中选择 <strong>「1. 起动电磁阀断线故障的分析与排除」</strong>，可观看自动演示或选「演练」自行操作。</p>
+<p><img src="docs-img/solenoid-control-flow.svg" alt="图 3 七步操作流程总览"></p>
+<h3>步骤 1：确认备车与驾控权，触发断线故障</h3>
+<ul>
+<li><strong>操作</strong>：在第 1 页确认状态条 <code>Eng. Ready</code>（备车完成）、<code>Bridge</code>（绿色，操纵权在驾控台）、副车钟 <code>Stand By</code>、主车钟在 <code>STOP</code>；点工具栏「故障设置」勾选 <strong>「8. 起动电磁阀断线」</strong> 并点「应用设置」。</li>
+<li><strong>说明</strong>：线圈断线只影响起动执行环节，不改变备车联锁，所以注入故障后主机依然保持备车就绪、无起动闭锁，需要通过试起动才能暴露故障。</li>
+</ul>
+<h3>步骤 2：推手柄到 NAV FULL，观察起动失败</h3>
+<ul>
+<li><strong>操作</strong>：将驾控台车钟手柄推至 <strong>NAV FULL（68 rpm）</strong> 后保持不动，观察主机不起动，约 24 s（仿真时间）后点击 <code>Engine State</code> 查看故障。</li>
+<li><strong>现象</strong>：液晶页 <code>START FAIL/BLOCK</code> 栏的 <strong><code>Start too long</code> 和 <code>Start Blocked</code> 亮红</strong>，报警未确认。</li>
+<li><strong>演练判据</strong>：<code>startTooLong</code> 与 <code>startBlocked</code> 均已触发。切勿刚推上没动静就拉车钟，必须等真实超时闭锁出现。</li>
+</ul>
+<h3>步骤 3：先消音、消闪，再拉到停车位复位</h3>
+<ul>
+<li><strong>操作</strong>：依次点击驾控台底部 <strong>「消音」按钮</strong> 和 <strong>「确认（ACK）」圆钮</strong> 消除报警声与闪烁；再将手柄拉回 <strong>STOP</strong>，观察 <code>Start Blocked</code> 熄灭后点 <code>Home</code> 返回主界面。</li>
+<li><strong>演练判据</strong>：必须 <strong>已消音（<code>silenced</code>）＋已确认（<code>acked</code>）</strong>、手柄在停车位且闭锁解除。若没做消音消闪就直接拉车钟复位，本步判不过。</li>
+</ul>
+<h3>步骤 4：切电磁阀组界面，调万用表 DCV200 档接线</h3>
+<ul>
+<li><strong>操作</strong>：切到第 7 页 → 通过工具栏「选择仪表」调出「数字万用表」→ 点旋钮打到 <strong>DCV200（直流 200 V）档</strong> → 红表笔接阀组起动电磁阀 <strong><code>start_p</code>（+ 端）</strong>、黑表笔接 <strong><code>start_n</code>（− 端）</strong>，保持外部连线完好。</li>
+<li><strong>说明</strong>：停车无指令时表上为 <strong>0 V</strong> 属正常，本步只是把表接好备用。</li>
+<li><strong>演练判据</strong>：在第 7 页、表处于 <code>DCV200</code> 档且两表笔跨接在阀组 <code>start_p</code> 与 <code>start_n</code> 两端。</li>
+</ul>
+<h3>步骤 5：在页面 7 起动，验证电压正常但阀不动作</h3>
+<ul>
+<li><strong>操作</strong>：在第 7 页直接拖动左侧车钟组件上的手柄到 <strong>NAV FULL（68 rpm）</strong>，观察万用表和 90 号阀。</li>
+<li><strong>现象与诊断</strong>：万用表电压升至 <strong>约 24 V（实测约 23.98 V）</strong>，但 90 阀<strong>线圈不红、阀不动作</strong>、主机不转。电压能送到阀端说明外部线路与供电正常，<strong>可判断为起动电磁阀本身故障（断线）</strong>。</li>
+<li><strong>演练判据</strong>：<strong>手柄必须打到 NAV FULL 档才允许跳过本步</strong>。推到其它档（如 41 rpm）即便有 24 V 也不通过；已通过的条件下手柄离开 NAV FULL 同样判不满足。检测在推上后 1～2 s 内即可完成，无需等满 24 s。</li>
+</ul>
+<h3>步骤 6：断开外部线断电，电阻档测得无穷大确诊</h3>
+<ul>
+<li><strong>操作</strong>：<strong>断开 MEI 与阀组之间的两根起动电磁阀外部连接线</strong>（与 24 V 电源断电隔离，表笔仍接阀组两端不动）→ 将万用表旋钮打到<strong>电阻档（<code>2kΩ</code> 档）</strong> 测两端电阻。</li>
+<li><strong>诊断</strong>：显示 <strong><code>O.L</code>（超量程即无穷大）</strong> 而非正常的约 <code>120 Ω</code>。因外部线已断，回路里只有线圈，故<strong>确诊是线圈本身断线</strong>，彻底排除外部断线。</li>
+</ul>
+<h3>步骤 7：修复断线接好线，消音消闪复位后重新起动</h3>
+<ul>
+<li><strong>操作</strong>：<ol>
+<li>「故障设置」中<strong>取消勾选</strong>「起动电磁阀断线」并「应用设置」；</li>
+<li>收掉万用表表笔线并打回 <code>OFF</code>；</li>
+<li>用导线<strong>接回</strong> MEI 的 <code>sol_start_p</code>、<code>sol_start_n</code> 与阀组 <code>start_p</code>、<code>start_n</code>（或点「自动接线」）；</li>
+<li>在页面 7 依次点击车钟下方的 <strong>「消音」</strong> 和 <strong>「确认」</strong> 按钮 → <strong>再</strong>将手柄拉到 <strong>STOP</strong> 复位起动闭锁；</li>
+<li>再次将手柄推到 <strong>NAV FULL</strong> 起动主机，观察顶部转速屏上升。</li>
+</ol>
+</li>
+<li><strong>现象与判据</strong>：90 阀恢复得电吸合、起动空气带转主机、达到发火转速后释放进入喷油加速；满足故障已清、外部线导通、已消音确认、无闭锁且主机正常运行（转速 &gt; 28 rpm）即完成实训。</li>
+</ul>
+<h2>五、测量结果与故障定位速查</h2>
+<table>
+<thead>
+<tr>
+<th>有指令时阀两端电压</th>
+<th>断电测线圈电阻</th>
+<th>定位结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>约 24 V（正常）</td>
+<td><code>O.L</code>（∞）</td>
+<td>外部线路正常，<strong>线圈内部断线</strong>（本实训故障）</td>
+</tr>
+<tr>
+<td>约 24 V（正常）</td>
+<td>约 120 Ω</td>
+<td>线圈完好，排查阀芯机械卡阻或下游气路</td>
+</tr>
+<tr>
+<td>0 V（指令存在时）</td>
+<td>约 120 Ω</td>
+<td>线圈完好，查外部连接线断路或 MEI 无输出</td>
+</tr>
+</tbody></table>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-9.html">主机遥控系统的控制电磁阀测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的控制电磁阀测试</footer>
+</body>
+</html>
