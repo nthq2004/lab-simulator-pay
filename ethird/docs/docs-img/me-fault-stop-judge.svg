@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#33475b"/>
+    </marker>
+  </defs>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">AC 20 主机故障停车（Shut Down）判别流程</text>
+
+    <!-- 起点 -->
+    <rect x="330" y="52" width="440" height="46" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.8"/>
+    <text x="550" y="80" text-anchor="middle" font-size="14.5" font-weight="bold">主机转速迅速归零 · 报警栏出现「…, SHUTDN」</text>
+    <line x1="550" y1="98" x2="550" y2="114" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- D1 -->
+    <polygon points="550,118 760,164 550,210 340,164" fill="#fff6e5" stroke="#d97706" stroke-width="1.8"/>
+    <text x="550" y="158" text-anchor="middle" font-size="14" font-weight="bold">状态条 Eng. Not Ready 红</text>
+    <text x="550" y="178" text-anchor="middle" font-size="14" font-weight="bold">Shut Down 页 ENGINE TRIPPED 亮？</text>
+
+    <!-- 否 → 非故障停车 -->
+    <line x1="340" y1="164" x2="292" y2="164" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="316" y="154" text-anchor="middle" font-size="13" fill="#1f6b40" font-weight="bold">否</text>
+    <rect x="30" y="112" width="258" height="104" rx="8" fill="#eef8ee" stroke="#2e8b57" stroke-width="1.8"/>
+    <text x="44" y="136" font-size="14" font-weight="bold" fill="#1f6b40">不是故障停车</text>
+    <text x="44" y="158" font-size="12.6">· 正常停车 / 车钟回 STOP</text>
+    <text x="44" y="177" font-size="12.6">· 自动减速 SLD（转速压到 40 rpm）</text>
+    <text x="44" y="196" font-size="12.6">· 起动闭锁（不转车、转速为 0）</text>
+
+    <!-- 是 → 查原因 -->
+    <line x1="550" y1="210" x2="550" y2="236" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="564" y="229" font-size="13" fill="#c0392b" font-weight="bold">是</text>
+    <rect x="330" y="240" width="440" height="46" rx="8" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.8"/>
+    <text x="550" y="260" text-anchor="middle" font-size="14" font-weight="bold">驾控台 Safety System → Shut Down 页</text>
+    <text x="550" y="279" text-anchor="middle" font-size="13.5">按点亮的行定位原因（同时看 Alarm History）</text>
+
+    <!-- 分支连线 -->
+    <line x1="550" y1="286" x2="550" y2="304" stroke="#33475b" stroke-width="2"/>
+    <line x1="130" y1="304" x2="970" y2="304" stroke="#33475b" stroke-width="2"/>
+    <line x1="130" y1="304" x2="130" y2="322" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="340" y1="304" x2="340" y2="322" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="550" y1="304" x2="550" y2="322" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="760" y1="304" x2="760" y2="322" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="970" y1="304" x2="970" y2="322" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 原因卡片 1 -->
+    <rect x="24" y="326" width="212" height="196" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="36" y="348" font-size="13.5" font-weight="bold" fill="#a61b1b">J.C.F.W. INLET</text>
+    <text x="36" y="365" font-size="13.5" font-weight="bold" fill="#a61b1b">LOW PRESS</text>
+    <text x="36" y="388" font-size="12.3">缸套冷却水进口压力低</text>
+    <text x="36" y="407" font-size="12.3">· 进口管路泄漏（流程故障）</text>
+    <text x="36" y="425" font-size="12.3">· 两台冷却泵全停 / 吸入阀关</text>
+    <text x="36" y="443" font-size="12.3">· PS 断开 10 s 后停车</text>
+    <text x="36" y="465" font-size="12.3" fill="#1f6b40" font-weight="bold">查：缸套冷却水页</text>
+    <text x="36" y="483" font-size="12.3">PS / 泵出口压力 / 泄漏</text>
+    <text x="36" y="505" font-size="12.3" fill="#a61b1b">报警栏 JACKET C.F.W.</text>
+    <text x="36" y="520" font-size="12.3" fill="#a61b1b">INLET PRESS LOW, SHUTDN</text>
+
+    <!-- 原因卡片 2 -->
+    <rect x="246" y="326" width="212" height="196" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="258" y="348" font-size="13.5" font-weight="bold" fill="#a61b1b">MAIN L.O.</text>
+    <text x="258" y="365" font-size="13.5" font-weight="bold" fill="#a61b1b">LOW-LOW PRESS</text>
+    <text x="258" y="388" font-size="12.3">主机滑油低低压 / 增压器滑油</text>
+    <text x="258" y="407" font-size="12.3">· 滑油泵全停 / 过载</text>
+    <text x="258" y="425" font-size="12.3">· 滤器脏堵（10 s 后停车）</text>
+    <text x="258" y="443" font-size="12.3">· YT1226 低于下限（0.15 MPa）</text>
+    <text x="258" y="465" font-size="12.3" fill="#1f6b40" font-weight="bold">查：主机滑油系统页</text>
+    <text x="258" y="483" font-size="12.3">泵 / 压力 / 压力继电器</text>
+    <text x="258" y="505" font-size="12.3" fill="#a61b1b">报警栏 MAIN L.O.</text>
+    <text x="258" y="520" font-size="12.3" fill="#a61b1b">LOW-LOW PRESS, SHUTDN</text>
+
+    <!-- 原因卡片 3 -->
+    <rect x="468" y="326" width="164" height="196" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="480" y="348" font-size="13.5" font-weight="bold" fill="#a61b1b">OVERSPEED</text>
+    <text x="480" y="365" font-size="13.5" font-weight="bold" fill="#a61b1b">FROM RPM UNIT</text>
+    <text x="480" y="388" font-size="12.3">超速保护动作</text>
+    <text x="480" y="407" font-size="12.3">· 转速 &gt; Overspeed</text>
+    <text x="480" y="425" font-size="12.3">  Level（默认 78）</text>
+    <text x="480" y="443" font-size="12.3">· 超速试验转速超限</text>
+    <text x="480" y="465" font-size="12.3" fill="#1f6b40" font-weight="bold">查：RPM Detector</text>
+    <text x="480" y="483" font-size="12.3">动作值 / 试验开关</text>
+    <text x="480" y="505" font-size="12.3" fill="#a61b1b">报警栏 OVERSPEED</text>
+    <text x="480" y="520" font-size="12.3" fill="#a61b1b">SYS.1/2 - SW BACKUP</text>
+
+    <!-- 原因卡片 4 -->
+    <rect x="642" y="326" width="212" height="196" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="654" y="348" font-size="13.5" font-weight="bold" fill="#a61b1b">EICU A/B SHUTDOWN</text>
+    <text x="654" y="365" font-size="13.5" font-weight="bold" fill="#a61b1b">NON-CANCELLABLE</text>
+    <text x="654" y="388" font-size="12.3">液压控制油压力未建立</text>
+    <text x="654" y="407" font-size="12.3">· HPS 动力泵停机</text>
+    <text x="654" y="425" font-size="12.3">· 油压衰减 &lt; 100 bar</text>
+    <text x="654" y="443" font-size="12.3">· 应急停车亦属不可越控</text>
+    <text x="654" y="465" font-size="12.3" fill="#1f6b40" font-weight="bold">查：ME 主机页</text>
+    <text x="654" y="483" font-size="12.3">辅助鼓风机 / HPS 泵</text>
+    <text x="654" y="505" font-size="12.3" fill="#a61b1b">报警栏 EICU A/B</text>
+    <text x="654" y="520" font-size="11.4" fill="#a61b1b">SHUTDOWN NON-CANCELLABLE</text>
+
+    <!-- 原因卡片 5 -->
+    <rect x="864" y="326" width="212" height="196" rx="8" fill="#fdecec" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="876" y="348" font-size="13.5" font-weight="bold" fill="#a61b1b">EMERGENCY STOP</text>
+    <text x="876" y="365" font-size="13.5" font-weight="bold" fill="#a61b1b">SWITCH</text>
+    <text x="876" y="388" font-size="12" >任一位置 EM STOP 按下（自锁）</text>
+    <text x="876" y="407" font-size="12.3">· 驾驶台 / 集控室 / 机旁</text>
+    <text x="876" y="425" font-size="12.3">· FUEL CUT-OUT SOL. V/V</text>
+    <text x="876" y="443" font-size="12.3">  OPEN（燃油切断）</text>
+    <text x="876" y="465" font-size="12.3" fill="#1f6b40" font-weight="bold">查：Emg. Stop 页</text>
+    <text x="876" y="483" font-size="12.3">急停按钮 / 玻璃盖</text>
+    <text x="876" y="505" font-size="12.3" fill="#a61b1b">报警栏 EMERGENCY STOP</text>
+    <text x="876" y="520" font-size="12.3" fill="#a61b1b">SWITCH &lt;位置&gt;, ACTIVE</text>
+
+    <!-- 汇合：排除与复位 -->
+    <line x1="130" y1="522" x2="130" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="340" y1="522" x2="340" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="550" y1="522" x2="550" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="760" y1="522" x2="760" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="970" y1="522" x2="970" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="130" y1="556" x2="970" y2="556" stroke="#33475b" stroke-width="2"/>
+    <line x1="550" y1="556" x2="550" y2="576" stroke="#33475b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="250" y="580" width="600" height="116" rx="10" fill="#eef8ee" stroke="#2e8b57" stroke-width="2"/>
+    <text x="550" y="604" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f6b40">排除与复位：排除原因 → 消音 → ACK → 车钟拉回 STOP</text>
+    <text x="550" y="628" text-anchor="middle" font-size="13.2">① 消音（停声光）　② 按 ACK（故障仍在时只转黄、不清除）</text>
+    <text x="550" y="649" text-anchor="middle" font-size="13.2">③ 排除原因（故障设置取消勾选 / 现场页手动恢复）→ 压力、PS 恢复</text>
+    <text x="550" y="670" text-anchor="middle" font-size="13.2">④ 把拥有控制权的车钟手柄拉回 STOP → 解除 shutDown、清 jcwLowShd</text>
+    <text x="550" y="690" text-anchor="middle" font-size="13.2" fill="#1f6b40" font-weight="bold">⑤ Ready for Start / Eng. Ready 恢复 → 可重新推 NAV FULL 起动</text>
+  </g>
+</svg>

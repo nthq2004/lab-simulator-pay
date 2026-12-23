@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <rect width="1100" height="560" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">常见主机故障停车（Shut Down）原因与指示对照</text>
+
+    <!-- 表头 -->
+    <rect x="20" y="50" width="1060" height="34" fill="#123a5c"/>
+    <text x="32" y="72" font-size="14" font-weight="bold" fill="#ffffff">故障原因</text>
+    <text x="252" y="72" font-size="14" font-weight="bold" fill="#ffffff">触发路径 / 判据</text>
+    <text x="604" y="72" font-size="14" font-weight="bold" fill="#ffffff">Shut Down 页 · 报警栏</text>
+    <text x="884" y="72" font-size="14" font-weight="bold" fill="#ffffff">排除与复位</text>
+
+    <!-- 行 1 -->
+    <rect x="20" y="84" width="1060" height="62" fill="#fdecec"/>
+    <text x="32" y="106" font-size="13.4" font-weight="bold" fill="#a61b1b">J.C.F.W 进口管路泄漏</text>
+    <text x="32" y="126" font-size="12.4">（本工程流程故障）</text>
+    <text x="252" y="106" font-size="12.6">进口水压逐渐降低，约 9.8 s 后 PS 断开</text>
+    <text x="252" y="126" font-size="12.6">→ PS 断开 10 s 延时 → 约 20 s 故障停车</text>
+    <text x="604" y="106" font-size="12.6">J.C.F.W. INLET LOW PRESS（SHUTDN）</text>
+    <text x="604" y="126" font-size="12.6">JACKET C.F.W. INLET PRESS LOW, SHUTDN</text>
+    <text x="884" y="106" font-size="12.6">故障设置取消勾选</text>
+    <text x="884" y="126" font-size="12.6">→ 消音 ACK → 车钟拉 STOP</text>
+
+    <!-- 行 2 -->
+    <rect x="20" y="146" width="1060" height="62" fill="#f7f9fb"/>
+    <text x="32" y="168" font-size="13.4" font-weight="bold">缸套冷却水进口低压</text>
+    <text x="32" y="188" font-size="12.4">（泵全停 / 吸入阀关）</text>
+    <text x="252" y="168" font-size="12.6">两台冷却泵全停或排出压力低 → PS 断开</text>
+    <text x="252" y="188" font-size="12.6">→ 持续 10 s → 主机保护停车</text>
+    <text x="604" y="168" font-size="12.6">J.C.F.W. INLET LOW PRESS（SHUTDN）</text>
+    <text x="604" y="188" font-size="12.6">JACKET C.F.W. INLET PRESS LOW, SHUTDN</text>
+    <text x="884" y="168" font-size="12.6">起泵 / 开吸入阀 → PS 恢复</text>
+    <text x="884" y="188" font-size="12.6">→ 消音 ACK → 车钟拉 STOP</text>
+
+    <!-- 行 3 -->
+    <rect x="20" y="208" width="1060" height="62" fill="#fdecec"/>
+    <text x="32" y="230" font-size="13.4" font-weight="bold" fill="#a61b1b">主滑油低低压</text>
+    <text x="32" y="250" font-size="12.4">（压力继电器 / 泵 / 滤器）</text>
+    <text x="252" y="230" font-size="12.6">泵全停或出口压力建立不起；滤器脏堵 10 s；</text>
+    <text x="252" y="250" font-size="12.6">YT1226 低于下限 0.15 MPa → NC 触点闭合 → 6 s</text>
+    <text x="604" y="230" font-size="12.6">MAIN L.O. LOW-LOW PRESS（SHUTDN）</text>
+    <text x="604" y="250" font-size="12.6">T/C LUB.OIL LOW-LOW PRESS（SHUTDN）</text>
+    <text x="884" y="230" font-size="12.6">起泵 / 修滤器 / 升压至上限</text>
+    <text x="884" y="250" font-size="12.6">→ 消音 ACK → 车钟拉 STOP</text>
+
+    <!-- 行 4 -->
+    <rect x="20" y="270" width="1060" height="62" fill="#f7f9fb"/>
+    <text x="32" y="292" font-size="13.4" font-weight="bold">超速</text>
+    <text x="32" y="312" font-size="12.4">（RPM unit / SW backup）</text>
+    <text x="252" y="292" font-size="12.6">实际转速 &gt; Overspeed Level（默认 78 rpm）；</text>
+    <text x="252" y="312" font-size="12.6">或超速试验模拟转速超过试验动作值</text>
+    <text x="604" y="292" font-size="12.6">OVERSPEED FROM RPM UNIT</text>
+    <text x="604" y="312" font-size="12.6">OVERSPEED SYS.1 / SYS.2 - SW BACKUP</text>
+    <text x="884" y="292" font-size="12.6">调回动作值 / 关试验开关</text>
+    <text x="884" y="312" font-size="12.6">→ 消音 ACK → 车钟拉 STOP</text>
+
+    <!-- 行 5 -->
+    <rect x="20" y="332" width="1060" height="62" fill="#fdecec"/>
+    <text x="32" y="354" font-size="13.4" font-weight="bold" fill="#a61b1b">应急停车</text>
+    <text x="32" y="374" font-size="12.4">（EM STOP，自锁）</text>
+    <text x="252" y="354" font-size="12.6">任一位置 EM STOP 按下（开玻璃盖后按下）</text>
+    <text x="252" y="374" font-size="12.6">→ 燃油切断、转速快速降到 0</text>
+    <text x="604" y="354" font-size="12.6">FUEL CUT-OUT SOL. V/V = OPEN</text>
+    <text x="604" y="374" font-size="12.6">EMERGENCY STOP SWITCH &lt;位置&gt;</text>
+    <text x="884" y="354" font-size="12.6">按钮弹出 → 消音 ACK</text>
+    <text x="884" y="374" font-size="12.6">→ 车钟拉 STOP 复位</text>
+
+    <!-- 行 6 -->
+    <rect x="20" y="394" width="1060" height="62" fill="#f7f9fb"/>
+    <text x="32" y="416" font-size="13.4" font-weight="bold">液压控制油压力低</text>
+    <text x="32" y="436" font-size="12.4">（HPS 动力泵）</text>
+    <text x="252" y="416" font-size="12.6">HPS 动力泵停机 → 油压衰减至 &lt; 100 bar</text>
+    <text x="252" y="436" font-size="12.6">（主机转速 &lt; 20 rpm 时机带泵不建压）</text>
+    <text x="604" y="416" font-size="12.6">EICU A / B SHUTDOWN NON-CANCELLABLE</text>
+    <text x="604" y="436" font-size="12.6">（不可越控停车）</text>
+    <text x="884" y="416" font-size="12.6">HPS 电源 ON + 遥控</text>
+    <text x="884" y="436" font-size="12.6">→ 油压恢复 → 车钟拉 STOP</text>
+
+    <!-- 底部提示 -->
+    <rect x="20" y="470" width="1060" height="72" rx="8" fill="#fff6e5" stroke="#d97706" stroke-width="1.6"/>
+    <text x="36" y="494" font-size="13.4" font-weight="bold" fill="#8a5a00">注意区分</text>
+    <text x="120" y="494" font-size="12.8">· 故障停车（Shut Down）：切断燃油、转速归零，故障未排除前禁止起动；故障排除后仍须「消音 → ACK → 车钟拉回 STOP」才复位。</text>
+    <text x="120" y="515" font-size="12.8">· 自动减速（Slow Down）：转速压到 40 rpm、不切断燃油；越控 Cancel SHD 只是临时取消停车，不等于排除故障。</text>
+    <text x="120" y="536" font-size="12.8">· 起动闭锁（Start Blocked）：主起动阀阻塞 / 空气分配器切断 / 盘车机合上 / 控制空气卸放 → 禁止起动，主机并未停车。</text>
+  </g>
+</svg>

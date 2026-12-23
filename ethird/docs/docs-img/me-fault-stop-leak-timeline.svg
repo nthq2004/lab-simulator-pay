@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630">
+  <rect width="1100" height="630" fill="#ffffff"/>
+  <defs>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#33475b"/>
+    </marker>
+  </defs>
+  <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" fill="#1a252f">
+    <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#123a5c">J.C.F.W 进口管路泄漏 → 主机故障停车（约 20 s）</text>
+
+    <!-- 顶部时间轴 -->
+    <line x1="70" y1="88" x2="1040" y2="88" stroke="#33475b" stroke-width="2.5" marker-end="url(#arr2)"/>
+    <text x="1040" y="112" text-anchor="end" font-size="12.5" fill="#5a6b7b">时间 t / s</text>
+
+    <!-- 里程碑 1：0 s -->
+    <circle cx="80" cy="88" r="7" fill="#d97706"/>
+    <line x1="80" y1="88" x2="80" y2="116" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="88" y="132" font-size="12.8" font-weight="bold" fill="#8a5a00">0 s 泄漏开始</text>
+    <text x="88" y="150" font-size="12.2">勾选「J.C.F.W 进口管路泄漏」</text>
+    <text x="88" y="167" font-size="12.2">进口压力、流量开始下降</text>
+
+    <!-- 里程碑 2：≈ 9.8 s -->
+    <circle cx="452" cy="88" r="7" fill="#c0392b"/>
+    <line x1="452" y1="88" x2="452" y2="116" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="460" y="132" font-size="12.8" font-weight="bold" fill="#a61b1b">≈ 9.8 s PS 断开</text>
+    <text x="460" y="150" font-size="12.2">排出压力 &lt; 0.8 bar</text>
+    <text x="460" y="167" font-size="12.2">水流开关 PS 断开</text>
+
+    <!-- 里程碑 3：≈ 15.9 s -->
+    <circle cx="684" cy="88" r="7" fill="#c0392b"/>
+    <line x1="684" y1="88" x2="684" y2="116" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="692" y="132" font-size="12.8" font-weight="bold" fill="#a61b1b">≈ 15.9 s 辅机缺失</text>
+    <text x="692" y="150" font-size="12.2">PS 断开 6 s →</text>
+    <text x="692" y="167" font-size="12.2">Engine Tripped</text>
+    <text x="692" y="184" font-size="12.2">J.C.F.W. INLET</text>
+    <text x="692" y="201" font-size="12.2">LOW PRESS</text>
+    <text x="692" y="218" font-size="12.2">燃油切断、转速归零</text>
+
+    <!-- 里程碑 4：≈ 19.8 s -->
+    <circle cx="832" cy="88" r="7" fill="#123a5c"/>
+    <line x1="832" y1="88" x2="832" y2="116" stroke="#123a5c" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="840" y="132" font-size="12.8" font-weight="bold" fill="#123a5c">≈ 19.8 s 故障停车</text>
+    <text x="840" y="150" font-size="12.2">PS 断开 10 s → SHD</text>
+    <text x="840" y="167" font-size="12.2">JACKET C.F.W. INLET</text>
+    <text x="840" y="184" font-size="12.2">PRESS LOW, SHUTDN</text>
+
+    <!-- 曲线图区域 -->
+    <rect x="70" y="258" width="960" height="232" fill="#fbfcfd" stroke="#c9d4de" stroke-width="1.2"/>
+    <text x="1022" y="284" text-anchor="end" font-size="13" font-weight="bold" fill="#123a5c">冷却水排出压力（bar）随泄漏时间的变化</text>
+
+    <!-- 纵轴 -->
+    <line x1="70" y1="258" x2="70" y2="490" stroke="#33475b" stroke-width="1.6"/>
+    <line x1="70" y1="454" x2="1030" y2="454" stroke="#8a98a6" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="62" y="458" text-anchor="end" font-size="12" fill="#33475b">0</text>
+    <line x1="70" y1="379" x2="1030" y2="379" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="62" y="383" text-anchor="end" font-size="12" fill="#c0392b">0.8</text>
+    <text x="1024" y="372" text-anchor="end" font-size="12" fill="#c0392b">PS 动作值 0.8 bar</text>
+    <line x1="70" y1="262" x2="1030" y2="262" stroke="#8a98a6" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="62" y="266" text-anchor="end" font-size="12" fill="#33475b">2.05</text>
+
+    <!-- 压力曲线：t=0 (80,262) → t=9.8 (452,379) → t=16 (688,454) → t=25 (1030,454) -->
+    <polyline points="80,262 452,379 688,454 1030,454" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <circle cx="80" cy="262" r="5" fill="#2b6cb0"/>
+    <circle cx="452" cy="379" r="5" fill="#c0392b"/>
+    <circle cx="688" cy="454" r="5" fill="#c0392b"/>
+    <text x="96" y="253" font-size="12.5" fill="#2b6cb0">2.05 bar（正常）</text>
+    <text x="462" y="369" font-size="12.5" fill="#c0392b">t ≈ 9.8 s 穿过 0.8 bar → PS 断开</text>
+
+    <!-- 时间刻度 -->
+    <text x="80" y="478" text-anchor="middle" font-size="12" fill="#33475b">0</text>
+    <text x="452" y="478" text-anchor="middle" font-size="12" fill="#33475b">9.8</text>
+    <text x="688" y="478" text-anchor="middle" font-size="12" fill="#33475b">16</text>
+    <text x="832" y="478" text-anchor="middle" font-size="12" fill="#33475b">19.8</text>
+    <text x="1030" y="478" text-anchor="middle" font-size="12" fill="#33475b">25 s</text>
+
+    <!-- 底部：排除与复位 -->
+    <rect x="70" y="510" width="960" height="92" rx="9" fill="#eef8ee" stroke="#2e8b57" stroke-width="1.8"/>
+    <text x="86" y="534" font-size="13.8" font-weight="bold" fill="#1f6b40">排除与复位（故障设置取消勾选 → 压力恢复、PS 复通）</text>
+    <text x="86" y="558" font-size="12.8">① 消音 → ② ACK（故障仍在时只转黄）→ ③ 修复泄漏故障：压力回升、PS 复通、trip.jcw 自动消除</text>
+    <text x="86" y="580" font-size="12.8">④ 车钟手柄拉回 STOP：解除 shutDown、清 jcwLowShd、已应答报警自动清除 → Ready for Start / Eng. Ready 恢复</text>
+  </g>
+</svg>

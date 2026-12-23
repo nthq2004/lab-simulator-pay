@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的故障停车分析</title>
+<meta name="description" content="对象：MAN B&amp;W 主机 Kongsberg AC 20 主机遥控系统（本工程教学模拟器，共 15 页）。本文归纳「主机故障停车（Shut Down，SHD）」的判别、分析与排除；本工程操作流程演示 J.C.F.W 进口管路泄漏 引发故障停车的全过程，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%85%E9%9A%9C%E5%81%9C%E8%BD%A6%E5%88%86%E6%9E%90">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的故障停车分析">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的故障停车分析">
+<meta property="og:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AC 20 主机遥控系统（本工程教学模拟器，共 15 页）。本文归纳「主机故障停车（Shut Down，SHD）」的判别、分析与排除；本工程操作流程演示 J.C.F.W 进口管路泄漏 引发故障停车的全过程，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%85%E9%9A%9C%E5%81%9C%E8%BD%A6%E5%88%86%E6%9E%90">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的故障停车分析">
+<meta name="twitter:description" content="对象：MAN B&amp;amp;W 主机 Kongsberg AC 20 主机遥控系统（本工程教学模拟器，共 15 页）。本文归纳「主机故障停车（Shut Down，SHD）」的判别、分析与排除；本工程操作流程演示 J.C.F.W 进口管路泄漏 引发故障停车的全过程，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的故障停车分析", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%85%E9%9A%9C%E5%81%9C%E8%BD%A6%E5%88%86%E6%9E%90"}]}, {"@type": "Article", "headline": "主机遥控系统的故障停车分析", "description": "对象：MAN B&amp;W 主机 Kongsberg AC 20 主机遥控系统（本工程教学模拟器，共 15 页）。本文归纳「主机故障停车（Shut Down，SHD）」的判别、分析与排除；本工程操作流程演示 J.C.F.W 进口管路泄漏 引发故障停车的全过程，…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%95%85%E9%9A%9C%E5%81%9C%E8%BD%A6%E5%88%86%E6%9E%90", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的故障停车分析</span></nav>
+  <a class="to-sim" href="../zdh4-6.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的故障停车分析</h1>
+<blockquote>
+<p>对象：MAN B&amp;W 主机 Kongsberg <strong>AC 20</strong> 主机遥控系统（本工程教学模拟器，共 15 页）。本文归纳「主机故障停车（Shut Down，SHD）」的判别、分析与排除；本工程操作流程演示 <strong>J.C.F.W 进口管路泄漏</strong> 引发故障停车的全过程，并列出常见故障停车原因，供举一反三。</p>
+</blockquote>
+<h2>一、判别：是不是故障停车</h2>
+<p><img src="docs-img/me-fault-stop-judge.svg" alt="图 1 主机故障停车判别流程"></p>
+<p>以驾控台 AC 20 面板为准，按以下顺序判别：</p>
+<ol>
+<li><strong>状态条与报警栏</strong>：<code>Eng. Not Ready</code> 红、报警栏出现「…, SHUTDN」（如 <code>JACKET C.F.W. INLET PRESS LOW, SHUTDN</code>）、M/E RPM 归零；主页红色原因行显示 <code>Safety Shut Down</code> / <code>Emergency Stop</code> / <code>Overspeed</code>。</li>
+<li><strong>Engine State 页</strong>：<code>Engine Tripped</code>、<code>Start Blocked</code> 亮红（<code>START FAIL/BLOCK</code> 的 <code>Engine tripped</code>）。</li>
+<li><strong>Safety System → Shut Down 页</strong>：<code>ENGINE TRIPPED</code> 动作，下方按原因点亮对应行（<code>J.C.F.W. INLET LOW PRESS</code>、<code>MAIN L.O. LOW-LOW PRESS</code>、<code>OVERSPEED FROM RPM UNIT</code>、<code>EICU A/B SHUTDOWN NON-CANCELLABLE</code> 等）。</li>
+<li><strong>Alarms → Alarm History</strong>：查看本次出现过的报警记录（未应答红 / 已应答黄 / 已恢复绿）。</li>
+<li><strong>对照现场页</strong>：缸套冷却水页（PS 压力开关、泵出口压力）、滑油页（压力、泵、压力继电器）、气动页（主起动阀、空气分配器、控制空气、盘车机）、RPM Detector 页（超速动作值）。</li>
+</ol>
+<blockquote>
+<p>注意区分：<strong>故障停车</strong>切断燃油、转速归零、故障未排除前禁止起动；<strong>自动减速（SLD）</strong> 只把转速压到 40 rpm，不切断燃油；<strong>起动闭锁（Start Blocked）</strong> 是主起动阀阻塞、空气分配器切断、盘车机合上、控制空气卸放等导致「禁止起动」，主机并未停车。</p>
+</blockquote>
+<h2>二、常见故障停车原因</h2>
+<p><img src="docs-img/me-fault-stop-cases.svg" alt="图 2 常见故障停车原因与指示对照"></p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>触发路径</th>
+<th>Shut Down 页 · 报警栏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>J.C.F.W 进口管路泄漏</strong>（流程故障）</td>
+<td>进口水压逐渐降低，约 9.8 s 后 PS 断开 → 再经 10 s 延时 → 约 20 s 故障停车</td>
+<td><code>J.C.F.W. INLET LOW PRESS</code>；<code>JACKET C.F.W. INLET PRESS LOW, SHUTDN</code></td>
+</tr>
+<tr>
+<td>缸套冷却水进口低压</td>
+<td>两台冷却泵全停 / 排出压力低 → PS 断开 10 s</td>
+<td><code>J.C.F.W. INLET LOW PRESS</code></td>
+</tr>
+<tr>
+<td>主滑油低低压</td>
+<td>泵全停或出口压力建立不起；滤器脏堵 10 s；压力继电器 YT1226 低于下限 0.15 MPa → NC 触点闭合 → 6 s 安保延时</td>
+<td><code>MAIN L.O. LOW-LOW PRESS</code>、<code>T/C LUB.OIL LOW-LOW PRESS</code></td>
+</tr>
+<tr>
+<td>超速</td>
+<td>实际转速超过 Overspeed Level（默认 78 rpm）；或超速试验模拟转速超过试验动作值；超速系统 1/2 开关后备</td>
+<td><code>OVERSPEED FROM RPM UNIT</code>、<code>OVERSPEED SYS.1/2 - SW BACKUP</code></td>
+</tr>
+<tr>
+<td>应急停车</td>
+<td>任一位置 EM STOP 按下（自锁）</td>
+<td><code>FUEL CUT-OUT SOL. V/V</code> OPEN、<code>EMERGENCY STOP SWITCH &lt;位置&gt;</code></td>
+</tr>
+<tr>
+<td>液压控制油压力低</td>
+<td>HPS 动力泵停机、油压衰减到 100 bar 以下</td>
+<td><code>EICU A/B SHUTDOWN NON-CANCELLABLE</code></td>
+</tr>
+</tbody></table>
+<h2>三、J.C.F.W 进口管路泄漏的故障停车过程</h2>
+<p><img src="docs-img/me-fault-stop-leak-timeline.svg" alt="图 3 J.C.F.W 进口管路泄漏故障停车过程"></p>
+<ol>
+<li><strong>正常工况</strong>：备车（STANDBY）、操纵权在驾控台、车钟 NAV FULL，主机 68 rpm 运行；1# 高温冷却淡水泵运行，排出压力 2.05 bar、流量 41 m³/h，水流开关 PS 接通。</li>
+<li><strong>泄漏发生</strong>：在「故障设置」勾选「J.C.F.W 进口管路泄漏」并应用。进口压力、流量随泄漏逐渐降低，<strong>约 9.8 s</strong> 排出压力降到 0.8 bar 以下 → <strong>PS 断开</strong>。</li>
+<li><strong>辅机缺失</strong>：PS 断开 6 s → AC 20 辅机监测判 <code>J.C.F.W. INLET LOW PRESS</code>（<code>Engine Tripped</code>），燃油切断、转速快速降到 0。</li>
+<li><strong>故障停车</strong>：PS 断开 10 s → 冷却水侧主机保护跳闸并回调 AC 20 执行 <code>SHD</code>：<code>shutDown</code> 锁存、<code>jcwLowShd</code> 置位，报警栏 <code>JACKET C.F.W. INLET PRESS LOW, SHUTDN</code>。<strong>从泄漏到故障停车合计约 20 s</strong>。</li>
+<li><strong>停车后状态</strong>：<code>Engine Tripped</code>、<code>Start Blocked</code>、<code>Eng. Not Ready</code>、<code>FUEL CUT-OUT SOL. V/V</code> OPEN、<code>J.C.F.W. INLET LOW PRESS</code> SHUTDN。</li>
+</ol>
+<h2>四、故障停车的排除与复位</h2>
+<ol>
+<li><strong>消音</strong>：驾控台按消音按钮，停止声光。</li>
+<li><strong>确认（ACK）</strong>：按 ACK，报警转黄（故障仍在时只转黄，不清除）。</li>
+<li><strong>排除原因</strong>：本流程在「故障设置」取消勾选「J.C.F.W 进口管路泄漏」并应用；压力恢复 → PS 复通 → <code>trip.jcw</code> 自动消除。现场类原因则在对应页手动恢复（起泵、开吸入阀、升压、关试验开关等）。</li>
+<li><strong>车钟拉回 STOP 复位</strong>：故障停车<strong>不会自动复位</strong>——把拥有控制权的车钟手柄拉回 STOP，才解除 <code>shutDown</code>、清 <code>jcwLowShd</code>，<code>Ready for Start</code> / <code>Eng. Ready</code> 恢复；已应答的报警随之自动清除。</li>
+<li>确认备车完成后，再推车钟到 NAV FULL 重新起动主机。</li>
+</ol>
+<blockquote>
+<p>与「越控」的区别：Cancel SHD 是在<strong>故障未排除时</strong>临时取消自动停车（Safety 页 Cancelled 灯亮、报警栏 <code>SHUTDOWN CANCELLED</code>）；本流程走的是<strong>排除故障 + 复位</strong>。</p>
+</blockquote>
+<h2>五、教学流程与扩展实验</h2>
+<ul>
+<li>流程「1. 缸套冷却水进口管路泄漏导致主机故障停车」（5 步）：① 备车、操纵权在驾控台，NAV FULL 起动主机；② 触发泄漏故障，等约 20 s 故障停车；③ Safety System → Shut Down 查看停车项；④ 点击 Home 返回主页，再点 Alarms → Alarm History 查看今日历史报警；⑤ 消音、ACK、复位泄漏故障、车钟拉回 STOP 复位故障停车。</li>
+<li>扩展实验：在「故障设置」改用其它故障，或在缸套冷却水页停两台泵、滑油页把压力继电器取压转手摇泵降压、RPM Detector 页把 Overspeed Level 调到低于当前转速、任一位置按 EM STOP，按图 1 流程判别并复位。</li>
+</ul>
+<blockquote>
+<p>说明：文中数值（PS 动作值 0.8 bar、PS 延时 10 s、泄漏约 10 s 降到位、Overspeed Level 默认 78 rpm、滑油低压 0.15 MPa 等）按教学模拟器设定；实船定值以本船 AC 20 说明书与操作规程为准。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-6.html">主机遥控系统的故障停车分析（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的故障停车分析</footer>
+</body>
+</html>
