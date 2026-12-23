@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 z" fill="#526574"/>
+    </marker>
+    <marker id="arrR" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .t{fill:#12303f;font-size:15px;font-weight:bold}
+      .s{fill:#526574;font-size:12.5px}
+      .r{fill:#b03a2e;font-size:12.5px;font-weight:bold}
+      .b{fill:#1f6fb2;font-size:12.5px;font-weight:bold}
+      .g{fill:#1e7a34;font-size:12.5px;font-weight:bold}
+      .box{fill:#eef3f7;stroke:#3f5566;stroke-width:1.8}
+      .boxY{fill:#fff8e8;stroke:#a67c00;stroke-width:1.8}
+      .boxG{fill:#eaf5ec;stroke:#1e7a34;stroke-width:1.8}
+      .boxR{fill:#fdecea;stroke:#b03a2e;stroke-width:1.8}
+    </style>
+  </defs>
+  <text x="470" y="26" text-anchor="middle" class="t" font-size="19">接近开关式转速传感器回路开路 / 短路故障判别与处理</text>
+
+  <!-- 起始 -->
+  <rect x="310" y="46" width="320" height="50" rx="25" class="box"/>
+  <text x="470" y="77" text-anchor="middle" class="t">现象：接近开关无脉冲（BK 恒定或 DFF 不判向）</text>
+
+  <!-- 第一步：测供电 -->
+  <line x1="470" y1="96" x2="470" y2="122" stroke="#526574" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="300" y="126" width="340" height="64" rx="8" class="boxY"/>
+  <text x="470" y="151" text-anchor="middle" class="t">第一步：测供电（万用表 DCV200）</text>
+  <text x="470" y="174" text-anchor="middle" class="s">BN 对 BU ≈ 24V？ BU 对地 ≈ 0V？面板显示“供电正常”？</text>
+
+  <!-- 左：供电异常 -->
+  <polyline points="300,158 150,158 150,214" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="212" y="150" text-anchor="middle" class="r">否</text>
+  <rect x="20" y="220" width="270" height="126" rx="8" class="boxR"/>
+  <text x="155" y="246" text-anchor="middle" class="t">供电回路开路 / 短路</text>
+  <text x="155" y="269" text-anchor="middle" class="s">BN 对地 0V：棕色 BN 线断/端子松</text>
+  <text x="155" y="289" text-anchor="middle" class="s">BN 24V 而 BU 对地 ≈24V：蓝色 BU 地线断</text>
+  <text x="155" y="309" text-anchor="middle" class="s">BN–BU ≈ 0Ω 或 24V 被拉低：电源短路</text>
+  <text x="155" y="331" text-anchor="middle" class="g">处理：断电查线/端子，排除短路后送电</text>
+
+  <!-- 右：供电正常 -->
+  <polyline points="640,158 790,158 790,214" fill="none" stroke="#1e7a34" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="712" y="150" text-anchor="middle" class="g">是</text>
+  <rect x="650" y="220" width="270" height="70" rx="8" class="box"/>
+  <text x="785" y="247" text-anchor="middle" class="t">第二步：示波器测 BK 对地</text>
+  <text x="785" y="271" text-anchor="middle" class="s">10V/div，观察黑色信号线电压</text>
+
+  <!-- 从第二步分三支 -->
+  <line x1="785" y1="290" x2="785" y2="316" stroke="#526574" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 分支1：恒低 -->
+  <polyline points="390,182 390,350 355,350" fill="none" stroke="#526574" stroke-width="0" />
+  <rect x="20" y="370" width="270" height="120" rx="8" class="boxR"/>
+  <text x="155" y="396" text-anchor="middle" class="t">BK 始终 ≈ 0V（无高电平）</text>
+  <text x="155" y="419" text-anchor="middle" class="s">多为信号线对地短路或端子碰壳</text>
+  <text x="155" y="440" text-anchor="middle" class="s">判别：断电测 BK 对地电阻 ≈ 0Ω</text>
+  <text x="155" y="461" text-anchor="middle" class="s">脱开 BK 线，若传感器端恢复脉冲即外部短路</text>
+  <text x="155" y="482" text-anchor="middle" class="g">处理：查线皮/端子碰地，恢复绝缘</text>
+
+  <!-- 分支2：恒高 -->
+  <rect x="335" y="370" width="285" height="150" rx="8" class="boxY"/>
+  <text x="477" y="396" text-anchor="middle" class="t">BK 始终 ≈ 24V（无低电平脉冲）</text>
+  <text x="477" y="420" text-anchor="middle" class="s">先看传感器是否贴轮：未贴轮/间隙过大时</text>
+  <text x="477" y="440" text-anchor="middle" class="s">输出管始终截止，BK 经上拉保持高电平</text>
+  <text x="477" y="461" text-anchor="middle" class="s">已贴轮仍恒高：查 BK 是否与 +24V 短接</text>
+  <text x="477" y="482" text-anchor="middle" class="s">或探头未对准齿顶（面板黄灯不亮）</text>
+  <text x="477" y="506" text-anchor="middle" class="g">处理：重新贴轮对齿；排除 +24V 短路</text>
+
+  <!-- 分支3：有脉冲但 DFF 无输出 -->
+  <rect x="650" y="370" width="270" height="150" rx="8" class="boxG"/>
+  <text x="785" y="396" text-anchor="middle" class="t">BK 有 0.3/23.4V 脉冲</text>
+  <text x="785" y="418" text-anchor="middle" class="s">但 DFF 输入侧为 0V / 不判向：</text>
+  <text x="785" y="440" text-anchor="middle" class="s">多为 BK→D 或 BK→CP 信号线开路</text>
+  <text x="785" y="462" text-anchor="middle" class="s">判别：传感器端有脉冲、DFF 端无脉冲</text>
+  <text x="785" y="483" text-anchor="middle" class="s">（DFF 输入 100kΩ 下拉，断线即为 0V）</text>
+  <text x="785" y="506" text-anchor="middle" class="g">处理：查 BK 线及 D/CP 端子；确认 DFF 接地</text>
+
+  <!-- 连接线 -->
+  <path d="M785,290 C785,340 155,330 155,370" fill="none" stroke="#526574" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <path d="M785,290 C785,340 477,330 477,370" fill="none" stroke="#526574" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <line x1="785" y1="290" x2="785" y2="370" stroke="#526574" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <!-- 底部提示 -->
+  <rect x="20" y="538" width="900" height="72" rx="8" fill="#eef3f7" stroke="#3f5566" stroke-width="1.5"/>
+  <text x="36" y="563" class="s"><tspan class="t">通用处理顺序：</tspan>断电查线（端子/线缆/绝缘）→ 排除开路/短路 → 送电测 24V 供电 → 贴轮对齿 → 示波器确认 BK 脉冲 → 测 sd/scp 与 DFF 判向。</text>
+  <text x="36" y="588" class="s">注意：NPN 输出为开集电极，测 BK 高电平需有上拉；测 24V 电平用 DCV200 档或示波器 10V/div 档。</text>
+</svg>

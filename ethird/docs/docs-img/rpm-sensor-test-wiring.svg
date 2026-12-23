@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <marker id="aGray" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#7b8f9e"/>
+    </marker>
+    <marker id="aRed" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 z" fill="#c0392b"/>
+    </marker>
+    <marker id="aBlue" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 z" fill="#1f6fb2"/>
+    </marker>
+    <style>
+      .box{fill:#eef3f7;stroke:#3f5566;stroke-width:2}
+      .boxN{fill:#fff8e8;stroke:#a67c00;stroke-width:2}
+      .boxD{fill:#eaf5ec;stroke:#1e7a34;stroke-width:2}
+      .tb{fill:#12303f;font-size:16px;font-weight:bold}
+      .ts{fill:#526574;font-size:13px}
+      .tr{fill:#c0392b;font-size:13px;font-weight:bold}
+      .tb2{fill:#1f6fb2;font-size:13px;font-weight:bold}
+      .tg{fill:#1e7a34;font-size:13px;font-weight:bold}
+    </style>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" class="tb" font-size="20">主机转速传感器测试台组成与接线示意（第 8 页）</text>
+
+  <!-- 飞轮 -->
+  <circle cx="120" cy="250" r="78" fill="#f2f5f8" stroke="#37474f" stroke-width="2"/>
+  <circle cx="120" cy="250" r="62" fill="none" stroke="#7b8f9e" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="120" cy="250" r="16" fill="#d3dce3" stroke="#37474f" stroke-width="1.5"/>
+  <text x="120" y="352" text-anchor="middle" class="tb">30 齿模拟飞轮</text>
+  <text x="120" y="374" text-anchor="middle" class="ts">默认正车 60 r/min（f = 30 Hz）</text>
+
+  <!-- 磁电传感器 -->
+  <rect x="260" y="90" width="228" height="132" rx="8" class="box"/>
+  <text x="374" y="118" text-anchor="middle" class="tb">磁电脉冲式（两线制）</text>
+  <text x="374" y="143" text-anchor="middle" class="ts">双探头：p1 / n1、p2 / n2</text>
+  <text x="374" y="165" text-anchor="middle" class="tr">p1、p2 → D、CP（信号输出）</text>
+  <text x="374" y="187" text-anchor="middle" class="ts">n1、n2（公共端）→ 接地</text>
+  <text x="374" y="208" text-anchor="middle" class="ts">60 r/min 峰值 1.44V（有效值 1.02V）</text>
+
+  <!-- 接近开关 -->
+  <rect x="260" y="262" width="228" height="160" rx="8" class="boxN"/>
+  <text x="374" y="290" text-anchor="middle" class="tb">接近开关式（NPN 三线制）</text>
+  <text x="374" y="314" text-anchor="middle" class="tr">棕色 BN1、BN2 → +24V 电源</text>
+  <text x="374" y="337" text-anchor="middle" class="tb2">蓝色 BU1、BU2 → 0V 接地</text>
+  <text x="374" y="360" text-anchor="middle" class="ts">黑色 BK1 → D，BK2 → CP</text>
+  <text x="374" y="383" text-anchor="middle" class="ts">开集电极 + 内置 2.4kΩ 上拉</text>
+  <text x="374" y="405" text-anchor="middle" class="ts">BK：0.3V ⇄ 23.4V 脉冲</text>
+
+  <!-- 23齿连接 -->
+  <line x1="198" y1="224" x2="260" y2="156" stroke="#7b8f9e" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <line x1="198" y1="276" x2="260" y2="342" stroke="#7b8f9e" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- 24V 与地 -->
+  <circle cx="548" cy="80" r="20" fill="#f6c343" stroke="#8a6d00" stroke-width="2"/>
+  <text x="548" y="85" text-anchor="middle" class="tb" style="font-size:12px">+24V</text>
+  <line x1="528" y1="80" x2="488" y2="80" stroke="#c0392b" stroke-width="2.5"/>
+  <line x1="488" y1="80" x2="488" y2="286" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="488" y1="286" x2="488" y2="286" stroke="none"/>
+  <text x="560" y="112" class="tr">+24V 供 BN1、BN2</text>
+
+  <line x1="548" y1="448" x2="548" y2="470" stroke="#000" stroke-width="2.2"/>
+  <line x1="528" y1="470" x2="568" y2="470" stroke="#000" stroke-width="3.2"/>
+  <line x1="535" y1="477" x2="561" y2="477" stroke="#000" stroke-width="3.2"/>
+  <line x1="541" y1="484" x2="555" y2="484" stroke="#000" stroke-width="3.2"/>
+  <text x="548" y="508" text-anchor="middle" class="ts">接地（0V 参考地）</text>
+  <line x1="488" y1="340" x2="488" y2="470" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="488" y1="470" x2="528" y2="470" stroke="#1f6fb2" stroke-width="2.5"/>
+  <text x="300" y="466" class="tb2">BU1、BU2 接 0V 地</text>
+
+  <!-- 信号线：磁电、接近开关 → DFF -->
+  <polyline points="488,160 600,160 600,252" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#aRed)"/>
+  <text x="505" y="150" class="tr">p1/p2 或 BK1/BK2 → D/CP</text>
+  
+
+  <!-- D 触发器 -->
+  <rect x="610" y="180" width="280" height="190" rx="10" class="boxD"/>
+  <text x="750" y="212" text-anchor="middle" class="tb">D 触发器（整形放大 + 判向）</text>
+  <text x="750" y="240" text-anchor="middle" class="ts" font-size="12">整形：正弦 / 24V 脉冲 → 0/3.3V 方波</text>
+  <text x="750" y="263" text-anchor="middle" class="ts" font-size="12">D←探头1；CP←探头2（上升沿锁存 D）</text>
+  <text x="750" y="286" text-anchor="middle" class="ts">检测端 sd、scp：整形后波形（3.3V）</text>
+  <text x="750" y="309" text-anchor="middle" class="tg" font-size="12">正车 Q=3.3V；倒车 反相输出=3.3V</text>
+  <text x="750" y="338" text-anchor="middle" class="ts">GND 端 → 接地（0V 公共端）</text>
+  <text x="750" y="358" text-anchor="middle" class="ts" font-size="12">sd/scp 与输出端均可接仪表测量</text>
+
+  <!-- 示波器 -->
+  <rect x="610" y="398" width="280" height="104" rx="8" class="boxN"/>
+  <text x="750" y="425" text-anchor="middle" class="tb">三路示波器（选择仪表调出）</text>
+  <text x="750" y="449" text-anchor="middle" class="ts">磁电流程：CH1、CH2 均 1V/div</text>
+  <text x="750" y="471" text-anchor="middle" class="ts">接近开关流程：CH2 10V/div，CH1 1V/div</text>
+  <text x="750" y="492" text-anchor="middle" class="ts">示波器跨页常显，可直接测各端子对地波形</text>
+  <polyline points="890,255 904,255 904,440 890,440" fill="none" stroke="#7b8f9e" stroke-width="2" marker-end="url(#aGray)"/>
+  <text x="800" y="378" text-anchor="middle" class="ts" font-size="11">sd、scp、Q、反相输出</text>
+</svg>

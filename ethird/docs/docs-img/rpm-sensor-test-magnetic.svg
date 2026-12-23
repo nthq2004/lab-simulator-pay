@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <style>
+      .t{fill:#12303f;font-size:15px;font-weight:bold}
+      .s{fill:#526574;font-size:12.5px}
+      .r{fill:#c0392b;font-size:13px;font-weight:bold}
+      .b{fill:#1f6fb2;font-size:13px;font-weight:bold}
+      .g{fill:#1e7a34;font-size:13px;font-weight:bold}
+    </style>
+  </defs>
+  <text x="460" y="26" text-anchor="middle" class="t" font-size="19">磁电脉冲式转速传感器测试波形（正车 60 r/min，30 Hz）</text>
+
+  <!-- CH2 raw sine -->
+  <rect x="60" y="52" width="800" height="118" fill="#0a1a17" stroke="#1abc9c" stroke-width="1.5"/>
+  <line x1="60" y1="111" x2="860" y2="111" stroke="#1abc9c" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7"/>
+  <path d="M60,111 C80,55 100,55 120,111 C140,167 160,167 180,111 C200,55 220,55 240,111 C260,167 280,167 300,111 C320,55 340,55 360,111 C380,167 400,167 420,111 C440,55 460,55 480,111 C500,167 520,167 540,111 C560,55 580,55 600,111 C620,167 640,167 660,111 C680,55 700,55 720,111 C740,167 760,167 780,111 C800,55 820,55 840,111"
+        fill="none" stroke="#3498db" stroke-width="2.2" transform="translate(0,111) scale(1,0.62) translate(0,-111)"/>
+  <text x="72" y="72" class="b">CH2：探头 1 输出（p1–n1）正弦交流</text>
+  <text x="840" y="160" text-anchor="end" class="s" fill="#ecf0f1">1V/div；峰值 ±1.44V，有效值 1.02V，f = Z·n/60 = 30 Hz</text>
+
+  <!-- CH1 sd -->
+  <rect x="60" y="190" width="800" height="100" fill="#0a1a17" stroke="#1abc9c" stroke-width="1.5"/>
+  <line x1="60" y1="240" x2="860" y2="240" stroke="#1abc9c" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7"/>
+  <polyline points="60,270 120,270 120,210 200,210 200,270 280,270 280,210 360,210 360,270 440,270 440,210 520,210 520,270 600,270 600,210 680,210 680,270 760,270 760,210 840,210 840,270 860,270"
+            fill="none" stroke="#f1c40f" stroke-width="2.2" transform="translate(0,240) scale(1,0.75) translate(0,-240)"/>
+  <text x="160" y="210" class="r" fill="#f1c40f">CH1：探头 1 对应的整形放大输出 sd（0 / 3.3V）</text>
+  <text x="840" y="283" text-anchor="end" class="s" fill="#ecf0f1">1V/div；高电平 3.3V（3.3 格）</text>
+
+  <!-- CH2 scp -->
+  <rect x="60" y="308" width="800" height="100" fill="#0a1a17" stroke="#1abc9c" stroke-width="1.5"/>
+  <line x1="60" y1="358" x2="860" y2="358" stroke="#1abc9c" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7"/>
+  <polyline points="60,388 140,388 140,328 220,328 220,388 300,388 300,328 380,328 380,388 460,388 460,328 540,328 540,388 620,388 620,328 700,328 700,388 780,388 780,328 860,328"
+            fill="none" stroke="#3498db" stroke-width="2.2" transform="translate(0,358) scale(1,0.75) translate(0,-358)"/>
+  <text x="160" y="328" class="b">CH2：探头 2 对应的整形放大输出 scp（0 / 3.3V）</text>
+  <text x="840" y="400" text-anchor="end" class="s" fill="#ecf0f1">1V/div；与 sd 同幅值、相位差 90°（1/4 周期）</text>
+
+  <!-- 相位说明 -->
+  <line x1="120" y1="263" x2="120" y2="172" stroke="#f1c40f" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="140" y1="381" x2="140" y2="172" stroke="#3498db" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="120" y1="176" x2="140" y2="176" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="150" y="180" class="g" fill="#8bc34a">正车：sd 超前 scp 90°（1/4 周期）→ CP 上升沿时 D=1 → Q=1（正车）</text>
+  <text x="460" y="446" text-anchor="middle" class="t">倒车 60 r/min（−60）时相位关系反转：scp 超前 sd 90° → CP 上升沿时 D=0 → 反相输出=1（倒车）</text>
+  <text x="460" y="474" text-anchor="middle" class="s">D 触发器锁存方向：Q（正车）/ 反相输出（倒车）高电平均为 3.3V；D 与 CP 对调则判向结果反转。</text>
+  <text x="460" y="500" text-anchor="middle" class="s">波形的幅值与频率随转速变化：幅值 ∝ 转速（0.024 V/(r/min) 峰值），频率 f = Z·n/60。</text>
+</svg>

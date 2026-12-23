@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <style>
+      .t{fill:#12303f;font-size:15px;font-weight:bold}
+      .s{fill:#526574;font-size:12.5px}
+      .r{fill:#b03a2e;font-size:13px;font-weight:bold}
+      .b{fill:#1f6fb2;font-size:13px;font-weight:bold}
+      .g{fill:#1e7a34;font-size:13px;font-weight:bold}
+      .box{fill:#fff8e8;stroke:#a67c00;stroke-width:1.8}
+    </style>
+  </defs>
+  <text x="460" y="26" text-anchor="middle" class="t" font-size="19">接近开关式转速传感器（NPN 三线制）接线与波形</text>
+
+  <!-- NPN 卡片 -->
+  <rect x="42" y="52" width="300" height="382" rx="10" class="box"/>
+  <rect x="42" y="52" width="300" height="40" rx="10" fill="#2e4053"/>
+  <text x="192" y="79" text-anchor="middle" class="t" fill="#ffffff">三线制接近开关（NPN 型）</text>
+  <text x="192" y="116" text-anchor="middle" class="s">供电 DC 24V（10～30V），静态约 6kΩ/探头</text>
+
+  <!-- 端子行 -->
+  <g font-size="13">
+    <circle cx="300" cy="152" r="9" fill="#8d5524" stroke="#263238"/>
+    <text x="282" y="157" text-anchor="end" class="r">BN1（棕）→ +24V</text>
+    <circle cx="300" cy="194" r="9" fill="#212121" stroke="#263238"/>
+    <text x="282" y="199" text-anchor="end" class="t">BK1（黑）→ D（输出）</text>
+    <circle cx="300" cy="236" r="9" fill="#1e88e5" stroke="#263238"/>
+    <text x="282" y="241" text-anchor="end" class="b">BU1（蓝）→ 0V 地</text>
+    <circle cx="300" cy="292" r="9" fill="#8d5524" stroke="#263238"/>
+    <text x="282" y="297" text-anchor="end" class="r">BN2（棕）→ +24V</text>
+    <circle cx="300" cy="334" r="9" fill="#212121" stroke="#263238"/>
+    <text x="282" y="339" text-anchor="end" class="t">BK2（黑）→ CP（输出）</text>
+    <circle cx="300" cy="376" r="9" fill="#1e88e5" stroke="#263238"/>
+    <text x="282" y="381" text-anchor="end" class="b">BU2（蓝）→ 0V 地</text>
+  </g>
+  <text x="192" y="415" text-anchor="middle" class="g">面板：供电 24.0V 正常；BK ≈ 23.4V（无齿时）</text>
+
+  <!-- 内部原理小框 -->
+  <rect x="58" y="436" width="284" height="70" rx="8" fill="#eef3f7" stroke="#3f5566" stroke-width="1.5"/>
+  <text x="200" y="459" text-anchor="middle" class="s">内部：振荡器/检波 → NPN 输出管（开集电极）</text>
+  <text x="200" y="480" text-anchor="middle" class="s">内置 2.4kΩ 上拉至 BN；齿顶检出 → 导通拉低</text>
+  <text x="200" y="499" text-anchor="middle" class="s">齿隙/未贴轮 → 截止，经上拉回到约 24V 高电平</text>
+
+  <!-- 波形 CH2 -->
+  <rect x="380" y="52" width="500" height="150" fill="#0a1a17" stroke="#1abc9c" stroke-width="1.5"/>
+  <line x1="380" y1="127" x2="880" y2="127" stroke="#1abc9c" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7"/>
+  <polyline points="380,150 430,150 430,66 490,66 490,150 550,150 550,66 610,66 610,150 670,150 670,66 730,66 730,150 790,150 790,66 850,66 850,150 880,150"
+            fill="none" stroke="#3498db" stroke-width="2.2" transform="translate(0,108) scale(1,0.72) translate(0,-108)"/>
+  <text x="392" y="72" class="b" fill="#3498db">CH2：探头 1 输出 BK1（0.3～23.4V 脉冲）</text>
+  <text x="866" y="190" text-anchor="end" class="s" fill="#ecf0f1">10V/div；高电平约 23.4V（2.3 格），低电平约 0.3V</text>
+
+  <!-- 波形 CH1 -->
+  <rect x="380" y="226" width="500" height="130" fill="#0a1a17" stroke="#1abc9c" stroke-width="1.5"/>
+  <line x1="380" y1="291" x2="880" y2="291" stroke="#1abc9c" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.7"/>
+  <polyline points="380,318 430,318 430,256 490,256 490,318 550,318 550,256 610,256 610,318 670,318 670,256 730,256 730,318 790,318 790,256 850,256 850,318 880,318"
+            fill="none" stroke="#f1c40f" stroke-width="2.2"/>
+  <text x="392" y="246" class="r" fill="#f1c40f">CH1：探头 1 对应的整形放大输出 sd（0 / 3.3V）</text>
+  <text x="866" y="340" text-anchor="end" class="s" fill="#ecf0f1">1V/div；高电平 3.3V（3.3 格），每齿一个脉冲，f = 30 Hz</text>
+
+  <!-- 要点 -->
+  <rect x="380" y="382" width="500" height="124" rx="8" fill="#eef3f7" stroke="#3f5566" stroke-width="1.5"/>
+  <text x="396" y="408" class="t">测量要点</text>
+  <text x="396" y="432" class="s">① 先确认供电：BN 对 BU（或对地）≈ +24V，BU 对地 ≈ 0V；</text>
+  <text x="396" y="453" class="s">② BK 为开集电极：齿顶检出拉低 ≈ 0.3V，齿隙经上拉 ≈ 23.4V；</text>
+  <text x="396" y="474" class="s">③ 经 D 触发器整形后统一为 0/3.3V 方波；</text>
+  <text x="396" y="495" class="s">④ BK 始终高电平：多为未贴轮（或与 +24V 短路），见故障图。</text>
+</svg>
