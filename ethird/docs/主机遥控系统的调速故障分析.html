@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主机遥控系统的调速故障分析</title>
+<meta name="description" content="一、调速链路与分析思路 调速闭环链路：车钟给出车令 → 限速链路得到转速给定 SETP（加速率、Load Up 程序、临界转速禁区等）→ 电子调速器按给定与测量转速的偏差调节油门 → 高压油泵喷油量（燃油指数）→ 燃烧做功 → 实际转速；转速传感器提供反馈。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B0%83%E9%80%9F%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,主机遥控系统的调速故障分析">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="主机遥控系统的调速故障分析">
+<meta property="og:description" content="一、调速链路与分析思路 调速闭环链路：车钟给出车令 → 限速链路得到转速给定 SETP（加速率、Load Up 程序、临界转速禁区等）→ 电子调速器按给定与测量转速的偏差调节油门 → 高压油泵喷油量（燃油指数）→ 燃烧做功 → 实际转速；转速传感器提供反馈。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B0%83%E9%80%9F%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="主机遥控系统的调速故障分析">
+<meta name="twitter:description" content="一、调速链路与分析思路 调速闭环链路：车钟给出车令 → 限速链路得到转速给定 SETP（加速率、Load Up 程序、临界转速禁区等）→ 电子调速器按给定与测量转速的偏差调节油门 → 高压油泵喷油量（燃油指数）→ 燃烧做功 → 实际转速；转速传感器提供反馈。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "主机遥控系统的调速故障分析", "item": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B0%83%E9%80%9F%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90"}]}, {"@type": "Article", "headline": "主机遥控系统的调速故障分析", "description": "一、调速链路与分析思路 调速闭环链路：车钟给出车令 → 限速链路得到转速给定 SETP（加速率、Load Up 程序、临界转速禁区等）→ 电子调速器按给定与测量转速的偏差调节油门 → 高压油泵喷油量（燃油指数）→ 燃烧做功 → 实际转速；转速传感器提供反馈。…", "url": "https://wangaijun.click/ethird/docs/%E4%B8%BB%E6%9C%BA%E9%81%A5%E6%8E%A7%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%B0%83%E9%80%9F%E6%95%85%E9%9A%9C%E5%88%86%E6%9E%90", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>主机遥控系统的调速故障分析</span></nav>
+  <a class="to-sim" href="../zdh4-7.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>主机遥控系统的调速故障分析</h1>
+<h2>一、调速链路与分析思路</h2>
+<p>调速闭环链路：车钟给出<strong>车令</strong> → 限速链路得到<strong>转速给定 SETP</strong>（加速率、Load Up 程序、临界转速禁区等）→ 电子调速器按<strong>给定与测量转速的偏差</strong>调节油门 → <strong>高压油泵喷油量</strong>（燃油指数）→ 燃烧做功 → <strong>实际转速</strong>；<strong>转速传感器</strong>提供反馈。闭环外还有两个决定条件：<strong>增压空气压力</strong>决定「允许喷多少油」（增压空气燃油限制），<strong>转速测量准确性</strong>决定反馈是否可信。</p>
+<p><img src="docs-img/me-speed-fault-chain.svg" alt="调速链路"></p>
+<p>故障先分两类：转速<strong>上不去</strong>（动力或给定受限）与<strong>不稳定</strong>（反馈、调速参数或负荷扰动），再用「车令 / SETP / 实际转速 / 喷油量」四个量的组合关系定位。</p>
+<h2>二、转速上不到车令转速</h2>
+<h3>1. 典型故障：涡轮增压器喷嘴环堵塞（故障 6）</h3>
+<p><strong>现象</strong></p>
+<ul>
+<li>操纵权在驾控台、车钟推到 NAV FULL（车令 68 rpm）后，主机正常起动并升速，但<strong>停在约 48.5 rpm 不再上升</strong>，明显低于车令；</li>
+<li>主页面限制名提示 <strong>Scav. Air Lim.</strong>，增压空气压力明显偏低（约 0.60 bar，68 rpm 正常约 2.40 bar）；</li>
+<li>转速指示<strong>稳定无抖动</strong>（区别于故障 7）；Show Limiters 页 <strong>Scavenge air pressure limiter 为 ACTIVE</strong>。</li>
+</ul>
+<p><strong>原因机理</strong>
+喷嘴环堵塞使废气流通截面变小、涡轮效率下降，增压压力随负荷增长跟不上喷油量需求。柴油机须「按气给油」，否则燃烧不完全（冒黑烟、排温高），故设有<strong>增压空气燃油限制器</strong>：按增压压力沿 3 点曲线（0 bar→50 %、1.15 bar→80 %、2.3 bar→100 %）限定最大允许喷油量。正常时允许曲线高于所需燃油曲线（约 22＋0.9r），68 rpm 可达；堵塞后允许曲线整体下移，约 48.5 rpm 处允许值（约 65.7 %）已低于需求，调速器算出的燃油指数却达 71.3 %，喷油量被限制在允许值，转速卡在交点。注意这<strong>不是加速率限制</strong>——SETP 仍在上升，只是油喷不进去。</p>
+<p><img src="docs-img/me-speed-fault-scav-limit.svg" alt="增压空气燃油限制"></p>
+<p><strong>排除措施</strong></p>
+<ul>
+<li>进 Show Limiters 确认限制激活，并观察负荷变化时增压压力是否偏低；</li>
+<li>报告轮机长、降低车令负荷（必要时退车），避免浓油燃烧引起结炭、排温过高和喘振；<strong>不要按 Cancel Limits</strong>——它只取消加速率/Load Up 速率限制，不能解除增压压力不足导致的燃油限制；</li>
+<li>本体修复：检查空气滤器与进气道阻力，拆检清洗<strong>喷嘴环积炭与油泥</strong>、检查压气机叶轮，排除排气背压高、空冷器脏堵等诱因；</li>
+<li>验证：修复（仿真取消勾选）后回主页面观察。转速仍受 Load Up 程序约束（57→68 rpm 约 3 min），先较快回升再缓慢爬至 68 rpm，限制名消失、Show Limiters 恢复 INACTIVE 方算正常。</li>
+</ul>
+<h3>2. 其他导致「上不到车令转速」的因素简析</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>具体因素</th>
+<th>典型现象与机理</th>
+<th>区分与处理要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常限速过程（非故障）</td>
+<td>加速率限制 Accel. Lim.、Load Up 程序</td>
+<td>推 NAV FULL 后转速按加速率爬升，57→68 rpm 走 Load Up（约 3 min），转速「一时上不去」</td>
+<td>看 SETP 是否仍在上升、Show Limiters 对应项 ACTIVE；耐心等待，非故障</td>
+</tr>
+<tr>
+<td>限速参数/特殊给定</td>
+<td>临界转速禁区避让 Crit. Speed；车令落在参数限值之下（如 Manual RPM 限值调低）</td>
+<td>车令落在 30～37 rpm 禁区时 SETP 避让到 37 或 50 rpm，车令到位但 SETP 不是车令值</td>
+<td>看 SETP 与车令是否分离；避开车钟禁区，或核对 Param. Change → RPM Limiters 参数（仿真中 Chief 限值只作显示）</td>
+</tr>
+<tr>
+<td>安保保护动作</td>
+<td>自动减速 SLD（Slow Down，目标 40 rpm）；自动停车 SHD</td>
+<td>温度高、油雾浓度高等触发慢降，SETP 压到 40 rpm 并<strong>锁存</strong>，转速停在 40 附近；严重故障则停车</td>
+<td>查 Safety System → Slow Down / Shut Down 与报警栏，先排除原因。<strong>已触发的减速 Cancel SLD 无效，须把车钟拉到 40 rpm 以下复位</strong></td>
+</tr>
+<tr>
+<td>操纵位置与手柄状态</td>
+<td>调速手柄停在「起动」位；机旁调油手轮接管；操纵权不在驾控台</td>
+<td>手柄在起动位发火后只维持自持 25 rpm；机旁接管时转速由手轮油量决定（10 %→21 rpm，90 %→68 rpm）</td>
+<td>确认控制位置（Bridge/ECR/Local）与手柄所在区间（停车/起动/调速区，气动页可看）</td>
+</tr>
+<tr>
+<td>增压空气不足的其他原因</td>
+<td>空滤器脏堵、压气机叶轮/扩压器脏污、空冷器脏堵、排气背压高（废气锅炉烟侧积灰、排烟管堵塞）</td>
+<td>与喷嘴环堵塞同类：增压压力低→限制动作→转速上不去，只是部位不同</td>
+<td>仿真中统一由「涡轮增压器故障」项模拟；实船结合扫气压力、增压器转速、排温分析，清洗相应部件</td>
+</tr>
+<tr>
+<td>燃油供给与负荷因素</td>
+<td>低压供油压力不足（供油泵磨损、油滤器脏堵）、喷油器雾化不良、油门齿条卡滞；螺旋桨重载（海况、吃水）或轴系负荷偏大</td>
+<td>调速器已给大开度（燃油指数高）但进缸油量不够，或外部负荷过大</td>
+<td>看<strong>燃油指数是否已顶高仍上不去</strong>（区别于气限）；查燃油压力、滤器压差、排温。喷油器完全不喷油时转速降到 0（「喷油器故障」项），属无油失效</td>
+</tr>
+<tr>
+<td>测量假象（实船）</td>
+<td>转速传感器间隙偏大/输出偏低，或转速指示偏高</td>
+<td>表显接近车令（闭环按表显稳住）但实际转速不到</td>
+<td>与备用转速表比对指示是否可信，先校表再怀疑调速器（仿真中指示即实际值）</td>
+</tr>
+</tbody></table>
+<p><strong>通用定位顺序</strong>：① 车令与操纵位置对不对（手柄档位、Bridge/ECR/Local）→ ② 看 SETP 与车令是否一致（不一致找限速/保护：Crit. Speed、Slow Down）→ ③ SETP 已到车令但转速上不去：看 Show Limiters 与增压压力（气限？加速限制？）→ ④ 油没被限仍上不去：查实际供油与外部负荷 → ⑤ 怀疑转速指示失真时先校表。</p>
+<h2>三、转速波动</h2>
+<h3>1. 典型故障：转速传感器松动（故障 7）</h3>
+<p><strong>现象</strong></p>
+<ul>
+<li>车钟推到 NAV FULL 后主机正常运行，但转速指示<strong>周期性上下波动</strong>：约 <strong>66.5～69.5 rpm</strong>（围绕 68 rpm ±1.5 rpm）往复，不停机；</li>
+<li><strong>燃油量（燃油指数/油门开度）同步周期性小范围波动</strong>，约 82.0～84.4 %（±1.2 %），与转速波动同频、相位略滞后；</li>
+<li>波动<strong>周期固定（约 2.5 s）</strong>、幅值稳定、长期不自行收敛。</li>
+</ul>
+<p><strong>原因机理</strong>
+探头机械松动后，安装间隙随振动周期变化，输出脉冲间隔改变，测量转速在真实值上叠加周期偏差。调速器是<strong>负反馈闭环</strong>，只按测量值调节：</p>
+<ul>
+<li>测量值偏低 → 调速器认为转速不足 → <strong>增大喷油量</strong> → 真实转速上升；</li>
+<li>测量值偏高 → <strong>减少喷油量</strong> → 真实转速回落。</li>
+</ul>
+<p>喷油波动反过来改变真实转速，形成<strong>持续等幅的周期振荡</strong>（图 3），因此指示波动与喷油量波动总是成对出现。</p>
+<p><img src="docs-img/me-speed-fault-wave.svg" alt="转速与燃油波动"></p>
+<p><strong>排除措施</strong></p>
+<ul>
+<li>确认：主页面同时观察 M/E RPM 与 FUEL QUANTITY，两者同周期往复、频率不随车令改变；</li>
+<li>应急：先把车钟手柄 <strong>拉回停车位（STOP）</strong> 让主机平稳停下，避免反馈失真状态下长期波动运行；<strong>不可按 Cancel SHD/SLD</strong> 越控掩盖（越控不修传感器信号）；</li>
+<li>修复：紧固探头与支架螺钉、加防松垫片，复核探头与齿顶<strong>安装间隙</strong>，检查信号电缆与接插件；</li>
+<li>验证：修复（仿真取消勾选）后重新推到 NAV FULL，转速经限速程序爬升，稳定后转速与燃油不再波动（约 68 rpm / 83.2 %）。</li>
+</ul>
+<h3>2. 其他导致「转速波动」的情况简析</h3>
+<p>判断关键是<strong>波动的形态与规律</strong>（周期是否固定、是正弦往复还是跳变/毛刺）以及<strong>喷油量与负荷是否跟随变化</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>波动特征</th>
+<th>可能原因</th>
+<th>机理与排除要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规则、近似正弦、周期固定（与传感器松动相似），转速和燃油同频往复</td>
+<td>① 调速器参数不当（增益 Kp 过大、积分时间 Ti 过短，稳定性裕度不足） ② 执行机构卡滞/间隙（油门拉杆、伺服活塞卡阻、齿条空程大）</td>
+<td>增益过高形成「hunting（游车）」，实船可减小增益、延长积分时间看波动是否收敛；执行器卡滞引起<strong>极限环振荡</strong>（锯齿/台阶状），需清洗润滑或更换。仿真 Fine Tuning 页可看 Kp/Ti/Kd，但模型不因此振荡</td>
+</tr>
+<tr>
+<td>转速表读数<strong>突然跳变</strong>、瞬间跌落或跳高后又回来，无固定正弦形态</td>
+<td>探头间隙过大、探头表面积油、飞轮齿圈个别齿缺损（丢脉冲）；接线端子虚接</td>
+<td>丢脉冲使瞬时频率偏低，读数突降。检查间隙、清洁探头、查齿圈与接线</td>
+</tr>
+<tr>
+<td><strong>无规律毛刺</strong>、随机跳动，与负荷变化无明显关系</td>
+<td>信号电缆屏蔽/接地不良、与动力电缆并行敷设受电磁干扰、接插件接触不良</td>
+<td>波形为尖刺而非周期波。查屏蔽接地、电缆走向与接头；勿与规则波动混淆</td>
+</tr>
+<tr>
+<td>波动<strong>不固定周期</strong>，随海况、风浪、吃水增大而加剧，减速或转向后变化</td>
+<td>外部负荷周期性变化：风浪中船舶纵摇/升沉引起螺旋桨扭矩波动（真机常见）；螺旋桨不平衡、桨叶损伤/折断、轴系对中不良</td>
+<td>负荷扰动传到回路，调速器抑制时喷油量反向调节。看与风浪的相关性、查螺旋桨与轴系（仿真不模拟风浪）</td>
+</tr>
+<tr>
+<td>转速波动伴<strong>排温分散度增大</strong>、冒黑烟、功率不稳，低负荷时更明显</td>
+<td>燃油黏度/温度波动（加热温度控制不良）、燃油含气含水、低压供油压力脉动、各缸喷油器雾化或供油量不均、个别缸压缩压力低</td>
+<td>各缸做功不均引起扭矩脉动。查黏度/温度（仿真第 13 页可看燃油黏度控制）与低压油压，测各缸排温找差缸</td>
+</tr>
+</tbody></table>
+<p><strong>波动诊断四步</strong>：① 看波形（正弦周期？突跳？毛刺？）→ ② 看喷油量是否与转速同频（同频指向反馈/调速回路问题；不同频指向外部负荷扰动）→ ③ 查测量链（紧固、间隙、齿圈、电缆）与调速器参数/执行机构 → ④ 查负荷侧与燃油/各缸燃烧状态。</p>
+<h2>四、两类典型故障对比小结</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>故障 6：喷嘴环堵塞</th>
+<th>故障 7：转速传感器松动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本质</td>
+<td>增压压力不足 → 允许燃油受限</td>
+<td>测量反馈信号周期性失真</td>
+</tr>
+<tr>
+<td>转速表现</td>
+<td>稳定停在低位 ≈48.5 rpm，上不去</td>
+<td>围绕车令周期波动 ±1.5 rpm</td>
+</tr>
+<tr>
+<td>燃油表现</td>
+<td>燃油被限制（低于调速器需求）</td>
+<td>燃油周期性小范围波动 ±1.2 %</td>
+</tr>
+<tr>
+<td>判据页面</td>
+<td>Show Limiters 限制 ACTIVE</td>
+<td>主页面两只表同频波动</td>
+</tr>
+<tr>
+<td>排除措施</td>
+<td>降负荷→清滤器/喷嘴环积炭→试车</td>
+<td>拉停车→紧固探头查间隙→重新起动试车</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>提示：两个故障都通过工具栏「故障设置」勾选/取消注入与修复；对应的「转速上不到车令转速的分析和处理」「转速波动故障的分析和处理」两条操作流程可在界面中按步演示与演练。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-7.html">主机遥控系统的调速故障分析（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：主机遥控系统的调速故障分析</footer>
+</body>
+</html>

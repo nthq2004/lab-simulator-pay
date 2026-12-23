@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1100" height="470" fill="#ffffff"/>
+  <text x="550" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#1b2a41">主机遥控调速链路及两类调速故障作用点</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2c3e50"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d64545"/></marker>
+    <marker id="arrowY" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d99b00"/></marker>
+  </defs>
+
+  <!-- 顶部：增压空气压力 → 增压空气燃油限制 -->
+  <rect x="20" y="52" width="340" height="66" rx="8" fill="#f5f8ff" stroke="#8aa4d8" stroke-width="1.5"/>
+  <text x="190" y="78" text-anchor="middle" font-size="14" fill="#33527d">涡轮增压器 → 增压空气压力</text>
+  <text x="190" y="102" text-anchor="middle" font-size="13" fill="#33527d">压力越足，允许燃油越多</text>
+  <rect x="410" y="52" width="280" height="66" rx="8" fill="#fff3cd" stroke="#d99b00" stroke-width="2"/>
+  <text x="550" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#7a5200">增压空气燃油限制器</text>
+  <text x="550" y="102" text-anchor="middle" font-size="13" fill="#7a5200">按增压压力限定允许喷油量</text>
+  <line x1="360" y1="85" x2="406" y2="85" stroke="#8aa4d8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M550,118 L550,148 L698,148 L698,204" stroke="#d99b00" stroke-width="2.4" fill="none" marker-end="url(#arrowY)"/>
+  <text x="620" y="140" text-anchor="middle" font-size="12" fill="#7a5200">限制喷油量</text>
+
+  <!-- 主链路 -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="20" y="204" width="150" height="86" rx="8" fill="#eaf2ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="95" y="238" fill="#1b2a41">驾驶台车钟</text>
+    <text x="95" y="264" font-size="13" fill="#33527d">车令 rpmCmd</text>
+
+    <rect x="212" y="204" width="170" height="86" rx="8" fill="#eaf2ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="297" y="232" fill="#1b2a41">限速链路 SETP</text>
+    <text x="297" y="256" font-size="12.5" fill="#33527d">加速率 / Load Up</text>
+    <text x="297" y="276" font-size="12.5" fill="#33527d">临界转速避让</text>
+
+    <rect x="424" y="204" width="160" height="86" rx="8" fill="#eaf2ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="504" y="238" fill="#1b2a41">电子调速器</text>
+    <text x="504" y="264" font-size="12.5" fill="#33527d">车令 − 测量转速</text>
+
+    <rect x="626" y="204" width="150" height="86" rx="8" fill="#eaf2ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="701" y="238" fill="#1b2a41">高压油泵</text>
+    <text x="701" y="264" font-size="12.5" fill="#33527d">喷油量（燃油指数）</text>
+
+    <rect x="818" y="204" width="162" height="86" rx="8" fill="#eaf2ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="899" y="238" fill="#1b2a41">主机燃烧做功</text>
+    <text x="899" y="264" font-size="12.5" fill="#33527d">实际转速 rpm</text>
+  </g>
+  <g stroke="#2c3e50" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <line x1="170" y1="247" x2="208" y2="247"/>
+    <line x1="382" y1="247" x2="420" y2="247"/>
+    <line x1="584" y1="247" x2="622" y2="247"/>
+    <line x1="776" y1="247" x2="814" y2="247"/>
+  </g>
+
+  <!-- 反馈支路 -->
+  <rect x="818" y="330" width="162" height="62" rx="8" fill="#fde8e8" stroke="#d64545" stroke-width="2"/>
+  <text x="899" y="355" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#9e1c1c">转速传感器</text>
+  <text x="899" y="378" text-anchor="middle" font-size="12.5" fill="#9e1c1c">探头测量转速</text>
+  <g stroke="#2c3e50" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <path d="M899,290 L899,326"/>
+    <path d="M818,361 L504,361 L504,294"/>
+  </g>
+  <text x="660" y="352" font-size="13" fill="#33527d">测量转速反馈</text>
+
+  <!-- 故障标注框 -->
+  <rect x="20" y="320" width="440" height="136" rx="8" fill="#fff6f6" stroke="#d64545" stroke-width="2"/>
+  <text x="34" y="346" font-size="14.5" font-weight="bold" fill="#b22222">故障 6：涡轮增压器故障（喷嘴环堵塞）</text>
+  <text x="34" y="372" font-size="13.5" fill="#333">喷嘴环堵塞 → 增压空气压力不足 → 增压空气燃油限制</text>
+  <text x="34" y="397" font-size="13.5" fill="#333">→ 喷油量被限，转速上不到车令（稳定约 48.5 rpm）</text>
+  <text x="34" y="425" font-size="12.5" fill="#777">作用点：增压空气压力 / 允许燃油（上方黄色支路）</text>
+  <path d="M400,320 L400,150 L470,150 L470,120" stroke="#d64545" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowR)"/>
+
+  <rect x="490" y="404" width="590" height="52" rx="8" fill="#fff6f6" stroke="#d64545" stroke-width="1.8"/>
+  <text x="504" y="425" font-size="13" fill="#b22222">故障 7：转速传感器松动 → 测量转速周期性波动 → 转速指示波动</text>
+  <text x="504" y="446" font-size="13" fill="#b22222">→ 喷油量周期性小幅波动、输出转速不稳定（作用点：反馈支路）</text>
+  <path d="M880,404 L880,394" stroke="#d64545" stroke-width="2" marker-end="url(#arrowR)"/>
+</svg>
