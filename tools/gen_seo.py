@@ -16,6 +16,7 @@
     * 保留原文件的换行风格与编码。
 """
 
+import html as html_mod
 import io
 import json
 import os
@@ -331,7 +332,8 @@ def process(rel, dry_run=False, force=False):
     url = url_for(rel)
     manual = DESC_RE.search(stripped)
     if manual and not force:
-        desc = manual.group(1).strip()
+        # 人工 description 取自 HTML 属性原文（可能已含 &amp; 等实体），先还原一次，避免写入 og/twitter/JSON-LD 时二次转义
+        desc = html_mod.unescape(manual.group(1).strip())
         include_desc = False
     else:
         desc = describe(title, rel)
