@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #1d2b3a; }
+      .t { font-size: 24px; font-weight: 700; }
+      .h { font-size: 17px; font-weight: 700; }
+      .m { font-size: 14px; }
+      .s { font-size: 12.5px; fill: #44556a; }
+      .w { fill: #ffffff; }
+      .box { fill: #ffffff; stroke: #5d86b5; stroke-width: 1.8; rx: 10; }
+      .blue { fill: #2f5a8f; }
+      .card { fill: #dfe4e9; stroke: #b8c0c8; stroke-width: 1.2; rx: 8; }
+      .chip { fill: #e8f0fa; stroke: #7fa4cd; stroke-width: 1.2; rx: 6; }
+    </style>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#42689d"/>
+    </marker>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b5651d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" fill="#f7f9fb"/>
+  <rect x="18" y="18" width="1164" height="644" rx="14" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="40" y="58" class="t">电喷柴油机的操作与维护 · 仿真对象总览</text>
+  <text x="40" y="84" class="s">MAN B&amp;W ME 主机 · MOP 人机界面 · AC 600 主机遥控系统 · 故障设置与 5 条教学操作流程</text>
+
+  <!-- 工具栏 -->
+  <rect x="40" y="102" width="1120" height="62" rx="8" fill="#2f5a8f"/>
+  <text x="58" y="128" class="h w">仿真工具栏</text>
+  <g class="m">
+    <rect x="190" y="112" width="150" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="202" y="138">起动系统（全速运行）</text>
+    <rect x="358" y="112" width="172" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="370" y="138" style="font-size:13px">故障设置（勾选 + 应用）</text>
+    <rect x="548" y="112" width="128" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="560" y="138">操作流程选择</text>
+    <rect x="694" y="112" width="146" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="706" y="138">自动演示 / 单步</text>
+    <rect x="858" y="112" width="146" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="870" y="138">演练 / 评估模式</text>
+    <rect x="1022" y="112" width="122" height="40" rx="6" fill="#ffffff" stroke="#9db8d6"/>
+    <text x="1040" y="138">重置系统</text>
+  </g>
+
+  <!-- MOP 主体 -->
+  <rect x="40" y="190" width="520" height="424" class="box"/>
+  <rect x="40" y="190" width="520" height="44" rx="10" fill="#2f5a8f"/>
+  <text x="58" y="219" class="h w">MOP（Multi Operation Panel）· 第 6 页</text>
+  <g class="m">
+    <!-- 第 1 行 -->
+    <rect x="60" y="250" width="234" height="68" class="card"/>
+    <text x="74" y="274" class="h">Engine ▶ Operation</text>
+    <text x="74" y="295" class="s">Main State / Speed / Fuel Index</text>
+    <text x="74" y="312" class="s">Engine Start 按钮排</text>
+    <rect x="306" y="250" width="234" height="68" class="card"/>
+    <text x="320" y="274" class="h">Engine ▶ Status</text>
+    <text x="320" y="295" class="s">Start Conditions 检查项</text>
+    <text x="320" y="312" class="s">气动系统镜像图</text>
+    <!-- 第 2 行 -->
+    <rect x="60" y="328" width="234" height="68" class="card"/>
+    <text x="74" y="352" class="h">Process Information</text>
+    <text x="74" y="373" class="s">Running Mode / LDCL</text>
+    <text x="74" y="390" class="s">Maximum Pressure 等只读参数</text>
+    <rect x="306" y="328" width="234" height="68" class="card"/>
+    <text x="320" y="352" class="h">Process Adjustment</text>
+    <text x="320" y="373" class="s">Auto Tuning / Cylinder Load</text>
+    <text x="320" y="390" class="s">Cylinder Press. / Fuel Quality</text>
+    <!-- 第 3 行 -->
+    <rect x="60" y="406" width="234" height="68" class="card"/>
+    <text x="74" y="430" class="h">Chief Limiters</text>
+    <text x="74" y="451" class="s">Chief Index Limit 0~110 %</text>
+    <text x="74" y="468" class="s">Max Speed / Max Load / 排气阀</text>
+    <rect x="306" y="406" width="234" height="68" class="card"/>
+    <text x="320" y="430" class="h">Auxiliaries</text>
+    <text x="320" y="451" class="s">Hydraulic System (HPS)</text>
+    <text x="320" y="468" class="s">Scavenge Air / Cylinder Lub.</text>
+    <!-- 第 4 行 -->
+    <rect x="60" y="484" width="234" height="68" class="card"/>
+    <text x="74" y="508" class="h">Maintenance</text>
+    <text x="74" y="529" class="s">System View I/O Test · 通道表</text>
+    <text x="74" y="546" class="s">Troubleshooting（HCU/HPS/绝缘）</text>
+    <rect x="306" y="484" width="234" height="68" class="card"/>
+    <text x="320" y="508" class="h">Alarms / Access</text>
+    <text x="320" y="529" class="s">Alarm List · Event Log · 应答 ACK</text>
+    <text x="320" y="546" class="s">Access 密码 111111 → Chief Level</text>
+    <!-- 联动说明 -->
+    <rect x="60" y="562" width="480" height="44" rx="6" fill="#eef4fb" stroke="#9cb8d6"/>
+    <text x="74" y="585" class="h">MOP 与 AC 600、气动系统、子模型实时联动</text>
+    <text x="74" y="601" class="s">状态条 4 段随工况实时刷新；HPS、鼓风机、排温、报警均来自模型</text>
+  </g>
+
+  <!-- AC600 -->
+  <rect x="590" y="190" width="250" height="180" class="box"/>
+  <rect x="590" y="190" width="250" height="40" rx="10" fill="#42689d"/>
+  <text x="606" y="217" class="h w">AC 600 主机遥控系统</text>
+  <g class="m">
+    <text x="608" y="254">· 驾控台（页 1）/ 集控台（页 2）</text>
+    <text x="608" y="278">· 机旁面板（页 3）</text>
+    <text x="608" y="302">· 气动操纵系统（页 4）</text>
+    <text x="608" y="326">· 三处独立车钟 leverRpm</text>
+    <text x="608" y="350">· 副车钟 SEA / STANDBY / FWE</text>
+  </g>
+
+  <!-- MPC -->
+  <rect x="870" y="190" width="290" height="180" class="box"/>
+  <rect x="870" y="190" width="290" height="40" rx="10" fill="#3d7a63"/>
+  <text x="886" y="217" class="h w">MPC / 现场总线设备</text>
+  <g class="m">
+    <rect x="888" y="246" width="122" height="44" rx="6" class="chip"/>
+    <text x="902" y="266" class="h">EICU-A / B</text>
+    <text x="902" y="283" class="s">主机接口单元</text>
+    <rect x="1022" y="246" width="122" height="44" rx="6" class="chip"/>
+    <text x="1036" y="266" class="h">ECU-A / B</text>
+    <text x="1036" y="283" class="s">主机控制单元</text>
+    <rect x="888" y="300" width="122" height="44" rx="6" class="chip"/>
+    <text x="902" y="320" class="h">ACU-1~3</text>
+    <text x="902" y="337" class="s">辅助控制单元</text>
+    <rect x="1022" y="300" width="122" height="44" rx="6" class="chip"/>
+    <text x="1036" y="320" class="h">CCU-1~7</text>
+    <text x="1036" y="337" class="s">单缸控制单元</text>
+    <text x="900" y="360" class="s">A / B 双路 CAN 现场总线 · CWCU（冷却水）</text>
+  </g>
+
+  <!-- 故障与报警 -->
+  <rect x="590" y="382" width="570" height="142" class="box"/>
+  <rect x="590" y="382" width="570" height="36" rx="10" fill="#b5651d"/>
+  <text x="606" y="407" class="h w">故障设置与 MOP 报警</text>
+  <g class="m">
+    <text x="608" y="442">① HPS 液压压力低：斜盘卡阻在 30 %，液压压力不足</text>
+    <text x="608" y="464">　　→ MOP 报警 HPS Hydraulic Pressure Low</text>
+    <text x="608" y="486">② 1# 缸排气温度高（其它缸正常）：FIVA 阀燃油柱塞行程不足 26.0 mm</text>
+    <text x="608" y="508">　　（正常 40.0 mm）、Pmax 偏低 → CCU1 报警</text>
+  </g>
+
+  <!-- 5条流程 -->
+  <rect x="590" y="536" width="570" height="78" rx="8" fill="#eef4fb" stroke="#9cb8d6"/>
+  <text x="606" y="561" class="h">5 条教学操作流程</text>
+  <g class="s">
+    <text x="606" y="583">1 备车→完车切换　2 MOP 参数设置　3 ME 主机现场总线结构认识</text>
+    <text x="606" y="601">4 HPS 系统液压压力低故障处理　5 单缸排气温度高故障分析与处理</text>
+  </g>
+
+  <!-- 连接线 -->
+  <line x1="560" y1="380" x2="588" y2="310" stroke="#42689d" stroke-width="2.2" marker-end="url(#ar)"/>
+  <line x1="840" y1="300" x2="868" y2="300" stroke="#3d7a63" stroke-width="2.2" marker-end="url(#ar)"/>
+  <line x1="560" y1="470" x2="588" y2="470" stroke="#b5651d" stroke-width="2.2" marker-end="url(#ar2)"/>
+  <line x1="975" y1="370" x2="975" y2="380" stroke="#3d7a63" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

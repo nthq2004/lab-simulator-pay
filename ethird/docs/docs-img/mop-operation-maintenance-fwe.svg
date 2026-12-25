@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #1d2b3a; }
+      .t { font-size: 23px; font-weight: 700; }
+      .h { font-size: 16px; font-weight: 700; }
+      .m { font-size: 14px; }
+      .s { font-size: 12.5px; fill: #44556a; }
+      .w { fill: #ffffff; }
+      .box { fill: #ffffff; stroke: #5d86b5; stroke-width: 1.7; rx: 10; }
+      .card { fill: #dfe4e9; stroke: #b8c0c8; stroke-width: 1.2; rx: 8; }
+      .ok { fill: #2e9e4f; font-weight: 700; }
+      .bad { fill: #c0392b; font-weight: 700; }
+    </style>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#42689d"/>
+    </marker>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b5651d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" fill="#f7f9fb"/>
+  <rect x="18" y="18" width="1164" height="684" rx="14" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="40" y="58" class="t">流程 1：备车（Standby）→ 完车（FWE）状态切换</text>
+  <text x="40" y="84" class="s">要点：副车钟由驾驶台发起、集控台回令；FWE 的四项状态检查必须由操作人员逐项完成，MOP 不会自动切换器具</text>
+
+  <!-- 初始备车 -->
+  <rect x="40" y="110" width="360" height="358" class="box"/>
+  <rect x="40" y="110" width="360" height="40" rx="10" fill="#2f5a8f"/>
+  <text x="56" y="137" class="h w">① 备车 STANDBY 初始状态</text>
+  <g class="m">
+    <text x="58" y="178">· 主机停车，三处车钟 STOP</text>
+    <text x="58" y="204">· 控制权：驾驶台 BRIDGE</text>
+    <text x="58" y="230">· 副车钟：STANDBY（机动备车）</text>
+    <text x="58" y="256">· 主起动阀：工作位（in service）</text>
+    <text x="58" y="282">· 空气分配器：工作位（in service）</text>
+    <text x="58" y="308">· 控制空气：导通（Control Air Pressure ✓）</text>
+    <text x="58" y="334">· 盘车机：脱开（Disengaged ✓）</text>
+    <text x="58" y="360">· 辅助鼓风机：运行（Aux. Blowers ✓）</text>
+    <text x="58" y="386">· HPS 电源：已供电（Hyd. Power Supply ✓）</text>
+    <text x="58" y="412">· 液压压力：≥150 bar（Hyd. Pressure ✓）</text>
+    <text x="58" y="442" class="s">MOP 菜单：Engine ▶ Status 查看 Start Conditions</text>
+  </g>
+
+  <!-- 副车钟切换 -->
+  <rect x="430" y="110" width="330" height="170" class="box"/>
+  <rect x="430" y="110" width="330" height="40" rx="10" fill="#42689d"/>
+  <text x="446" y="137" class="h w">② 副车钟 FWE 请求与回令</text>
+  <g class="m">
+    <rect x="450" y="164" width="290" height="40" rx="6" class="card"/>
+    <text x="462" y="189">驾驶台（页 1）按 FWE → 发出请求</text>
+    <rect x="450" y="214" width="290" height="40" rx="6" class="card"/>
+    <text x="462" y="239">集控台（页 2）按 FWE → 回令生效</text>
+    <text x="452" y="270" class="s" style="font-size:12px">前提：主机已停车（FWE 判定 !running &amp;&amp; rpm &lt; 1）</text>
+  </g>
+  <line x1="400" y1="250" x2="428" y2="220" stroke="#42689d" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- FWE 检查 -->
+  <rect x="790" y="110" width="370" height="500" class="box"/>
+  <rect x="790" y="110" width="370" height="40" rx="10" fill="#b5651d"/>
+  <text x="806" y="137" class="h w">③ FWE 四项检查（Status 界面）</text>
+  <g class="m">
+    <rect x="810" y="164" width="340" height="74" rx="8" class="card"/>
+    <text x="824" y="190" class="h">1. Main Starting Valve blocked</text>
+    <text x="824" y="214">操作：气动页按主起动阀「阻塞」键</text>
+    <rect x="810" y="250" width="340" height="74" rx="8" class="card"/>
+    <text x="824" y="276" class="h">2. Start Air Distribution blocked</text>
+    <text x="824" y="300">操作：拨动空气分配器两位两通阀至右位</text>
+    <rect x="810" y="336" width="340" height="74" rx="8" class="card"/>
+    <text x="824" y="362" class="h">3. Control Air vented</text>
+    <text x="824" y="386">操作：控制气源两位三通阀切换至卸放位</text>
+    <rect x="810" y="422" width="340" height="92" rx="8" fill="#fff4e3" stroke="#d29a51" stroke-width="1.6"/>
+    <text x="824" y="448" class="h">4. Hyd. Power Supply（共用项）</text>
+    <text x="824" y="472">· 备车：要求已供电（hpsPower = true）✓</text>
+    <text x="824" y="494">· 完车：要求已断电（hpsPower = false）✓</text>
+    <text x="824" y="512" class="s">操作：ME 主机页（页 5）HP 控制盒电源开关拨 OFF</text>
+    <rect x="810" y="528" width="340" height="62" rx="8" fill="#e9f6ec" stroke="#72b086"/>
+    <text x="824" y="552" class="ok">完成状态：4 项全部 ✓</text>
+    <text x="824" y="576" class="s" style="font-size:12px">盘车机 Engaged · 鼓风机停 · 无 START FAIL/BLOCK 报警</text>
+  </g>
+
+  <!-- 流程箭头 -->
+  <line x1="600" y1="282" x2="600" y2="330" stroke="#42689d" stroke-width="2.2" marker-end="url(#ar)"/>
+  <rect x="430" y="332" width="330" height="136" rx="10" fill="#eef4fb" stroke="#9cb8d6" stroke-width="1.5"/>
+  <text x="448" y="360" class="h">完成后状态（FWE）</text>
+  <g class="m">
+    <text x="448" y="388">· MOP 状态：FWE / Shut Down</text>
+    <text x="448" y="412">· 盘车机合上（turningGearOut = false）</text>
+    <text x="448" y="436">· 辅助鼓风机停止、HPS 电源已手动断开</text>
+    <text x="448" y="458" class="s">无报警，可在 Status 界面确认四项检查全 ✓</text>
+  </g>
+  <line x1="762" y1="380" x2="788" y2="360" stroke="#42689d" stroke-width="2.2" marker-end="url(#ar)"/>
+
+  <!-- 下方面板说明 -->
+  <rect x="40" y="490" width="720" height="120" rx="10" fill="#eef4fb" stroke="#9cb8d6" stroke-width="1.5"/>
+  <text x="58" y="518" class="h">操作顺序（8 步）</text>
+  <g class="s">
+    <text x="58" y="542">1 复位到备车 → 2 驾驶台 FWE → 3 集控台回令 → 4 查看 Status FWE 检查项（四项待完成）</text>
+    <text x="58" y="562">5 阻塞主起动阀 → 6 阻塞空气分配器 → 7 卸放控制空气 → 8 ME 主机页手动断开 HPS 电源并确认全 ✓</text>
+    <text x="58" y="586">注：工作流实际把「四个操作 + 每次回到 Status 确认」分为 8 步，逐项显示 ✓ 的达成过程。</text>
+  </g>
+  <rect x="40" y="626" width="1120" height="52" rx="8" fill="#fff4e3" stroke="#d29a51"/>
+  <text x="58" y="650" class="m">关键判定：canSelectMode('FWE') 只看主机是否已停稳；Hyd. Power Supply 在备车/完车共用一项，但合格条件相反（备车 ON、完车 OFF）。</text>
+  <text x="58" y="668" class="s">气动页 4 项器具与 ME 主机页 HPS 电源均为手动操作，操作完成前 Status 对应项显示「!」，全部完成后显示「✓」。</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #1d2b3a; }
+      .t { font-size: 23px; font-weight: 700; }
+      .h { font-size: 16px; font-weight: 700; }
+      .m { font-size: 14px; }
+      .s { font-size: 12.5px; fill: #44556a; }
+      .w { fill: #ffffff; }
+    </style>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b5452d"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#3d7a63"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" fill="#f7f9fb"/>
+  <rect x="18" y="18" width="1164" height="644" rx="14" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="40" y="58" class="t">流程 5：单缸排气温度高故障的分析和处理</text>
+  <text x="40" y="84" class="s">1# 缸排温高（其余缸正常）← FIVA 阀燃油柱塞移动异常、行程不足 → 燃烧异常、Pmax 明显偏低</text>
+
+  <!-- 故障链 1 -->
+  <g>
+    <rect x="40" y="112" width="222" height="112" rx="10" fill="#fff4e3" stroke="#d29a51" stroke-width="1.8"/>
+    <text x="56" y="140" class="h">① FIVA 阀燃油柱塞异常</text>
+    <text x="56" y="164" class="m">柱塞移动行程不足</text>
+    <text x="56" y="188" class="s">正常 40.0 mm</text>
+    <text x="56" y="208" class="s">故障仅 26.0 mm（约 65 %）</text>
+
+    <rect x="294" y="112" width="222" height="112" rx="10" fill="#fff4e3" stroke="#d29a51" stroke-width="1.8"/>
+    <text x="310" y="140" class="h">② 1# 缸燃烧异常</text>
+    <text x="310" y="164" class="m">喷油量/正时不足、后燃</text>
+    <text x="310" y="188" class="s">Pmax 明显偏低</text>
+    <text x="310" y="208" class="s">Process Info：Maximum Pressure ↓</text>
+
+    <rect x="548" y="112" width="222" height="112" rx="10" fill="#fdecec" stroke="#d08070" stroke-width="1.8"/>
+    <text x="564" y="140" class="h">③ 1# 缸排温升高</text>
+    <text x="564" y="164" class="m">约 430~460 ℃（明显高）</text>
+    <text x="564" y="188" class="s">2#~7# 仍约 340~380 ℃</text>
+    <text x="564" y="208" class="s">Cylinder Load 排温块：仅 1# 高</text>
+
+    <rect x="802" y="112" width="338" height="112" rx="10" fill="#fdecec" stroke="#d08070" stroke-width="1.8"/>
+    <text x="818" y="140" class="h">④ MOP 报警 + 归档</text>
+    <text x="818" y="164" class="m">Cyl.1 Exhaust Gas Temp High</text>
+    <text x="818" y="188" class="s">ID CCU1_0610 · Alarm List 显示</text>
+    <text x="818" y="208" class="s">点击 √Ack. 应答后黄色已确认</text>
+
+    <line x1="264" y1="168" x2="292" y2="168" stroke="#b5452d" stroke-width="2.4" marker-end="url(#ar)"/>
+    <line x1="518" y1="168" x2="546" y2="168" stroke="#b5452d" stroke-width="2.4" marker-end="url(#ar)"/>
+    <line x1="772" y1="168" x2="800" y2="168" stroke="#b5452d" stroke-width="2.4" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- 排温对比 -->
+  <rect x="40" y="252" width="580" height="228" rx="10" class="unit" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="40" y="252" width="580" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="56" y="277" class="h w">Process Adjustment ▶ Cylinder Load：各缸排温显示对比</text>
+  <g class="m">
+    <line x1="78" y1="450" x2="580" y2="450" stroke="#8a94a0" stroke-width="1.5"/>
+    <line x1="78" y1="296" x2="78" y2="450" stroke="#8a94a0" stroke-width="1.5"/>
+    <text x="84" y="302" class="s">温度 / ℃</text>
+    <line x1="78" y1="328" x2="580" y2="328" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="488" y="320" class="s" fill="#c0392b">420 ℃ 报警参考</text>
+    <!-- 故障 1# 缸：约 457 ℃ -->
+    <rect x="94" y="322" width="38" height="128" fill="#d17a67" stroke="#a24332"/>
+    <text x="136" y="318" class="s" fill="#a24332">457</text>
+    <text x="94" y="470" class="s">Cyl.1 故障</text>
+    <!-- 2#~7# 正常：约 342~355 ℃ -->
+    <rect x="176" y="351" width="34" height="99" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="178" y="343" class="s">354</text><text x="184" y="470" class="s">2#</text>
+    <rect x="242" y="352" width="34" height="98" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="244" y="344" class="s">347</text><text x="250" y="470" class="s">3#</text>
+    <rect x="308" y="352" width="34" height="98" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="310" y="344" class="s">347</text><text x="316" y="470" class="s">4#</text>
+    <rect x="374" y="353" width="34" height="97" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="376" y="345" class="s">346</text><text x="382" y="470" class="s">5#</text>
+    <rect x="440" y="354" width="34" height="96" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="442" y="346" class="s">345</text><text x="448" y="470" class="s">6#</text>
+    <rect x="506" y="355" width="34" height="95" fill="#8fb3d9" stroke="#4875a8"/>
+    <text x="508" y="347" class="s">344</text><text x="514" y="470" class="s">7#</text>
+    <text x="310" y="316" class="s">2#~7# 正常 342~355 ℃</text>
+  </g>
+
+  <!-- 处理流程 -->
+  <rect x="640" y="252" width="500" height="228" rx="10" fill="#eef4fb" stroke="#9cb8d6" stroke-width="1.7"/>
+  <rect x="640" y="252" width="500" height="36" rx="10" fill="#3d7a63"/>
+  <text x="656" y="277" class="h w">分析、处理与恢复（9 步流程）</text>
+  <g class="m">
+    <text x="658" y="312">① 起动系统 → 主机全速运行（68 rpm）</text>
+    <text x="658" y="336">② 故障设置应用「1#缸排气温度高（其它缸正常）」</text>
+    <text x="658" y="360">③ Cylinder Load 查各缸排温：仅 1# 高</text>
+    <text x="658" y="384">④ Alarm List 定位报警 → 点击 √Ack. 应答</text>
+    <text x="658" y="408">⑤ 驾驶台车钟拉回 STOP，等待主机停车</text>
+    <text x="658" y="432">⑥ System View 将 CCU-1 设为 Test（3 s）</text>
+    <text x="658" y="456">⑦ Troubleshooting ▶ HCU-1 → Inject：Stroke 26.0 mm（正常 40.0）</text>
+    <text x="658" y="478" class="s">⑧ 取消该故障并应用 → 行程恢复 40.0 mm；⑨ 起动系统恢复运行</text>
+  </g>
+
+  <!-- 底部 HCU 数据条 -->
+  <rect x="40" y="502" width="1120" height="136" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="40" y="502" width="1120" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="56" y="527" class="h w">HCU-1 喷油测试（Inject，3 s）：正常与故障对比</text>
+  <g class="m">
+    <rect x="62" y="552" width="268" height="68" rx="8" fill="#e9f6ec" stroke="#72b086"/>
+    <text x="76" y="576" class="h">正常（修复后）</text>
+    <text x="76" y="598">Stroke = 40.0 mm</text>
+    <text x="76" y="614" class="s" style="font-size:11.5px">CH-31：13.4 → 9.3 mA，Max.-Min. 4.1 mA</text>
+    <rect x="344" y="552" width="292" height="68" rx="8" fill="#fdecec" stroke="#d08070"/>
+    <text x="358" y="576" class="h">故障（FIVA 柱塞行程不足）</text>
+    <text x="358" y="598">Stroke = 26.0 mm（明显不足）</text>
+    <text x="358" y="614" class="s">CH-31：13.4 → 10.7 mA，Max.-Min. 2.7 mA</text>
+    <rect x="654" y="552" width="490" height="68" rx="8" fill="#fff8ec" stroke="#c98a3b"/>
+    <text x="668" y="576" class="h">判断依据</text>
+    <text x="668" y="598">Inject 时 FIVA 控制电流应为 15.7 mA；行程不足时反馈电流差也随之减小</text>
+    <text x="668" y="614" class="s">1# 缸排温高 + 其余正常 + Pmax 低 → 锁定 FIVA 柱塞故障，排除后恢复 40.0 mm</text>
+  </g>
+</svg>

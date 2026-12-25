@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #1d2b3a; }
+      .t { font-size: 23px; font-weight: 700; }
+      .h { font-size: 16px; font-weight: 700; }
+      .m { font-size: 14px; }
+      .s { font-size: 12.5px; fill: #44556a; }
+      .w { fill: #ffffff; }
+    </style>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#42689d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#f7f9fb"/>
+  <rect x="18" y="18" width="1164" height="584" rx="14" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="40" y="58" class="t">流程 2：在 MOP 界面完成参数设置（Chief Level）</text>
+  <text x="40" y="84" class="s">所有参数均通过点击卡片 / 页签 → 底部对话框（Current / New / 四方向键 / Apply / X）完成，需轮机长级权限</text>
+
+  <!-- 第1步 -->
+  <rect x="40" y="112" width="205" height="230" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="40" y="112" width="205" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="54" y="137" class="h w">① 主机工作模式</text>
+  <g class="m">
+    <text x="56" y="178">Engine ▶ Operation</text>
+    <text x="56" y="204">点击 Running Mode 卡片</text>
+    <rect x="62" y="222" width="172" height="40" rx="6" fill="#dfe4e9" stroke="#9cb8d6"/>
+    <text x="72" y="247" class="h" style="font-size:14px">Economy → Emission</text>
+    <text x="56" y="288" class="s">与 AC 600 状态条第 2 段</text>
+    <text x="52" y="306" class="s" style="font-size:11.5px">Economy Mode / Emission Mode</text>
+    <text x="56" y="324" class="s">同步显示，改动即时生效</text>
+  </g>
+
+  <!-- 第2步 -->
+  <rect x="270" y="112" width="205" height="230" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="270" y="112" width="205" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="284" y="137" class="h w">② 汽缸油参数</text>
+  <g class="m">
+    <text x="286" y="178">Auxiliaries ▶</text>
+    <text x="286" y="200">Cylinder Lubrication</text>
+    <text x="286" y="226">S%：3.0 → 3.5</text>
+    <text x="286" y="250" style="font-size:12px">Feed Rate Factor：0.34 → 0.35</text>
+    <text x="286" y="274">Min. Feed Rate：0.6 → 0.65</text>
+    <text x="286" y="304" class="s">基础注油率 = S% × Feed Factor</text>
+    <text x="286" y="322" class="s">三个独立对话框分别 Apply</text>
+  </g>
+
+  <!-- 第3步 -->
+  <rect x="500" y="112" width="205" height="230" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="500" y="112" width="205" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="514" y="137" class="h w">③ 定时与爆压</text>
+  <g class="m">
+    <text x="516" y="178">Engine ▶ Process Adj.</text>
+    <text x="516" y="200">→ Cylinder Press.</text>
+    <text x="516" y="222">1 号缸 Pmax：−10→+5 Bar</text>
+    <text x="516" y="250">先 +10 双上箭头，再 +1×5</text>
+    <text x="516" y="274">1 号缸 Exhaust Valve Open</text>
+    <text x="516" y="294">Timing：0 → −0.5 DEG</text>
+    <text x="516" y="322" class="s">每项 Apply 后关闭对话框</text>
+  </g>
+
+  <!-- 第4步 -->
+  <rect x="730" y="112" width="205" height="230" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="730" y="112" width="205" height="36" rx="10" fill="#2f5a8f"/>
+  <text x="744" y="137" class="h w">④ 各缸负荷平衡</text>
+  <g class="m">
+    <text x="746" y="178" style="font-size:13px">Process Adj. ▶ Cylinder Load</text>
+    <text x="746" y="202">2 号缸 High Load Offset</text>
+    <text x="746" y="222">0 → −2 %</text>
+    <text x="746" y="244">2 号缸 Low Load Offset</text>
+    <text x="746" y="264">−2 → +1 %</text>
+    <text x="746" y="292" class="s">页面下方新增「各缸排温」</text>
+    <text x="746" y="310" class="s">Exhaust Gas Temp. 显示块</text>
+    <text x="746" y="328" class="s">随负荷偏置动态变化</text>
+  </g>
+
+  <!-- 第5步 -->
+  <rect x="960" y="112" width="205" height="230" rx="10" fill="#fff4e3" stroke="#c98a3b" stroke-width="1.8"/>
+  <rect x="960" y="112" width="205" height="36" rx="10" fill="#b5651d"/>
+  <text x="974" y="137" class="h w">⑤ 1 号缸封缸</text>
+  <g class="m">
+    <text x="976" y="178">Engine ▶ Chief Limiters</text>
+    <text x="976" y="202">点击 1 号缸 Chief Index</text>
+    <text x="976" y="222">Limit 卡片（110 %）</text>
+    <text x="976" y="246">双下箭头 −10 %×11 次</text>
+    <text x="976" y="270">New：110 → <tspan font-weight="700" fill="#b5452d">0 %</tspan></text>
+    <text x="976" y="294">点击 Apply → 关闭对话框</text>
+    <text x="976" y="322" class="s">该缸燃油限制值为 0 = 封缸</text>
+    <text x="976" y="340" class="s">其余各缸仍为 110 %</text>
+  </g>
+
+  <!-- 箭头连接 -->
+  <g stroke="#42689d" stroke-width="2.2" marker-end="url(#ar)">
+    <line x1="245" y1="228" x2="268" y2="228"/>
+    <line x1="475" y1="228" x2="498" y2="228"/>
+    <line x1="705" y1="228" x2="728" y2="228"/>
+    <line x1="935" y1="228" x2="958" y2="228"/>
+  </g>
+
+  <!-- 底部说明 -->
+  <rect x="40" y="372" width="1125" height="200" rx="10" fill="#eef4fb" stroke="#9cb8d6" stroke-width="1.5"/>
+  <text x="58" y="402" class="h">参数含义与注意事项</text>
+  <g class="m">
+    <text x="58" y="432">· 汽缸油：S% 为燃油含硫量对应的加油率（g/kWh·S%），Feed Rate Factor 与 Min. Feed Rate 分别修正注油率与最小注油量；三者均需 Chief Level 权限。</text>
+    <text x="58" y="460">· 爆压（Pmax）与排气阀开启定时：1 号缸 Pmax 偏置 +5 Bar、排气阀开启定时 −0.5 DEG，用于模拟各缸燃烧与换气调整；对话框 New 值步进 1 Bar / 0.1 DEG。</text>
+    <text x="58" y="488">· 各缸负荷平衡：High / Low Load Offset 分别修正高负荷与低负荷区的喷油偏置，避免个别缸超负荷；偏移量直接影响各缸排温显示。</text>
+    <text x="58" y="516">· 封缸（Cylinder Cut-out）：把 Chief Index Limit 调到 0 % 后，该缸燃油给定被限制为 0，相当于该缸停止喷油；• 其余缸按 110 % 高压限制运行。</text>
+    <text x="58" y="544" class="s">演示节奏：打开菜单/对话框约 1.1 s；方向键每按一次约 0.7 s；Apply / Close 约 1.1 s，便于看清参数由旧值逐步调到新值。</text>
+  </g>
+</svg>

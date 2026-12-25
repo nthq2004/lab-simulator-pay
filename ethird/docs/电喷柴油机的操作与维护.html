@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电喷柴油机的操作与维护</title>
+<meta name="description" content="本仿真以 MAN B&amp;W 电喷柴油机（ME 主机）为对象，把 MOP 人机界面、AC 600 主机遥控系统、主机气动操纵系统、现场总线与 MPC 控制板卡、HPS 液压动力系统、HCU 气缸控制单元 以及 故障设置 组织在多页仿真平台中。学员既可以手动操作，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%94%B5%E5%96%B7%E6%9F%B4%E6%B2%B9%E6%9C%BA%E7%9A%84%E6%93%8D%E4%BD%9C%E4%B8%8E%E7%BB%B4%E6%8A%A4">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,电喷柴油机的操作与维护">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="电喷柴油机的操作与维护">
+<meta property="og:description" content="本仿真以 MAN B&amp;W 电喷柴油机（ME 主机）为对象，把 MOP 人机界面、AC 600 主机遥控系统、主机气动操纵系统、现场总线与 MPC 控制板卡、HPS 液压动力系统、HCU 气缸控制单元 以及 故障设置 组织在多页仿真平台中。学员既可以手动操作，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%94%B5%E5%96%B7%E6%9F%B4%E6%B2%B9%E6%9C%BA%E7%9A%84%E6%93%8D%E4%BD%9C%E4%B8%8E%E7%BB%B4%E6%8A%A4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="电喷柴油机的操作与维护">
+<meta name="twitter:description" content="本仿真以 MAN B&amp;W 电喷柴油机（ME 主机）为对象，把 MOP 人机界面、AC 600 主机遥控系统、主机气动操纵系统、现场总线与 MPC 控制板卡、HPS 液压动力系统、HCU 气缸控制单元 以及 故障设置 组织在多页仿真平台中。学员既可以手动操作，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "电喷柴油机的操作与维护", "item": "https://wangaijun.click/ethird/docs/%E7%94%B5%E5%96%B7%E6%9F%B4%E6%B2%B9%E6%9C%BA%E7%9A%84%E6%93%8D%E4%BD%9C%E4%B8%8E%E7%BB%B4%E6%8A%A4"}]}, {"@type": "Article", "headline": "电喷柴油机的操作与维护", "description": "本仿真以 MAN B&W 电喷柴油机（ME 主机）为对象，把 MOP 人机界面、AC 600 主机遥控系统、主机气动操纵系统、现场总线与 MPC 控制板卡、HPS 液压动力系统、HCU 气缸控制单元 以及 故障设置 组织在多页仿真平台中。学员既可以手动操作，…", "url": "https://wangaijun.click/ethird/docs/%E7%94%B5%E5%96%B7%E6%9F%B4%E6%B2%B9%E6%9C%BA%E7%9A%84%E6%93%8D%E4%BD%9C%E4%B8%8E%E7%BB%B4%E6%8A%A4", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>电喷柴油机的操作与维护</span></nav>
+  <a class="to-sim" href="../zdh4-10.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>电喷柴油机的操作与维护</h1>
+<p>本仿真以 MAN B&amp;W 电喷柴油机（ME 主机）为对象，把 <strong>MOP 人机界面</strong>、<strong>AC 600 主机遥控系统</strong>、<strong>主机气动操纵系统</strong>、<strong>现场总线与 MPC 控制板卡</strong>、<strong>HPS 液压动力系统</strong>、<strong>HCU 气缸控制单元</strong> 以及 <strong>故障设置</strong> 组织在多页仿真平台中。学员既可以手动操作，也可以使用「操作流程」自动演示、单步、演练和评估模式完成 5 条教学流程。本文重点说明 5 条操作流程的步骤、判定条件及其背后的理论知识。</p>
+<p><img src="docs-img/mop-operation-maintenance-overview.svg" alt="图 1 仿真对象总览与 5 条操作流程"></p>
+<h2>一、仿真平台与理论基础</h2>
+<h3>1.1 MOP 界面结构</h3>
+<p>MOP（Multi Operation Panel）固定为 1320×850 的液晶面板，右侧为 5 个可展开主菜单：<strong>Alarms、Engine、Auxiliaries、Maintenance、Admin</strong>，底部为 Power Off 与 Access 权限区。点击 Access 并输入密码 <code>111111</code> 进入 <strong>Chief Level（轮机长级）</strong>，才允许修改 Process Adjustment、Chief Limiters、汽缸油、HPS 等参数。</p>
+<p>MOP 的主要内容页包括：</p>
+<ul>
+<li><strong>Engine ▶ Operation</strong>：主机主状态、三处车钟给定、Running Mode、四路压力、Speed [RPM]、Fuel Index [%]，底部为 Engine Start 按钮排（Prepare Start、Slow Turn、Auto、Air Run）；</li>
+<li><strong>Engine ▶ Status</strong>：Main State 与起动条件 Start Conditions，并内嵌气动操纵系统镜像图；</li>
+<li><strong>Engine ▶ Process Information</strong>：Running Mode 只读参数、Speed Control、LDCL（缸套冷却水温度控制）等；</li>
+<li><strong>Engine ▶ Process Adjustment</strong>：Auto Tuning、Cylinder Load（含本文新增的<strong>各缸排温显示块</strong>）、Cylinder Press.、Fuel Quality；</li>
+<li><strong>Engine ▶ Chief Limiters</strong>：Chief Max Speed、Chief Max Load、Chief Index Limit（0～110 %，0 表示封缸）、排气阀操作、HCU 复位；</li>
+<li><strong>Auxiliaries</strong>：Hydraulic System（HPS）、Scavenge Air、Cylinder Lubrication；</li>
+<li><strong>Maintenance</strong>：System View I/O Test、Invalidated Inputs、Network Status、Function Test、Troubleshooting（HCU / HPS / HCU Events / HPS Events / Insulation）；</li>
+<li><strong>Alarms</strong>：Alarm List、Event Log、Manual Cut-Out List、Channel List。</li>
+</ul>
+<p>自动演示的节奏经过专门调整：菜单与页签切换约 <code>1.1 s</code>，参数调整对话框的每个方向键约 <code>0.7 s</code>，Apply 与 Close 约 <code>1.1 s</code>，观察类停顿约 <code>2 s</code>，使学员能够看清数值从旧值逐步调整到新值的过程。</p>
+<h3>1.2 AC 600 主机遥控与副车钟</h3>
+<p>AC 600 有驾驶台（BRIDGE，页 1）、集控室（ECR，页 2）、机旁（LOCAL，页 3）三块面板，三处车钟 <code>leverRpm</code> 彼此独立；只有当前控制位置的车钟可以改变主机给定 LEVER。副车钟表示主机航行工况：</p>
+<ul>
+<li><strong>At Sea（SEA）</strong>：海上航行。要求驾驶台车钟在 NAV FULL（68 rpm）；</li>
+<li><strong>Stand By（STANDBY）</strong>：机动备车。主机可处于运行或停车状态；</li>
+<li><strong>FWE（Finished With Engine）</strong>：完车。要求<strong>主机已经停稳</strong>（<code>!running &amp;&amp; !starting &amp;&amp; |rpm| &lt; 1</code>）。</li>
+</ul>
+<p>副车钟只能在驾驶台与集控室之间<strong>两步切换</strong>：一方按下目标工况发出请求（目标工况灯闪烁、蜂鸣器相关逻辑），另一方按下同一工况完成回令后生效。控制权在驾驶台、集控室或机旁时，状态条第 3 段显示 Bridge（绿）、ECR（黄）或 Local（红）；状态条第 1 段与右侧工况灯同步显示 At Sea / Standby / FWE。备车就绪（Engine Ready）需要无 Engine Tripped、无 Engine Blocked、起动空气压力正常，停机时还要求辅助鼓风机运行、HPS 电动泵运行，并且 MOP 的 Auto 已选通。</p>
+<p>主机的安全保护链按“故障原因 → 起动闭锁 → 状态指示”三级联动：辅机缺失（滑油系统、缸套冷却水系统、液压控制油压力未建立）、安保停车、超速停车、应急停车等任一原因成立都会使 Engine Tripped 有效；主起动阀阻塞、空气分配器不在工作位、控制空气被卸放、盘车机合上构成 Engine Blocked；只要 Engine Tripped 或 Engine Blocked、起动空气低于 2 MPa，或停机时辅助鼓风机与 HPS 未就绪、驾驶台控制且副车钟处于 FWE，就会形成 Start Blocked，Engine Ready 熄灭、Engine not ready ECS 点亮，从而阻止主机误起动。</p>
+<h3>1.3 ME 主机现场总线与 MPC 板卡</h3>
+<p>ME 主机采用现场总线分布式控制：<strong>ECU-A / ECU-B</strong> 为主机控制单元（主/备冗余），负责计算喷油与排气阀正时；<strong>EICU-A / EICU-B</strong> 为主机接口控制单元，是主机遥控系统 / 安保系统与 MPC 控制系统之间的接口，传递车令、起动停车与安保信号，并回传主机运行状态；<strong>CCU-1～CCU-7</strong> 为每缸一个的气缸控制单元，采集 FIVA 位置反馈、排气阀位置、汽缸注油反馈等并驱动现场执行器；<strong>ACU-1～ACU-3</strong> 为辅助控制单元，负责辅助鼓风机、HPS 等辅助设备；<strong>CWCU</strong> 负责缸套冷却水控制。所有单元通过 <strong>A、B 两路 CAN 现场总线</strong> 接入 Engine 和 MOP。<strong>MOP 属于操作员人机界面，不是 MPC 控制板卡。</strong></p>
+<p>现场总线采用 A/B 双路冗余：正常时两路总线并行工作，单路断线仍可依靠另一路维持通信；单元掉线会在 Network Status / I/O Fail 页面按节点报出。System View 中带蓝色 <strong>Ctrl</strong> 徽标的单元表示当前主控（Controlling）单元，带 <strong>T</strong> 标记表示已进入 Test 模式。CCU 的 I/O 通道按模拟量输入/输出（A）与数字量输入/输出（D）分类，通道编号与 ID（如 4102 EIFI/FiVa Position Feedback、4107mA EIFI/FiVa Valve Control、4111 Exhaust Valve Position 等）是检查传感器回路和执行器回路的重要索引。主/备 ECU、EICU 均采用双机冗余配置，当主控单元故障时可切换至备用单元，保证主机操纵与安全保护不中断。</p>
+<h3>1.4 故障设置与 MOP 报警状态机</h3>
+<p>工具栏「故障设置」会列出当前工程注入的故障，勾选并点击「应用设置」后生效：</p>
+<ol>
+<li><strong>HPS 液压压力低</strong>：斜盘卡阻在 30 %，液压压力不足，MOP 产生 <code>HPS Hydraulic Pressure Low</code> 报警；</li>
+<li><strong>1# 缸排气温度高（其它缸正常）</strong>：FIVA 阀燃油柱塞行程不足（正常 40.0 mm，故障 26.0 mm），1# 缸燃烧异常、排温明显偏高、Pmax 偏低，MOP 产生 <code>Cyl.1 Exhaust Gas Temp High</code>（ID <code>CCU1_0610</code>）报警。</li>
+</ol>
+<p>MOP 报警记录有四种显示状态：<strong>未确认（红色、闪烁）→ 已确认（黄色）→ 已恢复正常（未确认时保留，已确认后隐藏）</strong>；报警消除后 Event Log 仍保留历史记录。点击 Alarm List 的 <code>√Ack.</code> 可以确认当前报警。仿真在演示前复位时会清空故障与残留报警记录，保证每次演示从“无报警”的干净状态开始。</p>
+<h2>二、操作流程 1：在 MOP 界面完成备车到完车状态切换</h2>
+<p><img src="docs-img/mop-operation-maintenance-fwe.svg" alt="图 2 备车到完车状态切换流程与四项 FWE 检查"></p>
+<p>流程从<strong>备车（STANDBY）<strong>开始：主机停车、三处车钟 STOP、控制权在驾驶台，气动器具处于工作位——主起动阀工作、空气分配器工作、控制空气导通、盘车机脱开，辅助鼓风机与 HPS 电动泵运行，HPS 电源已供电，液压压力建立。MOP ▶ Engine ▶ Status 中各项均为 ✓。随后驾驶台按 <strong>FWE</strong> 发出副车钟请求、集控台按 <strong>FWE</strong> 回令，主机进入 FWE 工况：盘车机自动合上、辅助鼓风机停止，但</strong>四项检查项必须按 Status 页面逐一完成</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>操作位置与操作</th>
+<th>合格条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Main Starting Valve blocked</td>
+<td>气动操纵系统（页 4）按主起动阀「阻塞」键</td>
+<td><code>mainStartValveOk = false</code></td>
+</tr>
+<tr>
+<td>Start Air Distribution System blocked</td>
+<td>气动操纵系统拨动空气分配器两位两通阀至阻塞位</td>
+<td><code>airDistributorOk = false</code></td>
+</tr>
+<tr>
+<td>Control Air vented</td>
+<td>气动操纵系统把控制气源两位三通阀切到卸放位</td>
+<td><code>controlAirVented = true</code></td>
+</tr>
+<tr>
+<td>Hyd. Power Supply</td>
+<td>ME 主机页（页 5）把电动 HPS 泵控制盒「电源」开关拨到 OFF</td>
+<td>完车要求 <code>hpsPower = false</code>；备车要求 <code>hpsPower = true</code></td>
+</tr>
+</tbody></table>
+<p>其中 <strong>Hyd. Power Supply 为备车与完车共用的一个检查项</strong>：备车时要求“已供电”才显示 ✓，完车时要求“已断电”才显示 ✓。这正是“完车要求没有供电、备车要求已供电”的工程含义；HPS 电源不会随 FWE 自动切断，必须由操作人员手动断开。全部完成后 Status 四项检查均为 ✓，MOP 主状态显示 FWE / Shut Down，盘车机 Engaged，鼓风机停止，且不产生 <code>START FAIL/BLOCK</code> 报警（完车状态下阻塞是正常工况，模型已抑制该误报）。</p>
+<p><strong>理论要点：</strong> 完车（Finished With Engine）意味着本航次结束、主机长期停用。此时必须使主机不可能被误起动，并释放起动空气和控制空气能量：主起动阀阻塞切断 30 bar 起动空气，空气分配器锁闭使气缸起动阀失去分配信号，控制空气卸放使气动控制回路失去压力；盘车机合上用于停泊期间定期盘车；辅助鼓风机不需要继续运行；HPS 电源必须人工断开，防止维护保养期间电动泵误起动。备车与完车对 Hyd. Power Supply 的要求相反，因此该检查项在两种工况下共用同一格但判定逻辑不同，这正是流程重点考核的细节。</p>
+<h2>三、操作流程 2：在 MOP 界面完成参数设置</h2>
+<p><img src="docs-img/mop-operation-maintenance-parameter-setting.svg" alt="图 3 MOP 参数设置 5 步操作要点"></p>
+<p>本流程要求 Chief Level 权限，共 5 步：</p>
+<ol>
+<li><strong>主机工作模式</strong>：<code>Engine ▶ Operation</code> 点击 Running Mode 卡片，选择 <strong>Emission</strong>（由 Economy 切换），与 AC 600 状态条第 2 段“Emission Mode”同步。</li>
+<li><strong>汽缸油参数</strong>：<code>Auxiliaries ▶ Cylinder Lubrication</code> 依次打开 S%、Feed Rate Factor、Min. Feed Rate 三个对话框，将 New 分别调整为 <strong>3.5</strong>、<strong>0.35</strong>、<strong>0.65</strong> 并 Apply。理论上汽缸油基础注油率与燃油含硫量 S% 和供油系数有关，三者分别限制总注油量、修正负荷特性及低负荷最小注油量，防止缸套异常磨损或过量注油。</li>
+<li><strong>定时与爆压调整</strong>：<code>Engine ▶ Process Adjustment ▶ Cylinder Press.</code> 把 1 号缸 <strong>Pmax Offset</strong> 由 −10 调到 <strong>+5 Bar</strong>，把 <strong>Exhaust Valve Open Timing Offset</strong> 由 0 调到 <strong>−0.5 DEG</strong>。Pmax 是缸内最高爆发压力，直接影响机械负荷与燃烧粗暴度；排气阀开启定时偏置影响换气与膨胀行程，二者需配合调整。</li>
+<li><strong>各缸平衡调整</strong>：<code>Cylinder Load</code> 页把 2 号缸 <strong>High Load Offset</strong> 调为 <strong>−2 %</strong>、<strong>Low Load Offset</strong> 调为 <strong>+1 %</strong>，用于按 MIP（平均指示压力）思路平衡各缸负荷。页面下方新增的 <strong>Exhaust Gas Temperature [°C]</strong> 显示块实时显示 7 个缸的排温（按主机负荷和各缸高/低负荷偏置推算），典型值约 340～380 ℃，便于学员对照调整效果。</li>
+<li><strong>1 号缸封缸</strong>：<code>Engine ▶ Chief Limiters</code> 点击 <strong>1 号缸 Chief Index Limit</strong> 卡片，在底部对话框用双下箭头把 New 从 110 % 减到 <strong>0 %</strong> 并 Apply。Chief Index Limit 是该缸燃油限制值，调到 0 % 表示该缸燃油给定被限制为 0，相当于<strong>封缸</strong>（停止该缸喷油）；其余各缸限制值仍保持 110 %。</li>
+</ol>
+<p><strong>理论要点：</strong> 汽缸油注油率与燃油含硫量有关，S% 是燃油含硫的质量百分比，注油率按 g/(kWh·S%) 计量；Feed Rate Factor 用于修正不同负荷下的供油特性，Min. Feed Rate 保证低负荷时的最小注油量，三者在轮机长级下可分别微调。Pmax（最高爆发压力）是衡量各缸燃烧粗暴度与机械负荷的重要指标，偏低说明喷油量或压缩/正时不足，偏高则可能引起超负荷；排气阀开启定时影响排气提前角与扫气过程，偏置需在合理范围微调。各缸负荷偏置用于按 MIP 分配负荷，减少个别缸热负荷不均；而 Chief Index Limit 把某缸燃油限制值调到 0 % 即该缸封缸，常用于单缸故障隔离或特殊试航工况，操作前须确认主机负荷与排温安全，封缸后其余缸限制值保持 110 % 不变。</p>
+<h2>四、操作流程 3：ME 主机现场总线结构认识</h2>
+<p><img src="docs-img/mop-operation-maintenance-fieldbus.svg" alt="图 4 ME 主机现场总线系统结构与 CCU-1 通道"></p>
+<p>流程共 5 步：</p>
+<ol>
+<li><code>Maintenance ▶ System View I/O Test</code> 查看系统网络结构：顶部为 LOP、ECR Panel、Bridge Panel、Auxiliaries，下面分布 ECU-A/B、EICU-A/B、MOP-A/B、ACU-1～3、CCU-1～7、CWCU，通过 A、B 双路总线构成 U 形回路，底部为 Engine。</li>
+<li>测试题：<strong>下列哪一项不属于 MPC 板？</strong> 选项 EICU、ECU、CCU、MOP，正确答案 <strong>MOP</strong>。EICU、ECU、CCU 都是 MPC 控制板卡；MOP 是操作员面板。</li>
+<li>点击 System View 中的 <strong>CCU-1</strong>，进入 CCU-1 的 I/O 通道界面，查看左侧输入通道与右侧输出通道。</li>
+<li>在 CCU-1 界面找到控制 FIVA 阀芯位置的输出通道 <strong>CH-70</strong>（ID <code>4107mA</code>，描述 <code>EIFI/FiVa Valve Control</code>，模拟量输出，默认 0.0 mA），点击进入通道详情。与它对应的是 <strong>CH-30</strong> <code>EIFI/FiVa Position Feedback</code>（阀芯位置反馈输入，约 4.6 mA）。</li>
+<li>测试题：<strong>EICU 模块的作用？</strong> 正确答案是“作为主机遥控系统 / 安保系统与主机 MPC 控制系统之间的接口，传递车令、起动停车与安保信号，并回传主机运行状态（A/B 冗余）”。直接控制 FIVA 阀的是 ECU，现场信号采集由 CCU 完成，人机界面则是 MOP。</li>
+</ol>
+<p><strong>理论要点：</strong> 现场总线结构的识别重点是“分层与冗余”：上层 LOP / ECR / Bridge 操作面板通过网络连接到 MPC 控制单元，下层 ECU 负责主机总体控制，EICU 承担遥控/安保系统与 MPC 之间的信号接口，CCU 按缸独立完成传感器采集与执行器驱动，ACU 与 CWCU 分别承担辅助设备和冷却水控制。MOP 本身是人机界面而非控制板卡，即使 MOP 与总线通信异常，主机的本地/备用控制与安保功能仍由 EICU、ECU、CCU 等完成。CCU-1 的 CH-70 是模拟量输出通道，用来控制 FIVA 阀阀芯位置；CH-30 是阀芯位置反馈输入通道，二者构成“输出—反馈”闭环，是理解电喷控制的关键。两道测试题分别强化了板卡分类与 EICU 作用两个核心概念。</p>
+<h2>五、操作流程 4：HPS 系统液压压力低故障的处理</h2>
+<p><img src="docs-img/mop-operation-maintenance-hps-fault.svg" alt="图 5 HPS 斜盘卡阻故障与 HPS-1 测试特性"></p>
+<p>HPS（Hydraulic Power Supply）为斜盘式轴向柱塞泵，斜盘倾角决定柱塞行程与排量，从而决定液压压力。流程共 7 步：</p>
+<ol>
+<li>在故障设置中应用 <strong>HPS 液压压力低</strong>，模型把斜盘卡阻在 <strong>30 %</strong>，液压压力不足（目标约 140 bar），MOP 生成 <code>HPS Hydraulic Pressure Low</code> 报警。</li>
+<li>进入 <code>Alarms ▶ Alarm List</code> 定位该报警。</li>
+<li>点击 <code>√Ack.</code> 应答报警（已确认黄色）。</li>
+<li><code>Maintenance ▶ System View I/O Test</code> 点击 <strong>ACU-1</strong> → Mode → <strong>Test</strong>，等待 3 s 模式生效。</li>
+<li><code>Troubleshooting ▶ HPS</code> 选择 <strong>HPS-1</strong>：在底部 <code>Prop.Valve SP</code> 设定 New 并点击 Set，Swash Plate Pos 以 10 %/s 跟随指令。实测：给定 <strong>20 %</strong> 时斜盘正常跟随到 <strong>20 %</strong>；给定 <strong>35 %</strong> 时斜盘只运动到 <strong>30 %</strong> 即卡住；继续给定 <strong>50 %</strong>，斜盘仍停在 30 %，由此判定斜盘机械卡阻。</li>
+<li>在故障设置中取消该故障并应用，斜盘卡阻清除，HPS 压力与斜盘跟随恢复正常。</li>
+<li>故障复位后重新测试 HPS-1：把指令从 50 % 继续增加到 <strong>60 %</strong>，斜盘也跟随到 <strong>60 %</strong>（Prop.Valve SP = 60 %、Swash Plate Pos = 60 %），才确认故障真正排除。</li>
+</ol>
+<p><strong>理论要点：</strong> HPS 斜盘式轴向柱塞泵的输出排量与斜盘倾角成正比，斜盘倾角由电控比例阀（Prop. Valve）根据指令控制；正常时斜盘可在 0～100 % 范围运动，HPS 出口压力约 280 bar，为高压油泵、排气阀执行器及伺服系统提供动力油。若斜盘机械卡阻在 30 %，即便 Prop.Valve SP 指令继续增大，斜盘位置也只能停在 30 %，压力上限被限制在约 140 bar，触发安保与 MOP 报警。HPS Test 页面把指令与反馈同时显示，并用 10 %/s 的跟随速率把“指令变化—实际斜盘响应”过程可视化，从而区分“控制指令未到”与“执行机构卡阻”。修复后把指令继续增加到 60 % 并确认跟随到 60 %，比仅观察报警消失更可靠，体现了“故障排除后必须重新试验确认”的维修原则。</p>
+<h2>六、操作流程 5：单缸排气温度高故障的分析和处理</h2>
+<p><img src="docs-img/mop-operation-maintenance-exh-temp-fault.svg" alt="图 6 单缸排气温度高故障链、排温对比与 HCU-1 喷油测试"></p>
+<p>本故障由 <strong>FIVA 阀燃油柱塞移动异常、行程不足</strong> 引起：柱塞正常行程 40.0 mm，故障时仅约 26.0 mm，导致 1# 缸喷油量/正时不足、燃烧异常，<strong>1# 缸排温明显升高（约 430～460 ℃）而其余各缸正常（约 340～380 ℃）</strong>，同时 <strong>Pmax 明显偏低</strong>。流程共 9 步：</p>
+<ol>
+<li>点击工具栏「起动系统」，主机进入海上全速运行（68 rpm），在 MOP ▶ Engine ▶ Operation 查看 Speed、Fuel Index 等参数。</li>
+<li>在故障设置中应用 <strong>1# 缸排气温度高（其它缸正常）</strong>，触发 MOP 报警 <code>Cyl.1 Exhaust Gas Temp High</code>。</li>
+<li>进入 <code>Process Adjustment ▶ Cylinder Load</code> 查看下方 <strong>Exhaust Gas Temperature</strong> 显示块：1# 缸明显偏高，2#～7# 缸正常；结合 Process Information 中 Maximum Pressure 偏低，判断为单缸燃烧异常。</li>
+<li>进入 <code>Alarms ▶ Alarm List</code> 定位报警并点击 <code>√Ack.</code> 应答。</li>
+<li>到驾驶台把车钟手柄从 NAV FULL 拉回 <strong>STOP</strong>，主机按 Load Down / 减速程序停车（约 2 min），为 HCU 故障探查试验做准备。</li>
+<li>在 <code>Maintenance ▶ System View I/O Test</code> 选择 <strong>CCU-1</strong> → Mode → <strong>Test</strong>（等待 3 s）。HCU 试验要求 CCU-1 为 Test、主机停稳且只能对 1 号气缸进行。</li>
+<li>进入 <code>Troubleshooting ▶ HCU</code>（1 号气缸），点击 <strong>Inject</strong> 执行燃油喷射测试（3 s）：FIVA 控制电流 15.7 mA，燃油柱塞反馈 CH-31 仅从 13.4 mA 变到约 <strong>10.7 mA</strong>，Max.-Min. 约 <strong>2.7 mA</strong>，<strong>Stroke（行程）仅 26.0 mm</strong>（正常 40.0 mm），证实燃油柱塞行程不足。</li>
+<li>在故障设置中取消「1# 缸排气温度高（其它缸正常）」并应用，故障排除：HCU 喷油测试行程恢复 <strong>40.0 mm</strong>，报警随故障恢复自动消除。</li>
+<li>再次点击工具栏「起动系统」，主机恢复全速运行（68 rpm），MOP 确认无报警、1# 缸排温恢复正常。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>HCU-1 Inject 对比</th>
+<th>正常</th>
+<th>FIVA 柱塞行程不足</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stroke</td>
+<td>40.0 mm</td>
+<td>26.0 mm</td>
+</tr>
+<tr>
+<td>CH-31 范围</td>
+<td>13.4 → 9.3 mA</td>
+<td>13.4 → 10.7 mA</td>
+</tr>
+<tr>
+<td>Max.-Min.</td>
+<td>4.1 mA</td>
+<td>2.7 mA</td>
+</tr>
+</tbody></table>
+<p><strong>理论要点：</strong> FIVA 阀（Fuel Injection Valve Actuator）是电控燃油喷射的执行器，FIVA 阀芯位置由 CCU 的 CH-70 输出控制，燃油柱塞的行程由 FIVA 阀建立的控制油压驱动；正常喷油测试时控制电流 15.7 mA，柱塞从 13.4 mA 位置运动到 9.3 mA 位置，对应行程 40.0 mm。若 FIVA 阀燃油柱塞移动受阻，实际行程只有 26.0 mm，喷入 1# 缸的燃油量不足且雾化、正时变差，后燃加剧使排气温度升高，而缸内最高爆发压力 Pmax 下降；其它缸的 FIVA 与柱塞正常，因此其余各缸排温和 Pmax 正常。停机后进行 HCU-1 的 Inject 测试，可在静态下单独检验该缸 FIVA/柱塞行程，避免在运行中盲目拆检。故障排除后还需重新点击「起动系统」恢复运行，观察排温回到正常范围并确认无报警，才算完整处理闭环。</p>
+<h2>七、总结</h2>
+<table>
+<thead>
+<tr>
+<th>流程</th>
+<th>核心任务</th>
+<th>关键理论 / 判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 备车→完车</td>
+<td>副车钟两步切换 + 四项 FWE 检查</td>
+<td>主机停稳才能选 FWE；Hyd. Power Supply 备车 ON、完车 OFF（共用一项）</td>
+</tr>
+<tr>
+<td>2 参数设置</td>
+<td>模式、汽缸油、定时爆压、负荷平衡、封缸</td>
+<td>Chief Level；Chief Index Limit = 0 % 即封缸；排温显示随负荷偏置变化</td>
+</tr>
+<tr>
+<td>3 现场总线认识</td>
+<td>系统视图、CCU-1 通道、两道测试题</td>
+<td>MOP 不是 MPC 板；CH-70 控制 FIVA 阀芯位置；EICU 为主机控制接口</td>
+</tr>
+<tr>
+<td>4 HPS 压力低</td>
+<td>报警→Test→HPS-1 测试→修复→复测</td>
+<td>斜盘卡在 30 %；20→20 正常，35/50→30 卡住；修复后 60→60</td>
+</tr>
+<tr>
+<td>5 单缸排温高</td>
+<td>起动→故障→警报→停车→HCU-1 测试→修复→恢复</td>
+<td>FIVA 柱塞行程 26.0 mm（正常 40.0 mm）；1# 排温高、其余正常、Pmax 偏低</td>
+</tr>
+</tbody></table>
+<p>操作时应注意：Chief Level 密码为 <code>111111</code>；Mode 由 Normal 切到 Test 有 3 s 延时；HCU/HPS 故障探查均要求主机停稳；故障排除后需取消故障设置并重新测试确认；按「起动系统」会直接把主机恢复为海上全速运行工况并清除相关报警，便于重复演示。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh4-10.html">电喷柴油机的操作与维护（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：电喷柴油机的操作与维护</footer>
+</body>
+</html>

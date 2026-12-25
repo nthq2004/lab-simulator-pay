@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #1d2b3a; }
+      .t { font-size: 23px; font-weight: 700; }
+      .h { font-size: 16px; font-weight: 700; }
+      .m { font-size: 14px; }
+      .s { font-size: 12.5px; fill: #44556a; }
+      .w { fill: #ffffff; }
+    </style>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#b5651d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="660" fill="#f7f9fb"/>
+  <rect x="18" y="18" width="1164" height="624" rx="14" fill="#ffffff" stroke="#c9d2dc" stroke-width="1.5"/>
+  <text x="40" y="58" class="t">流程 4：HPS 系统液压压力低故障的处理</text>
+  <text x="40" y="84" class="s">斜盘卡阻在 30 % → 液压泵排量/压力不足 → MOP 报警；用 ACU-1 Test 模式在 HPS-1 测试界面逐步给定指令定位</text>
+
+  <!-- 左侧：HPS 原理示意 -->
+  <rect x="40" y="110" width="450" height="310" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="40" y="110" width="450" height="38" rx="10" fill="#2f5a8f"/>
+  <text x="56" y="136" class="h w">① 斜盘式轴向柱塞泵（HPS）原理</text>
+  <g class="m">
+    <circle cx="155" cy="270" r="86" fill="#f1f5f9" stroke="#42689d" stroke-width="3"/>
+    <circle cx="155" cy="270" r="16" fill="#2f5a8f"/>
+    <line x1="155" y1="270" x2="220" y2="212" stroke="#2f5a8f" stroke-width="6"/>
+    <line x1="155" y1="270" x2="72" y2="300" stroke="#42689d" stroke-width="5"/>
+    <text x="70" y="390" class="s">斜盘倾角 α 决定柱塞行程与排量</text>
+    <text x="280" y="190" class="h">斜盘（Swash Plate）</text>
+    <text x="280" y="214">正常：0°~100° 行程可调</text>
+    <text x="280" y="240">指令 Prop.Valve SP → 斜盘跟随</text>
+    <text x="280" y="262">跟随速率：10 %/s（Test 页）</text>
+    <rect x="278" y="282" width="194" height="72" rx="8" fill="#fff4e3" stroke="#d29a51"/>
+    <text x="290" y="305" class="h">故障：斜盘卡阻</text>
+    <text x="290" y="329" class="m">最大只能运动到 30 %</text>
+    <text x="290" y="349" class="s">压力限制 ≈ 140 bar，压力不足</text>
+    <path d="M210,244 Q250,236 278,290" fill="none" stroke="#b5651d" stroke-width="2.2" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- 右侧：测试曲线 -->
+  <rect x="520" y="110" width="640" height="310" rx="10" fill="#ffffff" stroke="#5d86b5" stroke-width="1.7"/>
+  <rect x="520" y="110" width="640" height="38" rx="10" fill="#2f5a8f"/>
+  <text x="536" y="136" class="h w">② HPS-1 Test：指令（Prop.Valve SP）与实际斜盘位置</text>
+  <g>
+    <line x1="600" y1="370" x2="1100" y2="370" stroke="#4a5a6a" stroke-width="2"/>
+    <line x1="600" y1="370" x2="600" y2="170" stroke="#4a5a6a" stroke-width="2"/>
+    <text x="1040" y="412" class="s">指令 SP / %</text>
+    <text x="606" y="162" class="s">斜盘 pos / %</text>
+    <g class="s">
+      <text x="574" y="374">0</text><text x="640" y="392">20</text><text x="716" y="392">35</text><text x="826" y="392">50</text><text x="936" y="392">60</text><text x="1086" y="392">100</text>
+      <text x="574" y="324">30</text><text x="574" y="250">60</text><text x="574" y="182">100</text>
+    </g>
+    <line x1="600" y1="300" x2="1100" y2="300" stroke="#d0453a" stroke-width="1.7" stroke-dasharray="7 5"/>
+    <text x="1018" y="294" class="s" fill="#c0392b">故障卡阻上限 30 %</text>
+    <!-- 正常响应线 -->
+    <polyline points="600,370 680,330 820,266 920,233 1080,170" fill="none" stroke="#2e9e4f" stroke-width="3"/>
+    <!-- 故障响应线 -->
+    <polyline points="600,370 680,330 716,300 826,300 936,300" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5"/>
+    <!-- 点标注 -->
+    <circle cx="680" cy="330" r="6" fill="#2e9e4f"/><text x="694" y="362" class="s" fill="#1f7a3a">20→20 ✓</text>
+    <circle cx="716" cy="300" r="6" fill="#c0392b"/><text x="690" y="282" class="s" fill="#c0392b">35→30 卡住</text>
+    <circle cx="826" cy="300" r="6" fill="#c0392b"/><text x="798" y="322" class="s" fill="#c0392b">50→30 仍卡住</text>
+    <circle cx="936" cy="233" r="6" fill="#2e9e4f"/><text x="870" y="206" class="s" fill="#1f7a3a">修复后 60→60 ✓</text>
+    <!-- 轴线标注 -->
+    <line x1="686" y1="338" x2="686" y2="300" stroke="#2e9e4f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- 下方步骤 -->
+  <rect x="40" y="440" width="1120" height="176" rx="10" fill="#eef4fb" stroke="#9cb8d6" stroke-width="1.5"/>
+  <text x="58" y="468" class="h">操作与判定（7 步）</text>
+  <g class="m">
+    <rect x="58" y="484" width="250" height="52" rx="7" class="unit" fill="#fff" stroke="#9cb8d6"/>
+    <text x="70" y="506" class="h">①② 设置故障、定位报警</text>
+    <text x="70" y="526" class="s">故障设置应用 → MOP Alarm List</text>
+    <rect x="326" y="484" width="250" height="52" rx="7" class="unit" fill="#fff" stroke="#9cb8d6"/>
+    <text x="338" y="506" class="h">③ ACK 应答</text>
+    <text x="338" y="526" class="s">Alarm List 点击 √Ack.</text>
+    <rect x="594" y="484" width="250" height="52" rx="7" class="unit" fill="#fff" stroke="#9cb8d6"/>
+    <text x="606" y="506" class="h">④ ACU-1 → Test</text>
+    <text x="606" y="526" class="s">System View I/O Test，Mode 3 s 生效</text>
+    <rect x="862" y="484" width="280" height="52" rx="7" class="unit" fill="#fff" stroke="#9cb8d6"/>
+    <text x="874" y="506" class="h">⑤ HPS-1 测试定位</text>
+    <text x="874" y="526" class="s">20 % 正常；35 % / 50 % 斜盘止于 30 %</text>
+    <rect x="58" y="548" width="530" height="52" rx="7" fill="#fff" stroke="#9cb8d6"/>
+    <text x="70" y="570" class="h">⑥ 故障设置中取消故障并应用 → 压力与斜盘恢复</text>
+    <text x="70" y="590" class="s">HPS 斜盘卡阻清除，hydOil 回升，MOP 报警记录随修复自动恢复</text>
+    <rect x="606" y="548" width="536" height="52" rx="7" fill="#fff" stroke="#9cb8d6"/>
+    <text x="618" y="570" class="h">⑦ 复测：指令由 50 % 增到 60 %，斜盘跟随到 60 % 才确认排除</text>
+    <text x="618" y="590" class="s">Prop.Valve SP = 60 %，Swash Plate Pos = 60 %，hpsSwashStuck = false</text>
+  </g>
+</svg>
