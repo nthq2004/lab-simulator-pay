@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="440" viewBox="0 0 1240 440"
+     font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="440" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 2 辅锅炉控制系统的维护要点</text>
+
+  <!-- ① 环境条件 -->
+  <g>
+    <rect x="40" y="76" width="570" height="156" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="82" cy="116" r="21" fill="#1e88e5"/>
+    <text x="82" y="123" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">1</text>
+    <text x="118" y="124" font-size="19" font-weight="700" fill="#0f172a">环境条件</text>
+    <text x="62" y="166" font-size="15" fill="#1e293b">注意控制系统的环境温度、湿度，以及控制柜内是否积尘；</text>
+    <text x="62" y="196" font-size="15" fill="#1e293b">保持通风、干燥、清洁，防止潮气与粉尘影响电路板工作。</text>
+  </g>
+
+  <!-- ② 外部配线 -->
+  <g>
+    <rect x="630" y="76" width="570" height="156" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="672" cy="116" r="21" fill="#00897b"/>
+    <text x="672" y="123" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">2</text>
+    <text x="708" y="124" font-size="19" font-weight="700" fill="#0f172a">外部配线</text>
+    <text x="652" y="166" font-size="15" fill="#1e293b">检查外部配线螺丝有无松动；</text>
+    <text x="652" y="196" font-size="15" fill="#1e293b">检查外部配线电缆是否有断裂，发现即紧固或更换。</text>
+  </g>
+
+  <!-- ③ PLC 的 I/O 接线 -->
+  <g>
+    <rect x="40" y="250" width="570" height="156" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="82" cy="290" r="21" fill="#8e24aa"/>
+    <text x="82" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3</text>
+    <text x="118" y="298" font-size="19" font-weight="700" fill="#0f172a">PLC 系统的 I/O 接线</text>
+    <text x="62" y="340" font-size="15" fill="#1e293b">定期检查 PLC 系统的 I/O（输入 / 输出）的接线情况；</text>
+    <text x="62" y="370" font-size="15" fill="#1e293b">确认端子压接牢固、线号清晰，输入 / 输出对应关系正确。</text>
+  </g>
+
+  <!-- ④ PLC 电池 -->
+  <g>
+    <rect x="630" y="250" width="570" height="156" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="672" cy="290" r="21" fill="#fb8c00"/>
+    <text x="672" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">4</text>
+    <text x="708" y="298" font-size="19" font-weight="700" fill="#0f172a">PLC 电池</text>
+    <text x="652" y="336" font-size="15" fill="#1e293b">注意检查 PLC 电池故障灯状况，一旦灯亮，</text>
+    <text x="652" y="362" font-size="15" fill="#1e293b">应在一周之内更换电池；电池更换周期一般不超过 5 年；</text>
+    <text x="652" y="388" font-size="15" fill="#1e293b">船上要存有该电池的备件。</text>
+  </g>
+</svg>

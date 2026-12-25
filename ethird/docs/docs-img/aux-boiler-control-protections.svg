@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="690" viewBox="0 0 1240 690"
+     font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="690" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 1 辅锅炉五种保护功能一览</text>
+  <text x="360" y="82" font-size="15" font-weight="700" fill="#64748b">检测信号（输入）</text>
+  <text x="690" y="82" font-size="15" font-weight="700" fill="#64748b">PLC 动作（输出）</text>
+  <text x="980" y="82" font-size="15" font-weight="700" fill="#64748b">保护结果</text>
+  <text x="56" y="82" font-size="15" font-weight="700" fill="#64748b">保护功能 / 测试方法</text>
+
+  <!-- 1 点火失败保护 -->
+  <g>
+    <rect x="30" y="96" width="1180" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="96" width="10" height="92" rx="5" fill="#e53935"/>
+    <text x="56" y="130" font-size="18.5" font-weight="700" fill="#0f172a">1. 点火失败保护</text>
+    <text x="56" y="158" font-size="13" fill="#64748b">测试：断开火焰监视器接线</text>
+    <text x="360" y="130" font-size="14.5" fill="#1e293b">紫外光电管无火焰信号</text>
+    <text x="360" y="158" font-size="14.5" fill="#1e293b">I2.4 = 0</text>
+    <text x="690" y="130" font-size="14.5" fill="#1e293b">T106 点火监视 8 s 到</text>
+    <text x="690" y="158" font-size="14.5" fill="#1e293b">Q2.4 点火失败灯亮、音响报警</text>
+    <text x="980" y="130" font-size="14.5" fill="#1e293b">切断进油（M2.1 失电）</text>
+    <text x="980" y="158" font-size="14.5" fill="#1e293b">后扫风 20 s 后停炉</text>
+  </g>
+
+  <!-- 2 危险低水位保护 -->
+  <g>
+    <rect x="30" y="204" width="1180" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="204" width="10" height="92" rx="5" fill="#1e88e5"/>
+    <text x="56" y="238" font-size="18.5" font-weight="700" fill="#0f172a">2. 危险低水位保护</text>
+    <text x="56" y="266" font-size="13" fill="#64748b">测试：停 1# 给水泵 + 开排污阀</text>
+    <text x="360" y="238" font-size="14.5" fill="#1e293b">水位 ≤ 20 %（危险低水位）</text>
+    <text x="360" y="266" font-size="14.5" fill="#1e293b">I0.6 = 1</text>
+    <text x="690" y="238" font-size="14.5" fill="#1e293b">程序段 2：Q0.3 灯亮</text>
+    <text x="690" y="266" font-size="14.5" fill="#1e293b">音响 Q2.0 报警</text>
+    <text x="980" y="238" font-size="14.5" fill="#1e293b">安全停炉（M0.1）</text>
+    <text x="980" y="266" font-size="14.5" fill="#1e293b">后扫风 20 s 后停炉</text>
+  </g>
+
+  <!-- 3 蒸汽压力超高保护 -->
+  <g>
+    <rect x="30" y="312" width="1180" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="312" width="10" height="92" rx="5" fill="#fb8c00"/>
+    <text x="56" y="346" font-size="18.5" font-weight="700" fill="#0f172a">3. 蒸汽压力超高保护</text>
+    <text x="56" y="374" font-size="13" fill="#64748b">测试：故障「压力继电器故障」</text>
+    <text x="360" y="346" font-size="14.5" fill="#1e293b">压力 ≥ 0.78 MPa</text>
+    <text x="360" y="374" font-size="14.5" fill="#1e293b">I2.6 = 1（蒸汽超压继电器）</text>
+    <text x="690" y="346" font-size="14.5" fill="#1e293b">程序段 18：Q1.7 灯亮</text>
+    <text x="690" y="374" font-size="14.5" fill="#1e293b">音响报警</text>
+    <text x="980" y="346" font-size="14.5" fill="#1e293b">切断进油停炉</text>
+    <text x="980" y="374" font-size="14.5" fill="#1e293b">0.85 MPa 安全阀卸放</text>
+  </g>
+
+  <!-- 4 供风量不足保护 -->
+  <g>
+    <rect x="30" y="420" width="1180" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="420" width="10" height="92" rx="5" fill="#8e24aa"/>
+    <text x="56" y="454" font-size="18.5" font-weight="700" fill="#0f172a">4. 供风量不足保护</text>
+    <text x="56" y="482" font-size="13" fill="#64748b">测试：故障「风门卡死」</text>
+    <text x="360" y="454" font-size="14.5" fill="#1e293b">风压 ＜ 0.6（仅建立到 0.45）</text>
+    <text x="360" y="482" font-size="14.5" fill="#1e293b">I2.2 风压正常不闭合</text>
+    <text x="690" y="454" font-size="14.5" fill="#1e293b">T108 风压检测 20 s 到</text>
+    <text x="690" y="482" font-size="14.5" fill="#1e293b">Q1.0 风机失压灯亮 + 音响</text>
+    <text x="980" y="454" font-size="14.5" fill="#1e293b">安全停炉；风压不合格</text>
+    <text x="980" y="482" font-size="14.5" fill="#1e293b">时不允许点火</text>
+  </g>
+
+  <!-- 5 水泵电动机过载保护 -->
+  <g>
+    <rect x="30" y="528" width="1180" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="30" y="528" width="10" height="92" rx="5" fill="#00897b"/>
+    <text x="56" y="562" font-size="18.5" font-weight="700" fill="#0f172a">5. 水泵电动机过载保护</text>
+    <text x="56" y="590" font-size="13" fill="#64748b">热继电器（给水泵主回路）</text>
+    <text x="360" y="562" font-size="14.5" fill="#1e293b">给水泵电动机过载</text>
+    <text x="360" y="590" font-size="14.5" fill="#1e293b">热继电器常闭触点断开</text>
+    <text x="690" y="562" font-size="14.5" fill="#1e293b">KM1 / KM2 线圈失电</text>
+    <text x="690" y="590" font-size="14.5" fill="#1e293b">该泵停转并报警</text>
+    <text x="980" y="562" font-size="14.5" fill="#1e293b">备泵投入维持给水</text>
+    <text x="980" y="590" font-size="14.5" fill="#1e293b">过载消除后复位</text>
+  </g>
+
+  <text x="40" y="656" font-size="13.5" fill="#64748b">注：第 1～3 项对应操作流程 2 / 3 / 4；第 4、5 项为补充的安保功能测试。</text>
+</svg>
