@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1080" height="560" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0b3d91">空压机操作模式与主备压力开关设定</text>
+
+  <!-- 操作模式面板 -->
+  <rect x="24" y="56" width="330" height="470" rx="10" fill="#f4f7f9" stroke="#7f8c93" stroke-width="2"/>
+  <text x="40" y="84" font-size="16" font-weight="bold" fill="#1565c0">1. 操作模式（以 1# 为例）</text>
+
+  <rect x="44" y="100" width="290" height="46" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="56" y="119" font-size="13" font-weight="bold" fill="#1f4e79">电源：OFF / ON</text>
+  <text x="56" y="138" font-size="12" fill="#37474f">OFF：整机失电停机；ON：允许起停</text>
+
+  <rect x="44" y="156" width="290" height="62" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="56" y="175" font-size="13" font-weight="bold" fill="#1f4e79">地点：就地 / 遥控</text>
+  <text x="56" y="194" font-size="12" fill="#37474f">就地→机旁「手-0-自」生效</text>
+  <text x="56" y="210" font-size="12" fill="#37474f">遥控→遥控面板「手-0-自」生效</text>
+
+  <rect x="44" y="228" width="290" height="92" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="56" y="247" font-size="13" font-weight="bold" fill="#1f4e79">手-0-自（三档，端点不循环）</text>
+  <text x="62" y="268" font-size="12" fill="#37474f">手：手动直接运行（不受压力开关控制）</text>
+  <text x="62" y="286" font-size="12" fill="#37474f">0：停止位（机组停止）</text>
+  <text x="62" y="304" font-size="12" fill="#37474f">自：按压力开关自动起停</text>
+
+  <rect x="44" y="330" width="290" height="72" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="56" y="349" font-size="13" font-weight="bold" fill="#1f4e79">S0 主备选择（遥控面板）</text>
+  <text x="56" y="368" font-size="12" fill="#37474f">左「1#」：1# 主用（PS2）· 2# 备用（PS1）</text>
+  <text x="56" y="386" font-size="12" fill="#37474f">右「2#」：2# 主用（PS2）· 1# 备用（PS1）</text>
+
+  <rect x="44" y="412" width="290" height="96" rx="7" fill="#eef4fb" stroke="#90caf9"/>
+  <text x="56" y="432" font-size="13" font-weight="bold" fill="#0b3d91">3# 应急空压机</text>
+  <text x="56" y="452" font-size="12" fill="#37474f">仅机旁控制：电源 + 手-0-自</text>
+  <text x="56" y="470" font-size="12" fill="#37474f">自动时由应急空气瓶 PS3 控制起停</text>
+  <text x="56" y="490" font-size="12" fill="#b71c1c">任一保护故障动作→闭锁该机（不能起动）</text>
+
+  <!-- 压力轴 -->
+  <rect x="380" y="56" width="676" height="470" rx="10" fill="#fbfdfe" stroke="#b0bec5" stroke-width="1.5"/>
+  <text x="398" y="84" font-size="16" font-weight="bold" fill="#1565c0">2. 主用 / 备用的意义：按瓶压分段投入</text>
+
+  <!-- 1.0 ... 3.2 mapped x: 420 + (P-1.0)/2.2*600 -->
+  <!-- 1.0->420, 1.5->556, 2.3->774, 2.5->829, 2.8->911, 3.0->965, 3.2->1020 -->
+  <rect x="420" y="120" width="354" height="28" fill="#bbdefb"/>   <!-- 1.0-2.3 -->
+  <rect x="774" y="120" width="55" height="28" fill="#fff3c4"/>    <!-- 2.3-2.5 -->
+  <rect x="829" y="120" width="136" height="28" fill="#c8e6c9"/>   <!-- 2.5-3.0 -->
+  <rect x="965" y="120" width="55" height="28" fill="#ffcdd2"/>    <!-- 3.0-3.2 -->
+
+  <text x="597" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0d47a1">低压要求区 &lt; 2.3 MPa：主用 + 备用同时运行</text>
+  <text x="870" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1b5e20">仅主用机运行</text>
+
+  <!-- ticks -->
+  <g font-size="12" fill="#263238" text-anchor="middle">
+    <line x1="420" y1="148" x2="420" y2="156" stroke="#607d8b"/>
+    <text x="420" y="170">1.0</text>
+    <line x1="556" y1="148" x2="556" y2="156" stroke="#607d8b"/>
+    <text x="556" y="170" fill="#1565c0" font-weight="bold">1.5 初始</text>
+    <line x1="774" y1="120" x2="774" y2="148" stroke="#1565c0" stroke-width="2"/>
+    <line x1="774" y1="148" x2="774" y2="156" stroke="#1565c0"/>
+    <text x="774" y="172" fill="#1565c0" font-weight="bold">2.3</text>
+    <line x1="829" y1="120" x2="829" y2="148" stroke="#2e7d32" stroke-width="2"/>
+    <line x1="829" y1="148" x2="829" y2="156" stroke="#2e7d32"/>
+    <text x="829" y="172" fill="#2e7d32" font-weight="bold">2.5</text>
+    <line x1="911" y1="120" x2="911" y2="148" stroke="#1565c0" stroke-width="2"/>
+    <line x1="911" y1="148" x2="911" y2="156" stroke="#1565c0"/>
+    <text x="911" y="186" fill="#1565c0" font-weight="bold">2.8</text>
+    <line x1="965" y1="120" x2="965" y2="148" stroke="#2e7d32" stroke-width="2"/>
+    <line x1="965" y1="148" x2="965" y2="156" stroke="#2e7d32"/>
+    <text x="965" y="172" fill="#2e7d32" font-weight="bold">3.0</text>
+    <line x1="1020" y1="148" x2="1020" y2="156" stroke="#607d8b"/>
+    <text x="1020" y="170">3.2</text>
+  </g>
+  <line x1="420" y1="120" x2="1030" y2="120" stroke="#455a64" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="1030" y1="120" x2="420" y2="120" stroke="none"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#455a64"/>
+    </marker>
+  </defs>
+  <text x="1030" y="106" text-anchor="end" font-size="11.5" fill="#455a64">瓶压 MPa</text>
+
+  <!-- PS2 主用机 -->
+  <rect x="398" y="214" width="640" height="114" rx="8" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+  <text x="414" y="236" font-size="14" font-weight="bold" fill="#1b5e20">PS2（主用机）：≤ 2.5 MPa 闭合起动　≥ 3.0 MPa 断开停止</text>
+  <rect x="420" y="252" width="409" height="26" fill="#e8f5e9"/>
+  <rect x="829" y="252" width="136" height="26" fill="#c8e6c9" stroke="#2e7d32" stroke-dasharray="5 3"/>
+  <text x="897" y="270" text-anchor="middle" font-size="12" fill="#1b5e20">运行至 3.0 停</text>
+  <line x1="829" y1="248" x2="829" y2="288" stroke="#2e7d32" stroke-width="2"/>
+  <polygon points="829,252 841,264 829,276" fill="#2e7d32"/>
+  <text x="829" y="304" text-anchor="middle" font-size="11.5" fill="#2e7d32">起动点 2.5</text>
+  <line x1="965" y1="248" x2="965" y2="288" stroke="#c62828" stroke-width="2"/>
+  <polygon points="965,252 953,264 965,276" fill="#c62828"/>
+  <text x="965" y="304" text-anchor="middle" font-size="11.5" fill="#c62828">停止点 3.0</text>
+  <text x="414" y="320" font-size="11.5" fill="#455a64">回差：闭合后须升到 3.0 MPa 才断开，避免门槛附近频繁起停；压力降至 2.5 MPa 以下重新起动。</text>
+
+  <!-- PS1 备用机 -->
+  <rect x="398" y="344" width="640" height="114" rx="8" fill="#ffffff" stroke="#90caf9" stroke-width="1.5"/>
+  <text x="414" y="366" font-size="14" font-weight="bold" fill="#0d47a1">PS1（备用机）：≤ 2.3 MPa 闭合起动　≥ 2.8 MPa 断开停止</text>
+  <rect x="420" y="382" width="354" height="26" fill="#e3f2fd"/>
+  <rect x="774" y="382" width="137" height="26" fill="#bbdefb" stroke="#1565c0" stroke-dasharray="5 3"/>
+  <text x="842" y="400" text-anchor="middle" font-size="12" fill="#0d47a1">运行至 2.8 停</text>
+  <line x1="774" y1="378" x2="774" y2="418" stroke="#1565c0" stroke-width="2"/>
+  <polygon points="774,382 786,394 774,406" fill="#1565c0"/>
+  <text x="774" y="434" text-anchor="middle" font-size="11.5" fill="#1565c0">起动点 2.3</text>
+  <line x1="911" y1="378" x2="911" y2="418" stroke="#c62828" stroke-width="2"/>
+  <polygon points="911,382 899,394 911,406" fill="#c62828"/>
+  <text x="911" y="434" text-anchor="middle" font-size="11.5" fill="#c62828">停止点 2.8</text>
+  <text x="414" y="450" font-size="11.5" fill="#455a64">备用机先于主用机停（2.8 &lt; 3.0）→ 正常区间只有主用机运行；两台各按自己的压力开关独立起停、互不封锁。</text>
+
+  <!-- 说明条 -->
+  <rect x="398" y="474" width="640" height="38" rx="6" fill="#fff8e1" stroke="#ffe082"/>
+  <text x="412" y="498" font-size="11.5" fill="#5d4037">低压时两台同时起动快速补气；S0=2# 时主/备对调（2# 用 PS2，1# 用 PS1）；3# 应急机用 PS3（2.3/2.8 MPa）。</text>
+</svg>

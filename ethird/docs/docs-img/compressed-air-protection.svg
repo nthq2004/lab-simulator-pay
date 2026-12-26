@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1080" height="490" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0b3d91">压缩机的三种安全保护（以 1# 压缩机为例）</text>
+
+  <!-- 故障输入 -->
+  <text x="34" y="74" font-size="15" font-weight="bold" fill="#1565c0">① 保护故障（故障设置 / 运行工况）</text>
+
+  <rect x="30" y="90" width="300" height="84" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="48" y="116" font-size="15" font-weight="bold" fill="#e65100">1# 排气高温</text>
+  <text x="48" y="138" font-size="12" fill="#4e342e">冷却 / 润滑不良，排气温度过高</text>
+  <text x="48" y="158" font-size="12" fill="#4e342e">→ 面板「高温」红灯亮</text>
+
+  <rect x="30" y="186" width="300" height="84" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="48" y="212" font-size="15" font-weight="bold" fill="#0d47a1">1# 滑油低压</text>
+  <text x="48" y="234" font-size="12" fill="#263238">油泵 / 油路异常，润滑压力不足</text>
+  <text x="48" y="254" font-size="12" fill="#263238">→ 面板「低油压」红灯亮</text>
+
+  <rect x="30" y="282" width="300" height="84" rx="10" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/>
+  <text x="48" y="308" font-size="15" font-weight="bold" fill="#880e4f">1# 电机过载</text>
+  <text x="48" y="330" font-size="12" fill="#4a148c">负荷过大 / 卡阻，电机电流过大</text>
+  <text x="48" y="350" font-size="12" fill="#4a148c">→ 面板「过载」红灯亮</text>
+
+  <!-- 保护逻辑 -->
+  <path d="M330,132 L400,180" stroke="#607d8b" stroke-width="2.4" fill="none"/>
+  <path d="M330,228 L400,228" stroke="#607d8b" stroke-width="2.4" fill="none"/>
+  <path d="M330,324 L400,276" stroke="#607d8b" stroke-width="2.4" fill="none"/>
+  <polygon points="400,180 386,176 394,166" fill="#607d8b"/>
+  <polygon points="400,228 386,223 386,233" fill="#607d8b"/>
+  <polygon points="400,276 386,280 394,290" fill="#607d8b"/>
+
+  <rect x="408" y="168" width="210" height="120" rx="12" fill="#263238" stroke="#111" stroke-width="2"/>
+  <text x="513" y="200" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffeb3b">保护逻辑（或门）</text>
+  <text x="513" y="226" text-anchor="middle" font-size="13" fill="#ffffff">任一保护动作</text>
+  <text x="513" y="248" text-anchor="middle" font-size="13" fill="#ffffff">→ 机组保护停机</text>
+  <text x="513" y="270" text-anchor="middle" font-size="12" fill="#b0bec5">切断运行指令（run = 0）</text>
+
+  <!-- 箭头 -->
+  <path d="M618,228 L690,228" stroke="#607d8b" stroke-width="2.4" fill="none"/>
+  <polygon points="700,228 686,222 686,234" fill="#607d8b"/>
+
+  <!-- 结果 -->
+  <rect x="702" y="92" width="346" height="270" rx="12" fill="#f4f7f9" stroke="#7f8c93" stroke-width="2"/>
+  <text x="720" y="120" font-size="15" font-weight="bold" fill="#1565c0">② 保护动作与恢复</text>
+
+  <circle cx="736" cy="150" r="9" fill="#ff4040" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="756" y="155" font-size="13" fill="#263238">1# 压缩机立即保护停机（转速惯性降到 0）</text>
+
+  <circle cx="736" cy="184" r="9" fill="#ff4040" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="756" y="189" font-size="13" fill="#263238">遥控面板对应指示灯红灯亮（高温/低油压/过载）</text>
+
+  <circle cx="736" cy="218" r="9" fill="#ff4040" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="756" y="223" font-size="13" fill="#263238">MIMIC 该机组运行灯变红</text>
+
+  <circle cx="736" cy="252" r="9" fill="#ff4040" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text x="756" y="257" font-size="13" fill="#263238">故障未消除前闭锁 1#：不能手动 / 自动重新起动</text>
+
+  <circle cx="736" cy="292" r="9" fill="#43a047" stroke="#1b5e20" stroke-width="1.5"/>
+  <text x="756" y="297" font-size="13" fill="#263238">故障修复（取消勾选并应用）→ 保护解除</text>
+  <text x="756" y="318" font-size="12" fill="#455a64">仍处遥控自动 / 手动运行且压力满足 → 自动恢复</text>
+  <text x="756" y="338" font-size="12" fill="#455a64">（1# 恢复运行，2# 备用机保持待机）</text>
+
+  <!-- 底部说明 -->
+  <rect x="30" y="388" width="1018" height="80" rx="8" fill="#fff8e1" stroke="#ffe082"/>
+  <text x="48" y="412" font-size="13" fill="#5d4037">安保测试（1# 主用，1#、2# 均为遥控自动）：</text>
+  <text x="48" y="434" font-size="12.5" fill="#5d4037">瓶压 &lt; 2.3 MPa 两台同时起动 → 正常区间只有 1# 运行 → 注入 1# 保护故障（停机 + 红灯）→</text>
+  <text x="48" y="456" font-size="12.5" fill="#5d4037">瓶压降至 2.3 MPa 后 2# 备用机自动起动、升至 2.8 MPa 自动停止 → 修复后 1# 恢复。</text>
+</svg>
