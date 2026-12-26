@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" font-family="Microsoft YaHei, Arial">
+  <rect width="1120" height="600" fill="#f7f9f8"/>
+  <text x="560" y="34" font-size="20" font-weight="bold" fill="#17324d" text-anchor="middle">分油机系统的日常维护要点</text>
+
+  <!-- 起动前检查 -->
+  <rect x="24" y="52" width="532" height="160" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="24" y="52" width="532" height="30" rx="8" fill="#2e7d32"/>
+  <text x="40" y="73" font-size="13.5" font-weight="bold" fill="#ffffff">起动前检查</text>
+  <text x="540" y="73" font-size="11.5" fill="#e8f5e9" text-anchor="end">（每班 / 投用前）</text>
+  <g font-size="12" fill="#263238">
+    <text x="40" y="108">· 沉淀柜出口阀、回流阀、蒸汽截止阀在正确位置</text>
+    <text x="40" y="132">· 控制空气 ≥5 bar（正常约 6 bar）；工作水 ≥2 bar（约 5.5 bar）</text>
+    <text x="40" y="156">· 电源 POWER SWITCH 合上；MODE 默认 MAN，自动时打 AUT</text>
+    <text x="40" y="180">· 沉淀柜/净油柜/排渣柜液位正常；排渣泵可运行</text>
+    <text x="40" y="204">· 电机电流表零位、加热蒸汽压力与凝水畅通、无报警</text>
+  </g>
+
+  <!-- 运行中监视 -->
+  <rect x="564" y="52" width="532" height="160" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="564" y="52" width="532" height="30" rx="8" fill="#1565c0"/>
+  <text x="580" y="73" font-size="13.5" font-weight="bold" fill="#ffffff">运行中监视</text>
+  <text x="1080" y="73" font-size="11.5" fill="#e3f2fd" text-anchor="end">（每小时 / 定期）</text>
+  <g font-size="12" fill="#263238">
+    <text x="580" y="108">· 转速约 10680 r/min；电机电流约 14 A（&gt;18 A 过载 A12）</text>
+    <text x="580" y="132">· PT1 进油压力 0.28～0.30 MPa；TT1 油温约 98 ℃</text>
+    <text x="580" y="156">· PT4 净油压力 0.2～0.3 MPa；PT5 排水压力正常</text>
+    <text x="580" y="180">· MT 水分约 4～12 pF（&gt;12 pF 自动排水到 6 pF）</text>
+    <text x="580" y="204">· 振动声异常、泄漏油迹、报警记录、排渣间隔设定</text>
+  </g>
+
+  <!-- 排渣系统 -->
+  <rect x="24" y="224" width="532" height="160" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="24" y="224" width="532" height="30" rx="8" fill="#ef6c00"/>
+  <text x="40" y="245" font-size="13.5" font-weight="bold" fill="#ffffff">排渣系统</text>
+  <text x="540" y="245" font-size="11.5" fill="#fff8e1" text-anchor="end">（每次排渣）</text>
+  <g font-size="12" fill="#263238">
+    <text x="40" y="280">· 排渣时 SV15 通电，排渣口打开，排渣柜液位上升</text>
+    <text x="40" y="304">· 排渣后 Ti62/Ti63 重新密封、建立水封，PT4 恢复</text>
+    <text x="40" y="328">· 排渣柜液位 &gt;90 % 报 A10；排渣泵打到 5 % 自动停</text>
+    <text x="40" y="352">· 无排渣反馈重试 1 次，仍无反馈报 A04 并停机</text>
+    <text x="40" y="376">· 检查排渣口有无硬渣/异物卡住、底盘外缘密封面</text>
+  </g>
+
+  <!-- 水、气与传感器 -->
+  <rect x="564" y="224" width="532" height="160" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="564" y="224" width="532" height="30" rx="8" fill="#6a1b9a"/>
+  <text x="580" y="245" font-size="13.5" font-weight="bold" fill="#ffffff">水、气与传感器</text>
+  <text x="1080" y="245" font-size="11.5" fill="#f3e5f5" text-anchor="end">（每周 / 按需）</text>
+  <g font-size="12" fill="#263238">
+    <text x="580" y="280">· SV16 密封水约 5 s 关排渣口；Ti68 每 120 s 补偿水 3 s</text>
+    <text x="580" y="304">· SV15 开启水打开排渣口；SV10 水封与置换水</text>
+    <text x="580" y="328">· 工作水压低 A08（&lt;2 bar）、控制空气低 A09（&lt;5 bar）</text>
+    <text x="580" y="352">· MT/ALCAP 电极保持清洁、防气泡、按油样标定</text>
+    <text x="580" y="376">· A11 传感器无响应时先清洗电极、查接线再复位</text>
+  </g>
+
+  <!-- 停机后 / 长期停用 -->
+  <rect x="24" y="396" width="532" height="180" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="24" y="396" width="532" height="30" rx="8" fill="#00838f"/>
+  <text x="40" y="417" font-size="13.5" font-weight="bold" fill="#ffffff">停机后 / 长期停用</text>
+  <text x="540" y="417" font-size="11.5" fill="#e0f7fa" text-anchor="end">（停机保养）</text>
+  <g font-size="12" fill="#263238">
+    <text x="40" y="452">· 停机置换排空残油，避免残油变质结胶堵塞向心泵/通道</text>
+    <text x="40" y="476">· 检查向心管（向心泵）间隙、筒盖 O 形圈、活动底盘密封环</text>
+    <text x="40" y="500">· 清洁加热器与滤器、检查疏水器；长期停用防潮防锈</text>
+    <text x="40" y="524">· 电气柜防潮、电机绝缘检查；联轴器/紧固件/振动检查</text>
+    <text x="40" y="548">· 做好维护记录：报警、排渣次数、更换件、标定日期</text>
+    <text x="40" y="572">· 维护后按起动问询（是否拆检/按手册装配/清洗）重新起动</text>
+  </g>
+
+  <!-- 报警速查 -->
+  <rect x="564" y="396" width="532" height="180" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="564" y="396" width="532" height="30" rx="8" fill="#c62828"/>
+  <text x="580" y="417" font-size="13.5" font-weight="bold" fill="#ffffff">报警速查</text>
+  <g font-size="12" fill="#263238">
+    <text x="580" y="452">· A01 / A02：振动高（4.5 预警 / 7.1 停机）</text>
+    <text x="580" y="476">· A03：OIL LEAKING FROM BOWL（跑油）</text>
+    <text x="580" y="500">· A04：DISCHARGE FEEDBACK - ERROR</text>
+    <text x="580" y="524">· A05：OIL FEED TEMPERATURE - LOW</text>
+    <text x="580" y="548">· A11：TRANSDUCER - NO RESPONSE（MT 显示 NC）</text>
+  </g>
+  <text x="580" y="572" font-size="11.5" fill="#b71c1c">报警先消声再处置：核查对应电极/传感器/水气压力，处理后复位</text>
+</svg>

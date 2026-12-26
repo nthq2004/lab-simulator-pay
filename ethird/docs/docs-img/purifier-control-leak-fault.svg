@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <rect width="1120" height="640" fill="#f7f9f8"/>
+  <text x="560" y="34" font-family="Microsoft YaHei, Arial" font-size="20" font-weight="bold" fill="#17324d" text-anchor="middle">分油机跑油故障（故障 1：开启水阀泄漏）的演化与处理</text>
+
+  <!-- 时间轴 -->
+  <line x1="50" y1="104" x2="1070" y2="104" stroke="#546e7a" stroke-width="2"/>
+  <g font-family="Microsoft YaHei, Arial" font-size="11" fill="#455a64" text-anchor="middle">
+    <circle cx="50" cy="104" r="6" fill="#1565c0"/><text x="50" y="88">0 s</text>
+    <circle cx="185" cy="104" r="6" fill="#1565c0"/><text x="185" y="88">5 s</text>
+    <circle cx="665" cy="104" r="6" fill="#ef6c00"/><text x="665" y="88">25 s</text>
+    <circle cx="880" cy="104" r="6" fill="#c62828"/><text x="880" y="88">30 s</text>
+    <text x="1070" y="88">t</text>
+  </g>
+
+  <!-- 四个阶段 -->
+  <g font-family="Microsoft YaHei, Arial">
+    <!-- 阶段1 -->
+    <rect x="50" y="128" width="250" height="188" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.4"/>
+    <text x="175" y="154" font-size="14" font-weight="bold" fill="#1565c0" text-anchor="middle">阶段 1　0～5 s</text>
+    <text x="66" y="182" font-size="12" fill="#263238">· SV15（开启水阀）关闭不严</text>
+    <text x="66" y="204" font-size="12" fill="#263238">· 开启水内漏逐渐增加</text>
+    <text x="66" y="226" font-size="12" fill="#263238">· 底盘上部中央出现积水</text>
+    <text x="66" y="248" font-size="12" fill="#263238">· 转速/电流/PT4 暂时正常</text>
+    <rect x="66" y="268" width="218" height="32" rx="4" fill="#ffffff" stroke="#1565c0"/>
+    <text x="175" y="289" font-size="12" font-weight="bold" fill="#1565c0" text-anchor="middle">暂无原厂报警</text>
+
+    <!-- 阶段2 -->
+    <rect x="312" y="128" width="420" height="188" rx="8" fill="#fff8e1" stroke="#ef6c00" stroke-width="1.4"/>
+    <text x="522" y="154" font-size="14" font-weight="bold" fill="#ef6c00" text-anchor="middle">阶段 2　5～25 s（约 20 s）</text>
+    <text x="328" y="182" font-size="12" fill="#263238">· 开启水持续内漏，活动排渣底盘开始异常移动（轻微晃动）</text>
+    <text x="328" y="204" font-size="12" fill="#263238">· 密封水膜开始被破坏，排渣口密封余量下降</text>
+    <text x="328" y="226" font-size="12" fill="#263238">· 转速/电流/PT4 仍接近正常，操作员难以察觉</text>
+    <text x="328" y="248" font-size="12" fill="#263238">· 应通过阀门检查、趋势观察提前发现</text>
+    <rect x="328" y="268" width="388" height="32" rx="4" fill="#ffffff" stroke="#ef6c00"/>
+    <text x="522" y="289" font-size="12" font-weight="bold" fill="#ef6c00" text-anchor="middle">暂无原厂报警（故障萌芽阶段）</text>
+
+    <!-- 阶段3 -->
+    <rect x="744" y="128" width="336" height="188" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.4"/>
+    <text x="912" y="154" font-size="14" font-weight="bold" fill="#c62828" text-anchor="middle">阶段 3　≥25 s</text>
+    <text x="760" y="182" font-size="12" fill="#263238">· 分离筒意外开启，油液泄漏（跑油）</text>
+    <text x="760" y="204" font-size="12" fill="#263238">· 转速 10680 → 约 9780 r/min</text>
+    <text x="760" y="226" font-size="12" fill="#263238">· 电机电流约 14 → 约 17 A</text>
+    <text x="760" y="248" font-size="12" fill="#263238">· 进油流量 → 0；水分检测上升加快</text>
+    <rect x="760" y="268" width="304" height="32" rx="4" fill="#ffffff" stroke="#c62828"/>
+    <text x="912" y="289" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">A03　OIL LEAKING FROM BOWL</text>
+
+    <!-- 阶段4 -->
+    <rect x="744" y="330" width="336" height="122" rx="8" fill="#fce4ec" stroke="#ad1457" stroke-width="1.4"/>
+    <text x="912" y="356" font-size="14" font-weight="bold" fill="#ad1457" text-anchor="middle">阶段 4　≥30 s（阶段 3 后 5 s）</text>
+    <text x="760" y="384" font-size="12" fill="#263238">· 净油出口压力 PT4 明显下降：</text>
+    <text x="760" y="406" font-size="12" fill="#263238">　0.31 MPa → 接近 0 MPa</text>
+    <rect x="760" y="414" width="304" height="30" rx="4" fill="#ffffff" stroke="#ad1457"/>
+    <text x="912" y="434" font-size="12" font-weight="bold" fill="#ad1457" text-anchor="middle">A06　Oil backpressure PT4 - LOW</text>
+  </g>
+
+  <!-- 分析与处理 -->
+  <rect x="50" y="476" width="1030" height="140" rx="8" fill="#ffffff" stroke="#cfd8dc"/>
+  <rect x="50" y="476" width="140" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="120" y="548" font-family="Microsoft YaHei, Arial" font-size="14" font-weight="bold" fill="#2e7d32" text-anchor="middle">分析思路</text>
+  <g font-family="Microsoft YaHei, Arial" font-size="12" fill="#263238">
+    <text x="210" y="504">1. 看现象：转速下降 + 电机电流上升 + PT4 净油出口压力明显下降 = 分离筒密封失效/开启跑油（不是供油泵憋压）。</text>
+    <text x="210" y="528">2. 看报警：A03 OIL LEAKING FROM BOWL；5 s 后 A06 Oil backpressure PT4 - LOW。</text>
+    <text x="210" y="552">3. 找原因（按可能性）：SV15 开启水阀关闭不严内漏 → 底盘异常移动 → 分离筒意外开启；其次 SV16 补偿水/密封水外漏、活动排渣底盘变形卡涩。</text>
+    <text x="210" y="576">4. 处理：停止分油/隔离 → 检修或更换 SV15（必要时查 SV16、底盘密封面/密封环）→ 复位报警 → 重新起动 → 监视 PT4、转速、电流恢复。</text>
+    <text x="210" y="600">5. 预防：定期检查 SV15/SV16 阀芯密封、工作水压力与水质、底盘外缘密封面；发现 PT4 缓降或电流增大趋势及时排查。</text>
+  </g>
+</svg>

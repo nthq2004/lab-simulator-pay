@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分油机控制系统的功能测试</title>
+<meta name="description" content="本工程仿真 S 型分油机与 EPC-50 控制器：左侧为 EPC-50 操作面板和电机起动控制箱，右侧为系统模拟图 MIMIC（柜、供油泵、加热器、阀件、分离筒与传感器）。系统覆盖分油机的起动停止、日常维护和跑油故障分析处理三部分内容。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E5%88%86%E6%B2%B9%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,分油机控制系统的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="分油机控制系统的功能测试">
+<meta property="og:description" content="本工程仿真 S 型分油机与 EPC-50 控制器：左侧为 EPC-50 操作面板和电机起动控制箱，右侧为系统模拟图 MIMIC（柜、供油泵、加热器、阀件、分离筒与传感器）。系统覆盖分油机的起动停止、日常维护和跑油故障分析处理三部分内容。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E5%88%86%E6%B2%B9%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="分油机控制系统的功能测试">
+<meta name="twitter:description" content="本工程仿真 S 型分油机与 EPC-50 控制器：左侧为 EPC-50 操作面板和电机起动控制箱，右侧为系统模拟图 MIMIC（柜、供油泵、加热器、阀件、分离筒与传感器）。系统覆盖分油机的起动停止、日常维护和跑油故障分析处理三部分内容。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "分油机控制系统的功能测试", "item": "https://wangaijun.click/ethird/docs/%E5%88%86%E6%B2%B9%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "分油机控制系统的功能测试", "description": "本工程仿真 S 型分油机与 EPC-50 控制器：左侧为 EPC-50 操作面板和电机起动控制箱，右侧为系统模拟图 MIMIC（柜、供油泵、加热器、阀件、分离筒与传感器）。系统覆盖分油机的起动停止、日常维护和跑油故障分析处理三部分内容。…", "url": "https://wangaijun.click/ethird/docs/%E5%88%86%E6%B2%B9%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>分油机控制系统的功能测试</span></nav>
+  <a class="to-sim" href="../zdh5-4-1.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>分油机控制系统的功能测试</h1>
+<p>本工程仿真 S 型分油机与 <strong>EPC-50 控制器</strong>：左侧为 EPC-50 操作面板和电机起动控制箱，右侧为系统模拟图 MIMIC（柜、供油泵、加热器、阀件、分离筒与传感器）。系统覆盖分油机的起动停止、日常维护和跑油故障分析处理三部分内容。</p>
+<h2>一、分油机的起动和停止</h2>
+<p><img src="docs-img/purifier-control-start-stop.svg" alt="图 1 分油机的起动和停止流程"></p>
+<h3>1. 起动前准备</h3>
+<p>打开 MIMIC 右侧的沉淀柜出口阀、回流阀、蒸汽截止阀、控制空气进口阀、工作水进口阀。控制空气压力应 <strong>≥5 bar</strong>（不足报 A09），工作水压力应 <strong>≥2 bar</strong>（不足报 A08）。EPC-50 的 POWER SWITCH 合到 ON；SEPARATOR MODE 默认在 <strong>MAN</strong>（机旁手动），自动分油时打到 <strong>AUT</strong>。同时确认油柜与排渣柜液位、电机电流表零位、无活动报警。</p>
+<h3>2. 自动起动程序</h3>
+<p>按 <strong>「SEPARATION」</strong> 键，液晶依次提出三个起动问询：Bowl dismantled? / Assembled per manual? / Bowl cleaned?。按「−」把第 1 问答为 <strong>NO</strong>（或三问全答 YES）即通过，控制器自动执行六个阶段：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>定时器</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一 自动起动</td>
+<td>Ti50～Ti55</td>
+<td>供油泵 → PT1 压力确认 → 电机 25 s 内升到额定 90%（9612 r/min）→ 加热器 20 s 内油温≥96 ℃ → 待命</td>
+</tr>
+<tr>
+<td>二 起动程序</td>
+<td>Ti56～Ti63</td>
+<td>SV15 开排渣口 → 泄放 → SV16 密封 → SV10 置换水充筒 → 排渣 → 泄放 → 重新密封 → 建立水封</td>
+</tr>
+<tr>
+<td>三 分离</td>
+<td>Ti64～Ti68</td>
+<td>Ti64 进油确认 → Ti65 水分检查 → Ti66 检漏 → Ti67 水分基准 → Ti68 稳定分油</td>
+</tr>
+<tr>
+<td>四 排渣</td>
+<td>Ti70～Ti75</td>
+<td>断油 → 置换水 → 置换出油 → 冲洗向心管 → SV15 排渣 → 放残，随后重新密封回到 Ti68</td>
+</tr>
+<tr>
+<td>五/六 停机</td>
+<td>Ti81～Ti89</td>
+<td>关筒 → 置换出油 → 冲洗 → 停电机 → 降速 → 停泵 → 静止</td>
+</tr>
+</tbody></table>
+<p>Ti68 期间每 120 s 由 SV16 脉冲送入补偿水 3 s；水分 &gt;12 pF 自动打开 V5 排水，降到 6 pF 关闭。排渣无反馈时重试 1 次，仍无反馈报 <strong>A04</strong> 并停机。运行中监视：转速约 <strong>10680 r/min</strong>、电流约 <strong>14 A</strong>（&gt;18 A 报 A12）、PT1 约 0.28～0.30 MPa、TT1 约 98 ℃、PT4 约 0.2～0.3 MPa、水分 MT 约 4～12 pF、振动（4.5 预警 A02、7.1 停机 A01）。手动 MAN 方式下由控制箱按钮起动供油泵与电机，电机升到 ≥10000 r/min 后再次按「SEPARATION」投入分离程序。</p>
+<h3>3. 停止</h3>
+<p>自动方式分油中再按一次 <strong>「SEPARATION」</strong> 键（分离与停止共用同一只键）→ 阶段四排渣（Ti70～Ti75）→ 阶段五停机置换（Ti81～Ti83）→ 阶段六自动停机（Ti85～Ti89）→ 液晶显示 <strong>Standst</strong>。机旁 MAN 方式停止分离后，阶段五走完即回 <code>STANDBY</code>（电机继续运行），再按 <strong>STOP MOTOR</strong> 执行阶段六自动停机。起动中压力不足报 A17、转速不达标报 A18、油温不足报 A05，均会自动停机；故障停机后须排除原因、确认/复位报警再重新起动。</p>
+<h2>二、分油机系统的日常维护</h2>
+<p><img src="docs-img/purifier-control-maintenance.svg" alt="图 2 分油机系统日常维护要点"></p>
+<p><strong>起动前检查（每班）</strong>：各手动阀位置正确；控制空气≥5 bar、工作水≥2 bar；电源与模式正确；沉淀柜/净油柜/排渣柜液位正常，排渣泵可用；加热蒸汽与凝水畅通，无报警和漏油。</p>
+<p><strong>运行中监视</strong>：定期查看转速、电流、PT1、TT1、PT4、PT5、水分 MT、振动与油迹；确认 SV16 补偿水脉冲正常（每 120 s 约 3 s）、排渣时 SV15 动作且排渣柜液位上升。排渣柜液位 &gt;90% 报 <strong>A10</strong>，此时不能手动排渣；排渣泵抽到 5% 自动停。</p>
+<p><strong>定期检查（每周/每月）</strong>：检查 SV10 水封/置换水阀、SV15 开启水阀、SV16 密封及补偿水阀的动作与内漏，清洗工作水滤网；检查排渣口有无硬渣卡阻、排渣反馈是否正常（A04）；清洁水分传感器 MT/ALCAP 电极并防气泡、按油样标定（故障显示 NC 并报 <strong>A11</strong> 时先查电极与接线）；检查加热器结垢与疏水器；检查活动排渣底盘外缘密封面、筒体密封环、向心管间隙，磨损老化件成套更换；检查电机电流、振动、轴承润滑与绝缘。</p>
+<p><strong>停机后与长期停用</strong>：执行置换排空残油，防止残油变质结胶堵塞向心泵通道；关闭水、汽、气源；长期停用做好防锈防潮；记录报警、排渣次数、更换件与标定日期。拆检后重新起动应在起动问询中如实回答，必要时执行校准。</p>
+<h2>三、分油机跑油故障的分析和处理</h2>
+<p><img src="docs-img/purifier-control-leak-fault.svg" alt="图 3 跑油故障的演化与处理"></p>
+<h3>1. 故障演化（故障 1：开启水阀泄漏）</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>过程与现象</th>
+<th>报警</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0～5 s</td>
+<td>SV15 关闭不严，开启水内漏增加，参数暂时正常</td>
+<td>无</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5～25 s</td>
+<td>活动排渣底盘开始异常移动（轻微晃动），密封水膜受损</td>
+<td>无</td>
+</tr>
+<tr>
+<td>3</td>
+<td>≥25 s</td>
+<td>分离筒意外开启、油液泄漏：转速约 10680→<strong>9780 r/min</strong>，电流约 14→<strong>17 A</strong>，PT4 约 0.31→<strong>0 MPa</strong>，进油流量→0，水分上升加快</td>
+<td><strong>A03 OIL LEAKING FROM BOWL</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>≥30 s（阶段 3 后 5 s）</td>
+<td>净油出口压力明显下降</td>
+<td><strong>A06 Oil backpressure PT4 - LOW</strong></td>
+</tr>
+</tbody></table>
+<h3>2. 现象分析与原因判断</h3>
+<p>转速下降、电流上升说明分离筒负载增大（底盘打开、油液甩出）；PT4 明显下降说明净油出口失去背压，三者综合判断为 <strong>分离筒意外开启、跑油</strong>。最可能的原因是 <strong>开启水阀 SV15 关闭不严、开启水内漏</strong>，使活动排渣底盘异常移动、分离筒意外开启；其他原因包括 SV16 密封/补偿水外漏或补偿水中断、活动排渣底盘变形卡涩、密封面磨损、排渣后开启水未排完就重新密封等。若 PT4 正常而供油泵出口压力升高，多为出口阀关闭导致泵后憋压经单向阀循环，不是跑油；若 PT4 只是缓慢下降且排渣柜干净，应检查向心泵、V4 或滤器堵塞。</p>
+<h3>3. 处理与预防</h3>
+<p>出现跑油立即停止分油并隔离，防止油品继续漏入排渣柜。拆检并清理/更换 SV15，检查 SV16、工作水压力与活动排渣底盘密封面、密封环，必要时成套更换。修复后取消故障 1 并确认/复位报警；仿真中修复后 A03、A06 消除，PT4 恢复到约 0.2～0.3 MPa、转速回到约 10680 r/min、电流约 14 A、进油流量恢复。预防上应定期检查 SV15、SV16 阀芯密封与工作水压力、水质，关注 PT4、电流与转速的变化趋势。操作流程 4 按「进入 Ti68 稳定分油 → 设置故障 1 → 观察约 30 s 四阶段及 A03/A06 报警 → 两道测试题 → 修复故障并恢复稳定分油」进行演练。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh5-4-1.html">分油机控制系统的功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：分油机控制系统的功能测试</footer>
+</body>
+</html>
