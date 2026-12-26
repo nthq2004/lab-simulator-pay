@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" font-family="'Microsoft YaHei','Source Han Sans SC',sans-serif">
+  <rect width="1040" height="580" fill="#ffffff"/>
+
+  <text x="520" y="28" font-size="16" font-weight="bold" fill="#1f2d3d" text-anchor="middle">供油泵 / 循环泵的运行与备用控制（Pr1 / Pr2 与四档选择开关）</text>
+
+  <!-- 左：选择开关 -->
+  <rect x="24" y="52" width="360" height="236" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <text x="204" y="76" font-size="13" font-weight="bold" fill="#28455e" text-anchor="middle">泵选择开关（四档，到端点不循环）</text>
+  <circle cx="204" cy="176" r="40" fill="#ffffff" stroke="#9aa0a0" stroke-width="1.4"/>
+  <circle cx="204" cy="176" r="32" fill="#141414" stroke="#000000" stroke-width="1"/>
+  <rect x="200" y="144" width="8" height="64" rx="4" fill="rgba(0,0,0,0)" stroke="#ffffff" stroke-width="2"/>
+  <rect x="202" y="146" width="4" height="11" rx="1" fill="#ffffff"/>
+  <text x="160" y="148" font-size="11.5" fill="#1b4f80" text-anchor="end">MAN 手动</text>
+  <text x="204" y="122" font-size="11.5" fill="#1b4f80" text-anchor="middle">STOP 停止</text>
+  <text x="252" y="148" font-size="11.5" fill="#1b4f80">EPC 自动</text>
+  <text x="252" y="214" font-size="11.5" fill="#1b4f80">REM 远程</text>
+  <text x="40" y="246" font-size="10.5" fill="#4a6572">EPC 自动：按 Pr1 / Pr2 起停与备用</text>
+  <text x="40" y="266" font-size="10.5" fill="#4a6572">REM 远程：接受外部遥控起停命令</text>
+
+  <!-- 右：运行计划表 -->
+  <rect x="404" y="52" width="612" height="236" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <text x="710" y="76" font-size="13" font-weight="bold" fill="#28455e" text-anchor="middle">EPC 方式下的运行计划（Pr1 供油泵 / Pr2 循环泵，取值相同）</text>
+  <rect x="424" y="92" width="572" height="30" rx="4" fill="#e8f1fb" stroke="#3b82c4" stroke-width="1.2"/>
+  <text x="470" y="112" font-size="12" font-weight="bold" fill="#1b4f80" text-anchor="middle">参数值</text>
+  <text x="660" y="112" font-size="12" font-weight="bold" fill="#1b4f80" text-anchor="middle">运行方式</text>
+  <text x="900" y="112" font-size="12" font-weight="bold" fill="#1b4f80" text-anchor="middle">面板显示</text>
+
+  <g font-size="11.5" fill="#33475b">
+    <rect x="424" y="128" width="572" height="34" rx="3" fill="#ffffff" stroke="#d5dee6" stroke-width="1"/>
+    <text x="470" y="150" text-anchor="middle" font-weight="bold">1</text>
+    <text x="660" y="150" text-anchor="middle">1# 单泵运行（2# 停止）</text>
+    <text x="900" y="150" text-anchor="middle">1</text>
+
+    <rect x="424" y="168" width="572" height="34" rx="3" fill="#ffffff" stroke="#d5dee6" stroke-width="1"/>
+    <text x="470" y="190" text-anchor="middle" font-weight="bold">2</text>
+    <text x="660" y="190" text-anchor="middle">2# 单泵运行（1# 停止）</text>
+    <text x="900" y="190" text-anchor="middle">2</text>
+
+    <rect x="424" y="208" width="572" height="34" rx="3" fill="#e8f7ef" stroke="#3d8f66" stroke-width="1"/>
+    <text x="470" y="230" text-anchor="middle" font-weight="bold" fill="#1f5c40">12</text>
+    <text x="660" y="230" text-anchor="middle" fill="#1f5c40">1# 主用，2# 备用</text>
+    <text x="900" y="230" text-anchor="middle" fill="#1f5c40" font-weight="bold">1(2)</text>
+
+    <rect x="424" y="248" width="572" height="34" rx="3" fill="#e8f7ef" stroke="#3d8f66" stroke-width="1"/>
+    <text x="470" y="270" text-anchor="middle" font-weight="bold" fill="#1f5c40">21</text>
+    <text x="660" y="270" text-anchor="middle" fill="#1f5c40">2# 主用，1# 备用</text>
+    <text x="900" y="270" text-anchor="middle" fill="#1f5c40" font-weight="bold">2(1)</text>
+  </g>
+
+  <!-- 中：备用泵自动投入条件 -->
+  <rect x="24" y="304" width="992" height="132" rx="8" fill="#fffafa" stroke="#d9534f" stroke-width="1.5"/>
+  <text x="44" y="330" font-size="13" font-weight="bold" fill="#a13b39">备用泵自动投入（一用一备时，满足任一条件即切换）</text>
+  <g font-size="11.5" fill="#8f4543">
+    <text x="44" y="356">① 主泵故障或过载 → 延时 3 s 确认后自动切换</text>
+    <text x="44" y="380">② 主泵运行但出口压力低：供油泵 PT1 &lt; Pr11（默认 0.15 MPa）、循环泵 PT2 &lt; 0.35 MPa，经 Fa9（默认 6 s）确认后切换</text>
+    <text x="44" y="404">③ 主泵停机且出口无压（PT1 / PT2 &lt; 0.05 MPa；供油侧还须混油筒液位 &lt; 50 %，防止高位跑油时误投）</text>
+    <text x="44" y="426">切换动作：备用泵按 Fa10（默认 1 s 间隔）错开起动 → 报警栏报 A 56（供油）/ A 57（循环）→ 压力恢复后报警可复位</text>
+  </g>
+
+  <!-- 底：其他约束 -->
+  <rect x="24" y="452" width="992" height="114" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <text x="44" y="476" font-size="13" font-weight="bold" fill="#28455e">执行前提与其他约束</text>
+  <g font-size="11.5" fill="#4a6572">
+    <text x="44" y="500">· 自动控制需同时满足：该泵 MAIN SWITCH 合上 + 选择开关在 EPC（或 REM）+ EPC PUMP CONTROL 旋钮在 EPC + 工艺已投入（START 已确认）</text>
+    <text x="44" y="524">· 支路手动截止阀关闭 → 该泵停运；混油筒液位 ≥ 80 % 停供油泵、≤ 50 % 恢复、≤ 30 % 按 Pr1 起泵补油</text>
+    <text x="44" y="548">· 主泵修复后：备用切换状态保持（备用泵继续运行），须重新投入工艺或修改 Pr1 / Pr2 才恢复主泵运行</text>
+  </g>
+</svg>

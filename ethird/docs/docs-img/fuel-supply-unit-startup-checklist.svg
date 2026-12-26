@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" font-family="'Microsoft YaHei','Source Han Sans SC',sans-serif">
+  <rect width="1040" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="su-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b7f9e"/>
+    </marker>
+  </defs>
+
+  <text x="520" y="28" font-size="16" font-weight="bold" fill="#1f2d3d" text-anchor="middle">系统投入前的准备与投入步骤</text>
+
+  <!-- 步骤 1 -->
+  <rect x="28" y="52" width="984" height="76" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <circle cx="62" cy="90" r="18" fill="#3b82c4"/>
+  <text x="62" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="96" y="82" font-size="13" font-weight="bold" fill="#28455e">油柜与油品确认</text>
+  <text x="96" y="106" font-size="11.5" fill="#4a6572">HFO / DO 日用柜油位、油温正常，转换阀 CV 在起动油品一侧；核对 Pr24 油品等级、Pr23 密度、Pr30（HFO 目标温度）、Pr35（DO 温度）、Pr19（控制方式）</text>
+
+  <path d="M62 128 L62 142" fill="none" stroke="#5b7f9e" stroke-width="1.6" marker-end="url(#su-a)"/>
+
+  <!-- 步骤 2 -->
+  <rect x="28" y="146" width="984" height="76" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <circle cx="62" cy="184" r="18" fill="#3b82c4"/>
+  <text x="62" y="190" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="96" y="176" font-size="13" font-weight="bold" fill="#28455e">油路与蒸汽阀门</text>
+  <text x="96" y="200" font-size="11.5" fill="#4a6572">打开 sp1 / sp2 / cp1 / cp2 入口截止阀、SH1（或 SH2）燃油入口阀与蒸汽入口阀；确认 VT 回路进口阀（vt-in）导通、FT 旁通阀（ft-by）导通（或切入 FT）</text>
+
+  <path d="M62 222 L62 236" fill="none" stroke="#5b7f9e" stroke-width="1.6" marker-end="url(#su-a)"/>
+
+  <!-- 步骤 3 -->
+  <rect x="28" y="240" width="984" height="76" rx="8" fill="#e8f1fb" stroke="#3b82c4" stroke-width="1.5"/>
+  <circle cx="62" cy="278" r="18" fill="#1b4f80"/>
+  <text x="62" y="284" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="96" y="270" font-size="13" font-weight="bold" fill="#1b4f80">送电与选择开关档位</text>
+  <text x="96" y="294" font-size="11.5" fill="#1b4f80">合上 4 台泵与自动滤器的 MAIN SWITCH；泵选择开关打 EPC（或 REM）；滤器打 AUTO；调节阀打 EPC；HEATING TRACING 打 1；EPC PUMP CONTROL 旋钮在 EPC</text>
+
+  <path d="M62 316 L62 330" fill="none" stroke="#5b7f9e" stroke-width="1.6" marker-end="url(#su-a)"/>
+
+  <!-- 步骤 4 -->
+  <rect x="28" y="334" width="984" height="76" rx="8" fill="#e8f7ef" stroke="#3d8f66" stroke-width="1.5"/>
+  <circle cx="62" cy="372" r="18" fill="#1f5c40"/>
+  <text x="62" y="378" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="96" y="364" font-size="13" font-weight="bold" fill="#1f5c40">投入工艺</text>
+  <text x="96" y="388" font-size="11.5" fill="#1f5c40">按 START/STOP，液晶提示「START?  +=yes  -=no」，按「+」确认；泵按 Fa10 错开起动，PT1 ≈ 0.6 MPa、PT2 ≈ 0.9 MPa，按程序进入温度（或黏度）定值控制</text>
+
+  <path d="M62 410 L62 424" fill="none" stroke="#5b7f9e" stroke-width="1.6" marker-end="url(#su-a)"/>
+
+  <!-- 步骤 5 -->
+  <rect x="28" y="428" width="984" height="76" rx="8" fill="#f8fafc" stroke="#a9b7c2" stroke-width="1.5"/>
+  <circle cx="62" cy="466" r="18" fill="#3b82c4"/>
+  <text x="62" y="472" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="96" y="458" font-size="13" font-weight="bold" fill="#28455e">确认控制状态与复位报警</text>
+  <text x="96" y="482" font-size="11.5" fill="#4a6572">DO 模式 TT 灯亮并稳定在 Pr35（默认 70 ℃）；HFO 模式转换完成后 VT 灯常亮；按 ALARM 确认并清除起动过程中的低压等历史报警；记录投运时间与读数</text>
+</svg>

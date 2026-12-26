@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燃油供油单元的功能测试</title>
+<meta name="description" content="燃油供油单元（FCM）是船舶主机燃油系统的最后一道工序：把日用柜里的重油（HFO）或柴油（DO） 升压、过滤、脱气、加热到合适的黏度，再按稳定的压力送进主机高压油泵。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%87%83%E6%B2%B9%E4%BE%9B%E6%B2%B9%E5%8D%95%E5%85%83%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,燃油供油单元的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="燃油供油单元的功能测试">
+<meta property="og:description" content="燃油供油单元（FCM）是船舶主机燃油系统的最后一道工序：把日用柜里的重油（HFO）或柴油（DO） 升压、过滤、脱气、加热到合适的黏度，再按稳定的压力送进主机高压油泵。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%87%83%E6%B2%B9%E4%BE%9B%E6%B2%B9%E5%8D%95%E5%85%83%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="燃油供油单元的功能测试">
+<meta name="twitter:description" content="燃油供油单元（FCM）是船舶主机燃油系统的最后一道工序：把日用柜里的重油（HFO）或柴油（DO） 升压、过滤、脱气、加热到合适的黏度，再按稳定的压力送进主机高压油泵。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird.html"}, {"@type": "ListItem", "position": 3, "name": "燃油供油单元的功能测试", "item": "https://wangaijun.click/ethird/docs/%E7%87%83%E6%B2%B9%E4%BE%9B%E6%B2%B9%E5%8D%95%E5%85%83%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "燃油供油单元的功能测试", "description": "燃油供油单元（FCM）是船舶主机燃油系统的最后一道工序：把日用柜里的重油（HFO）或柴油（DO） 升压、过滤、脱气、加热到合适的黏度，再按稳定的压力送进主机高压油泵。…", "url": "https://wangaijun.click/ethird/docs/%E7%87%83%E6%B2%B9%E4%BE%9B%E6%B2%B9%E5%8D%95%E5%85%83%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/ethird.html">电子员评估项目</a> › <span>燃油供油单元的功能测试</span></nav>
+  <a class="to-sim" href="../zdh5-3.html">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>燃油供油单元的功能测试</h1>
+<p>燃油供油单元（FCM）是船舶主机燃油系统的最后一道工序：把日用柜里的重油（HFO）或柴油（DO）
+升压、过滤、脱气、加热到合适的黏度，再按稳定的压力送进主机高压油泵。本工程按教材第六章第二节
+《燃油供油单元自动控制系统》搭建了供油单元 P&amp;ID 与 <strong>EPC-50B 控制器</strong> 的仿真环境，用于训练
+控制功能操作（DO/HFO 转换、供油泵与循环泵的运行/备用、滤器自动控制、脱气自动控制、远程控制）
+与运行维护（投运准备、黏度传感器维护、参数设定与修改、故障处理与故障测试）。画面上方为供油单元
+系统模拟图（MIMIC），下方为 EPC-50B 控制器（左侧 OP 操作面板，右侧油泵与加热控制箱）。</p>
+<p><img src="docs-img/fuel-supply-unit-composition.svg" alt="图 1 供油单元组成"></p>
+<p>EPC-50B 面板常带电，各泵由自己的 <strong>MAIN SWITCH</strong> 送电；选择开关打 <strong>EPC</strong> 后，泵的起动、停止、
+切换备用和加热调节全部由控制器按参数完成。理解下面五个控制功能，关键是把「四档选择开关、
+MAIN SWITCH、EPC PUMP CONTROL、参数 Pr/Fa 与工艺投入（START）」这几层关系理清。</p>
+<hr>
+<h2>第一部分　供油单元控制功能操作</h2>
+<h3>一、DO / HFO 的转换控制</h3>
+<p>三通转换阀 <strong>CV</strong> 决定由 HFO 日用柜还是 DO 日用柜向系统供油。换油不是简单地扳一下阀，
+而是「确认 → 阀动作 → 程序升/降温 → 转入新油品的定值控制」的完整过程：</p>
+<p><img src="docs-img/fuel-supply-unit-dohfo-switch.svg" alt="图 2 DO / HFO 换油操作时序"></p>
+<ol>
+<li>按 OP 面板的 <strong>HFO / DO 转换按钮</strong>（同一个按钮，按当前油品取反）；</li>
+<li>液晶显示 <code>Change oil mode?  +=yes  -=no</code>，按「+」确认（按「−」取消）；</li>
+<li>CV 从当前位置走向目标位，<strong>行程 10 s</strong>，面板流程图与液晶同步显示开度；阀位没有到位会报
+<strong>A 70</strong>，本次换油取消、保持原油品；</li>
+<li>阀到位后自动进入程序升/降温：<strong>转 HFO</strong> 时按 <strong>Fa30</strong>（默认 60 ℃/min，教学加速值）升温到
+<strong>Pr30 − 3 ℃</strong>；<strong>转 DO</strong> 时按 <strong>Fa31</strong> 降温到 <strong>Pr35</strong>（默认 70 ℃）；</li>
+<li>温度到位后转换完成：<strong>HFO</strong> 转入黏度定值控制（<strong>VT 灯常亮</strong>），<strong>DO</strong> 进入温度定值控制
+（<strong>TT 灯常亮</strong>）。转换阀动作的 10 s 内，HFO / DO 两只灯为「原灯常亮、目标灯闪烁」；
+阀到位后目标灯转常亮。</li>
+</ol>
+<p>换油有三点操作经验：① 换油前先把温度/黏度控制投入正常，否则阀动作期间无人调节加热量；
+② 转 HFO 时升温和黏度上升同时发生，若黏度长时间偏高（报警 <strong>A 40</strong>），应核对 Pr30 与 Pr24
+（油品等级）是否与实际油品相符；③ 转 DO 完成后必须确认已转为温度定值（TT 灯常亮），
+否则仍按黏度控制会在低温柴油上反复调节。</p>
+<p>控制器还有两种<strong>自动转换</strong>：加热调节阀故障（SRV 卡死）且油温低于 <strong>Fa14</strong> 并持续 2 min，
+自动转为 DO 模式（报 <strong>A 80</strong>），保证主机不断油；DO 模式下燃油消耗持续高于 <strong>Fa16</strong>
+（相对主机最大油耗 Fa17）2 min，则自动转回 HFO，以降低运行成本。</p>
+<h3>二、燃油供油泵、循环泵的运行 / 备用控制</h3>
+<p>供油泵（SP1、SP2）从日用柜抽油经滤器送入混合筒；循环泵（CP1、CP2）把混合筒的油升压送进加热器
+和主机。两套泵组都是「一用一备」并联布置，各支路带手动截止阀，出口带单向阀（防止停运泵倒转、
+运行泵向停运泵旁通）。</p>
+<p><img src="docs-img/fuel-supply-unit-pump-standby.svg" alt="图 3 供油泵 / 循环泵的运行与备用控制"></p>
+<p><strong>1. 泵选择开关（MAN / STOP / EPC / REM）</strong></p>
+<p>每台泵一只四档选择开关，旋钮到端点不循环：</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>含义</th>
+<th>使用场合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAN</td>
+<td>手动：只要 MAIN SWITCH 合上、支路截止阀导通，泵立即起动</td>
+<td>现场试泵、检修、滤器手动冲洗时</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>停止：泵不运行，自动/手动命令都不接受</td>
+<td>检修隔离、备用泵长期停用</td>
+</tr>
+<tr>
+<td>EPC</td>
+<td>自动：由 EPC-50B 按 Pr1 / Pr2 控制起停与备用切换</td>
+<td>正常自动运行</td>
+</tr>
+<tr>
+<td>REM</td>
+<td>远程：接受外部遥控（集控室/监视系统）的起停命令</td>
+<td>遥控运行（见第五小节）</td>
+</tr>
+</tbody></table>
+<p><strong>2. 运行计划 Pr1 / Pr2</strong></p>
+<p>Pr1 管供油泵组、Pr2 管循环泵组，取值含义相同：<code>1</code> 只让 1# 单独运行；<code>2</code> 只让 2# 单独运行；
+<code>12</code> 为 1# 主用、2# 备用（面板显示 <strong>1(2)</strong>）；<code>21</code> 为 2# 主用、1# 备用（显示 <strong>2(1)</strong>）。
+修改 Pr1/Pr2 会立即按新计划重新开始，可用来检修轮换主用泵。</p>
+<p><strong>3. 备用泵自动投入条件</strong></p>
+<p>一用一备时，满足下列任一条件即切换：① 主泵故障或过载（电机停转）→ 延时 <strong>3 s</strong> 确认；
+② 主泵在运行但出口压力低——供油泵 PT1 &lt; <strong>Pr11</strong>（默认 0.15 MPa，经 <strong>Fa9</strong> 默认 6 s 确认），
+循环泵 PT2 &lt; 0.35 MPa；③ 主泵停机且出口无压力（PT1/PT2 &lt; 0.05 MPa；供油侧还要求混油筒液位
+&lt; 50 %，防止高位跑油时误投备用）。切换后备用泵按 <strong>Fa10</strong>（默认 1 s）错开起动，避免同时起动
+冲击电网和管路，同时报警 <strong>A 56</strong>（供油）或 <strong>A 57</strong>（循环）；压力恢复后报警可复位。
+注意：<strong>主泵修复后备用切换状态仍然保持</strong>（备用泵继续运行、原主泵停运），必须重新投入工艺
+（START 确认）或修改 Pr1/Pr2 才会回到原主用泵运行。</p>
+<p><strong>4. 其他约束</strong></p>
+<p>自动控制需同时满足：该泵 MAIN SWITCH 合上 + 选择开关在 EPC（或 REM）+ EPC PUMP CONTROL
+旋钮在 EPC + 工艺已投入。支路手动截止阀关闭则该泵停运；混油筒液位 ≥ 80 % 停供油泵、
+≤ 50 % 恢复、≤ 30 % 按 Pr1 自动起泵补油。仿真中供油泵正常电流约 6.8 A、循环泵约 9.5 A，
+可通过电流和压力变化判断泵是否真正运行。</p>
+<h3>三、燃油滤器的自动控制</h3>
+<p>自动滤器 AFB 由手动滤器 M/F 与自清洗滤器 A/F 组成，依靠压差开关 <strong>PDS</strong> 判断脏堵程度：</p>
+<p><img src="docs-img/fuel-supply-unit-auto-filter.svg" alt="图 4 自清洗滤器结构与自动控制"></p>
+<ul>
+<li><strong>PDS 动作值（带回差）</strong>：进出口压差 ΔP ≥ 0.09 MPa 闭合（流程图变红），ΔP ≤ 0.03 MPa 断开；
+回差 0.06 MPa，防止频繁动作；</li>
+<li><strong>选择开关 AUTO</strong>：满足「PDS 闭合」或「到达冲洗间隔 <strong>Fa21</strong>（默认 2 min）」任一条件 →
+放残阀 <strong>af-drain</strong> 打开，维持 <strong>Fa22</strong>（默认 8 s）→ 压差回落后恢复过滤并重新计时。
+冲洗分两类：压差高引起的「清洗」（冲洗至 ΔP ≤ 0.03 MPa 结束）与到期引起的「周期性卸放」；</li>
+<li><strong>MAN</strong>：供电即持续清洗；<strong>DRAIN</strong>：手动放残卸放；<strong>STOP</strong>：不动作；</li>
+<li>若压差继续升高到 <strong>ΔP ≥ 0.12 MPa</strong>，说明是真脏堵（滤芯堵死），冲洗已无效，报 <strong>A 55</strong>，
+须清洗或更换滤芯——仿真中用故障「自动滤器脏堵」复现；</li>
+<li>自动滤器的 <strong>MAIN SWITCH</strong> 只给自清洗滤器供电，不影响控制器和其他泵的电源。</li>
+</ul>
+<p>滤器脏堵会同时降低供油流量（压差越高流量越小），这也是判断真脏堵的辅助依据。</p>
+<h3>四、脱气自动控制</h3>
+<p>燃油在升压、节流、加热过程中会析出空气与油气，气泡进入主机高压油泵会造成供油中断。
+带脱气的混合筒（MIXING TUBE）利用「容积变大、流速变慢」让气泡上浮，筒顶设脱气阀和浮子开关 LS：</p>
+<p><img src="docs-img/fuel-supply-unit-deaeration.svg" alt="图 5 混合筒与脱气自动控制"></p>
+<ul>
+<li>气多油少 → 液位降到 <strong>25 %</strong> 以下 → LS 动作 → 脱气阀打开，气体放回 HFO 日用柜，液位回升；</li>
+<li>液位回到 <strong>65 %</strong> 以上 → 脱气阀关闭（回差 40 %，避免频繁动作）；</li>
+<li>脱气阀连续打开 <strong>120 s</strong> 仍未脱净 → 判定吸入空气过多，报 <strong>A 58</strong>；</li>
+<li>混合筒液位还参与泵的联锁：≥ 80 % 停供油泵（防跑油）、≤ 50 % 恢复、≤ 30 % 按 Pr1 起泵补油；</li>
+<li>筒内油压由液位高度决定（50 % 约 0.45 MPa），与供油泵出口压力 PT1 是两个概念。</li>
+</ul>
+<p>脱气阀的动作与泵无关，只要工艺投入、混合筒有油流就会按液位自动开闭；若脱气阀长时间常开，
+应检查吸入口密封、日用柜液位与回油管路是否带入空气。</p>
+<h3>五、远程控制</h3>
+<p>远程控制是指供油单元脱离「就地手动」、由 EPC-50B 或外部遥控系统集中控制运行。其关系可归纳为三层：</p>
+<ol>
+<li><strong>控制权层：EPC PUMP CONTROL（LOCAL / EPC）</strong>
+该旋钮在 EPC 位时，泵由 EPC-50B 按 Pr1/Pr2 自动起停（面板「EPC PUMP CONTROL」灯在任一油泵
+已送电且选择开关在 EPC/REM 位时点亮）；在 LOCAL 位时，泵只受本地选择开关（MAN）直接控制，
+自动起停命令无效。正常投运必须置 EPC。</li>
+<li><strong>档位层：泵选择开关的 REM 档</strong>
+选择开关打 REM，表示该泵的起停权交给外部遥控（集控室/船坞监视系统）的起动、停止信号。
+本仿真中 REM 档与 EPC 档走同一套自动逻辑（按 Pr1/Pr2 计划起停与切换备用），并同样受
+MAIN SWITCH、EPC PUMP CONTROL 与工艺投入约束。REM 与 MAN 的区别在于：MAN 不看工艺
+是否投入、不看压力与液位联锁，直接起泵；REM/EPC 则由控制器综合判断后起停。</li>
+<li><strong>指令层：OP 面板的集中操作</strong>
+工艺投入/停止（START/STOP + 「+」确认）、DO/HFO 换油、参数修改（Pr、Fa）、
+自动滤器选择（AUT）与调节阀（EPC）等，都是把操作意图交给控制器，由控制器按程序执行；
+本地只需准备好阀门、电源和选择开关档位。远程操作时画面上的状态灯（TT/VT/HFO/DO）、
+液晶报警号与压力、温度、黏度读数就是唯一的判断依据，操作者必须能读懂这些信号。</li>
+</ol>
+<p>远程控制切换时的注意点：① 从 LOCAL 改到 EPC 前，确认各泵已在 MAIN SWITCH 送电、支路阀已开；
+② 改回 LOCAL/MAN 前必须先停止工艺，避免带载切换；③ 无论哪种方式，急停/停泵后都要确认
+备用泵状态与报警是否已复位。</p>
+<hr>
+<h2>第二部分　操作与维护</h2>
+<h3>一、系统投入工作前的准备</h3>
+<p>投运前的检查可以按「油品 → 阀门 → 送电与档位 → 投入 → 确认」五步进行：</p>
+<p><img src="docs-img/fuel-supply-unit-startup-checklist.svg" alt="图 6 系统投入前的准备与投入步骤"></p>
+<ol>
+<li><strong>油柜与油品</strong>：确认 HFO/DO 日用柜油位、油温正常（HFO 日用柜需要加温），转换阀 CV 在
+起动油品的一侧；核对参数：Pr24 油品等级、Pr23 密度、Pr30（HFO 目标温度）、Pr35（DO 温度）、
+Pr19 控制方式（DO 模式强制温度控制）。</li>
+<li><strong>油路与蒸汽阀门</strong>：逐一打开 4 台泵的入口截止阀（valve-sp1/sp2、valve-cp1/cp2）、
+SH1（或 SH2）的燃油入口阀（valve-sh1）与蒸汽入口阀（stv-sh1/stv-sh2，至少一路）；
+确认 VT 回路进口阀 <strong>vt-in</strong> 导通、FT 旁通阀 <strong>ft-by</strong> 导通（或切换到 FT 计量油路）。</li>
+<li><strong>送电与选择开关</strong>：合上 sp1/sp2/cp1/cp2 与自动滤器（af）的 <strong>MAIN SWITCH</strong>；泵选择开关打
+<strong>EPC</strong>；自动滤器选择开关打 <strong>AUTO</strong>（或 MAN 先手动冲洗一次）；调节阀选择 <strong>EPC</strong>；
+<strong>HEATING TRACING</strong> 打 <strong>1</strong>（伴行加热投入）；EPC PUMP CONTROL 旋钮在 EPC。</li>
+<li><strong>投入工艺</strong>：按 OP 面板 START/STOP，液晶提示 <code>START?  +=yes  -=no</code>，按「+」确认。
+泵按 Pr1/Pr2 与 Fa10 间隔依次起动，供油泵出口压力 PT1 约 0.6 MPa、循环泵出口 PT2 约 0.9 MPa；
+加热器按程序进入温度定值控制（DO：TT 灯亮，升到 Pr35 = 70 ℃）。</li>
+<li><strong>确认与复位</strong>：观察各泵运行、PT1/PT2 建立、液位与脱气阀是否正常；起动过程中出现的低压等
+报警，在压力稳定后按 <strong>ALARM</strong> 一次确认、再按一次清除记录（灯灭）；记录投运时间与初始读数。</li>
+</ol>
+<p>投运前要特别注意：泵未转、阀未开或 VT 回路被关断时，仪表（FT、TT、VT）读不到正常值属于正常
+现象，不能据此判断仪表坏了；反过来，投运前就把选择开关打 EPC 但工艺未投入，泵不会自动起动。</p>
+<h3>二、黏度传感器的使用与维护</h3>
+<p>黏度传感器 VT（EVT20）装在加热器出口，是 HFO 黏度定值控制的反馈元件。它是在线<strong>振动式黏度计</strong>：
+测量腔内音叉状探头由驱动线圈维持约 1 kHz 振动，燃油黏度越大，振动阻尼越大，维持振动所需的
+激励功率和相位差越大，仪表据此换算动力黏度，再除以密度 ρ（Pr23）得到运动黏度（cSt）。
+腔内另装 Pt100 测温元件，用于温度补偿与温度信号输出。</p>
+<p><img src="docs-img/fuel-supply-unit-evt20.svg" alt="图 7 EVT20 黏度计测量原理"></p>
+<p><strong>使用要求</strong>：① 必须有油流经测量腔（泵未运行或断流时显示 0 或 <code>***</code>）；② Pr23 密度、Pr24 油品
+等级必须与油品相符；③ 输出 4–20 mA 信号，导线要屏蔽并远离动力线；④ 传感器故障时控制器报
+<strong>A 42</strong>，并自动把 Pr19 改为 TEMP（温度定值控制），这是「失效安全」设计——但报警仍需处理。</p>
+<p><strong>清洗与维护步骤</strong>（要保证主机不停油，先走旁通）：</p>
+<ol>
+<li><strong>切断供油</strong>：关闭 VT 进口阀 <strong>vt-in</strong>（由导通过渡为断开），打开与 VT 并联的旁通截止阀
+<strong>vt-bye</strong>（由截止变导通）。此时油路经旁通继续向主机供油，VT 腔内不再进油；面板上 VT 读数
+消失，控制器报 A 42 并自动转为温度控制——这属于正常的失效保护，不是新故障。</li>
+<li><strong>切断电源</strong>：断开黏度变送器的电源/信号接线（接线前做好标记），确认液晶上 VT 显示 <code>***</code>。</li>
+<li><strong>排空燃油</strong>：按设备说明书从低点放残，排空测量腔内残油并做接油、防烫、防污染措施；
+排空过程缓慢操作，避免高温油喷溅。</li>
+<li><strong>清洁维护</strong>：拆卸探头前先确认已断电、无压；用软布或专用清洗剂清洗振动探头表面，严禁用
+尖锐金属工具刮削、敲击音叉；检查线圈接线、密封垫与法兰是否完好，装复后确认无渗漏。</li>
+<li><strong>恢复运行</strong>：先关旁通阀 <strong>vt-bye</strong>，再开进口阀 <strong>vt-in</strong>（恢复 VT 回路），恢复变送器电源；
+等 VT 读数稳定后，把 Pr19 由自动切换成的 <strong>TEMP</strong> 改回 <strong>VISC</strong>，观察黏度控制重新投入；
+按 ALARM 两次复位 A 42 及其记录，并记录清洗前后的黏度读数供比较。</li>
+</ol>
+<p>维护经验：探头结焦、结漆会让阻尼变化，表现为「黏度显示偏高、越调越热」，应缩短清洗周期；
+更换油品后除改 Pr30 外，还要同步改 Pr23 与 Pr24，否则黏度显示与化验值对不上。</p>
+<h3>三、根据调节器的运行工况设定与修改系统参数</h3>
+<p>EPC-50B 的参数通过 OP 面板三键修改：主画面按 <strong>ENTER</strong> 进菜单 → 选「参数设置」再按 <strong>ENTER</strong>
+进参数页 → 用「+」「−」选参数 → 按 <strong>ENTER</strong> 进入修改模式（数值后出现 <code>*</code>）→ 用「+」「−」
+改值 → 再按 <strong>ENTER</strong> 保存（回到菜单）→ 选「返回主画面」按 <strong>ENTER</strong> 退出。</p>
+<p><img src="docs-img/fuel-supply-unit-viscosity-loop.svg" alt="图 8 黏度控制原理与参数"></p>
+<p><img src="docs-img/fuel-supply-unit-viscosity-curve.svg" alt="图 9 黏温特性曲线"></p>
+<p><strong>常用参数一览</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>名称</th>
+<th>默认值</th>
+<th>设定要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pr1 / Pr2</strong></td>
+<td>供油泵 / 循环泵运行方式</td>
+<td>12 / 12</td>
+<td>1、2、12、21；用于轮换主用泵与备用泵</td>
+</tr>
+<tr>
+<td><strong>Pr19</strong></td>
+<td>控制方式</td>
+<td>VISC</td>
+<td>HFO 默认黏度定值；DO 强制温度定值；VT 故障自动转 TEMP</td>
+</tr>
+<tr>
+<td><strong>Pr20</strong></td>
+<td>黏度设定值</td>
+<td>12 cSt</td>
+<td>A 40 / A 41 阈值按它 × 1.18 / × 0.82</td>
+</tr>
+<tr>
+<td><strong>Pr24</strong></td>
+<td>HFO 油品等级</td>
+<td>2</td>
+<td>1 / 2 / 3 对应 120 / 135 / 150 ℃ 达到 12 cSt；改它自动更新 Pr30</td>
+</tr>
+<tr>
+<td><strong>Pr30</strong></td>
+<td>HFO 目标温度</td>
+<td>135 ℃</td>
+<td>改 Pr24 联动；程序升温目标为 Pr30 − 3 ℃</td>
+</tr>
+<tr>
+<td><strong>Pr35</strong></td>
+<td>DO 温度设定</td>
+<td>70 ℃</td>
+<td>柴油模式的温度定值</td>
+</tr>
+<tr>
+<td>Pr11</td>
+<td>出口压力下限</td>
+<td>0.15 MPa</td>
+<td>低于此值经 Fa9 确认 → 备用泵投入 / A 56</td>
+</tr>
+<tr>
+<td>Pr23</td>
+<td>燃油密度</td>
+<td>0.99 kg/L</td>
+<td>供黏度计换算运动黏度，必须与油品相符</td>
+</tr>
+<tr>
+<td>Pr32</td>
+<td>HFO 低温限制</td>
+<td>90 ℃</td>
+<td>重油温度低于它报 A 51；Pr30 必须高于 Pr32</td>
+</tr>
+<tr>
+<td><strong>Fa25 / Fa26</strong></td>
+<td>蒸汽比例带 / 积分时间</td>
+<td>12 ℃ / 40 s</td>
+<td>比例带越小越灵敏、越大越平稳；积分时间越小修正越快、易振荡</td>
+</tr>
+<tr>
+<td>Fa27 / Fa28</td>
+<td>黏度比例带 / 积分时间</td>
+<td>8 cSt / 30 s</td>
+<td>黏度定值控制用的 PI 参数</td>
+</tr>
+<tr>
+<td>Fa8 / Fa9</td>
+<td>报警延时 / 压力确认延时</td>
+<td>30 s / 6 s</td>
+<td>防止瞬时扰动误报警、误投备用泵</td>
+</tr>
+<tr>
+<td>Fa10 / Fa21 / Fa22</td>
+<td>起动间隔 / 冲洗间隔 / 冲洗时间</td>
+<td>1 s / 2 min / 8 s</td>
+<td>泵错开起动、滤器周期性清洗</td>
+</tr>
+<tr>
+<td>Fa30 / Fa31</td>
+<td>HFO 温升速率 / 程序升降温</td>
+<td>60 ℃/min</td>
+<td>教学仿真加速值，实际装置慢得多</td>
+</tr>
+</tbody></table>
+<p><strong>按工况整定的原则</strong>（配合图 10）：</p>
+<p><img src="docs-img/fuel-supply-unit-pi-tuning.svg" alt="图 10 比例带与积分时间对调节过程的影响"></p>
+<ol>
+<li><strong>换油品</strong>：先把 Pr24 改到对应等级（Pr30 自动联动），再按需修正 Pr20 与 Pr23；
+Pr30 必须高于 Pr32，否则低温报警与目标温度互相矛盾。</li>
+<li><strong>升温太慢但阀已全开</strong>：不是 PID 参数问题，应检查蒸汽压力、蒸汽阀与燃油入口阀开度、
+加热器是否投运；此时加大比例带只会更慢。</li>
+<li><strong>温度/黏度反复越过设定值（振荡）</strong>：先加大 Fa25（比例带）削弱比例作用，仍振荡再加大
+Fa26（积分时间）；一次只改一个参数，改完观察再看下一个。</li>
+<li><strong>余差长时间不消</strong>：适当减小积分时间 Fa26，但不要一步改得太小。</li>
+<li><strong>负荷变化大</strong>：负荷提高时可适当把比例带放宽、积分时间加大，使调节平稳；负荷低时相反。</li>
+<li><strong>黏度控制改温度控制</strong>（Pr19 = TEMP）只改设定值与反馈量，不中断加热与供油，可随时切换；
+VT 故障时控制器自动转 TEMP 只是应急，故障修复后必须记着把 Pr19 改回 VISC。</li>
+<li>修改参数后必须<strong>按 ENTER 保存</strong>，并在主画面观察读数是否按新参数变化；只改没存等于没改。</li>
+</ol>
+<h3>四、系统故障处理合理</h3>
+<p>故障处理遵循「先看现象 → 再确认报警 → 判断原因 → 处理 → 复位 → 记录」的顺序，
+不能一报警就乱按复位，更不能在故障未排除时直接重新投入工艺。</p>
+<table>
+<thead>
+<tr>
+<th>报警</th>
+<th>含义</th>
+<th>常见原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 40 / A 41</td>
+<td>黏度高 / 低</td>
+<td>加热量不足或过大、VT 污染、Pr20 设定不当</td>
+<td>查调节阀开度与蒸汽压力；按图 9 核对 Pr20/Pr30/Pr24；必要时清洗 VT 并重新整定 Fa25/Fa26</td>
+</tr>
+<tr>
+<td>A 42</td>
+<td>黏度传感器 VT 故障</td>
+<td>探头结焦、断线、信号丢失</td>
+<td>系统已自动转温度控制；按第二部分二清洗或更换探头，恢复后把 Pr19 改回 VISC</td>
+</tr>
+<tr>
+<td>A 50 / A 51</td>
+<td>温度高 / 低</td>
+<td>调节阀动作异常、Pr32 与 Pr30 设置矛盾</td>
+<td>检查调节阀与蒸汽阀，核对 Pr30、Pr32</td>
+</tr>
+<tr>
+<td>A 52</td>
+<td>升温过慢</td>
+<td>加热不足、油路不畅</td>
+<td>查蒸汽压力、蒸汽阀开度、燃油入口阀；确认循环泵运行</td>
+</tr>
+<tr>
+<td>A 53</td>
+<td>温度传感器 TT 故障</td>
+<td>Pt100 断线、接线松动</td>
+<td>检查温度信号通道，必要时按定值手动加热</td>
+</tr>
+<tr>
+<td>A 55</td>
+<td>滤器压差高</td>
+<td>滤芯真脏堵（ΔP ≥ 0.12 MPa）</td>
+<td>切 MAN 冲洗无效则清洗/更换滤芯；修复后用 AUTO 恢复自动</td>
+</tr>
+<tr>
+<td>A 56 / A 57</td>
+<td>供油 / 循环压力低（备用泵投入）</td>
+<td>主泵故障、阀未开、吸入空气</td>
+<td>查截止阀与泵运行；确认备用泵已在运行；修复主泵后重投或改 Pr1/Pr2</td>
+</tr>
+<tr>
+<td>A 58</td>
+<td>脱气超时</td>
+<td>吸入空气过多、回油带气</td>
+<td>查吸入口密封、日用柜液位与回油管路</td>
+</tr>
+<tr>
+<td>A 70</td>
+<td>三通转换阀 CV 故障</td>
+<td>阀位未切换、限位故障</td>
+<td>本次换油取消、保持原油品；修复后重新执行换油</td>
+</tr>
+<tr>
+<td>A 82</td>
+<td>调节阀 SRV 卡死</td>
+<td>执行器故障</td>
+<td>先切 MAN 维持加热，再检修执行器</td>
+</tr>
+<tr>
+<td>A 87</td>
+<td>电源故障</td>
+<td>控制电源失电</td>
+<td>全部泵失电；检查电源后重新送电、投入工艺</td>
+</tr>
+</tbody></table>
+<p>处理原则：① 先确认报警是否真实（是否存在瞬时扰动、延时 Fa8 是否未到）；② 属于联锁保护动作的，
+先确认备用设备是否已自动投入（备用泵、脱气阀等）；③ 失效安全（VT 故障转 TEMP、CV 故障取消
+换油）发生时，系统保住了供油但要尽快处理故障；④ 修复后在「故障设置」中取消故障，再按
+<strong>ALARM</strong> 两次：第一次确认（灯由闪转常亮），第二次清除已恢复的报警记录（灯灭）；⑤ 记录故障时间、
+报警号、原因、处理措施与恢复时间，形成设备维护档案。</p>
+<h3>五、系统故障测试方法得当</h3>
+<p>故障测试的目的不是「把系统弄坏」，而是在可控条件下验证报警、联锁、备用与自动切换是否按设计
+动作。正确的方法应按以下步骤进行：</p>
+<p><img src="docs-img/fuel-supply-unit-fault-test.svg" alt="图 11 系统故障测试方法"></p>
+<ol>
+<li><strong>建立正常基线</strong>：先在无故障状态下投运——「起动系统」进入 DO 温度定值（TT 灯亮、70 ℃），
+必要时换油到 HFO 并等 VT 灯常亮；确认泵、压力、温度、黏度、液位都在正常范围，报警已复位。
+没有正常基线，就无法判断现象是故障引起的还是本来就有的。</li>
+<li><strong>单一故障注入</strong>：每次只设置一个故障（工具栏「故障设置」勾选一项 →「应用设置」），
+不要同时注入多个故障，否则现象互相干扰、无法判定责任。</li>
+<li><strong>按清单观察</strong>：报警灯（闪/常亮）与液晶报警号、TT/VT/HFO/DO 灯、泵运行与备用切换时刻、
+调节阀开度、PT1/PT2、温度、黏度、滤器压差 PDS 颜色、脱气阀动作。</li>
+<li><strong>对照判据判定</strong>：时间——主泵故障切备用 3 s、压力确认 Fa9 6 s、报警延时 Fa8 30 s、
+CV 行程 10 s、脱气超时 120 s；阈值——黏度 ±18 % / −18 %（A 40/A 41）、PDS 0.09/0.03 MPa、
+A 55 在 ΔP ≥ 0.12 MPa、PN 压力与 Pr11 比较。</li>
+<li><strong>恢复并复核</strong>：取消故障 → 按 ALARM 两次复位 → 确认系统回到第 1 步的正常基线；记录测试
+记录（时间、故障、期望现象、实测现象、结论），不合格须复测。</li>
+</ol>
+<p>按本仿真可用以下典型测试用例：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>注入故障</th>
+<th>期望现象</th>
+<th>判据提示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1 号供油泵故障（A 56）</td>
+<td>1# 泵停转 → 约 3 s 后 2# 泵自动起动 → 报 A 56 → 压力恢复</td>
+<td>修复后需重投或改 Pr1/Pr2 才回主用</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1 号循环泵故障（A 57）</td>
+<td>备用循环泵自动投入，PT2 恢复</td>
+<td>与供油泵同一套逻辑</td>
+</tr>
+<tr>
+<td>3</td>
+<td>黏度传感器 VT 故障（A 42）</td>
+<td>VT 显示 <code>***</code>、Pr19 自动改为 TEMP、VT 灯灭、TT 灯亮并按 Pr30 保持温度</td>
+<td>修复后人工改回 VISC</td>
+</tr>
+<tr>
+<td>4</td>
+<td>温度传感器 TT 故障（A 53）</td>
+<td>温度读数失效，控制器转温度/黏度控制受影响，报 A 53</td>
+<td>检查接线与信号</td>
+</tr>
+<tr>
+<td>5</td>
+<td>蒸汽调节阀卡死（A 82）</td>
+<td>开度指令变化而阀位不动、油温偏离、报 A 82；HFO 且油温低时延时自动转 DO（A 80）</td>
+<td>先切 MAN 维持加热</td>
+</tr>
+<tr>
+<td>6</td>
+<td>三通转换阀 CV 故障（A 70）</td>
+<td>换油指令发出后阀位不动 → 报 A 70，本次换油取消、保持原油品</td>
+<td>修复后重新换油</td>
+</tr>
+<tr>
+<td>7</td>
+<td>控制电源故障（A 87）</td>
+<td>泵全部失电停转，报 A 87；恢复后重新投入</td>
+<td>注意备用切换复位</td>
+</tr>
+<tr>
+<td>8</td>
+<td>自动滤器脏堵（A 55）</td>
+<td>PDS 闭合、冲洗无效（ΔP ≥ 0.12 MPa），报 A 55</td>
+<td>修复后选 AUTO 自动恢复</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2# 供油泵故障（Pr1 改 2 时）</td>
+<td>2# 停转、1# 备用泵投入</td>
+<td>验证「主/备」随 Pr1 变化</td>
+</tr>
+</tbody></table>
+<p>测试注意事项：① 测试前先确认主机不在依赖该单元满负荷运行的工况，尽量用仿真或低负荷；
+② 不要再追加新故障复测时的混淆变量；③ 每次测试后务必恢复原参数与原故障设置；
+④ 观察「有没有动作」的同时要观察「动作对不对」（时间、顺序、方向、对象），例如备用泵投入是
+否是 Pr1 指定的那台、VT 故障后是否真的改成了温度控制。</p>
+<hr>
+<h3>附：本工程仿真操作提示</h3>
+<ul>
+<li>「起动系统」会把泵选择开关、调节阀、滤器与工艺投入一并置到自动运行状态，用于快速建立基线；</li>
+<li>「故障设置」里共 8 项故障（VT、TT、SRV、CV、电源、1# 供油泵、1# 循环泵、自动滤器脏堵），
+勾选即注入、取消即修复；</li>
+<li>报警灯规则：有未确认报警 → 闪烁；全部已确认但记录仍在 → 常亮；按两次 ALARM 才完全熄灭；</li>
+<li>OP 面板修改参数必须按 ENTER 保存，参数页选「返回主画面」再按 ENTER 退出；</li>
+<li>画面下半部 OP 面板左侧为流程图与 STATUS 卡（START/STOP、HFO、DO、PROCESS INFO、OP ACTIVE、
+ALARM），液晶显示主画面、菜单、参数页与报警记录，可用「+」「−」翻页查看。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh5-3.html">燃油供油单元的功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF.html">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F.html">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4.html">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：燃油供油单元的功能测试</footer>
+</body>
+</html>

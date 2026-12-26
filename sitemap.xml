@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://wangaijun.click/chief/dg4-1</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -538,6 +538,11 @@
   <url>
     <loc>https://wangaijun.click/ethird/zdh5-1</loc>
     <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wangaijun.click/ethird/zdh5-3</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1172,6 +1177,11 @@
   </url>
   <url>
     <loc>https://wangaijun.click/ethird/docs/%E7%83%AD%E7%BB%A7%E7%94%B5%E5%99%A8%E7%9A%84%E7%BB%93%E6%9E%84%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wangaijun.click/ethird/docs/%E7%87%83%E6%B2%B9%E4%BE%9B%E6%B2%B9%E5%8D%95%E5%85%83%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
