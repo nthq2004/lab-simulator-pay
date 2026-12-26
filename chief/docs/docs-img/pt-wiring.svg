@@ -27,7 +27,7 @@
     <text x="530" y="96">调节阀</text><text x="530" y="116" font-size="12" fill="#7f8c8d">preg</text>
     <text x="360" y="108">三通</text><text x="360" y="128" font-size="12" fill="#7f8c8d">tconn</text>
     <text x="215" y="44">压力表</text><text x="215" y="61" font-size="11" fill="#7f8c8d">pmeter</text>
-    <text x="152" y="248">压力变送器</text><text x="152" y="270" font-size="12" fill="#16a085">气压口 i</text>
+    <text x="152" y="248">压力变送器</text><text x="152" y="270" font-size="12" fill="#16a085">气压口</text>
   </g>
 
   <!-- ===== 电气回路 ===== -->
@@ -49,9 +49,7 @@
   </g>
   <text x="245" y="276" font-size="12" fill="#c0392b" text-anchor="end">P(+)</text>
   <text x="245" y="326" font-size="12" fill="#c0392b" text-anchor="end">N(−)</text>
-  <line x1="152" y1="185" x2="152" y2="300" stroke="#8e44ad" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="80" y="360" font-size="12" fill="#8e44ad">同一台</text>
-  <text x="80" y="376" font-size="12" fill="#8e44ad">变送器</text>
+  <text x="62" y="356" font-size="12" fill="#8e44ad">同一台变送器（气路 / 电气两侧）</text>
 
   <!-- 编号 -->
   <g font-size="15" font-weight="bold">

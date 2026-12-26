@@ -49,10 +49,10 @@
 
   <!-- 点标注 -->
   <g font-size="13" font-weight="bold" fill="#922b21">
-    <text x="132" y="386">0 MPa → 4 mA（零点）</text>
-    <text x="275" y="326">0.25 量程 → 8 mA</text>
-    <text x="432" y="254">0.5 量程 → 12 mA</text>
-    <text x="588" y="188">0.75 量程 → 16 mA</text>
+    <text x="132" y="386" font-size="12">0 MPa → 4 mA（零点）</text>
+    <text x="284" y="326">0.25 量程 → 8 mA</text>
+    <text x="440" y="254">0.5 量程 → 12 mA</text>
+    <text x="596" y="188">0.75 量程 → 16 mA</text>
     <text x="600" y="92">满量程 → 20 mA（满度）</text>
   </g>
 

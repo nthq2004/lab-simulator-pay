@@ -37,8 +37,8 @@
   <!-- 电压表 -->
   <circle cx="410" cy="200" r="22" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
   <text x="410" y="207" font-size="18" text-anchor="middle" fill="#2c3e50">V</text>
-  <text x="445" y="196" font-size="13" fill="#2c3e50">跨接测电压</text>
-  <text x="445" y="216" font-size="13" fill="#2c3e50">判断断点位置</text>
+  <text x="382" y="196" font-size="13" fill="#2c3e50" text-anchor="end">跨接测电压</text>
+  <text x="382" y="216" font-size="13" fill="#2c3e50" text-anchor="end">判断断点位置</text>
   <text x="30" y="380" font-size="13.5" fill="#555">现象：回路电流为 0mA。电源两端电压正常（24V）、</text>
   <text x="30" y="404" font-size="13.5" fill="#555">变送器两端出现电源电压 → 断点在变送器内部；</text>
   <text x="30" y="428" font-size="13.5" fill="#555">电源两端无电压 → 电源断线。</text>
