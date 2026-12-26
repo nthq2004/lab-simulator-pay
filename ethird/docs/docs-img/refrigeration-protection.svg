@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1080" height="600" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0b3d91">船舶制冷装置的安全保护</text>
+
+  <!-- ① 排气压力高保护 -->
+  <rect x="24" y="56" width="328" height="404" rx="10" fill="#fff7f7" stroke="#ef9a9a" stroke-width="1.8"/>
+  <rect x="24" y="56" width="328" height="40" rx="10" fill="#d32f2f"/>
+  <text x="42" y="83" font-size="16" font-weight="bold" fill="#ffffff">① 排气压力高保护</text>
+
+  <rect x="40" y="108" width="296" height="86" rx="7" fill="#ffffff" stroke="#e0b0b0"/>
+  <text x="52" y="129" font-size="13" font-weight="bold" fill="#b71c1c">检测元件</text>
+  <text x="52" y="149" font-size="12" fill="#37474f">高低压继电器的高压部分（停止压力）</text>
+  <text x="52" y="167" font-size="12" fill="#37474f">压缩机操作台「停止压力」整定：22 bar</text>
+  <text x="52" y="185" font-size="12" fill="#607d8b">（正常排出压力 ≈ 吸入压力 + 10 bar）</text>
+
+  <rect x="40" y="204" width="296" height="104" rx="7" fill="#ffffff" stroke="#e0b0b0"/>
+  <text x="52" y="225" font-size="13" font-weight="bold" fill="#b71c1c">引起原因</text>
+  <text x="52" y="245" font-size="12" fill="#37474f">· 冷却水中断或冷却水量不足（进水阀关）</text>
+  <text x="52" y="263" font-size="12" fill="#37474f">· 冷凝器脏堵 / 传热恶化</text>
+  <text x="52" y="281" font-size="12" fill="#37474f">· 制冷剂充注过多、空气等不凝气体混入</text>
+  <text x="52" y="299" font-size="12" fill="#37474f">现象：排出压力持续升高（向 ~30 bar 逼近）</text>
+
+  <rect x="40" y="318" width="296" height="70" rx="7" fill="#ffebee" stroke="#ef9a9a"/>
+  <text x="52" y="339" font-size="13" font-weight="bold" fill="#b71c1c">保护动作</text>
+  <text x="52" y="359" font-size="12" fill="#37474f">压力超过整定值、延时 3 s → 保护停机并锁存</text>
+  <text x="52" y="377" font-size="12" fill="#37474f">安保面板「排出压力过高」红灯亮</text>
+
+  <rect x="40" y="398" width="296" height="50" rx="7" fill="#ffffff" stroke="#e0b0b0"/>
+  <text x="52" y="418" font-size="12.5" fill="#37474f">复位：转手动 → 排除原因 → 按「复位」</text>
+  <text x="52" y="437" font-size="12.5" fill="#37474f">→ 重新起动 → 正常后转「自动」</text>
+
+  <!-- ② 油压差保护 -->
+  <rect x="376" y="56" width="328" height="404" rx="10" fill="#fffbf3" stroke="#ffcc80" stroke-width="1.8"/>
+  <rect x="376" y="56" width="328" height="40" rx="10" fill="#ef6c00"/>
+  <text x="394" y="83" font-size="16" font-weight="bold" fill="#ffffff">② 油压差保护</text>
+
+  <rect x="392" y="108" width="296" height="86" rx="7" fill="#ffffff" stroke="#e6cfae"/>
+  <text x="404" y="129" font-size="13" font-weight="bold" fill="#bf360c">检测元件</text>
+  <text x="404" y="149" font-size="12" fill="#37474f">油压差继电器：滑油压力 − 曲轴箱压力</text>
+  <text x="404" y="167" font-size="12" fill="#37474f">操作台「滑油差压」表（0~4 bar）指示</text>
+  <text x="404" y="185" font-size="12" fill="#607d8b">（正常值 ≈ 入口压力 + 2 bar 油压差）</text>
+
+  <rect x="392" y="204" width="296" height="104" rx="7" fill="#ffffff" stroke="#e6cfae"/>
+  <text x="404" y="225" font-size="13" font-weight="bold" fill="#bf360c">引起原因</text>
+  <text x="404" y="245" font-size="12" fill="#37474f">· 滑油不足 / 滑油泄漏（滑油出口截止阀开启）</text>
+  <text x="404" y="263" font-size="12" fill="#37474f">· 油泵、油路异常，油压差建立不起来</text>
+  <text x="404" y="281" font-size="12" fill="#37474f">现象：滑油液位不断下降（初始 50%），</text>
+  <text x="404" y="299" font-size="12" fill="#37474f">滑油差压 / 油压降低</text>
+
+  <rect x="392" y="318" width="296" height="70" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+  <text x="404" y="339" font-size="13" font-weight="bold" fill="#bf360c">保护动作</text>
+  <text x="404" y="359" font-size="12" fill="#37474f">液位低于 15% → 保护停机并锁存</text>
+  <text x="404" y="377" font-size="12" fill="#37474f">安保面板「压缩机滑油压力低」红灯亮</text>
+
+  <rect x="392" y="398" width="296" height="50" rx="7" fill="#ffffff" stroke="#e6cfae"/>
+  <text x="404" y="418" font-size="12.5" fill="#37474f">复位：转手动 → 关出口阀（油位恢复）→ </text>
+  <text x="404" y="437" font-size="12.5" fill="#37474f">按「复位」→ 手动起动 → 转「自动」</text>
+
+  <!-- ③ 冷却水压力保护 -->
+  <rect x="728" y="56" width="328" height="404" rx="10" fill="#f5fbff" stroke="#90caf9" stroke-width="1.8"/>
+  <rect x="728" y="56" width="328" height="40" rx="10" fill="#1565c0"/>
+  <text x="746" y="83" font-size="16" font-weight="bold" fill="#ffffff">③ 冷却水压力保护</text>
+
+  <rect x="744" y="108" width="296" height="86" rx="7" fill="#ffffff" stroke="#a7cfe8"/>
+  <text x="756" y="129" font-size="13" font-weight="bold" fill="#0d47a1">检测 / 调节元件</text>
+  <text x="756" y="149" font-size="12" fill="#37474f">淡水泵出口压力（压力控制器）或</text>
+  <text x="756" y="167" font-size="12" fill="#37474f">冷却水进出口截止阀开闭（本仿真）</text>
+  <text x="756" y="185" font-size="12" fill="#607d8b">（冷却水量还可按温度 / 压力调节）</text>
+
+  <rect x="744" y="204" width="296" height="104" rx="7" fill="#ffffff" stroke="#a7cfe8"/>
+  <text x="756" y="225" font-size="13" font-weight="bold" fill="#0d47a1">作用过程</text>
+  <text x="756" y="245" font-size="12" fill="#37474f">· 淡水泵压力低或该机进水阀关闭 →</text>
+  <text x="756" y="263" font-size="12" fill="#37474f">　「淡水压力过低」报警（只报警不停机）</text>
+  <text x="756" y="281" font-size="12" fill="#37474f">· 冷却水断流 → 冷凝恶化 → 排出压力升高</text>
+  <text x="756" y="299" font-size="12" fill="#37474f">　→ 最终由排压过高保护停机</text>
+
+  <rect x="744" y="318" width="296" height="70" rx="7" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="756" y="339" font-size="13" font-weight="bold" fill="#0d47a1">冷却水量的调节</text>
+  <text x="756" y="359" font-size="12" fill="#37474f">按冷却水温度 / 冷凝压力调节水量</text>
+  <text x="756" y="377" font-size="12" fill="#37474f">（节流、旁通或启停冷却水泵）</text>
+
+  <rect x="744" y="398" width="296" height="50" rx="7" fill="#ffffff" stroke="#a7cfe8"/>
+  <text x="756" y="418" font-size="12.5" fill="#37474f">复位：恢复冷却水 → 转手动 → 复位</text>
+  <text x="756" y="437" font-size="12.5" fill="#37474f">→ 重新起动 → 正常后转「自动」</text>
+
+  <!-- 共同规律 -->
+  <rect x="24" y="476" width="1032" height="108" rx="10" fill="#f4f7f9" stroke="#7f8c93" stroke-width="1.5"/>
+  <text x="42" y="500" font-size="15" font-weight="bold" fill="#0b3d91">三种保护的共同规律</text>
+  <text x="42" y="524" font-size="12.5" fill="#37474f">① 保护动作后切断该机运行指令并锁存：即使压力 / 油位条件恢复，在未按「复位」前也不能重新起动；</text>
+  <text x="42" y="546" font-size="12.5" fill="#37474f">② 复位前须先排除原因（开冷却水阀 / 关滑油出口阀恢复油位 / 检查冷凝器与制冷剂量）并把压缩机转「手动」；</text>
+  <text x="42" y="568" font-size="12.5" fill="#37474f">③ 复位后手动起动，确认油压、油位、排出压力正常，再转「自动」恢复压力继电器自动控制。</text>
+</svg>

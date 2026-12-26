@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1080" height="640" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0b3d91">船舶制冷装置的起动与停机操作顺序</text>
+
+  <!-- ① 起动前检查 -->
+  <rect x="24" y="56" width="330" height="556" rx="10" fill="#f4f7f9" stroke="#7f8c93" stroke-width="2"/>
+  <text x="40" y="86" font-size="16" font-weight="bold" fill="#1565c0">① 起动前检查</text>
+
+  <rect x="42" y="100" width="294" height="72" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="54" y="121" font-size="13" font-weight="bold" fill="#1f4e79">电源</text>
+  <text x="54" y="141" font-size="12" fill="#37474f">控制电源、仪表及控制器供电正常</text>
+  <text x="54" y="158" font-size="12" fill="#37474f">（控制器未投入 → 电磁阀无输出）</text>
+
+  <rect x="42" y="182" width="294" height="62" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="54" y="203" font-size="13" font-weight="bold" fill="#1f4e79">压缩机曲拐箱油位</text>
+  <text x="54" y="223" font-size="12" fill="#37474f">滑油视镜油位 30%~70%（初始 50%）</text>
+
+  <rect x="42" y="254" width="294" height="122" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="54" y="275" font-size="13" font-weight="bold" fill="#1f4e79">各阀件开关情况</text>
+  <text x="54" y="295" font-size="12" fill="#37474f">· 压缩机进、出口截止阀</text>
+  <text x="54" y="313" font-size="12" fill="#37474f">· 冷凝器、接收器、干燥过滤器出口阀</text>
+  <text x="54" y="331" font-size="12" fill="#37474f">· 各冷库出口截止阀、冷却水进出口阀</text>
+  <text x="54" y="349" font-size="12" fill="#b71c1c">· 旁通阀、滑油阀、制冷剂注入阀：关</text>
+
+  <rect x="42" y="386" width="294" height="92" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="54" y="407" font-size="13" font-weight="bold" fill="#1f4e79">冷凝器 / 储液器液位、压力、温度</text>
+  <text x="54" y="427" font-size="12" fill="#37474f">· 接收器（储液罐）液位 30%~50%</text>
+  <text x="54" y="445" font-size="12" fill="#37474f">· 吸入压力、排出压力正常</text>
+  <text x="54" y="463" font-size="12" fill="#37474f">· 冷凝温度、过冷 / 过热度正常</text>
+
+  <rect x="42" y="488" width="294" height="106" rx="7" fill="#eef4fb" stroke="#90caf9"/>
+  <text x="54" y="509" font-size="13" font-weight="bold" fill="#0b3d91">继电器调整值</text>
+  <text x="54" y="529" font-size="12" fill="#37474f">压力继电器：启动 1.8 bar · 压差 0.3 bar</text>
+  <text x="54" y="547" font-size="12" fill="#37474f">停止（高压）压力 22 bar</text>
+  <text x="54" y="565" font-size="12" fill="#37474f">油压差继电器：滑油差压表（0~4 bar）</text>
+  <text x="54" y="583" font-size="12" fill="#37474f">温度继电器：按各库温度要求整定</text>
+
+  <!-- ② 起动操作 -->
+  <rect x="372" y="56" width="336" height="556" rx="10" fill="#fbfdfe" stroke="#b0bec5" stroke-width="1.5"/>
+  <text x="388" y="86" font-size="16" font-weight="bold" fill="#1565c0">② 起动操作（按顺序）</text>
+
+  <g font-size="12.5" fill="#1f3b57">
+    <rect x="388" y="100" width="304" height="42" rx="6" fill="#e8f5e9" stroke="#81c784"/>
+    <text x="400" y="118" font-weight="bold">1. 开启各冷库蒸发器风机</text>
+    <text x="400" y="135" fill="#37474f">带灯按钮：上＝起动（亮绿）／下＝停止</text>
+
+    <rect x="388" y="150" width="304" height="42" rx="6" fill="#e3f2fd" stroke="#90caf9"/>
+    <text x="400" y="168" font-weight="bold">2. 起动冷却水泵、开冷却水进口阀</text>
+    <text x="400" y="185" fill="#37474f">1#、2# 冷凝器冷却水进口截止阀开启</text>
+
+    <rect x="388" y="200" width="304" height="58" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="400" y="218" font-weight="bold">3. 开启制冷剂管路各截止阀</text>
+    <text x="400" y="236" fill="#37474f">压缩机进出口、冷凝器出口、接收器出口、</text>
+    <text x="400" y="252" fill="#37474f">干燥过滤器出口、各库出口截止阀</text>
+
+    <rect x="388" y="266" width="304" height="42" rx="6" fill="#fff8e1" stroke="#ffd54f"/>
+    <text x="400" y="284" font-weight="bold">4. 开启控制器</text>
+    <text x="400" y="301" fill="#37474f">观察各库温度继电器、供液电磁阀的动作</text>
+
+    <rect x="388" y="316" width="304" height="42" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="400" y="334" font-weight="bold">5. 起动压缩机（手动）</text>
+    <text x="400" y="351" fill="#37474f">检查油压、油位、吸入压力与排出压力</text>
+
+    <rect x="388" y="366" width="304" height="58" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="400" y="384" font-weight="bold">6. 检查供液电磁阀、膨胀阀、蒸发器</text>
+    <text x="400" y="402" fill="#37474f">温度继电器接通 → 控制器 → 供液电磁阀</text>
+    <text x="400" y="418" fill="#37474f">通电开阀 → 膨胀阀节流供液 → 蒸发器制冷</text>
+
+    <rect x="388" y="432" width="304" height="42" rx="6" fill="#e8f5e9" stroke="#81c784"/>
+    <text x="400" y="450" font-weight="bold">7. 一切正常后转入「自动」</text>
+    <text x="400" y="467" fill="#37474f">由入口压力继电器自动控制压缩机起停</text>
+  </g>
+
+  <rect x="388" y="486" width="304" height="108" rx="7" fill="#eef4fb" stroke="#90caf9"/>
+  <text x="400" y="507" font-size="13" font-weight="bold" fill="#0b3d91">温度继电器整定值（启动 / 停止 ℃）</text>
+  <text x="400" y="527" font-size="12" fill="#37474f">干货库 8 / 4　粮库 6 / 2　菜库 −5 / −7</text>
+  <text x="400" y="545" font-size="12" fill="#37474f">鱼库 −14 / −18　肉库 −16 / −20</text>
+  <text x="400" y="566" font-size="12" fill="#607d8b">工具栏「起动系统」＝开阀 + 控制器 + 1# 自动</text>
+  <text x="400" y="584" font-size="12" fill="#607d8b">（2# 压缩机保持手动，备用）</text>
+
+  <!-- ③ 停机操作 -->
+  <rect x="726" y="56" width="330" height="556" rx="10" fill="#f4f7f9" stroke="#7f8c93" stroke-width="2"/>
+  <text x="742" y="86" font-size="16" font-weight="bold" fill="#1565c0">③ 停机操作（按顺序）</text>
+
+  <g font-size="13" fill="#1f3b57">
+    <rect x="744" y="102" width="294" height="48" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="758" y="122">1. 关闭冷凝器或储液器（接收器）</text>
+    <text x="758" y="140">　 出口截止阀</text>
+
+    <rect x="744" y="160" width="294" height="44" rx="6" fill="#ffebee" stroke="#ef9a9a"/>
+    <text x="758" y="187">2. 停压缩机（按停止按钮）</text>
+
+    <rect x="744" y="214" width="294" height="44" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="758" y="241">3. 关闭压缩机进、出口截止阀</text>
+
+    <rect x="744" y="268" width="294" height="60" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+    <text x="758" y="290">4. 停冷却水泵</text>
+    <text x="758" y="312">5. 停各冷库蒸发器风机</text>
+
+    <rect x="744" y="338" width="294" height="44" rx="6" fill="#e3f2fd" stroke="#90caf9"/>
+    <text x="758" y="365">6. 关闭冷却水进、出口截止阀</text>
+
+    <rect x="744" y="392" width="294" height="44" rx="6" fill="#ffebee" stroke="#ef9a9a"/>
+    <text x="758" y="419">7. 切断装置电源</text>
+  </g>
+
+  <rect x="744" y="452" width="294" height="146" rx="7" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="758" y="474" font-size="13" font-weight="bold" fill="#1f4e79">顺序说明</text>
+  <text x="758" y="494" font-size="12" fill="#37474f">· 先关出口阀、后停压缩机，防止</text>
+  <text x="758" y="512" font-size="12" fill="#37474f">　制冷剂倒流与液击；</text>
+  <text x="758" y="532" font-size="12" fill="#37474f">· 先停压缩机，再停冷却水泵、风机；</text>
+  <text x="758" y="552" font-size="12" fill="#37474f">· 长期停用应关冷却水阀并切断电源；</text>
+  <text x="758" y="572" font-size="12" fill="#37474f">· 重新起动前按「① 起动前检查」再查</text>
+  <text x="758" y="590" font-size="12" fill="#37474f">　一遍。</text>
+</svg>

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect width="1080" height="660" fill="#ffffff"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0b3d91">船舶制冷装置的自动调节：温度与能量</text>
+
+  <!-- ① 温度自动调节 -->
+  <rect x="24" y="54" width="1032" height="306" rx="10" fill="#f7fbfd" stroke="#90caf9" stroke-width="1.8"/>
+  <text x="42" y="84" font-size="16" font-weight="bold" fill="#1565c0">① 温度的自动调节：温度继电器 + 供液电磁阀（双位 / 滞环控制）</text>
+
+  <!-- 上链：制冷 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="42" y="102" width="142" height="46" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+    <text x="113" y="122" font-weight="bold" fill="#bf360c">库温升到</text>
+    <text x="113" y="139" font-weight="bold" fill="#bf360c">「启动温度」以上</text>
+
+    <rect x="200" y="102" width="120" height="46" rx="7" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="260" y="122" font-weight="bold">温度继电器</text>
+    <text x="260" y="139" fill="#1b5e20">接通（闭）</text>
+
+    <rect x="336" y="102" width="100" height="46" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+    <text x="386" y="122" font-weight="bold">控制器</text>
+    <text x="386" y="139" fill="#37474f">输出有效</text>
+
+    <rect x="452" y="102" width="132" height="46" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+    <text x="518" y="122" font-weight="bold">供液电磁阀</text>
+    <text x="518" y="139" fill="#1b5e20">通电 → 开启</text>
+
+    <rect x="600" y="102" width="126" height="46" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+    <text x="663" y="122" font-weight="bold">膨胀阀</text>
+    <text x="663" y="139" fill="#37474f">节流降压供液</text>
+
+    <rect x="742" y="102" width="132" height="46" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+    <text x="808" y="122" font-weight="bold">蒸发器</text>
+    <text x="808" y="139" fill="#37474f">吸热 → 库温下降</text>
+
+    <rect x="890" y="102" width="146" height="46" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+    <text x="963" y="122" font-weight="bold">冷库降温</text>
+    <text x="963" y="139" fill="#1b5e20">制冷剂蒸发吸热</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#455a64" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="184" y1="125" x2="198" y2="125"/>
+    <line x1="320" y1="125" x2="334" y2="125"/>
+    <line x1="436" y1="125" x2="450" y2="125"/>
+    <line x1="584" y1="125" x2="598" y2="125"/>
+    <line x1="726" y1="125" x2="740" y2="125"/>
+    <line x1="874" y1="125" x2="888" y2="125"/>
+  </g>
+
+  <!-- 下链：停供 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="42" y="232" width="142" height="46" rx="7" fill="#e0f2f1" stroke="#4db6ac"/>
+    <text x="113" y="252" font-weight="bold" fill="#004d40">库温降到</text>
+    <text x="113" y="269" font-weight="bold" fill="#004d40">「停止温度」以下</text>
+
+    <rect x="200" y="232" width="120" height="46" rx="7" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="260" y="252" font-weight="bold">温度继电器</text>
+    <text x="260" y="269" fill="#b71c1c">断开</text>
+
+    <rect x="336" y="232" width="100" height="46" rx="7" fill="#fafafa" stroke="#b0bec5"/>
+    <text x="386" y="252" font-weight="bold">控制器</text>
+    <text x="386" y="269" fill="#37474f">无输出</text>
+
+    <rect x="452" y="232" width="132" height="46" rx="7" fill="#eceff1" stroke="#90a4ae"/>
+    <text x="518" y="252" font-weight="bold">供液电磁阀</text>
+    <text x="518" y="269" fill="#37474f">断电 → 关闭</text>
+
+    <rect x="600" y="232" width="126" height="46" rx="7" fill="#fafafa" stroke="#b0bec5"/>
+    <text x="663" y="252" font-weight="bold">停止供液</text>
+    <text x="663" y="269" fill="#37474f">蒸发器停冷</text>
+
+    <rect x="742" y="232" width="132" height="46" rx="7" fill="#fff8e1" stroke="#ffd54f"/>
+    <text x="808" y="252" font-weight="bold">漏热使库温回升</text>
+    <text x="808" y="269" fill="#795548">到启动值再次制冷</text>
+
+    <rect x="890" y="232" width="146" height="46" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+    <text x="963" y="252" font-weight="bold">如此往复</text>
+    <text x="963" y="269" fill="#1b5e20">库温在区间内波动</text>
+  </g>
+  <g stroke="#455a64" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="184" y1="255" x2="198" y2="255"/>
+    <line x1="320" y1="255" x2="334" y2="255"/>
+    <line x1="436" y1="255" x2="450" y2="255"/>
+    <line x1="584" y1="255" x2="598" y2="255"/>
+    <line x1="726" y1="255" x2="740" y2="255"/>
+    <line x1="874" y1="255" x2="888" y2="255"/>
+  </g>
+
+  <!-- 滞环条 -->
+  <rect x="44" y="298" width="990" height="50" rx="7" fill="#ffffff" stroke="#cfd8dc"/>
+  <text x="60" y="320" font-size="12.5" font-weight="bold" fill="#1f4e79">回差（滞环）</text>
+  <text x="60" y="339" font-size="12" fill="#37474f">库温</text>
+  <line x1="130" y1="330" x2="470" y2="330" stroke="#90a4ae" stroke-width="2" marker-end="url(#ar)"/>
+  <circle cx="130" cy="330" r="5" fill="#4db6ac"/>
+  <text x="100" y="346" font-size="11.5" fill="#00695c">停止值</text>
+  <circle cx="470" cy="330" r="5" fill="#ff9800"/>
+  <text x="436" y="346" font-size="11.5" fill="#bf360c">启动值</text>
+  <text x="500" y="320" font-size="12" fill="#37474f">升到启动值 → 接通制冷；降到停止值 → 断开停供；</text>
+  <text x="500" y="338" font-size="12" fill="#37474f">中间区间保持原状态（回差避免电磁阀频繁启闭）。</text>
+  <text x="880" y="320" font-size="12" fill="#607d8b">例：菜库 −5 / −7 ℃</text>
+  <text x="880" y="338" font-size="12" fill="#607d8b">（干货库 8 / 4 ℃）</text>
+
+  <!-- ② 能量自动调节 -->
+  <rect x="24" y="376" width="1032" height="270" rx="10" fill="#fbfdfe" stroke="#b0bec5" stroke-width="1.8"/>
+  <text x="42" y="406" font-size="16" font-weight="bold" fill="#1565c0">② 能量的自动调节：压力继电器 + 能量电磁阀（按入口压力分级加载 / 卸载）</text>
+
+  <!-- 加载 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="42" y="424" width="166" height="46" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+    <text x="125" y="443" font-weight="bold" fill="#bf360c">冷库负荷增大</text>
+    <text x="125" y="460" fill="#bf360c">入口压力 &gt; 1.8 bar</text>
+
+    <rect x="222" y="424" width="92" height="46" rx="7" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="268" y="443" font-weight="bold">延时</text>
+    <text x="268" y="460">约 5 s</text>
+
+    <rect x="328" y="424" width="122" height="46" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+    <text x="389" y="443" font-weight="bold">压力继电器</text>
+    <text x="389" y="460" fill="#1b5e20">闭合（接通）</text>
+
+    <rect x="464" y="424" width="150" height="46" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+    <text x="539" y="443" font-weight="bold">压缩机自动起动 /</text>
+    <text x="539" y="460" fill="#1b5e20">能量电磁阀逐级加载</text>
+
+    <rect x="628" y="424" width="146" height="46" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+    <text x="701" y="443" font-weight="bold">工作缸数（制冷量）</text>
+    <text x="701" y="460" fill="#37474f">增加 → 压力下降</text>
+  </g>
+  <g stroke="#455a64" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="208" y1="447" x2="220" y2="447"/>
+    <line x1="314" y1="447" x2="326" y2="447"/>
+    <line x1="450" y1="447" x2="462" y2="447"/>
+    <line x1="614" y1="447" x2="626" y2="447"/>
+  </g>
+
+  <!-- 卸载 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="42" y="494" width="166" height="46" rx="7" fill="#e0f2f1" stroke="#4db6ac"/>
+    <text x="125" y="513" font-weight="bold" fill="#004d40">冷库负荷减小</text>
+    <text x="125" y="530" fill="#004d40">入口压力 &lt; 1.5 bar</text>
+
+    <rect x="222" y="494" width="92" height="46" rx="7" fill="#ffffff" stroke="#90a4ae"/>
+    <text x="268" y="513" font-weight="bold">延时</text>
+    <text x="268" y="530">约 6 s</text>
+
+    <rect x="328" y="494" width="122" height="46" rx="7" fill="#eceff1" stroke="#90a4ae"/>
+    <text x="389" y="513" font-weight="bold">压力继电器</text>
+    <text x="389" y="530" fill="#b71c1c">断开（切断）</text>
+
+    <rect x="464" y="494" width="150" height="46" rx="7" fill="#eceff1" stroke="#90a4ae"/>
+    <text x="539" y="513" font-weight="bold">压缩机自动停机 /</text>
+    <text x="539" y="530" fill="#37474f">能量电磁阀逐级卸载</text>
+
+    <rect x="628" y="494" width="146" height="46" rx="7" fill="#fff8e1" stroke="#ffd54f"/>
+    <text x="701" y="513" font-weight="bold">工作缸数（制冷量）</text>
+    <text x="701" y="530" fill="#795548">减少 → 压力回升</text>
+  </g>
+  <g stroke="#455a64" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="208" y1="517" x2="220" y2="517"/>
+    <line x1="314" y1="517" x2="326" y2="517"/>
+    <line x1="450" y1="517" x2="462" y2="517"/>
+    <line x1="614" y1="517" x2="626" y2="517"/>
+  </g>
+
+  <rect x="792" y="424" width="246" height="116" rx="7" fill="#ffffff" stroke="#cfd8dc"/>
+  <text x="806" y="446" font-size="12.5" font-weight="bold" fill="#1f4e79">压力继电器整定（本仿真）</text>
+  <text x="806" y="467" font-size="12" fill="#37474f">启动压力 1.8 bar（&gt; 它 → 计时起动）</text>
+  <text x="806" y="486" font-size="12" fill="#37474f">压差 0.3 bar → 停止压力 1.5 bar</text>
+  <text x="806" y="505" font-size="12" fill="#37474f">（&lt; 它 → 计时停机）</text>
+  <text x="806" y="526" font-size="12" fill="#607d8b">1.5~1.8 bar 为滞环区：保持原状态</text>
+
+  <rect x="42" y="554" width="990" height="76" rx="7" fill="#eef4fb" stroke="#90caf9"/>
+  <text x="58" y="575" font-size="12.5" font-weight="bold" fill="#0b3d91">说明</text>
+  <text x="58" y="595" font-size="12" fill="#37474f">· 多缸压缩机由压力继电器控制「能量电磁阀」，按入口压力高低逐级增减工作缸数（加载 / 卸载），使制冷量与冷库负荷相匹配；本仿真以压缩机自动起停体现能量调节。</text>
+  <text x="58" y="615" font-size="12" fill="#37474f">· 2# 压缩机若置「自动」即为 1# 的备用机：1# 正常时不投入；1# 因故障保护停机后，2# 延时 5 s 自动起动顶替；1# 故障复位后 2# 退回备用。</text>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#455a64"/>
+    </marker>
+  </defs>
+</svg>
