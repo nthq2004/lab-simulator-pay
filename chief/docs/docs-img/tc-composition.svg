@@ -43,10 +43,10 @@
 
   <!-- 检测 → PID -->
   <path d="M620,123 L680,123 L680,290 L622,290" stroke="#16a085" stroke-width="3" fill="none" marker-end="url(#arrG)"/>
-  <text x="700" y="112" font-size="13" fill="#0e6655" text-anchor="middle">4~20mA 输入（电流表串联）</text>
+  <text x="726" y="112" font-size="13" fill="#0e6655" text-anchor="start">4~20mA 输入（电流表串联）</text>
 
   <!-- ③ 执行回路 -->
-  <text x="24" y="440" font-size="17" font-weight="bold" fill="#922b21">③ 执行回路（PWM 输出 → 继电器 → 加热 / 散热）</text>
+  <text x="130" y="440" font-size="17" font-weight="bold" fill="#922b21">③ 执行回路（PWM 输出 → 继电器 → 加热 / 散热）</text>
   <path d="M440,370 L440,410 L105,410 L105,470" stroke="#c0392b" stroke-width="3" fill="none" marker-end="url(#arrR)"/>
   <path d="M560,370 L560,410 L675,410 L675,470" stroke="#c0392b" stroke-width="3" fill="none" marker-end="url(#arrR)"/>
   <text x="300" y="404" font-size="13" fill="#922b21" text-anchor="middle">CH1（PWM）加热</text>

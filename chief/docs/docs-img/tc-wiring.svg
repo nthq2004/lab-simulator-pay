@@ -48,7 +48,7 @@
   <text x="48" y="484" font-size="15" font-weight="bold" fill="#154360">④ CH2 冷却输出（4 根）　PID CH2 → 减继电器 → 烘箱散热风扇</text>
   <g font-size="13.5" fill="#333">
     <text x="48" y="508">⑭ pid_wire_po2 → rminus_wire_l　　　CH2 输出(+) → 减继电器线圈左端</text>
-    <text x="520" y="508">⑮ pid_wire_no2 → rminus_wire_r　　　CH2 输出(−) → 减继电器线圈右端</text>
+    <text x="520" y="508">⑮ pid_wire_no2 → rminus_wire_r　　CH2 输出(−) → 减继电器线圈右端</text>
     <text x="48" y="534">⑯ rminus_wire_COM → oven_wire_fanl　减继电器 COM → 风扇左端</text>
     <text x="520" y="534">⑰ rminus_wire_NO → oven_wire_fanr　减继电器 NO → 风扇右端</text>
     <text x="48" y="564" font-size="12.5" fill="#154360">要点：CH2 同样为 PWM 输出；当测量值高于设定值时加大冷却占空比。</text>
