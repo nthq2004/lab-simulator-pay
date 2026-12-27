@@ -132,7 +132,7 @@ for (const mdPath of docs) {
 
   const topic = TOPIC[zone] || ['index', '专题'];
   const simRel = titleToPage[(zone + '|' + stem)] || '';
-  const simHref = simRel ? '../' + simRel.split('/').pop() : '';
+  const simHref = simRel ? '../' + simRel.split('/').pop().replace(/\.html$/, '') : '';
   const simTitle = simRel ? stem : '';
 
   // 同分区其它文档（最多 4 条，循环取后几条，保证稳定）
@@ -143,7 +143,7 @@ for (const mdPath of docs) {
   for (let k = 1; k <= Math.min(4, peers.length); k++) {
     const r = peers[(Math.max(0, start) + k) % peers.length];
     const nm = path.basename(r, '.md');
-    related.push({ href: './' + encodeURIComponent(nm) + '.html', title: nm });
+    related.push({ href: './' + encodeURIComponent(nm), title: nm });
   }
 
   const relatedHtml = [
@@ -162,7 +162,7 @@ for (const mdPath of docs) {
 </head>
 <body>
 <header class="topbar">
-  <nav class="crumb"><a href="../../index.html">自动控制仿真系统</a> › <a href="../../topics/${topic[0]}.html">${esc(topic[1])}</a> › <span>${esc(title)}</span></nav>
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/${topic[0]}">${esc(topic[1])}</a> › <span>${esc(title)}</span></nav>
   ${simRel ? `<a class="to-sim" href="${simHref}">▶ 打开对应仿真</a>` : ''}
 </header>
 <main class="wrap">

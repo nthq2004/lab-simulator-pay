@@ -128,10 +128,10 @@ def main():
             "src='images/", "src='docs/docs-img/"
         )
 
-        doc_href = "docs/" + title + ".html"
+        doc_href = "docs/" + title
         doc_exists = title in docs_by_zone.get(zone, set())
-        topic_href = ("../" if depth else "") + "topics/" + topic_file + ".html"
-        home_href = ("../" * depth) + "index.html"
+        topic_href = ("../" if depth else "") + "topics/" + topic_file
+        home_href = ("../" * depth) or "./"
 
         # 同分区相关仿真（最多 4 个）
         rel_sims = []
@@ -144,13 +144,12 @@ def main():
             and r.endswith(".html")
         ]
         for r in fixed[:4]:
-            rel_sims.append(
-                "/".join([".."] * depth) + "/" + r
-                if False
-                else os.path.relpath(
-                    os.path.join(ROOT, r), os.path.dirname(path)
-                ).replace(os.sep, "/")
-            )
+            _rs = os.path.relpath(
+                os.path.join(ROOT, r), os.path.dirname(path)
+            ).replace(os.sep, "/")
+            if _rs.endswith(".html"):
+                _rs = _rs[:-5]
+            rel_sims.append(_rs)
 
         rel_links = []
         if doc_exists:
@@ -159,7 +158,9 @@ def main():
             )
         rel_links.append('<a href="%s">%s</a>' % (esc(topic_href), esc(topic_name)))
         for r in rel_sims[:3]:
-            nm = os.path.basename(r)[:-5]
+            nm = os.path.basename(r)
+            if nm.endswith(".html"):
+                nm = nm[:-5]
             rel_links.append('<a href="%s">%s</a>' % (esc(r), esc(nm)))
 
         inline = (

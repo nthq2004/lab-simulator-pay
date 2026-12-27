@@ -242,7 +242,7 @@ def ld_for(rel, title, desc, url):
                 "@type": "ListItem",
                 "position": pos,
                 "name": tname,
-                "item": base + "/topics/" + tfile + ".html",
+                "item": base + "/topics/" + tfile,
             }
         )
         pos += 1

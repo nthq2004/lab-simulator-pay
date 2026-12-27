@@ -344,7 +344,7 @@ body{
 
 <div class="navbar">
   <h1>留言板</h1>
-  <a href="index.html" class="back-link">&larr; 返回</a>
+  <a href="/" class="back-link">&larr; 返回</a>
 </div>
 
 <div class="container">
@@ -411,7 +411,7 @@ function showError(msg) {
   await Auth.init();
   if (!Auth.isLoggedIn()) {
     alert('请先登录');
-    window.location.href = 'index.html';
+    window.location.href = '/';
     return;
   }
   loadMessages();

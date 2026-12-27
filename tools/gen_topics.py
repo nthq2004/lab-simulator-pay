@@ -143,13 +143,13 @@ def build_page(title, lead, groups, items):
 <style>{css}</style>
 </head>
 <body>
-<header class="topbar"><nav><a href="../index.html">自动控制仿真系统</a> › <span>{title}</span></nav></header>
+<header class="topbar"><nav><a href="../">自动控制仿真系统</a> › <span>{title}</span></nav></header>
 <main class="wrap">
 <h1>{title}</h1>
 <p class="lead">{lead}</p>
 {body}
 </main>
-<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · <a href="../index.html">返回首页</a></footer>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · <a href="../">返回首页</a></footer>
 </body>
 </html>
 """.format(
@@ -207,7 +207,7 @@ def main():
             continue
         n = len(CARD_RE.findall(cards_html))
         link = (
-            '\n<p class="section-more"><a href="topics/%s.html">查看「%s」专题页（%d 项）→</a></p>'
+            '\n<p class="section-more"><a href="topics/%s">查看「%s」专题页（%d 项）→</a></p>'
             % (fname, html.escape(h1), n)
         )
         ins = close + len("</div>")
