@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="430" viewBox="0 0 1160 430" font-family="'Microsoft YaHei', Arial, sans-serif">
+  <rect x="0" y="0" width="1160" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#1f4e79"/>
+    </marker>
+  </defs>
+
+  <!-- 前向通道 -->
+  <g fill="#e8f1fa" stroke="#1f4e79" stroke-width="1.6">
+    <rect x="20" y="50" width="110" height="50" rx="6"/>
+    <rect x="160" y="50" width="110" height="50" rx="6"/>
+    <rect x="300" y="50" width="110" height="50" rx="6"/>
+    <rect x="440" y="50" width="110" height="50" rx="6"/>
+    <rect x="580" y="50" width="100" height="50" rx="6"/>
+    <rect x="710" y="50" width="100" height="50" rx="6"/>
+    <rect x="840" y="50" width="100" height="50" rx="6"/>
+    <rect x="970" y="50" width="110" height="50" rx="6"/>
+  </g>
+  <g font-size="13" fill="#102a43" text-anchor="middle">
+    <text x="75" y="72">主罗经</text><text x="75" y="89">航向</text>
+    <text x="215" y="72">分罗经</text><text x="215" y="89">航向信号</text>
+    <text x="355" y="72">航向比较</text><text x="355" y="89">（设定−实际）</text>
+    <text x="495" y="72">相敏整流</text><text x="495" y="89">灵敏度调节</text>
+    <text x="630" y="72">差动放大</text><text x="630" y="89">PID 运算</text>
+    <text x="760" y="72">脉冲触发</text><text x="760" y="89">可控硅</text>
+    <text x="890" y="72">电磁阀</text><text x="890" y="89">液压油路</text>
+    <text x="1025" y="72">舵机→舵叶</text><text x="1025" y="89">→ 船舶</text>
+  </g>
+  <g stroke="#1f4e79" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+    <line x1="130" y1="75" x2="156" y2="75"/>
+    <line x1="270" y1="75" x2="296" y2="75"/>
+    <line x1="410" y1="75" x2="436" y2="75"/>
+    <line x1="550" y1="75" x2="576" y2="75"/>
+    <line x1="680" y1="75" x2="706" y2="75"/>
+    <line x1="810" y1="75" x2="836" y2="75"/>
+    <line x1="940" y1="75" x2="966" y2="75"/>
+  </g>
+
+  <!-- 反馈通道 -->
+  <g fill="#f3f7ef" stroke="#3c763d" stroke-width="1.6">
+    <rect x="440" y="230" width="150" height="48" rx="6"/>
+    <rect x="760" y="230" width="150" height="48" rx="6"/>
+  </g>
+  <g font-size="12.5" fill="#1d3b1d" text-anchor="middle">
+    <text x="515" y="251">舵角反馈（自整角机）</text><text x="515" y="268">实际舵角</text>
+    <text x="835" y="251">船舶航向</text><text x="835" y="268">回到主罗经</text>
+  </g>
+  <g stroke="#3c763d" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+    <path d="M1025,100 L1025,254 L914,254"/>
+    <path d="M760,254 L592,254"/>
+    <path d="M515,230 L515,104"/>
+    <path d="M440,254 L330,254 L330,104"/>
+  </g>
+  <g font-size="12" fill="#3c763d">
+    <text x="1032" y="170">舵叶偏转改变航向</text>
+    <text x="525" y="300">舵角反馈与舵令比较，构成随动回路</text>
+  </g>
+
+  <!-- 设定 -->
+  <g fill="#fff4e5" stroke="#b26a00" stroke-width="1.6">
+    <rect x="300" y="300" width="110" height="46" rx="6"/>
+  </g>
+  <g font-size="13" fill="#5c3700" text-anchor="middle">
+    <text x="355" y="320">航向设定</text><text x="355" y="337">旋钮 +5°</text>
+  </g>
+  <g stroke="#b26a00" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+    <line x1="355" y1="300" x2="355" y2="104"/>
+  </g>
+
+  <!-- 标题与图例 -->
+  <text x="20" y="400" font-size="14" fill="#102a43">自动舵闭环控制原理：航向偏差经比例/微分/积分运算变为舵令，舵角反馈构成内环，船舶航向回主罗经构成外环。</text>
+</svg>
