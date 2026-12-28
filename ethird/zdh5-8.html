@@ -4375,9 +4375,403 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new W.Circle({x:n.cx,y:n.c
         `}static bindEvents(e){let t=document.querySelectorAll(`input[name="gwyMode"]`),n=document.getElementById(`gwySerialConfig`),r=document.getElementById(`gwyWsConfig`);t.forEach(e=>{e.addEventListener(`change`,()=>{e.value===`serial`?(n.style.display=`block`,r.style.display=`none`):(n.style.display=`none`,r.style.display=`block`)})});let i=document.getElementById(`gwySerialConnect`);i.addEventListener(`click`,async()=>{i.disabled=!0,i.textContent=`连接中...`;try{await e.connectSerial(),i.textContent=`已连接`}catch(e){console.error(`[GatewayUI] 串口连接失败:`,e),i.textContent=`连接串口`,i.disabled=!1}});let a=document.getElementById(`gwyWsConnect`),o=document.getElementById(`gwyWsUrl`);a.addEventListener(`click`,async()=>{a.disabled=!0,a.textContent=`连接中...`;try{await e.connectWebSocket(o.value),a.textContent=`已连接`}catch(e){console.error(`[GatewayUI] WebSocket 连接失败:`,e),a.textContent=`连接 WebSocket`,a.disabled=!1}}),document.getElementById(`gwyDisconnect`).addEventListener(`click`,async()=>{await e.disconnect()}),document.getElementById(`gwyClearLog`).addEventListener(`click`,()=>{e.clearLog();let t=document.getElementById(`gwyLog`);t.innerHTML=`<div class="gateway-log-empty">等待数据...</div>`}),e.onStatusChange((e,t)=>{let n=document.getElementById(`gwyStatus`),r=document.getElementById(`gwyDisconnect`),i=document.getElementById(`gwySerialConnect`),a=document.getElementById(`gwyWsConnect`);e===`connected`?(n.textContent=t,n.className=`gateway-status connected`,r.disabled=!1,i.disabled=!0,a.disabled=!0):(n.textContent=t||`未连接`,n.className=`gateway-status`,r.disabled=!0,i.disabled=!1,i.textContent=`连接串口`,a.disabled=!1,a.textContent=`连接 WebSocket`)}),e.onLog((e,t)=>{let n=document.getElementById(`gwyLog`);if(e===`clear`)return;let r=n.querySelector(`.gateway-log-empty`);r&&r.remove();let i=document.createElement(`div`);i.className=`gateway-log-line gateway-log-${t.type}`,i.textContent=`[${new Date(t.timestamp).toLocaleTimeString(`zh-CN`,{hour12:!1})}] ${t.message}`,n.appendChild(i),n.scrollTop=n.scrollHeight})}}})),Mk=class{constructor(e){this.sys=e,this.devices=new Map}register(e){return this.devices.set(e.id,e),e}get(e){return this.devices.get(e)||null}getOrCreate(e,t){let n=this.devices.get(e);return n||(n=new t({id:e}),this.register(n)),n}remove(e){let t=this.devices.get(e);t&&(t.destroy?.(),this.devices.delete(e))}getAll(){return Array.from(this.devices.values())}tick(e){this.devices.forEach(t=>t.preUpdate(e)),this.devices.forEach(e=>e.commit())}},Nk={MOV:{name:`MOV  传送`,cat:`move`,en:!0,ops:[{label:`IN 源`,ph:`VW0`,kind:`any`},{label:`OUT 目的`,ph:`MW0`,kind:`word`}]},MOV_B:{name:`MOV_B  字节传送`,cat:`move`,en:!0,ops:[{label:`IN 源`,ph:`VB0`,kind:`any`},{label:`OUT 目的`,ph:`MB0`,kind:`word`}]},MOV_W:{name:`MOV_W  字传送`,cat:`move`,en:!0,ops:[{label:`IN 源`,ph:`VW0`,kind:`any`},{label:`OUT 目的`,ph:`AQW0`,kind:`word`}]},MOV_DW:{name:`MOV_DW  双字传送`,cat:`move`,en:!0,ops:[{label:`IN 源`,ph:`VD0`,kind:`any`},{label:`OUT 目的`,ph:`MD0`,kind:`word`}]},"+I":{name:`+I  整数加`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`1`,kind:`any`},{label:`IN2/OUT`,ph:`VW0`,kind:`word`}]},"-I":{name:`-I  整数减`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`1`,kind:`any`},{label:`IN2/OUT`,ph:`VW0`,kind:`word`}]},"*I":{name:`*I  整数乘`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2/OUT`,ph:`MW10`,kind:`word`}]},"/I":{name:`/I  整数除`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2/OUT`,ph:`MW10`,kind:`word`}]},INC_W:{name:`INC_W  字自增`,cat:`math`,en:!0,ops:[{label:`IN/OUT`,ph:`VW0`,kind:`word`}]},DEC_W:{name:`DEC_W  字自减`,cat:`math`,en:!0,ops:[{label:`IN/OUT`,ph:`VW0`,kind:`word`}]},AND_W:{name:`AND_W  字与`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2/OUT`,ph:`MW0`,kind:`word`}]},OR_W:{name:`OR_W  字或`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2/OUT`,ph:`MW0`,kind:`word`}]},XOR_W:{name:`XOR_W  字异或`,cat:`math`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2/OUT`,ph:`MW0`,kind:`word`}]},SLW:{name:`SLW  字左移`,cat:`math`,en:!0,ops:[{label:`IN`,ph:`VW0`,kind:`any`},{label:`N`,ph:`1`,kind:`num`},{label:`OUT`,ph:`MW0`,kind:`word`}]},SRW:{name:`SRW  字右移`,cat:`math`,en:!0,ops:[{label:`IN`,ph:`VW0`,kind:`any`},{label:`N`,ph:`1`,kind:`num`},{label:`OUT`,ph:`MW0`,kind:`word`}]},BTI:{name:`BTI  字节转整数`,cat:`math`,en:!0,ops:[{label:`IN 字节`,ph:`VB0`,kind:`any`},{label:`OUT 字`,ph:`VW0`,kind:`word`}]},ITB:{name:`ITB  整数转字节`,cat:`math`,en:!0,ops:[{label:`IN 字`,ph:`VW0`,kind:`any`},{label:`OUT 字节`,ph:`VB0`,kind:`word`}]},"=I":{name:`==I  等于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`100`,kind:`any`}]},"<>I":{name:`<>I  不等于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`0`,kind:`any`}]},">I":{name:`＞I  大于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`0`,kind:`any`}]},"<I":{name:`＜I  小于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`100`,kind:`any`}]},">=I":{name:`＞=I  大于等于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`0`,kind:`any`}]},"<=I":{name:`＜=I  小于等于`,cat:`comp`,en:!0,ops:[{label:`IN1`,ph:`VW0`,kind:`any`},{label:`IN2`,ph:`100`,kind:`any`}]},S:{name:`S  置位`,cat:`math`,en:!0,ops:[{label:`位`,ph:`Q0.0`,kind:`bit`},{label:`N（位数，可空）`,ph:`1`,kind:`num`}]},R:{name:`R  复位`,cat:`math`,en:!0,ops:[{label:`位`,ph:`Q0.0`,kind:`bit`},{label:`N（位数，可空）`,ph:`1`,kind:`num`}]},SI:{name:`SI  立即置位`,cat:`math`,en:!0,ops:[{label:`位`,ph:`Q0.0`,kind:`bit`},{label:`N（位数，可空）`,ph:`1`,kind:`num`}]},RI:{name:`RI  立即复位`,cat:`math`,en:!0,ops:[{label:`位`,ph:`Q0.0`,kind:`bit`},{label:`N（位数，可空）`,ph:`1`,kind:`num`}]},EU:{name:`EU  正跳变`,cat:`pulse`,en:!1,ops:[]},ED:{name:`ED  负跳变`,cat:`pulse`,en:!1,ops:[]},JMP:{name:`JMP  跳转`,cat:`pulse`,en:!0,ops:[{label:`标号`,ph:`LBL0`,kind:`any`}]},LBL:{name:`LBL  标号`,cat:`pulse`,en:!1,ops:[{label:`标号`,ph:`LBL0`,kind:`any`}]},STOP:{name:`STOP  停止`,cat:`pulse`,en:!0,ops:[]},"=":{name:`=  线圈输出`,cat:`move`,en:!0,ops:[{label:`位`,ph:`Q0.0`,kind:`bit`}]},TON:{name:`TON  接通延时`,cat:`math`,en:!0,ops:[{label:`定时器`,ph:`T37`,kind:`any`},{label:`PT`,ph:`100`,kind:`num`}]},TOF:{name:`TOF  断开延时`,cat:`math`,en:!0,ops:[{label:`定时器`,ph:`T37`,kind:`any`},{label:`PT`,ph:`100`,kind:`num`}]},TONR:{name:`TONR  保持型延时`,cat:`math`,en:!0,ops:[{label:`定时器`,ph:`T37`,kind:`any`},{label:`PT`,ph:`100`,kind:`num`}]},CTU:{name:`CTU  加计数`,cat:`math`,en:!0,ops:[{label:`计数器`,ph:`C0`,kind:`any`},{label:`PV`,ph:`5`,kind:`num`}]},CTD:{name:`CTD  减计数`,cat:`math`,en:!0,ops:[{label:`计数器`,ph:`C0`,kind:`any`},{label:`PV`,ph:`5`,kind:`num`}]},CTUD:{name:`CTUD  加减计数`,cat:`math`,en:!0,ops:[{label:`计数器`,ph:`C0`,kind:`any`},{label:`PV`,ph:`5`,kind:`num`}]}},Pk=new Set([`=`,`TON`,`TOF`,`TONR`,`CTU`,`CTD`,`CTUD`]);new Set(Object.keys(Nk).filter(e=>!Pk.has(e))),228*Math.sin(13.5*Math.PI/180),Math.PI/180;var Fk=class{constructor(e={}){this._options=e,this.container=document.getElementById(`container`),this.stage=new Konva.Stage({container:`container`,width:window.innerWidth,height:window.innerHeight}),this.layer=new Konva.Layer,this.lineLayer=new Konva.Layer,this.stage.add(this.layer,this.lineLayer),this.comps={},this.conns=[],this.pipeNodes=[],this.wireNodes=[],this.linkingState=null,this.tempLine=null,this.stepsArray=[],this.workflowComp=null,this.voltageSolver=null,this.pressSolver=null,this.digitalSolver=null,this.mcuSolver=null,this.s7200Solver=null,this.boilerSolver=null,this.gensetSolver=null,this.gensetStartSolver=null,this.refrigSolver=null,this.showComp=null,this._needsRedraw=!0,this._physicsIterCount=0,this._consecutiveStableFrames=0,this.selectedCompIds=new Set,this._selRectStart=null,this._selectionRect=null,this._dragStartPositions={},this._dragGroupId=null,this._lastPointerPos=null,this.history=new Qc,this.connMgr=new $c(this),this.renderer=new el(this),this.uiMgr=new tl(this),this.workflowMgr=new VD(this),this.init(),this.initHistory(),this.initStageEvents(),this.workflowMgr.initSteps(),this.workflowMgr.initFault()}init(){let e=1920,t=1080,n=window.innerWidth/e,r=window.innerHeight/t,i=Math.min(n,r),a=(window.innerWidth-e*i)/2,o=(window.innerHeight-t*i)/2;this._design={scale:i,offsetX:a,offsetY:o,baseWidth:e,baseHeight:t};let s=kD.map(e=>({...e,x:e.x*i+a,y:e.y*i+o})),c={};s.forEach(e=>{e.visible===!1&&(c[e.id]=!1,delete e.visible),this.comps[e.id]=new e.Class(e,this),c[e.id]===!1&&(this.comps[e.id]._isInstrument=!0),this.layer.add(this.comps[e.id].group);let t=this.comps[e.id].group;t.on(`dragstart`,()=>this._onDragStart(e.id)),t.on(`dragmove`,()=>this._onDragMove(e.id)),t.on(`dragend`,()=>this._onDragEnd())}),PD.call(this,{init:!0}),this._initExpansions(),this._applyStaticCaching(),this.layer.draw(),Object.keys(c).forEach(e=>{this.comps[e]&&this.comps[e].group&&this.comps[e].group.visible(!1)}),this.layer.draw(),this.workflowComp=new Qi(this),this.voltageSolver=new na(this),this.pressSolver=new ra(this),this.digitalSolver=new da(this),this.mcuSolver=new fa(this),this.mcs51Solver=new Ga(this),this.s7200Solver=new io(this),this.showComp=new ia(this);let l=(...e)=>Object.values(this.comps).some(t=>t&&typeof t.type==`string`&&e.some(e=>t.type===e||t.type.startsWith(e)));!this.boilerSolver&&l(`boiler_`,`plc_s7200`)&&(this.boilerSolver=new No(this)),!this.purifierSolver&&l(`epc50_controller`,`epc60_system_mimic`)&&(this.purifierSolver=new ko(this)),!this.ac600&&l(`ac600_`,`me_lo_mimic`)&&(this.ac600=new Oc(this)),!this.coolingSolver&&l(`cooling_water_mimic`,`cooling_water_pid`)&&(this.coolingSolver=new Ns(this)),this.coolingHostTrip=e=>{e&&this.ac600&&typeof this.ac600.safetyAction==`function`&&this.ac600.safetyAction(`SHD`,`CW-PS`)},!this.fuelSolver&&l(`fuel_supply_mimic`,`epc50b_controller`)&&(this.fuelSolver=new Xo(this)),!this.compAirSolver&&l(`compressed_air_mimic`,`air_compressor_panel`)&&(this.compAirSolver=new Rs(this)),!this.gensetSolver&&l(`genset_safety_mimic`)&&(this.gensetSolver=new as(this)),!this.gensetStartSolver&&l(`genset_start_mimic`)&&(this.gensetStartSolver=new ys(this)),!this.refrigSolver&&l(`refrigeration_system`,`compressor_control_panel`,`temp_setting_panel`,`safety_alarm_panel`)&&(this.refrigSolver=new vo(this));let u={};Object.values(this.comps).forEach(e=>{e&&e.special===`can`&&(u[e.id]=e)}),Object.keys(u).length&&(this.canBus=JD(u)),this.eventBus=new Xa,this.equipmentPool=new eo,this.thermalSolver=new to(this),this.steerSolver=new Nc(this),this.deviceManager=new Mk(this),Object.values(this.comps).forEach(e=>{let t=e.config?.deviceid,n=e.constructor?.DeviceClass;t&&n&&(e.deviceRef=this.deviceManager.getOrCreate(t,n))}),this.gatewayController=null,this._animCompIds=Object.keys(this.comps).filter(e=>{let t=this.comps[e];return t&&typeof t.tick==`function`});let d=Object.keys(this.comps).map(e=>this.comps[e]).filter(e=>e&&typeof e.isDcTransientActive==`function`);this._ctDcActive=()=>d.some(e=>e.isDcTransientActive()),this._ledCompIds=Object.keys(this.comps).filter(e=>{let t=this.comps[e];return t&&typeof t.updateLED==`function`}),this._hasDigital=Object.values(this.comps).some(e=>e.type&&(e.type.startsWith(`digital_`)||e.type===`mcu`||e.type===`mcs51`)),this._hasACSource=Object.values(this.comps).some(e=>e.type===`ac_source`||e.type===`source_3p`||e.type===`signal_generator`||e.type===`ups`||e.type===`motor_control_box`||e.type===`breaker_tester`||e.type===`v20_inverter`),this._hasCalibrator=Object.values(this.comps).some(e=>e.type===`calibrator`),aa.enabled=!1,AD(this),OD!==void 0&&OD&&OD.length?(this.pageMgr=new HD(this,OD),this.pageMgr.navigateTo(3)):this.pageMgr=null,this._scheduleNextPhysics()}initHistory(){let e=document.getElementById(`btnUndo`),t=document.getElementById(`btnRedo`);this.history.onChange=()=>{e.disabled=!(this.history.undos&&this.history.undos.length>0),t.disabled=!(this.history.redos&&this.history.redos.length>0)},this.history.onChange()}initStageEvents(){this.stage.on(`mousemove`,()=>{if(!this.linkingState||!this.tempLine)return;let e=this.stage.getPointerPosition(),t;if(this.linkingState.comp&&this.linkingState.comp.getAbsPortPos)t=this.linkingState.comp.getAbsPortPos(this.linkingState.portId);else{let e=this.linkingState.portId.includes(`_wire_`)?this.linkingState.portId.split(`_wire_`)[0]:this.linkingState.portId.includes(`_pipe_`)?this.linkingState.portId.split(`_pipe_`)[0]:this.linkingState.portId.split(`_`)[0];t=this.comps[e]?.getAbsPortPos(this.linkingState.portId)}t&&(this.tempLine.points([t.x,t.y,e.x,e.y]),this.tempLine.moveToBottom(),this.requestRedraw())}),this.stage.on(`mousemove`,()=>{let e=this.stage.getPointerPosition();if(this._lastPointerPos=e,!this._selectionRect||!this._selRectStart)return;let t=Math.min(this._selRectStart.x,e.x),n=Math.min(this._selRectStart.y,e.y),r=Math.abs(e.x-this._selRectStart.x),i=Math.abs(e.y-this._selRectStart.y);this._selectionRect.x(t),this._selectionRect.y(n),this._selectionRect.width(r),this._selectionRect.height(i),this.lineLayer.batchDraw()}),this.stage.on(`mousedown`,e=>{let t=this._findCompGroup(e.target);if(t){t.id();return}this.deselectAll();let n=this.stage.getPointerPosition();this._selRectStart={x:n.x,y:n.y},this._selectionRect=new Konva.Rect({x:n.x,y:n.y,width:0,height:0,stroke:`#3498db`,strokeWidth:1.5,dash:[6,3],fill:`rgba(52, 152, 219, 0.1)`,name:`selection-rubber`,listening:!1}),this.lineLayer.add(this._selectionRect)}),this.stage.on(`mouseup`,()=>{if(!this._selectionRect||!this._selRectStart)return;let e=this._lastPointerPos||this.stage.getPointerPosition(),t={x:Math.min(this._selRectStart.x,e.x),y:Math.min(this._selRectStart.y,e.y),width:Math.abs(e.x-this._selRectStart.x),height:Math.abs(e.y-this._selRectStart.y)};if(this._selectionRect.destroy(),this._selectionRect=null,this._selRectStart=null,t.width>5&&t.height>5){for(let e in this.comps){let n=this.comps[e].group;if(!n.visible())continue;let r=n.getClientRect();this._rectsIntersect(t,r)&&(this.selectedCompIds.add(e),this.comps[e].setSelected(!0))}this.requestRedraw()}}),this.stage.on(`click`,e=>{if(this._selectionRect)return;let t=this._findCompGroup(e.target);if(t){let n=t.id();this.lastClickedId=n,e.evt.ctrlKey||e.evt.metaKey?this.selectedCompIds.has(n)?(this.selectedCompIds.delete(n),this.comps[n].setSelected(!1)):(this.selectedCompIds.add(n),this.comps[n].setSelected(!0)):(!this.selectedCompIds.has(n)||this.selectedCompIds.size>1)&&(this.deselectAll(),this.selectedCompIds.add(n),this.comps[n].setSelected(!0)),this.requestRedraw()}}),this.stage.on(`contextmenu`,e=>{e.evt.preventDefault(),e.evt.stopPropagation(),(e.target===this.stage||e.target.name()===`background-rect`)&&this.uiMgr.showSystemContextMenu(e.evt)}),window.addEventListener(`contextmenu`,e=>{e.preventDefault(),this.connMgr.resetLinking()}),window.addEventListener(`keydown`,e=>{e.key===`Escape`&&this.connMgr.resetLinking()}),window.addEventListener(`keydown`,e=>{e.key===`Delete`&&this.selectedCompIds.size>0&&(e.preventDefault(),this.deleteSelected()),(e.ctrlKey||e.metaKey)&&e.key===`a`&&(e.preventDefault(),this.selectAll()),e.key===`Escape`&&this.deselectAll()})}_findCompGroup(e){let t=e;for(;t&&t!==this.stage;){if(t.id&&t.id()&&this.comps[t.id()])return t;t=t.getParent()}return null}_rectsIntersect(e,t){return!(t.x>e.x+e.width||t.x+t.width<e.x||t.y>e.y+e.height||t.y+t.height<e.y)}deselectAll(){for(let e of this.selectedCompIds){let t=this.comps[e];t&&t.setSelected(!1)}this.selectedCompIds.clear(),this.requestRedraw()}selectAll(){this.deselectAll();for(let e in this.comps){let t=this.comps[e];t.group&&t.group.visible()&&(this.selectedCompIds.add(e),t.setSelected(!0))}this.requestRedraw()}deleteSelected(){if(this.selectedCompIds.size===0)return;let e=[...this.selectedCompIds];this.deselectAll();let t=this,n=e.map(e=>{let n=t.comps[e];return n?{config:{...n.config,x:n.group.x(),y:n.group.y()},Class:n.constructor}:null}).filter(Boolean),r=t.conns.filter(t=>{let n=t.from&&(t.from.split(`_wire_`)[0]||t.from.split(`_`)[0]),r=t.to&&(t.to.split(`_wire_`)[0]||t.to.split(`_`)[0]);return e.includes(n)||e.includes(r)});t.history.do({do(){n.forEach(({config:e})=>{let n=t.comps[e.id];n&&(n.group.destroy(),delete t.comps[e.id]);let r=t._animCompIds.indexOf(e.id);r!==-1&&t._animCompIds.splice(r,1);let i=t._ledCompIds.indexOf(e.id);i!==-1&&t._ledCompIds.splice(i,1)}),t.conns=t.conns.filter(t=>{let n=t.from&&(t.from.split(`_wire_`)[0]||t.from.split(`_`)[0]),r=t.to&&(t.to.split(`_wire_`)[0]||t.to.split(`_`)[0]);return!e.includes(n)&&!e.includes(r)}),t.renderer.redrawAll(),t.requestRedraw()},undo(){n.forEach(({config:e,Class:n})=>{let r=new n(e,t);t.layer.add(r.group);let i=r.group;i.on(`dragstart`,()=>t._onDragStart(e.id)),i.on(`dragmove`,()=>t._onDragMove(e.id)),i.on(`dragend`,()=>t._onDragEnd()),t.comps[e.id]=r,typeof r.tick==`function`&&!t._animCompIds.includes(e.id)&&t._animCompIds.push(e.id),typeof r.updateLED==`function`&&!t._ledCompIds.includes(e.id)&&t._ledCompIds.push(e.id)}),t._applyStaticCaching(),r.forEach(e=>t.conns.push(e)),t.renderer.redrawAll(),t.requestRedraw()}})}_onDragStart(e){this._expDrag={root:e,start:{}};let t=this._expansionSubtree(e);for(let e of t){let t=this.comps[e]&&this.comps[e].group;t&&(this._expDrag.start[e]={x:t.x(),y:t.y()})}if(!(this.selectedCompIds.size<2)){this._dragStartPositions={};for(let e of this.selectedCompIds){let t=this.comps[e].group;this._dragStartPositions[e]={x:t.x(),y:t.y()}}this._dragGroupId=e}}_onDragMove(e){if(this._expDrag&&this._expDrag.root===e){let t=this.comps[e].group,n=this._expDrag.start[e];if(n){let r=t.x()-n.x,i=t.y()-n.y;for(let t in this._expDrag.start){if(t===e)continue;let n=this.comps[t]&&this.comps[t].group,a=this._expDrag.start[t];n&&a&&(n.x(a.x+r),n.y(a.y+i))}}}if(this._dragGroupId===e&&this.selectedCompIds.size>=2){let t=this.comps[e].group,n=this._dragStartPositions[e];if(n){let r=t.x()-n.x,i=t.y()-n.y;if(r!==0||i!==0)for(let t of this.selectedCompIds){if(t===e)continue;let n=this.comps[t].group,a=this._dragStartPositions[t];a&&(n.x(a.x+r),n.y(a.y+i))}}}this.renderer.updateLinePositions(),this.requestRedraw()}_onDragEnd(){if(this._dragStartPositions={},this._dragGroupId=null,this._expDrag){try{this._settleExpansion(this._expDrag.root)}catch{}this._expDrag=null}else this._recomputeAllChains()}_initExpansions(){Object.values(this.comps).forEach(e=>{e&&e.special===`expansion`&&e.config&&e.config.attachTo&&(e._parentExp=e.config.attachTo)}),this._recomputeAllChains(),this._layoutAttachedModules()}_allEMs(){return Object.values(this.comps).filter(e=>e&&e.special===`expansion`)}_recomputeAllChains(){let e=Object.values(this.comps).filter(e=>e&&e.type===`plc_s7200`&&typeof e.recomputeExpansionChain==`function`);e.forEach(e=>e.recomputeExpansionChain());let t=new Set;e.forEach(e=>(e._expansionModules||[]).forEach(e=>t.add(e.id))),this._allEMs().forEach(e=>{!t.has(e.id)&&e._mounted&&typeof e.onExpansionMounted==`function`&&e.onExpansionMounted(null,-1)})}_placeModuleAt(e,t){if(!e||!t||typeof e.extensionPlugAnchor!=`function`||typeof t.expansionSocket!=`function`)return;let n=e.extensionPlugAnchor(),r=t.expansionSocket(),i=t.group.x()+r.x,a=t.group.y()+r.y;e.group.x(i-n.x),e.group.y(a-n.y)}_layoutAttachedModules(){Object.values(this.comps).forEach(e=>{if(!e||e.type!==`plc_s7200`)return;let t=e;for(let n of e._expansionModules||[])this._placeModuleAt(n,t),t=n}),this.renderer&&this.renderer.updateLinePositions&&this.renderer.updateLinePositions()}_expansionSubtree(e){let t=this.comps[e],n=[e];if(!t||t.special!==`expansion`)return n;let r=this._allEMs(),i=!0;for(;i;){i=!1;for(let e of r)e&&e._parentExp&&n.includes(e._parentExp)&&!n.includes(e.id)&&(n.push(e.id),i=!0)}return n}_isExpansionDescendant(e,t){let n=this.comps[t],r=0;for(;n&&n._parentExp&&r++<32;){if(n._parentExp===e)return!0;n=this.comps[n._parentExp]}return!1}_trySnapExpansion(e){let t=this.comps[e];if(!t||typeof t.extensionPlugAnchor!=`function`)return!1;let n=t.extensionPlugAnchor(),r=t.group.x()+n.x,i=t.group.y()+n.y,a=null,o=1/0;for(let e of Object.values(this.comps)){if(!e||e===t||e.type!==`plc_s7200`&&e.special!==`expansion`||typeof e.expansionSocket!=`function`||this._isExpansionDescendant(t.id,e.id))continue;let n=e.expansionSocket(),s=e.group.x()+n.x,c=e.group.y()+n.y,l=Math.hypot(s-r,c-i);l<o&&(o=l,a={cand:e})}return!a||o>30?!1:(this._placeModuleAt(t,a.cand),t._parentExp=a.cand.id,!0)}_settleExpansion(e){let t=this.comps[e];t&&(t.special===`expansion`&&(t._parentExp=null,this._trySnapExpansion(e)),this._recomputeAllChains(),this._layoutAttachedModules(),this.requestRedraw())}handlePortClick(e,t,n){this.connMgr.handlePortClick(e,t,n)}resetLinking(){this.connMgr.resetLinking()}addConnWithHistory(e){this.connMgr.addConnWithHistory(e)}addConn(e){this.connMgr.addConn(e)}removeConnWithHistory(e){this.connMgr.removeConnWithHistory(e)}removeConn(e){this.connMgr.removeConn(e)}addConnectionAnimated(e){return this.connMgr.addConnectionAnimated(e)}_connEqual(e,t){return this.connMgr.connEqual(e,t)}_connKeyCanonical(e){return this.connMgr.connKeyCanonical(e)}redrawAll(){this.renderer.redrawAll()}requestRedraw(){this._needsRedraw=!0}updateLinePositions(){this.renderer.updateLinePositions()}showSystemContextMenu(e){this.uiMgr.showSystemContextMenu(e)}setSimulationStep(e){this.uiMgr.setSimulationStep(e)}showFloatingTip(e,t){this.uiMgr.showFloatingTip(e,t)}switchWorkflow(e){this.workflowMgr.switchWorkflow(e)}openWorkflowPanel(e){this.workflowMgr.openWorkflowPanel(e)}applyAllPresets(){this.workflowMgr.applyAllPresets()}async applyStartSystem(){return this.workflowMgr.applyStartSystem()}fiveStep(){this.workflowMgr.fiveStep()}navigateTo(e){this.pageMgr&&this.pageMgr.navigateTo(e)}goHome(){this.pageMgr&&this.pageMgr.goHome()}goBack(){this.pageMgr&&this.pageMgr.goBack()}goForward(){this.pageMgr&&this.pageMgr.goForward()}refreshPage(){this.pageMgr&&this.pageMgr.refresh()}_tipPurifier(e){this.uiMgr&&typeof this.uiMgr.showFloatingTip==`function`&&this.uiMgr.showFloatingTip(e,2600)}_autoSwitchPageForDemo(e){if(!this.pageMgr||!e)return;let t=this.comps?this.comps[e]:null;if(t&&t._isInstrument)return;let n=this.pageMgr.pageOf(e);n!==this.pageMgr.currentPage&&this.pageMgr.navigateTo(n)}getVoltageBetween(e,t){return this.voltageSolver.getPD(e,t)}getVoltageAtPort(e){return this.voltageSolver.getVoltageAtPort(e)}isPortConnected(e,t){return this.voltageSolver.isPortConnected(e,t)}isOnCanBus(e){return this.voltageSolver.isOnCanBus(e)}getPressAt(e){}onComponentStateChange(e){}_updatePhysics(){this._physicsIterCount++;let e=performance.now();if(this.conns.some(e=>e.type===`wire`)||this._hasCalibrator){let e=this._consecutiveStableFrames,t=this._ctDcActive&&this._ctDcActive();if(!this._hasACSource&&!t&&e>10&&e%2==0)this._consecutiveStableFrames++;else{let e=performance.now();this.voltageSolver.update(),aa.recordMetric(`circuitSolve`,performance.now()-e),this.voltageSolver.lastIterCount<5?this._consecutiveStableFrames++:this._consecutiveStableFrames=0}}else this._consecutiveStableFrames=0;if(this.s7200Solver){let e=performance.now(),t=this.boilerSolver?Math.max(1,this.boilerSolver.cfg.timeScale||1):1;this.s7200Solver.update(1/20*t),aa.recordMetric(`plcScan`,performance.now()-e)}if(this.boilerSolver){let e=performance.now();this.boilerSolver.solve(1/20),aa.recordMetric(`boilerSolve`,performance.now()-e)}if(this.conns.some(e=>e.type===`pipe`)){let e=performance.now();this.pressSolver.solve(),aa.recordMetric(`pneumaticSolve`,performance.now()-e)}if(this._hasDigital){let e=performance.now();this.digitalSolver&&this.digitalSolver.update(1/20),this.mcuSolver&&this.mcuSolver.update(1/20,5),this.mcs51Solver&&this.mcs51Solver.update(1/20),this._updateDigitalLEDs(),aa.recordMetric(`digitalSolve`,performance.now()-e)}if(this.modbusBus)try{this.modbusBus.update()}catch(e){console.warn(`[consys] Modbus update error:`,e)}{let e=performance.now();this.thermalSolver&&this.thermalSolver.solve(1/20),aa.recordMetric(`thermalSolve`,performance.now()-e)}if(this.refrigSolver){let e=performance.now();this.refrigSolver.solve(1/20),aa.recordMetric(`refrigSolve`,performance.now()-e)}if(this.ac600&&this.ac600.solve(1/20),this.ac600&&this.kchief&&typeof this.kchief.setExternal==`function`){let e=this.ac600;this.kchief.setExternal(`ME-GEN-EMSTOP`,!!(e.emStopped||e.emStopLatched)),this.kchief.setExternal(`ME-GEN-TRIP`,!!e.engineTripped),this.kchief.setExternal(`ME-GEN-SLOWDN`,!!e.slowDown)}if(this.coolingSolver&&this.coolingSolver.solve(1/20),this.coolingSolver&&this.ac600&&typeof this.ac600.setAuxSupply==`function`){let e=this.coolingSolver.m||this.coolingSolver.model;e&&this.ac600.setAuxSupply(`jcw`,!!e.psUp)}if(this.fuelSolver&&this.fuelSolver.solve(1/20),this.compAirSolver&&(this.compAirSolver.solve(1/20),this.ac600)){let e=this.compAirSolver.m?this.compAirSolver.m.ptPressure:0;typeof e==`number`&&(this.ac600.startAir=Math.max(0,e*10))}if(this.purifierSolver){let e=performance.now();this.purifierSolver.solve(1/20),aa.recordMetric(`purifierSolve`,performance.now()-e)}if(this.gensetSolver){let e=performance.now();this.gensetSolver.solve(1/20),aa.recordMetric(`gensetSolve`,performance.now()-e)}if(this.gensetStartSolver){let e=performance.now();this.gensetStartSolver.solve(1/20),aa.recordMetric(`gensetStartSolve`,performance.now()-e)}if(this._syncGensetEngines(),this.steerSolver){let e=performance.now();this.steerSolver.solve(1/20),aa.recordMetric(`steerSolve`,performance.now()-e)}this.deviceManager&&this.deviceManager.tick(1/20);{let e=performance.now();this._tickAll(1/20),aa.recordMetric(`tickAll`,performance.now()-e)}aa.recordMetric(`physicUpdate`,performance.now()-e),this._physicsTimer=setTimeout(()=>this._scheduleNextPhysics(),50)}_syncGensetEngines(){let e=this.gensetStartSolver,t=this.gensetSolver;if(!e||!t)return;let n=(this.pageMgr&&this.pageMgr.currentPage?this.pageMgr.currentPage:1)===2?t:e,r=n===e?t:e,i=n.m.engine,a=r.m.engine;if(!(!i||!a)){if(a.running=i.running,a.cranking=i.cranking,a.load=i.load,a.fuel=i.fuel,a.startFail=i.startFail,r===e){if(!i.running){e.m.stopping=!1;return}e.m.fuelPhase||(e.m.fuelPhase=4),e.m.gov.setpoint||(e.m.gov.setpoint=1500),e.m.gov.rack<5&&(e.m.gov.rack=5),e.m.stopping=!1}else i.running&&i.speed>300&&(t.m.lo.pumpPrim=!1)}}_scheduleNextPhysics(){this._updatePhysics()}_tickAll(e){if(this._animCompIds){for(let t=0;t<this._animCompIds.length;t++){let n=this.comps[this._animCompIds[t]];n&&n.tick&&n.tick(e)}if(this._needsRedraw){this._needsRedraw=!1;try{this.layer.draw(),this.lineLayer.draw()}catch{this.layer.batchDraw(),this.lineLayer.batchDraw()}}}}_updateDigitalLEDs(){for(let e=0;e<this._ledCompIds.length;e++){let t=this.comps[this._ledCompIds[e]];t&&t.updateLED()}}_applyStaticCaching(){Object.values(this.comps).forEach(e=>{if(e.cache===`fixed`){let t=e._staticGroup||e.group;if(t&&t.cache){let n=t.getClientRect({relativeTo:t});n&&n.width>0&&n.height>0&&(t.cache({x:n.x,y:n.y,width:Math.ceil(n.width),height:Math.ceil(n.height)}),e._staticCachedOnce=!0)}}})}showInstrument(){let e=document.getElementById(`instrumentModal`);if(e.style.display===`flex`){e.style.display=`none`;return}let t=document.getElementById(`instrumentForm`);t.innerHTML=``,[{id:`elecmeter`,name:`数字功率计`,compId:`elecmeter`},{id:`mf47`,name:`指针万用表`,compId:`mf47-panel`},{id:`multimeter`,name:`数字万用表`,compId:`multimeter`},{id:`sg`,name:`信号发生器`,compId:`sg`},{id:`cali`,name:`过程校验仪`,compId:`cali`},{id:`osc`,name:`三路示波器`,compId:`osc`},{id:`megohm`,name:`手摇兆欧表`,compId:`megohm`}].forEach(e=>{let n=document.createElement(`div`);n.className=`i-checkbox`;let r=document.createElement(`input`);r.type=`checkbox`,r.value=e.compId,r.id=`instr_${e.id}`;let i=this.comps[e.compId];i&&i.group&&(r.checked=i.group.visible()),r.addEventListener(`change`,t=>{this.toggleInstrumentVisibility(e.compId,t.target.checked)});let a=document.createElement(`label`);a.htmlFor=`instr_${e.id}`,a.textContent=e.name,a.style.cursor=`pointer`,a.style.flex=`1`,n.appendChild(r),n.appendChild(a),t.appendChild(n)}),e.style.display=`flex`}toggleInstrumentVisibility(e,t){let n=this.comps[e];if(n&&n.group){if(n._instrumentVisible=!!t,n.group.visible(t),n.group.listening(!0),t){if(n.cache===`fixed`&&n._staticGroup){let e=n._staticGroup.getClientRect({relativeTo:n._staticGroup});n._staticGroup.clearCache(),e&&e.width>0&&e.height>0&&n._staticGroup.cache({x:e.x,y:e.y,width:Math.ceil(e.width),height:Math.ceil(e.height)})}this.stage.draw()}this.requestRedraw()}}},Ik=`modulepreload`,Lk=function(e,t){return new URL(e,t).href},Rk={},zk=function(e,t,n){let r=Promise.resolve();if(t&&t.length>0){let e=document.getElementsByTagName(`link`),i=document.querySelector(`meta[property=csp-nonce]`),a=i?.nonce||i?.getAttribute(`nonce`);function o(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function s(e){return import.meta.resolve?import.meta.resolve(e):new URL(e,import.meta.url).href}r=o(t.map(t=>{if(t=Lk(t,n),t=s(t),t in Rk)return;Rk[t]=!0;let r=t.endsWith(`.css`);for(let n=e.length-1;n>=0;n--){let i=e[n];if(i.href===t&&(!r||i.rel===`stylesheet`))return}let i=document.createElement(`link`);if(i.rel=r?`stylesheet`:Ik,r||(i.as=`script`),i.crossOrigin=``,i.href=t,a&&i.setAttribute(`nonce`,a),document.head.appendChild(i),r)return new Promise((e,n)=>{i.addEventListener(`load`,e),i.addEventListener(`error`,()=>n(Error(`Unable to preload CSS for ${t}`)))})}))}function i(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return r.then(t=>{for(let e of t||[])e.status===`rejected`&&i(e.reason);return e().catch(i)})};window.sys=new Fk({gateway:!1});function Bk(){let e=document.getElementById(`gatewayPanel`),t=document.getElementById(`gatewayPanelBody`),n=document.getElementById(`btnGateway`);if(!e||!t||!n)return;let r=!1;n.onclick=()=>{let n=e.style.display===`block`;if(e.style.display=n?`none`:`block`,!n&&!r){t.innerHTML=window.sys.gatewayPanelHtml;let{GatewayPanel:e}=window.sys.gatewayPanelModule;e.bindEvents(window.sys.gatewayController),r=!0}},document.getElementById(`gatewayPanelClose`).onclick=()=>{e.style.display=`none`}}function Vk(){let e=document.getElementById(`btnGateway`),t=document.getElementById(`gatewayPanel`);if(!window.sys._options.gateway){let n=document.getElementById(`gatewayGroup`);n?n.style.display=`none`:e&&(e.style.display=`none`),t&&(t.style.display=`none`);return}zk(()=>Promise.resolve().then(()=>(jk(),Ok)).then(e=>{window.sys.gatewayPanelModule=e,window.sys.gatewayPanelHtml=e.GatewayPanel.createPanel(),window.sys.gatewayController=new e.GatewayController(window.sys.equipmentPool,window.sys.eventBus,{baudRate:115200,wsUrl:`ws://localhost:8080`}),Bk()}),void 0,import.meta.url).catch(e=>{console.warn(`[GatewayUI] 无法加载网关模块:`,e)})}Object.entries({btnUndo:()=>sys.history.undo(),btnRedo:()=>sys.history.redo(),btnAutoWire:()=>{sys.applyAllPresets()},btnStartSys:()=>{sys.applyStartSystem()},btnFiveStep:()=>sys.fiveStep(),btnReset:()=>location.reload(),btnInstrument:()=>sys.showInstrument(),btnHome:()=>sys.goHome(),btnBack:()=>sys.goBack(),btnForward:()=>sys.goForward()}).forEach(([e,t])=>{let n=document.getElementById(e);n&&(n.onclick=t)});var Hk={modal:document.getElementById(`faultModal`),form:document.getElementById(`faultForm`),toggle:e=>{Hk.modal&&(e&&Hk.sync(),Hk.modal.style.display=e?`flex`:`none`)},sync:()=>{Hk.form&&Hk.form.querySelectorAll(`input[type="checkbox"]`).forEach(e=>{let t=sys.FAULT_CONFIG[e.value];t&&(e.checked=t.check())})},apply:()=>{Hk.form&&(Hk.form.querySelectorAll(`input[type="checkbox"]`).forEach(e=>{let t=e.value,n=sys.FAULT_CONFIG[t];n&&(e.checked?n.trigger():n.repair())}),Hk.toggle(!1),sys&&typeof sys.requestRedraw==`function`&&sys.requestRedraw())}},Uk=document.getElementById(`faultBtn`);Uk&&(Uk.onclick=()=>Hk.toggle(!0));var Wk=document.getElementById(`cancelBtn`);Wk&&(Wk.onclick=()=>Hk.toggle(!1));var Gk=document.getElementById(`applyBtn`);Gk&&(Gk.onclick=()=>Hk.apply());var Kk=document.getElementById(`instrumentCancelBtn`);Kk&&(Kk.onclick=()=>{document.getElementById(`instrumentModal`).style.display=`none`}),window.addEventListener(`DOMContentLoaded`,e=>{qk(),Vk()});function qk(){let e=document.getElementById(`taskSelect`),t=[document.getElementById(`btnShow`),document.getElementById(`btnStep`),document.getElementById(`btnTrain`),document.getElementById(`btnEval`)],n=()=>{let n=e.value!==``;t.forEach(e=>{e&&(e.disabled=!n,e.style.cursor=n?`pointer`:`not-allowed`,e.style.opacity=n?`1`:`0.5`)})};n(),e.addEventListener(`change`,()=>{n(),sys.switchWorkflow(e.value),Jk()})}Object.entries({btnShow:`show`,btnStep:`step`,btnTrain:`train`,btnEval:`eval`}).forEach(([e,t])=>{let n=document.getElementById(e);n&&(n.onclick=()=>{Jk(),sys.openWorkflowPanel(t)})});function Jk(){try{Object.values(sys.comps||{}).forEach(e=>{e&&typeof e.resetSessionRecords==`function`&&e.resetSessionRecords()});let e=sys.gensetStartSolver;e&&e.m&&(e.m.faultAt=-1,e.m.failAt=-1)}catch{}}window.addEventListener(`resize`,()=>{sys.stage.width(sys.container.offsetWidth),sys.stage.height(sys.container.offsetHeight),sys.redrawAll()});</script>
   <style rel="stylesheet" crossorigin>body{background:#1e272e;flex-direction:column;height:100vh;margin:0;font-family:sans-serif;display:flex;overflow:hidden}#toolbar{color:#fff;z-index:1000;background:#799484d9;align-items:center;gap:8px;height:40px;padding:4px 6px;display:flex;box-shadow:0 2px 6px #00000040}#toolbar button{color:#fff;cursor:pointer;background:0 0;border:2px solid #312cbf40;border-radius:6px;padding:6px 10px}#toolbar button:hover{background:#06de554d}#toolbar .nav-btn{justify-content:center;align-items:center;min-width:34px;padding:4px 8px;font-size:16px;line-height:1;display:inline-flex}#toolbar button:disabled{color:#bcbcbc;cursor:not-allowed;opacity:.6;background-color:#f5f5f5;border:1px solid #d9d9d9}#toolbar label{color:#fff;align-items:center;gap:4px;font-size:13px;display:inline-flex}#toolbar select{border-radius:6px;padding:5px}#toolbar .toolbar-radio{color:#fff;cursor:pointer;white-space:nowrap;align-items:center;gap:2px;margin:0 2px;font-size:13px;display:inline-flex}#toolbar .toolbar-radio input[type=radio]{accent-color:#1395eb;cursor:pointer;margin:0 1px}#toolbar .toolbar-radio label{cursor:pointer;-webkit-user-select:none;user-select:none}#faultModal{z-index:2000;background:#0009;justify-content:center;align-items:center;display:none;position:fixed;inset:0}.modal-content{background:#fff;border-radius:8px;width:400px;overflow:hidden;box-shadow:0 10px 30px #00000080}.modal-header{color:#fff;background:#34495e;padding:15px;font-size:18px;font-weight:700}.modal-body{max-height:400px;padding:20px;overflow-y:auto}.modal-footer{background:#f1f2f6;justify-content:flex-end;gap:12px;padding:15px;display:flex}.btn-cancel{color:#fff;cursor:pointer;background:#95a5a6;border:none;border-radius:4px;padding:8px 20px}.btn-apply{color:#fff;cursor:pointer;background:#27ae60;border:none;border-radius:4px;padding:8px 25px;font-weight:700}.f-checkbox{cursor:pointer;border-bottom:1px solid #eee;align-items:center;gap:12px;padding:10px;transition:background .2s;display:flex}.f-checkbox:hover{background:#eae8a4}.f-checkbox input{cursor:pointer;width:18px;height:18px}.f-checkbox:last-child{border-bottom:none}.i-checkbox{cursor:pointer;border-bottom:1px solid #eee;align-items:center;gap:12px;padding:10px;transition:background .2s;display:flex}.i-checkbox:hover{background:#eae8a4}.i-checkbox input{cursor:pointer;width:18px;height:18px}.i-checkbox:last-child{border-bottom:none}#instrumentModal{z-index:2000;background:0 0;display:none;position:fixed;top:50px;left:50%;transform:translate(-50%)}#instrumentModal .modal-content{width:300px;max-height:480px}#instrumentModal .modal-body{max-height:360px;overflow-y:auto}#container{background:#f6f8f9 radial-gradient(#00000026 1px,#0000 1px) 0 0/60px 60px;flex:1;width:100%;min-height:0;position:relative}.side-panel{z-index:1500;color:#ecf0f1;background:#1e272e;border:1px solid #34495e;border-radius:8px;width:420px;max-height:calc(100vh - 70px);font-size:13px;display:none;position:fixed;top:52px;right:12px;overflow:hidden;box-shadow:0 8px 24px #00000080}.side-panel-header{background:#2c3e50;border-bottom:1px solid #34495e;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;font-weight:700;display:flex}.side-panel-actions{align-items:center;gap:6px;display:flex}.side-panel-body{max-height:calc(100vh - 120px);padding:8px;overflow-y:auto}.btn-close{color:#95a5a6;cursor:pointer;background:0 0;border:none;padding:0 4px;font-size:18px;line-height:1}.btn-close:hover{color:#e74c3c}.btn-small{color:#ecf0f1;cursor:pointer;background:#34495e;border:1px solid #5d6d7e;border-radius:4px;padding:4px 10px;font-size:11px}.btn-small:hover{background:#4a6785}.btn-small.btn-danger{background:#a93226;border-color:#c0392b}.btn-small.btn-danger:hover{background:#c0392b}#btnGateway{background:#8e44ad;border-color:#9b59b6}.gateway-panel{color:#ecf0f1;flex-direction:column;gap:0;font-size:13px;display:flex}.gateway-header{border-bottom:1px solid #34495e;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;font-weight:700;display:flex}.gateway-status{color:#f39c12;background:#f39c1226;border-radius:3px;padding:2px 8px;font-size:11px;font-weight:400}.gateway-status.connected{color:#2ecc71;background:#2ecc7126}.gateway-section{border-bottom:1px solid #2c3e50;padding:10px 0}.gateway-section:last-child{border-bottom:none}.gateway-section-title{color:#7f8c8d;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-size:11px;font-weight:700}.gateway-radio-group{flex-direction:column;gap:6px;display:flex}.gateway-radio{cursor:pointer;align-items:center;gap:8px;padding:4px 0;display:flex}.gateway-radio input[type=radio]{cursor:pointer}.gateway-field{align-items:center;gap:8px;margin-bottom:8px;display:flex}.gateway-field label{color:#95a5a6;min-width:50px;font-size:12px}.gateway-select,.gateway-input{color:#ecf0f1;background:#2c3e50;border:1px solid #5d6d7e;border-radius:4px;flex:1;padding:5px 8px;font-size:12px}.gateway-input::placeholder{color:#5d6d7e}.gateway-btn{color:#ecf0f1;cursor:pointer;background:#34495e;border:1px solid #5d6d7e;border-radius:4px;padding:6px 14px;font-size:12px;transition:background .15s}.gateway-btn:hover{background:#4a6785}.gateway-btn:disabled{opacity:.4;cursor:not-allowed}.gateway-btn-primary{background:#2980b9;border-color:#3498db}.gateway-btn-primary:hover{background:#3498db}.gateway-btn-primary:disabled{opacity:.4;cursor:not-allowed;background:#2980b9}.gateway-btn-danger{background:#c0392b;border-color:#e74c3c}.gateway-btn-danger:hover{background:#e74c3c}.gateway-log{background:#1a1a2e;border:1px solid #34495e;border-radius:4px;max-height:200px;padding:6px;font-family:Consolas,Courier New,monospace;font-size:11px;line-height:1.6;overflow-y:auto}.gateway-log-empty{color:#5d6d7e;text-align:center;padding:20px 0;font-size:12px}.gateway-log-line{word-break:break-all;border-bottom:1px solid #ffffff08;padding:1px 0}.gateway-log-info{color:#7f8c8d}.gateway-log-rx{color:#2ecc71}.gateway-log-tx{color:#3498db}.gateway-log-error{color:#e74c3c}
 /*$vite$:1*/</style>
+<script src="../lib/marked.min.js"></script>
+<link rel="canonical" href="https://wangaijun.click/ethird/zdh5-8">
+<!-- seo:start -->
+<meta name="description" content="自动舵的类型和故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,自动舵的类型和故障排除">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="自动舵的类型和故障排除">
+<meta property="og:description" content="自动舵的类型和故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<meta property="og:url" content="https://wangaijun.click/ethird/zdh5-8">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="自动舵的类型和故障排除">
+<meta name="twitter:description" content="自动舵的类型和故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "自动舵的类型和故障排除", "item": "https://wangaijun.click/ethird/zdh5-8"}]}, {"@type": "LearningResource", "name": "自动舵的类型和故障排除", "description": "自动舵的类型和故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。", "url": "https://wangaijun.click/ethird/zdh5-8", "inLanguage": "zh-CN", "learningResourceType": "交互式仿真实验", "educationalLevel": "职业教育", "teaches": "自动舵的类型和故障排除", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
 </head>
 
 <body>
+
+<noscript data-doc-noscript="1"><div style="padding:10px 16px;background:#fff;color:#333;font-size:14px;line-height:1.8;border-bottom:1px solid #ddd;"><div>当前位置：<a href="../">首页</a> › <a href="../topics/ethird">电子员评估项目</a> › <span>自动舵的类型和故障排除</span></div><p style="margin:6px 0 0">自动舵的类型和故障排除。电子电气评估项目：船舶电子电气员适任评估的交互仿真：发电机保护、配电板、电气仪表与故障排查训练。海事仿真教学，含自动演示与实验文档。</p><p style="margin:6px 0 0">相关：<a href="docs/自动舵的类型和故障排除">实验文档</a></p></div></noscript>
+<!-- Markdown 实验文档预览层 -->
+<div id="docView" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#f8f5ee;overflow-y:auto;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <style>
+    /* ===== 浅色护目 · 文档预览样式 ===== */
+    #docContent{flex:1;min-width:0;}
+    #docContent h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5;}
+    #docContent h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:38px 0 14px;font-size:21px;}
+    #docContent h3{color:#7d6608;margin:24px 0 10px;font-size:17px;}
+    #docContent p{color:#333a42;margin:12px 0;font-size:15px;line-height:1.9;}
+    #docContent img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff;box-shadow:0 2px 10px rgba(120,105,60,.14);}
+    #docContent strong{color:#a04000;font-weight:700;}
+    #docContent em{color:#148f77;font-style:italic;}
+    #docContent a{color:#21618c;}
+    #docContent code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px;}
+    #docContent pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto;}
+    #docContent pre code{background:transparent;padding:0;}
+    #docContent table{width:100%;border-collapse:collapse;margin:16px 0;}
+    #docContent td,#docContent th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px;}
+    #docContent th{background:#efe9da;color:#4a4a3a;font-weight:600;}
+    #docContent ul,#docContent ol{padding-left:26px;margin:12px 0;color:#333a42;}
+    #docContent li{margin:6px 0;line-height:1.8;}
+    #docContent blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542;}
+    #docContent hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0;}
+    #docContent h1[id],#docContent h2[id]{scroll-margin-top:74px;}
+    /* ===== 轻量公式渲染（\frac、上下标、\sqrt、希腊字母等）===== */
+    .mblock{display:block;text-align:center;margin:18px 0;font-size:1.12em;line-height:2;}
+    .mf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.94em;}
+    .mf-n{border-bottom:1.5px solid currentColor;padding:0 5px;line-height:1.2;}
+    .mf-d{padding:0 5px;line-height:1.2;}
+    .msqrt-a{border-top:1.5px solid currentColor;padding:0 3px;margin-left:1px;}
+    .msup{font-size:.76em;vertical-align:super;line-height:0;}
+    .msub{font-size:.76em;vertical-align:sub;line-height:0;}
+
+    /* 左侧目录 */
+    #docToc{position:sticky;top:76px;width:248px;flex-shrink:0;background:#fff;border:1px solid #e8e1cc;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 110px);overflow-y:auto;box-shadow:0 2px 10px rgba(120,105,60,.08);}
+    #docToc .toc-title{font-size:15px;font-weight:700;color:#1a5276;margin:0 0 10px;padding-bottom:9px;border-bottom:2px solid #d4a937;}
+    #docToc ul{list-style:none;margin:0;padding:0;}
+    #docToc a{display:block;padding:6px 10px;border-radius:6px;color:#5b5340;text-decoration:none;font-size:14px;line-height:1.5;transition:background .15s,color .15s;}
+    #docToc a:hover{background:#f3ecdb;color:#1a5276;}
+    #docToc a.toc-l1{font-weight:600;color:#333a42;}
+    #docToc a.toc-l2{padding-left:22px;font-size:13px;}
+    #docToc a.toc-active{background:#e7ecd9;color:#1c6e5a;font-weight:600;}
+
+    @media (max-width:900px){ #docToc{display:none;} }
+  </style>
+  <!-- 顶部工具栏 -->
+  <div style="position:sticky;top:0;z-index:10;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);padding:12px 24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #e0d8c0;box-shadow:0 1px 6px rgba(120,105,60,.08);">
+    <button id="btnReturnToSim" style="background:#27ae60;color:#fff;border:none;padding:8px 20px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;">
+      &#9654; 返回实验
+    </button>
+    <span style="color:#8a8270;font-size:14px;">实验文档预览</span>
+  </div>
+  <!-- 两栏布局：左侧目录 + 右侧内容 -->
+  <div style="display:flex;align-items:flex-start;max-width:1200px;margin:0 auto;padding:28px 28px 80px;gap:32px;">
+    <nav id="docToc">
+      <div class="toc-title">目 录</div>
+      <ul id="docTocList"></ul>
+    </nav>
+    <div id="docContent">
+      <div class="doc-inline" data-doc-inline="1">
+<h1>自动舵的类型和故障排除</h1>
+<h2>一、自动舵的认识</h2>
+<h3>1. 三种分类</h3>
+<p>按操舵方式，自动舵系统分为三类：</p>
+<ol>
+<li><strong>随动舵（手动随动）</strong>：转动手轮给出舵角指令，舵角反馈装置把实际舵角送回舵机，舵叶跟随手轮角度偏转；手轮在某位置，舵叶就停在对应舵角，手轮回零、舵叶回中。用于进出港、靠离泊等需要人工精确操舵的场合。</li>
+<li><strong>应急舵（NFU，非随动操舵）</strong>：按住左/右转舵开关，舵机以固定速度持续转舵，松手即停并保持当前舵角。它不经过航向比较与自动调节环节，是自动舵或随动舵失灵时的备用操纵方式。</li>
+<li><strong>自动舵（AUTO）</strong>：设定航向后，系统把罗经测得的实际航向与设定航向比较，按航向偏差、转艏率、偏差累积自动算出舵令，经舵机执行，使船舶保持在设定航向上。按调节规律又分为<strong>比例舵（P）</strong>、<strong>比例微分舵（PD）</strong>、<strong>比例微分积分舵（PID）</strong> 三种型式。</li>
+</ol>
+<h3>2. 自动舵的要求</h3>
+<ul>
+<li>能自动保持设定航向，并能方便地改变航向设定；</li>
+<li>具备舵角限幅，避免舵机长期满舵、过载；</li>
+<li>灵敏度（天气调节）可调，风浪大时降低灵敏度、减少频繁操舵；</li>
+<li>能随时在自动、随动、应急之间切换，且随动/应急优先，自动失灵时可立即人工接管；</li>
+<li>具有压舵（积分/偏舵补偿）环节，消除单侧风浪造成的稳态偏航；</li>
+<li>航向信号、舵角反馈丢失或舵机故障时发出声光报警；</li>
+<li>比例、微分、积分等参数可调，操舵平稳，不产生过大的 S 航迹振荡。</li>
+</ul>
+<h3>3. 工作原理</h3>
+<p>自动舵是典型的<strong>负反馈闭环控制系统</strong>（见下图）。主罗经把航向送到分罗经和航向信号发送器，与航向设定值比较得到偏航信号；经相敏整流、灵敏度调节、差动放大（比例/微分/积分运算）后，控制脉冲触发可控硅，驱动电磁阀使液压油路向舵机供油，舵叶偏转；舵角反馈装置把实际舵角送回，形成随动回路；舵叶改变船舶航向，航向又回主罗经，形成外环。</p>
+<p><img src="docs/docs-img/autopilot-types-block.svg" alt="图 1 自动舵闭环控制原理框图"></p>
+<p>自动舵的输出舵令可写成：</p>
+<p><strong>δ = Kp·Δψ − Kd·ψ̇ + Ki·∫Δψ dt</strong>（限幅 ±35°）</p>
+<ul>
+<li><strong>比例（P）</strong>：舵角与航向偏差成正比。Kp 越大，纠偏越快、S 航迹周期越短、振幅越小；但纯比例必须有偏差才有舵角，会留下稳态偏航。</li>
+<li><strong>微分（D）</strong>：按转艏率提前给出反向阻尼舵角，抑制振荡、减小超调，改善航向稳定性，但不能消除稳态偏航。</li>
+<li><strong>积分（I）</strong>：把偏差随时间累积成压舵角，自动抵消单侧风浪的恒定力矩，使平均航向回到设定值。</li>
+</ul>
+<h2>二、自动舵常见故障处理</h2>
+<p>处理原则：先<strong>立即转为应急或随动操舵</strong>，保持船舶可控，再查明原因、排除故障、复位并重新投入自动舵。</p>
+<h3>1. 舵角反馈回路断路</h3>
+<ul>
+<li><strong>现象</strong>：舵角反馈显示恒为 0°（信号丢失）；随动/自动舵按假反馈继续操舵，舵角不断向一舷偏转直至满舵；舵令反向时舵角又从一个满舵打到另一满舵，航向纠偏失控，出现反馈报警。</li>
+<li><strong>原因</strong>：舵角反馈发送器（自整角机）连线断开、接线端子松脱或反馈装置失电。</li>
+<li><strong>排除</strong>：转应急/随动或停机，检查反馈回路接线与端子，恢复后反馈显示应与实际舵角一致，报警消除，再投入自动舵。</li>
+</ul>
+<h3>2. 右舵电磁阀线圈回路断路</h3>
+<ul>
+<li><strong>现象</strong>：自动舵只能向左舷转舵，右舵指令不执行（右舵方向舵角不动）；向左转舵后回中、回右都需要右舵方向动作，舵角会卡在左舷一侧，回不到零位；出现电磁阀故障报警。</li>
+<li><strong>原因</strong>：右舵电磁阀线圈断线、线圈回路接线松脱或熔断器熔断，阀芯不能切换到右舵位、油路不通。</li>
+<li><strong>排除</strong>：转应急操舵；检查右舵电磁阀线圈通断及回路接线、供电，修复后右舵恢复动作，舵角随舵令回到目标位置。</li>
+</ul>
+<h3>3. 比例舵过小（Kp 自动调成 0.5）</h3>
+<ul>
+<li><strong>现象</strong>：比例旋钮自动转到 0.50；自动舵纠偏“发软”，航向摆动幅度明显增大、周期变长，单侧风浪造成的左偏量变大且长时间得不到纠正，操舵动作迟钝，航向稳定性差（一般不触发报警，但调节品质明显下降）。</li>
+<li><strong>原因</strong>：比例增益整定过小（或天气调节灵敏度过低），偏差经比例环节后输出的舵角不足。</li>
+<li><strong>排除</strong>：适当增大比例系数 Kp，必要时降低灵敏度补偿，恢复 Kp = 1.2 后自动舵纠偏恢复正常。</li>
+</ul>
+<h3>4. 航向反馈回路断路</h3>
+<ul>
+<li><strong>现象</strong>：自动舵收不到航向信号，航向显示丢失或出现航向信号报警；系统无法计算航向偏差，舵令为零、舵机不动作，自动舵失去保持航向的能力，船舶随风浪漂移偏航。</li>
+<li><strong>原因</strong>：主罗经/分罗经失电，航向信号发送器或航向信号传输线断路、接线端子松脱。</li>
+<li><strong>排除</strong>：立即转随动或应急操舵；检查罗经电源与航向信号回路接线，恢复航向信号、报警消除后，重新设定航向再投入自动舵。</li>
+</ul>
+<h3>5. 比例系数过大（Kp 过大）</h3>
+<ul>
+<li><strong>现象</strong>：航向只有很小的偏差就输出很大的舵角，舵机频繁大幅转舵、动作剧烈；航向在设定值两侧反复超调，S 航迹振荡加剧（周期短、振幅大），增加舵机磨损和能耗。</li>
+<li><strong>原因</strong>：比例系数 Kp 整定过大，或天气调节灵敏度过高（等效增大了比例增益）。</li>
+<li><strong>排除</strong>：适当减小 Kp、降低灵敏度；同时配合增大微分系数 Kd 加强阻尼，使操舵平稳、航向恢复稳定。</li>
+</ul>
+<h3>5 种故障对比</h3>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>自动舵中的主要现象</th>
+<th>处理要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>舵角反馈回路断路</td>
+<td>反馈恒为 0°，舵角持续偏转到满舵，来回满舵摆动</td>
+<td>检查反馈回路，恢复后反馈与舵角一致</td>
+</tr>
+<tr>
+<td>右舵电磁阀线圈断路</td>
+<td>只能左舵、右舵指令不执行，回中受阻</td>
+<td>检查线圈及回路，修复后右舵恢复</td>
+</tr>
+<tr>
+<td>比例舵过小（Kp=0.5）</td>
+<td>纠偏无力，航向摆动大、周期长、左偏大</td>
+<td>增大 Kp 至 1.2</td>
+</tr>
+<tr>
+<td>航向反馈回路断路</td>
+<td>航向信号丢失，舵令为 0、不操舵，航向失持</td>
+<td>立即转应急操纵，检查罗经与航向信号回路</td>
+</tr>
+<tr>
+<td>比例系数过大</td>
+<td>小偏差大舵角，舵机频繁动作、航向振荡剧烈</td>
+<td>减小 Kp（或降低灵敏度），增大 Kd 阻尼</td>
+</tr>
+</tbody></table>
+
+<hr>
+<p style="font-size:14px;color:#6b6250;margin-top:14px;">相关链接：<a href="docs/自动舵的类型和故障排除">本文网页版（实验文档全文）</a> · <a href="../topics/ethird">电子员评估项目</a> · <a href="dg1">dg1</a> · <a href="dg10">dg10</a> · <a href="dg11">dg11</a></p>
+</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var docView = document.getElementById('docView');
+  var btnReturn = document.getElementById('btnReturnToSim');
+  var docContent = document.getElementById('docContent');
+  var tocList = document.getElementById('docTocList');
+  var btnShowDoc = null;
+  var docLoaded = false;
+
+  // 工具栏"实验文档"按钮：重新打开文档预览层
+  function showDocView(){
+    docView.style.display = 'block';
+    docView.style.opacity = '1';
+    docView.scrollTop = 0;
+  }
+
+  // 工具栏按钮位于文档层之后，需等 DOM 解析完成后再绑定
+  document.addEventListener('DOMContentLoaded', function(){
+    btnShowDoc = document.getElementById('btnShowDoc');
+    if(btnShowDoc){
+      btnShowDoc.addEventListener('click', showDocView);
+      // 文档已加载成功则显示按钮
+      if(docLoaded) btnShowDoc.style.display = '';
+    }
+  });
+
+  // 返回实验：关闭文档层，显示仿真
+  btnReturn.addEventListener('click', function(){
+    docView.style.transition = 'opacity 0.3s';
+    docView.style.opacity = '0';
+    setTimeout(function(){
+      docView.style.display = 'none';
+      // 触发 resize 让 Konva 舞台适应容器尺寸
+      window.dispatchEvent(new Event('resize'));
+    }, 300);
+  });
+
+  // 点击目录项：平滑滚动到对应标题
+  tocList.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if(el){
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      tocList.querySelectorAll('a').forEach(function(x){ x.classList.remove('toc-active'); });
+      a.classList.add('toc-active');
+    }
+  });
+
+  function escapeHtml(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // marked 缺陷修复：把残留的 **内容** 转为 <strong>（避开 pre/code 内文本）
+  // ===== 轻量 LaTeX 公式渲染 =====
+  var TEX_SYM = {'Delta':'\u0394','delta':'\u03b4','omega':'\u03c9','Omega':'\u03a9','alpha':'\u03b1','beta':'\u03b2','gamma':'\u03b3','theta':'\u03b8','lambda':'\u03bb','mu':'\u03bc','pi':'\u03c0','rho':'\u03c1','sigma':'\u03c3','tau':'\u03c4','phi':'\u03c6','varphi':'\u03c6','eta':'\u03b7','nu':'\u03bd','xi':'\u03be','zeta':'\u03b6','psi':'\u03c8','epsilon':'\u03b5','times':'\u00d7','cdot':'\u00b7','div':'\u00f7','pm':'\u00b1','le':'\u2264','leq':'\u2264','ge':'\u2265','geq':'\u2265','ne':'\u2260','neq':'\u2260','approx':'\u2248','equiv':'\u2261','propto':'\u221d','infty':'\u221e','sum':'\u2211','int':'\u222b','angle':'\u2220','perp':'\u22a5','parallel':'\u2225','degree':'\u00b0','circ':'\u00b0','to':'\u2192','rightarrow':'\u2192','leftarrow':'\u2190','Rightarrow':'\u21d2','Leftarrow':'\u21d0','leftrightarrow':'\u2194','in':'\u2208','notin':'\u2209','cup':'\u222a','cap':'\u2229','subset':'\u2282','ldots':'\u2026','cdots':'\u22ef'};
+  function texArg(s, i){
+    if(s.charAt(i) !== '{') return null;
+    var d = 0;
+    for(var j = i; j < s.length; j++){
+      var c = s.charAt(j);
+      if(c === '{') d++;
+      else if(c === '}'){ d--; if(d === 0) return { arg: s.slice(i+1, j), end: j+1 }; }
+    }
+    return null;
+  }
+  function texRender(src){
+    var out = '', i = 0;
+    while(i < src.length){
+      var c = src.charAt(i);
+      if(c === '\\'){
+        var m = /^\\([a-zA-Z]+)/.exec(src.slice(i));
+        if(m){
+          var name = m[1], p = i + m[0].length;
+          if(name === 'frac'){
+            var a1 = texArg(src, p);
+            if(a1){ var a2 = texArg(src, a1.end);
+              if(a2){ out += '<span class="mf"><span class="mf-n">' + texRender(a1.arg) + '</span><span class="mf-d">' + texRender(a2.arg) + '</span></span>'; i = a2.end; continue; }
+            }
+            out += '\\frac'; i = p; continue;
+          }
+          if(name === 'sqrt'){
+            var a3 = texArg(src, p);
+            if(a3){ out += '<span class="msqrt">\u221a<span class="msqrt-a">' + texRender(a3.arg) + '</span></span>'; i = a3.end; continue; }
+            out += '\u221a'; i = p; continue;
+          }
+          if(name === 'text' || name === 'mathrm'){
+            var a4 = texArg(src, p);
+            if(a4){ out += escapeHtml(a4.arg); i = a4.end; continue; }
+          }
+          if(TEX_SYM[name] !== undefined){ out += TEX_SYM[name]; i = p; continue; }
+          out += m[0]; i = p; continue;
+        }
+        out += '\\'; i++; continue;
+      }
+      if(c === '^' || c === '_'){
+        var cls = c === '^' ? 'msup' : 'msub', np = i + 1, arg = null;
+        if(src.charAt(np) === '{'){ var a5 = texArg(src, np); if(a5){ arg = a5.arg; np = a5.end; } }
+        if(arg === null){ arg = src.charAt(np); np = np + 1; }
+        out += '<span class="' + cls + '">' + texRender(arg) + '</span>'; i = np; continue;
+      }
+      out += escapeHtml(c); i++;
+    }
+    return out;
+  }
+  // 把 $$...$$（行间）与 $...$（行内）提取为占位符，避免被 marked 误解析
+  function extractFormulas(md, store){
+    md = md.replace(/\$\$([\s\S]+?)\$\$/g, function(all, tex){
+      store.push({ tex: tex, block: true });
+      return '\n\nFMLPH' + (store.length - 1) + 'PH\n\n';
+    });
+    md = md.replace(/\$([^\$\n]+?)\$/g, function(all, tex){
+      store.push({ tex: tex, block: false });
+      return 'FMLPH' + (store.length - 1) + 'PH';
+    });
+    return md;
+  }
+  // 把占位符替换为渲染后的公式
+  function renderFormulas(root, store){
+    if(!store || !store.length) return;
+    root.innerHTML = root.innerHTML.replace(/FMLPH(\d+)PH/g, function(all, n){
+      var f = store[+n];
+      if(!f) return all;
+      var body = texRender(f.tex.trim());
+      return f.block ? '<span class="mblock">' + body + '</span>' : body;
+    });
+  }
+
+  function fixStarEmphasis(root){
+    var codeNodes = new Set();
+    var list = root.querySelectorAll('pre code');
+    for(var i = 0; i < list.length; i++) codeNodes.add(list[i]);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var texts = [];
+    while(walker.nextNode()){
+      var n = walker.currentNode;
+      if(codeNodes.has(n.parentNode)) continue;
+      if(/\*\*/.test(n.textContent)) texts.push(n);
+    }
+    texts.forEach(function(tn){
+      var re = /\*\*([^*]+)\*\*/g;
+      var parent = tn.parentNode;
+      var frag = document.createDocumentFragment();
+      var last = 0, m, first = true;
+      re.lastIndex = 0;
+      while((m = re.exec(tn.textContent))){
+        if(m.index < last) { first = false; break; }
+        frag.appendChild(document.createTextNode(tn.textContent.slice(last, m.index)));
+        var s = document.createElement('strong');
+        s.textContent = m[1];
+        frag.appendChild(s);
+        last = m.index + m[0].length;
+        first = false;
+      }
+      if(first) return;
+      frag.appendChild(document.createTextNode(tn.textContent.slice(last)));
+      parent.replaceChild(frag, tn);
+    });
+  }
+
+  // 根据文档最高两级标题（h1/h2）生成目录
+  function buildToc(){
+    var headings = docContent.querySelectorAll('h1, h2');
+    if(headings.length === 0) return;
+    var html = '';
+    headings.forEach(function(h, i){
+      var id = 'doc-sec-' + i;
+      h.id = id;
+      var cls = h.tagName.toLowerCase() === 'h1' ? 'toc-l1' : 'toc-l2';
+      html += '<li><a class="' + cls + '" href="#' + id + '">' + escapeHtml(h.textContent.trim()) + '</a></li>';
+    });
+    tocList.innerHTML = html;
+  }
+
+  // 加载文档
+  async function loadDoc(){
+    var title = document.title.trim();
+    try {
+      var resp = await fetch('docs/' + encodeURIComponent(title) + '.md');
+      if(!resp.ok) throw new Error('not found');
+      var md = await resp.text();
+      // 修正图片路径：docs-img/ → docs/docs-img/
+      md = md.replace(/]\(docs-img\//g, '](docs/docs-img/').replace(/]\(images\//g, '](docs/docs-img/');
+      // 提取 LaTeX 公式为占位符（避免被 marked 误解析）
+      var formulas = [];
+      md = extractFormulas(md, formulas);
+      // 解析 Markdown
+      if(typeof marked !== 'undefined'){
+        docContent.innerHTML = marked.parse(md);
+      renderFormulas(docContent, formulas);
+        // 修复 marked 对含括号强调（如 **变极调速**）不解析的缺陷
+        fixStarEmphasis(docContent);
+      } else {
+        docContent.textContent = md;
+      }
+      // 生成两级目录
+      buildToc();
+      // 文档加载成功，显示工具栏"实验文档"按钮
+      docLoaded = true;
+      if(btnShowDoc) btnShowDoc.style.display = '';
+    } catch(e){
+      // 文档不存在，直接进入仿真
+      docView.style.display = 'none';
+      console.log('[DocLoader] 文档不存在或加载失败，直接进入仿真:', e.message);
+    }
+  }
+
+  loadDoc();
+})();
+</script>
 
     <!-- 顶部工具栏 -->
     <div id="toolbar">
@@ -4388,6 +4782,8 @@ MOTOR`,`#b71c1c`,null]].forEach(([t,n,r,i,a])=>{e.add(new W.Circle({x:n.cx,y:n.c
         <button id="btnFiveStep" title="5点步进">5点步进</button>        
         <button id="faultBtn" title="选择故障进行设置">故障设置</button>
         <button id="btnReset" title="重置系统">重置系统</button>
+
+        <button id="btnShowDoc" title="查看实验文档" style="display:none;">实验文档</button>
 
         <select id="taskSelect"></select>
 
