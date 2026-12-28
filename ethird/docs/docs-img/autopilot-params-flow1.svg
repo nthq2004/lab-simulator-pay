@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640"
+     font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="640" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 3 操作流程 1：自动舵系统的认识和参数设置</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">第 3 页：点击「起动系统」后依次完成操舵方式切换与 PID、灵敏度整定，并完成 4 道测试题</text>
+
+  <!-- 左侧 8 步 -->
+  <g>
+    <rect x="40" y="96" width="100" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+    <text x="90" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">1. 起动</text>
+    <text x="90" y="150" font-size="11" fill="#475569" text-anchor="middle">点击起动系统</text>
+    <text x="90" y="166" font-size="11.5" fill="#64748b" text-anchor="middle">随动舵 · 舵机运行</text>
+
+    <rect x="156" y="96" width="190" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="251" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">2. 自动方式 · Kd=0</text>
+    <text x="251" y="150" font-size="12" fill="#1b5e20" text-anchor="middle">操舵方式旋钮转自动</text>
+    <text x="251" y="166" font-size="11.5" fill="#1b5e20" text-anchor="middle">拖动微分旋钮到 0</text>
+
+    <rect x="362" y="96" width="190" height="80" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+    <text x="457" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">3. 测试题</text>
+    <text x="457" y="150" font-size="12" fill="#8d6e00" text-anchor="middle">比例舵的作用和特点</text>
+    <text x="457" y="166" font-size="11.5" fill="#8d6e00" text-anchor="middle">S 航迹振幅与 Kp 的关系</text>
+
+    <rect x="568" y="96" width="190" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="663" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">4. Kd=8 · Ki=0.025</text>
+    <text x="663" y="150" font-size="12" fill="#1b5e20" text-anchor="middle">加入微分阻尼</text>
+    <text x="663" y="166" font-size="11.5" fill="#1b5e20" text-anchor="middle">加入积分压舵</text>
+
+    <rect x="774" y="96" width="190" height="80" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+    <text x="869" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">5. 测试题</text>
+    <text x="869" y="150" font-size="12" fill="#8d6e00" text-anchor="middle">微分舵的作用</text>
+    <text x="869" y="166" font-size="11.5" fill="#8d6e00" text-anchor="middle">提前阻尼、减小振幅</text>
+
+    <rect x="980" y="96" width="220" height="80" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+    <text x="1090" y="126" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">6. 测试题</text>
+    <text x="1090" y="150" font-size="12" fill="#8d6e00" text-anchor="middle">积分舵与压舵环节的作用</text>
+    <text x="1090" y="166" font-size="11.5" fill="#8d6e00" text-anchor="middle">消除单侧风浪的稳态左偏</text>
+  </g>
+
+  <!-- 第二行 -->
+  <g>
+    <rect x="40" y="200" width="430" height="80" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+    <text x="255" y="230" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">7. 灵敏度调至 2 档</text>
+    <text x="255" y="254" font-size="12" fill="#475569" text-anchor="middle">拖动天气调节旋钮（1~10 档）到 2 档</text>
+    <text x="255" y="270" font-size="11.5" fill="#64748b" text-anchor="middle">观察大风浪下灵敏度降低后航迹更平稳</text>
+
+    <rect x="496" y="200" width="704" height="80" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+    <text x="848" y="230" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">8. 测试题：风浪较大时灵敏度如何调节？为什么？</text>
+    <text x="848" y="256" font-size="12.5" fill="#8d6e00" text-anchor="middle">调低灵敏度（减小档数）：风浪中偏差大而快，过灵敏会使舵机频繁大幅转舵、引起振荡</text>
+    <text x="848" y="274" font-size="12" fill="#8d6e00" text-anchor="middle">调低后可滤掉短周期风浪、保持航迹平稳，并配合增大微分阻尼</text>
+  </g>
+
+  <!-- 参数设定速查 -->
+  <g>
+    <rect x="40" y="306" width="1160" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="336" font-size="16" font-weight="700" fill="#0f172a">参数旋钮设定速查（第 3 页下方参数调整面板，按住指示条拖动调节）</text>
+
+    <rect x="60" y="352" width="266" height="68" rx="8" fill="#f1f8e9" stroke="#aed581" stroke-width="1.4"/>
+    <text x="193" y="378" font-size="14" font-weight="700" fill="#33691e" text-anchor="middle">第 2 步：自动方式、Kd = 0</text>
+    <text x="193" y="402" font-size="12.5" fill="#475569" text-anchor="middle">纯比例：S 航迹振幅大、周期长、持续左偏</text>
+
+    <rect x="346" y="352" width="266" height="68" rx="8" fill="#f1f8e9" stroke="#aed581" stroke-width="1.4"/>
+    <text x="479" y="378" font-size="14" font-weight="700" fill="#33691e" text-anchor="middle">第 4 步：Kd = 8、Ki = 0.025</text>
+    <text x="479" y="402" font-size="12.5" fill="#475569" text-anchor="middle">振幅减小、左偏被压舵抵消</text>
+
+    <rect x="632" y="352" width="266" height="68" rx="8" fill="#f1f8e9" stroke="#aed581" stroke-width="1.4"/>
+    <text x="765" y="378" font-size="14" font-weight="700" fill="#33691e" text-anchor="middle">第 7 步：灵敏度 = 2 档</text>
+    <text x="765" y="402" font-size="12.5" fill="#475569" text-anchor="middle">大风浪下舵角动作柔和、航迹平稳</text>
+
+    <rect x="918" y="352" width="264" height="68" rx="8" fill="#ffebee" stroke="#ef9a9a" stroke-width="1.4"/>
+    <text x="1050" y="378" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">默认参数（未调前）</text>
+    <text x="1050" y="402" font-size="12.5" fill="#475569" text-anchor="middle">Kp 1.2 · Kd 8 · Ki 0 · 灵敏度 5</text>
+  </g>
+
+  <!-- 风浪与灵敏度说明 -->
+  <g>
+    <rect x="40" y="458" width="1160" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="488" font-size="16" font-weight="700" fill="#0f172a">第 3 页右侧：船舶航向与航迹显示</text>
+    <text x="60" y="514" font-size="13.5" fill="#1e293b">· 海图自下而上航行，航迹起点固定在第 4 根网格线上；船行至半程时，中风浪下横向左移约 1 个网格。</text>
+    <text x="60" y="540" font-size="13.5" fill="#1e293b">· 面板显示 7 项：当前航向、设定航向、实际舵角、舵角指令、转艏率、航速、航迹长度；右下角为风浪开关（小 / 中 / 大）。</text>
+    <text x="60" y="566" font-size="13.5" fill="#1e293b">· 风浪等级：小风浪 — 忽略；中风浪 — 约 1°/min 左偏；大风浪 — 约 2°/min 左偏（自动舵方式下形成 S 航迹）。</text>
+    <text x="60" y="592" font-size="13.5" fill="#b71c1c">· 未打自动舵时风浪漂移更大（中 6°/min、大 12°/min 左偏，并叠加单侧风浪横向推漂），须人工动舵保持航向。</text>
+  </g>
+</svg>

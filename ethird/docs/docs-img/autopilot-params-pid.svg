@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660"
+     font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <rect x="0" y="0" width="1240" height="660" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 1 自动舵 PID 闭环与 S 航迹整定规律</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">第 3 页「自动舵原理和参数设置」：航向偏差经 PID 与灵敏度运算输出舵角，风浪扰动下形成 S 航迹</text>
+
+  <!-- 闭环框图 -->
+  <g>
+    <rect x="40" y="96" width="1160" height="158" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="122" font-size="15" font-weight="700" fill="#64748b">控制流程</text>
+
+    <rect x="60" y="140" width="120" height="56" rx="9" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.6"/>
+    <text x="120" y="164" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">航向设定</text>
+    <text x="120" y="184" font-size="12" fill="#475569" text-anchor="middle">设定航向</text>
+
+    <circle cx="222" cy="168" r="17" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+    <text x="222" y="174" font-size="18" font-weight="700" fill="#ef6c00" text-anchor="middle">Σ</text>
+    <text x="222" y="146" font-size="11.5" fill="#64748b" text-anchor="middle">− 偏差</text>
+
+    <line x1="180" y1="168" x2="205" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="268" y="132" width="150" height="72" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+    <text x="343" y="154" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">PID 调节</text>
+    <text x="343" y="174" font-size="12.5" fill="#1b5e20" text-anchor="middle">P 比例 · D 微分</text>
+    <text x="343" y="192" font-size="12.5" fill="#1b5e20" text-anchor="middle">I 积分（压舵）</text>
+    <line x1="239" y1="168" x2="264" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="452" y="140" width="140" height="56" rx="9" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+    <text x="522" y="164" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">灵敏度调节</text>
+    <text x="522" y="184" font-size="12" fill="#8d6e00" text-anchor="middle">天气调节 1~10 档</text>
+    <line x1="418" y1="168" x2="448" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="626" y="140" width="120" height="56" rx="9" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.6"/>
+    <text x="686" y="164" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">伺服舵机</text>
+    <text x="686" y="184" font-size="12" fill="#475569" text-anchor="middle">电磁阀→油缸→舵叶</text>
+    <line x1="592" y1="168" x2="622" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="780" y="140" width="120" height="56" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+    <text x="840" y="164" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">船舶</text>
+    <text x="840" y="184" font-size="12" fill="#1b5e20" text-anchor="middle">风浪扰动 → S 航迹</text>
+    <line x1="746" y1="168" x2="776" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="934" y="140" width="120" height="56" rx="9" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6"/>
+    <text x="994" y="164" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">罗经测向</text>
+    <text x="994" y="184" font-size="12" fill="#4527a0" text-anchor="middle">航向反馈</text>
+    <line x1="900" y1="168" x2="930" y2="168" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 反馈线 -->
+    <polyline points="994,196 994,230 222,230 222,190" fill="none" stroke="#5e35b1" stroke-width="2" marker-end="url(#arrPurple)"/>
+    <text x="606" y="222" font-size="12" fill="#5e35b1" text-anchor="middle">航向反馈（比较得航向偏差）</text>
+  </g>
+
+  <!-- 四个要点卡片 -->
+  <g>
+    <rect x="40" y="278" width="280" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="278" width="10" height="162" rx="5" fill="#2e7d32"/>
+    <text x="64" y="310" font-size="17" font-weight="700" fill="#0f172a">比例 Kp</text>
+    <text x="64" y="336" font-size="13.5" fill="#1e293b">按航向偏差成比例给出舵角</text>
+    <text x="64" y="362" font-size="13.5" fill="#1e293b">Kp↑ → 纠偏快、周期短、振幅小</text>
+    <text x="64" y="388" font-size="13.5" fill="#1e293b">Kp 过大 → 舵机频繁动作</text>
+    <text x="64" y="416" font-size="13.5" fill="#b71c1c">纯比例：单侧风浪留有稳态左偏</text>
+  </g>
+  <g>
+    <rect x="336" y="278" width="280" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="336" y="278" width="10" height="162" rx="5" fill="#1e88e5"/>
+    <text x="360" y="310" font-size="17" font-weight="700" fill="#0f172a">微分 Kd</text>
+    <text x="360" y="336" font-size="13.5" fill="#1e293b">按转艏率提前给反向阻尼舵角</text>
+    <text x="360" y="362" font-size="13.5" fill="#1e293b">抑制过冲，S 航迹振幅明显减小</text>
+    <text x="360" y="388" font-size="13.5" fill="#1e293b">Kd=8 优于单纯加大 Kp</text>
+    <text x="360" y="416" font-size="13.5" fill="#b71c1c">不改变稳态，消除不了左偏</text>
+  </g>
+  <g>
+    <rect x="632" y="278" width="280" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="632" y="278" width="10" height="162" rx="5" fill="#f9a825"/>
+    <text x="656" y="310" font-size="17" font-weight="700" fill="#0f172a">积分 Ki（压舵）</text>
+    <text x="656" y="336" font-size="13.5" fill="#1e293b">偏差累积形成固定压舵角</text>
+    <text x="656" y="362" font-size="13.5" fill="#1e293b">抵消单侧风浪的恒值偏航力矩</text>
+    <text x="656" y="388" font-size="13.5" fill="#1e293b">Ki=0.025 → 偏移逐渐消失</text>
+    <text x="656" y="416" font-size="13.5" fill="#1b5e20">平均航向回到设定值</text>
+  </g>
+  <g>
+    <rect x="928" y="278" width="272" height="162" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="928" y="278" width="10" height="162" rx="5" fill="#ef6c00"/>
+    <text x="952" y="310" font-size="17" font-weight="700" fill="#0f172a">天气调节（灵敏度）</text>
+    <text x="952" y="336" font-size="13.5" fill="#1e293b">1~10 档，等效改变偏差灵敏度</text>
+    <text x="952" y="362" font-size="13.5" fill="#1e293b">风浪大 → 调低（如 2 档）</text>
+    <text x="952" y="388" font-size="13.5" fill="#1e293b">滤掉短周期扰动、防止频繁转舵</text>
+    <text x="952" y="416" font-size="13.5" fill="#1b5e20">配合微分阻尼，航迹更平稳</text>
+  </g>
+
+  <!-- 底部 S 航迹对比 -->
+  <g>
+    <rect x="40" y="462" width="1160" height="178" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="494" font-size="16" font-weight="700" fill="#0f172a">S 航迹随参数的典型变化（第 3 页右侧海图，风浪：中）</text>
+
+    <g stroke="#94a3b8" stroke-width="1.2">
+      <line x1="80" y1="516" x2="80" y2="612"/>
+      <line x1="140" y1="516" x2="140" y2="612"/>
+      <line x1="200" y1="516" x2="200" y2="612"/>
+      <line x1="260" y1="516" x2="260" y2="612"/>
+      <line x1="110" y1="512" x2="110" y2="608" stroke="#64748b" stroke-dasharray="4,3"/>
+    </g>
+    <path d="M110,604 C 165,566 55,548 115,524 C 165,506 65,496 105,490" fill="none" stroke="#d32f2f" stroke-width="3"/>
+    <text x="80" y="632" font-size="12.5" font-weight="700" fill="#d32f2f">Kd=0：振幅大、周期长</text>
+
+    <g stroke="#94a3b8" stroke-width="1.2">
+      <line x1="380" y1="516" x2="380" y2="612"/>
+      <line x1="440" y1="516" x2="440" y2="612"/>
+      <line x1="500" y1="516" x2="500" y2="612"/>
+      <line x1="560" y1="516" x2="560" y2="612"/>
+      <line x1="410" y1="512" x2="410" y2="608" stroke="#64748b" stroke-dasharray="4,3"/>
+    </g>
+    <path d="M410,604 C 436,580 384,564 412,546 C 436,530 386,518 408,510" fill="none" stroke="#1e88e5" stroke-width="3"/>
+    <text x="380" y="632" font-size="12.5" font-weight="700" fill="#1e88e5">Kd=8：振幅小、周期短</text>
+
+    <g stroke="#94a3b8" stroke-width="1.2">
+      <line x1="680" y1="516" x2="680" y2="612"/>
+      <line x1="740" y1="516" x2="740" y2="612"/>
+      <line x1="800" y1="516" x2="800" y2="612"/>
+      <line x1="860" y1="516" x2="860" y2="612"/>
+      <line x1="710" y1="512" x2="710" y2="608" stroke="#64748b" stroke-dasharray="4,3"/>
+    </g>
+    <path d="M674,604 C 700,580 648,564 676,546 C 700,530 650,518 672,510" fill="none" stroke="#ef6c00" stroke-width="3"/>
+    <text x="680" y="632" font-size="12.5" font-weight="700" fill="#ef6c00">无积分：航迹整体左偏</text>
+
+    <g stroke="#94a3b8" stroke-width="1.2">
+      <line x1="980" y1="516" x2="980" y2="612"/>
+      <line x1="1040" y1="516" x2="1040" y2="612"/>
+      <line x1="1100" y1="516" x2="1100" y2="612"/>
+      <line x1="1160" y1="516" x2="1160" y2="612"/>
+      <line x1="1010" y1="512" x2="1010" y2="608" stroke="#64748b" stroke-dasharray="4,3"/>
+    </g>
+    <path d="M1010,604 C 1036,580 984,564 1012,546 C 1036,530 986,518 1008,510" fill="none" stroke="#2e7d32" stroke-width="3"/>
+    <text x="980" y="632" font-size="12.5" font-weight="700" fill="#2e7d32">Ki=0.025：偏移消失</text>
+  </g>
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrPurple" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#5e35b1"/>
+    </marker>
+  </defs>
+</svg>
