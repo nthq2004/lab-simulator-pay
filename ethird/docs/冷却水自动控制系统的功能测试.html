@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冷却水自动控制系统的功能测试</title>
+<meta name="description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,冷却水自动控制系统的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="冷却水自动控制系统的功能测试">
+<meta property="og:description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="冷却水自动控制系统的功能测试">
+<meta name="twitter:description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "冷却水自动控制系统的功能测试", "item": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "冷却水自动控制系统的功能测试", "description": "一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…", "url": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/ethird">电子员评估项目</a> › <span>冷却水自动控制系统的功能测试</span></nav>
+  <a class="to-sim" href="../zdh5-5">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>冷却水自动控制系统的功能测试</h1>
+<h2>一、系统组成</h2>
+<p>ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由<strong>低温淡水（LT）回路</strong>和<strong>海水（SW）回路</strong>组成（图 1）。</p>
+<p><img src="docs-img/central-cooling-system.svg" alt="图 1 中央冷却水（ENGARD）自动控制系统组成原理图"></p>
+<ul>
+<li><strong>LT 回路</strong>：2 台低温淡水泵 → 缸套水冷却器、M.E 空冷却器、M.E 滑油冷却器、MISC.、AUX.E 冷却器等用户 → 回水经三通调节阀 V1（旁通口 2～98%）→ 中央冷却器（或旁通）→ 回到泵进口。TT1 测低温淡水温度 T1。</li>
+<li><strong>SW 回路</strong>：海水进口 → 3 台海水泵 → 海水滤器 → 中央冷却器（海水侧）→ TT2 测中央冷却器后海水温度 T2 → 到舷外。</li>
+<li><strong>ENGARD 控制单元</strong>：采集 T1、T2，按设定值 PI 控制 V1 旁通口开度，并按阀位（或 T1）自动增减海水泵流量，同时完成显示、报警与参数整定。</li>
+</ul>
+<h2>二、ENGARD 控制器与操作面板</h2>
+<p>控制器采用比例积分（PI）定值控制，既可自动控制，也可转换为手动控制。海水泵手动时调节阀仍可自动，反之亦然。操作面板如图 2 所示。</p>
+<p><img src="docs-img/central-cooling-engard-panel.jpg" alt="图 2 ENGARD 操作面板"></p>
+<ul>
+<li><strong>显示窗 11</strong>：正常时左边两位显示旁通阀开度（%），右边显示低温淡水温度（℃）；上电自检显示 <code>d PCU</code>。</li>
+<li><strong>指示灯</strong>：LED7 自动模式（绿）；LED6 海水泵手动模式（橙）；LED5 调节阀手动模式（橙）；LED12 备用泵运行（橙）；LED13 主报警（红）；红色排为报警输入指示灯，绿色排为控制输出指示灯。</li>
+<li><strong>按钮 8（模式）</strong>：循环切换 自动 → 海水泵手动 → 调节阀手动 → 自动。</li>
+<li><strong>按钮 9（＋）/ 10（−）</strong>：调节阀手动模式下开大/关小旁通口（升温/降温）；参数整定（P）模式下修改参数值。</li>
+<li><strong>按钮 15（报警复位/试灯）</strong>：短按——依次确认报警、复位报警显示；无报警时显示 F 参数（F0 海水温度；F1～F3 对应海水泵累计运行时间，数值×1000 为小时）；长按 3 s 以上——试灯。</li>
+<li><strong>控制箱模式选择开关 L / P / R</strong>：正常置于 R；置 P 时显示窗显示 P1～P5，按按钮 8 选参数、按钮 9/10 增减数值，改完拨回 R 生效。</li>
+</ul>
+<h2>三、工作原理</h2>
+<ol>
+<li><strong>淡水温度 PI 控制</strong>：偏差 EL＝T1−TL（TL 为设定值 P1，厂家设定 36.0 ℃）。<ul>
+<li>EL＞0（淡水偏热）→ 旁通阀关小，更多淡水流经中央冷却器，T1 下降；</li>
+<li>EL＜0（淡水偏冷）→ 旁通阀开大，经中央冷却器的淡水量减小，T1 回升。
+T1 超过上限 P2（40 ℃）或低于下限 P3（25 ℃）发出越限报警。比例、积分常数由 P4、P5 整定。</li>
+</ul>
+</li>
+<li><strong>海水泵自动切换</strong>：热负荷增大时旁通阀关至下限，ENGARD 自动增开一台海水泵（CHANGE-OVER）；热负荷减小时旁通阀开至上限，自动减停一台海水泵（CHANGE-DOWN）。切换设延时与回差（开度变化 0～5% 或温度偏离 ≤0.5 ℃ 不调节），避免海水泵频繁起停。备用泵（STBY）最后投入，备用泵运行发出 PS 报警。泵起动后规定时间内收不到反馈信号，发海水泵反馈信号故障报警。</li>
+<li><strong>主要过程参数</strong>：P1 温度设定值 36.0 ℃；P2/P3 上、下限报警值 40.0/25.0 ℃；P4 比例常数 1.0；P5 积分常数 8.0；P25～P30 海水泵投入/退出（Off=0 退出）；P31 切换延时 ≥5 min；P32～P37 反馈报警延时 10 s。</li>
+</ol>
+<h2>四、报警与显示</h2>
+<ul>
+<li><strong>过程报警</strong>：T1 淡水高温/低温；TS 中央冷却器后海水温度偏高；PS 备用泵运行；F1 海水泵反馈信号故障。</li>
+<li><strong>功能报警与故障代码</strong>：A1 通信故障；A2 控制单元故障；A3 Program mode 时间太长（&gt;10 min）；A4 电源故障；A5 外部传感器线路故障（A5-10 淡水温度传感器断路、A5-11 调节阀反馈断路、A5-12 海水温度传感器断路）；A6 传感器读数异常（如 A6-1 淡水温度 &lt;0 ℃）。</li>
+<li>报警时 LED2、LED11 闪红，显示报警代码；按按钮 15 确认后常亮，故障消除后再按复位熄灭。出现功能报警时调节阀开度保持原位。多于一个报警时先显示第一个未确认报警。</li>
+</ul>
+<h2>五、功能测试操作要点</h2>
+<ol>
+<li><strong>手动控制</strong>：海水泵面板选项页分别切换 1#～3# 海水泵，电源 ON、转换开关拨 MAN，用起动/停止按钮手动起停；低温淡水泵同样在选项页对 1#/2# 泵操作。备用泵（STBY）手动运行时出现 PS 报警，拨回 AUT 后自动恢复。</li>
+<li><strong>自动控温</strong>：ENGARD 置自动（LED7 亮），在 MIMIC 图调整主机热负荷：负荷增大 → T1 升高 → V1 关小 → 自动增开第 2 台海水泵；负荷减小 → V1 开大 → 自动减泵，T1 回到设定值。</li>
+<li><strong>海水泵自动切换与备用泵</strong>：负荷升至 200% 时备用泵 3# 自动投入，出现 PS 报警；负荷降回 60% 时逐台减泵，PS 报警消失。</li>
+<li><strong>报警/复位/试灯</strong>：通过故障设置注入「2# 海水泵反馈信号故障」（F1）、「低温淡水温度传感器断线」（A5-10），观察显示与指示灯，练习按钮 15 的确认、复位、长按试灯及 F0/F1 显示。</li>
+<li><strong>参数整定</strong>：模式开关拨 P，用按钮 9/10 把 P1 由 36.0 ℃ 调到 38.0 ℃，拨回 R 后 T1 稳定到新设定值。</li>
+</ol>
+<h2>六、故障分析要点</h2>
+<ul>
+<li><strong>淡水温度异常</strong>：检查手动操作、参数 P1/P2/P3、海水与淡水泵流量压力、中央冷却器脏堵、温度传感器及调节阀是否卡死（常见卡在 2～5% 开度）。</li>
+<li><strong>海水泵反馈信号故障</strong>：检查 P25～P30 设置（退出系统的泵应为 Off=0）及泵控制回路。</li>
+<li><strong>备用泵起动 / 备用泵运行报警</strong>：海水泵无反馈信号或备用泵控制电路故障，检查电源与接线。</li>
+<li><strong>TS 中央冷却器后海水温度偏高</strong>：海水流量不足、手动操作海水泵不当或柴油机负荷过高。</li>
+<li><strong>功能故障 A1～A6</strong>：按代码检查通信、控制单元、模式开关、电源、传感器线路及接线校准（A6-3/A6-4 为调节阀反馈 &lt;2%/&gt;98%，A6-7 为阀位校准错误）。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh5-5">冷却水自动控制系统的功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：冷却水自动控制系统的功能测试</footer>
+</body>
+</html>
