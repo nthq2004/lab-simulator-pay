@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <rect width="1000" height="420" fill="#ffffff"/>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1a1a1a; }
+    .t { font-size: 15px; font-weight: bold; }
+    .s { font-size: 12.5px; fill: #444; }
+    .key { fill: #ffffff; stroke: #1f6fb0; stroke-width: 1.8; rx: 5; }
+    .box { fill: #f4f7fa; stroke: #3a6ea5; stroke-width: 1.6; rx: 8; }
+  </style>
+  <defs>
+    <marker id="a3" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5f8f"/>
+    </marker>
+  </defs>
+  <text x="20" y="32" style="font-size:19px;font-weight:bold">OMD-24 调零、报警测试与参数设置</text>
+
+  <!-- 调零 -->
+  <rect class="box" x="20" y="56" width="300" height="336"/>
+  <text class="t" x="34" y="84">一、调零（清水校准）</text>
+  <text class="s" x="34" y="112">1. 点击 OMD 测量池红色手柄</text>
+  <text class="s" x="34" y="132">   切到淡水（清洁水）通道</text>
+  <text class="s" x="34" y="152">   → 控制器先令 23 阀回流</text>
+  <text class="s" x="34" y="172">   → LCD 显示 CLEAN WATER MODE</text>
+  <text class="s" x="34" y="200">2. 读数约 2 s 内降到 0.03～0.05 ppm</text>
+  <text class="s" x="34" y="228">3. 按 OK 自动调零：</text>
+  <text class="s" x="34" y="248">   LCD 显示 ZERO OK，PPM 显示 0.00</text>
+  <text class="s" x="34" y="276">4. 可用 + / − 以 0.01 ppm 步进微调</text>
+  <text class="s" x="34" y="304">   （仅清水通道有效）</text>
+  <text class="s" x="34" y="332">5. 再点红色手柄切回工艺水通道</text>
+  <text class="s" x="34" y="352">   → LCD 显示 PROCESS WATER，</text>
+  <text class="s" x="34" y="372">   → 23 阀按 PPM 值恢复排放/回流</text>
+
+  <!-- TEST -->
+  <rect class="box" x="336" y="56" width="300" height="336"/>
+  <text class="t" x="350" y="84">二、TEST 报警测试</text>
+  <text class="s" x="350" y="112">1. 按 TEST → 进入 SYSTEM TESTS</text>
+  <text class="s" x="350" y="132">   LCD：SYSTEM TESTS / ALARM TEST +/-</text>
+  <text class="s" x="350" y="160">2. 按 + 或 − 启动测试（10 s）</text>
+  <text class="s" x="350" y="180">   LCD：TEST x s 倒计时</text>
+  <text class="s" x="350" y="208">3. 测试期间 AL1、AL2 指示灯点亮</text>
+  <text class="s" x="350" y="236">4. 测试仅检验声光报警回路，</text>
+  <text class="s" x="350" y="256">   不触发 23 阀回流闭锁</text>
+  <text class="s" x="350" y="284">5. 倒计时结束指示灯复位</text>
+  <text class="s" x="350" y="312">6. 按 ESC 退出测试，恢复测量显示</text>
+
+  <!-- 参数设置 -->
+  <rect class="box" x="652" y="56" width="328" height="336"/>
+  <text class="t" x="666" y="84">三、参数设置</text>
+  <rect class="key" x="666" y="96" width="52" height="30"/><text class="t" x="680" y="117">AL1</text>
+  <text class="s" x="728" y="116">AL1 设定：+/− 修改（1～15），OK 确认</text>
+  <rect class="key" x="666" y="132" width="52" height="30"/><text class="t" x="680" y="153">AL2</text>
+  <text class="s" x="728" y="152">AL2 设定：+/− 修改，OK 确认</text>
+  <rect class="key" x="666" y="168" width="52" height="30"/><text class="t" x="680" y="189">SET</text>
+  <text class="s" x="728" y="188">设置菜单：+/− 选项目，OK 进入</text>
+  <text class="s" x="666" y="218">· AL1 SET 12 ppm   · AL1 DELAY 2 s</text>
+  <text class="s" x="666" y="238">· AL2 SET 15 ppm   · AL2 DELAY 10 s</text>
+  <text class="s" x="666" y="258">· OFFSET ±5 ppm（零点偏移）</text>
+  <text class="s" x="666" y="278">· SET DEFAULT 恢复出厂默认</text>
+  <rect class="key" x="666" y="290" width="52" height="30"/><text class="t" x="676" y="311">SYS</text>
+  <text class="s" x="728" y="310">查看系统信息 / 测量池温度</text>
+  <rect class="key" x="666" y="326" width="52" height="30"/><text class="t" x="676" y="347">LOG</text>
+  <text class="s" x="728" y="346">数据记录（15 s 一条，左右翻页）</text>
+  <text class="s" x="666" y="378">默认值：AL1=12 ppm，AL2=15 ppm</text>
+</svg>

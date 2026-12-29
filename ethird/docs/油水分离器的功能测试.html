@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油水分离器的功能测试</title>
+<meta name="description" content="油水分离器是船舶机舱含油污水处理装置，用于把舱底水中的油份分离出来，使排放水的含油量满足 MARPOL 附则 I 规定的 ≤ 15 ppm。本仿真系统按 RWO SKIT/S-DEB 油水分离器与 DECKMA OMD-24 型 15 ppm 油份浓度计建模，…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%B2%B9%E6%B0%B4%E5%88%86%E7%A6%BB%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,油水分离器的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="油水分离器的功能测试">
+<meta property="og:description" content="油水分离器是船舶机舱含油污水处理装置，用于把舱底水中的油份分离出来，使排放水的含油量满足 MARPOL 附则 I 规定的 ≤ 15 ppm。本仿真系统按 RWO SKIT/S-DEB 油水分离器与 DECKMA OMD-24 型 15 ppm 油份浓度计建模，…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%B2%B9%E6%B0%B4%E5%88%86%E7%A6%BB%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="油水分离器的功能测试">
+<meta name="twitter:description" content="油水分离器是船舶机舱含油污水处理装置，用于把舱底水中的油份分离出来，使排放水的含油量满足 MARPOL 附则 I 规定的 ≤ 15 ppm。本仿真系统按 RWO SKIT/S-DEB 油水分离器与 DECKMA OMD-24 型 15 ppm 油份浓度计建模，…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "油水分离器的功能测试", "item": "https://wangaijun.click/ethird/docs/%E6%B2%B9%E6%B0%B4%E5%88%86%E7%A6%BB%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "油水分离器的功能测试", "description": "油水分离器是船舶机舱含油污水处理装置，用于把舱底水中的油份分离出来，使排放水的含油量满足 MARPOL 附则 I 规定的 ≤ 15 ppm。本仿真系统按 RWO SKIT/S-DEB 油水分离器与 DECKMA OMD-24 型 15 ppm 油份浓度计建模，…", "url": "https://wangaijun.click/ethird/docs/%E6%B2%B9%E6%B0%B4%E5%88%86%E7%A6%BB%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/ethird">电子员评估项目</a> › <span>油水分离器的功能测试</span></nav>
+  <a class="to-sim" href="../zdh5-4-2">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>油水分离器的功能测试</h1>
+<p>油水分离器是船舶机舱含油污水处理装置，用于把舱底水中的油份分离出来，使排放水的含油量满足 MARPOL 附则 I 规定的 <strong>≤ 15 ppm</strong>。本仿真系统按 RWO SKIT/S-DEB 油水分离器与 DECKMA OMD-24 型 15 ppm 油份浓度计建模，操作画面由「油水分离器 MIMIC 图」和「OMD-24 + RWO 控制器面板」两部分组成。</p>
+<p><img src="docs-img/oily-water-separator-composition.svg" alt="图 1 油水分离器组成原理图"></p>
+<h2>一、油水分离器的组成和工作原理</h2>
+<p><strong>主要组成</strong></p>
+<ul>
+<li><strong>一级分离柜（Bilge Separator）</strong>：重力分离筒，顶部设有集油腔、油水界面检测电极，中部设水接触电极，底部装电加热器。</li>
+<li><strong>分离泵</strong>：单螺杆容积式泵，把分离后的水加压送往二级处理单元。</li>
+<li><strong>二级吸附器（Adsorber）</strong>：内置聚合滤芯，靠聚结与吸附去除水中的微小油滴。</li>
+<li><strong>阀组</strong>：气动排油阀 4（集油 → 污油柜）、淡水进口气动阀 15、反冲洗排水阀 5、三通旁通阀 58（旁通 / 经吸附器）、三通取样阀 57（取 α 样 / β 样）、气动三通折流阀 23（排舷外 / 回舱底水柜）；另有吸入、排放、污油柜、放气、取样等手动截止阀及若干单向阀。</li>
+<li><strong>淡水系统</strong>：来自淡水柜（F.W. HYD. UNIT），供起动注水、反冲洗与 OMD 测量池清洗。</li>
+<li><strong>控制空气</strong>：6～8 bar 压缩空气经电磁阀驱动气动阀 4、15、23。</li>
+<li><strong>OMD-24 油份浓度计</strong>：测量池、采样切换手柄及显示报警单元。</li>
+</ul>
+<p><strong>工作原理</strong>（油水分离 → 吸附净化 → 在线监测）</p>
+<ol>
+<li>舱底水经吸入阀和单向阀进入一级分离柜，利用<strong>油、水密度差</strong>进行重力分离：粗大油滴上浮到柜顶集油腔，水沉到柜下部。</li>
+<li>水接触电极检测到水（导电）后转入正常分离，<strong>分离泵</strong>起动；<strong>电加热器</strong>把油水加热到 60～75 ℃，降低油的粘度、提高分离效果。</li>
+<li>分离后的水经泵送往<strong>二级吸附器</strong>（聚合滤芯聚结并吸附剩余微小油滴），处理水再送 OMD-24 测量池。</li>
+<li>集油腔油层达到油位检测器（油水界面电极）设定的阈值时，系统转入<strong>自动排油</strong>：开排油阀 4，污油排入污油柜。</li>
+<li>排放去向由三通折流阀 23 决定：处理水含油量合格时排舷外；超标或取样、清洗时切回舱底水储存柜再循环（闭锁，需排故后确认解除）。</li>
+</ol>
+<h2>二、15 ppm 检测装置的工作原理</h2>
+<p>OMD-24 为光学式油份浓度计，量程 0～30 ppm，测量原理如下：</p>
+<ol>
+<li><strong>光学测量池</strong>：水样连续流过测量池（玻璃测量管）。光源发出的光穿过水样，水中的油滴对光产生吸收/散射，使到达光电接收器的光强减弱；接收信号经电路换算为油份浓度（ppm）并在液晶屏显示。</li>
+<li><strong>测量池无水（空气）报警</strong>：测量管中若无水或吸入空气，光路状态与含油时相似，仪表按油份报警处理（&quot;monitor reacts to air with an alarm&quot;）。本仿真中上电待机时测量池保持满水，读数为清水基准约 0.05 ppm。</li>
+<li><strong>两级报警与延时</strong>：<ul>
+<li><strong>AL1（一级报警，默认 12 ppm，延时 2 s）</strong>——对应一级出水（吸附器前样点 α）。α 超过 AL1 设定值时，三通旁通阀 58 切到&quot;经吸附器&quot;，取样阀 57 同步切到 β 样点；低于 AL1 时旁通吸附器。</li>
+<li><strong>AL2（二级报警，默认 15 ppm，延时 10 s）</strong>——对应最终出水（吸附器后样点 β）。β 超过 AL2 时，AL2 报警动作并驱动三通折流阀 23 把水送回舱底水柜，同时闭锁回流。</li>
+<li>超限后指示灯<strong>先闪烁</strong>，达到延时时间后<strong>常亮</strong>；延时内读数回落则不报警。读数回落须低于设定值并越过回差才消警。</li>
+</ul>
+</li>
+<li><strong>取样回路</strong>：经吸附器运行时，每 5 min 自动切换取一次 α 样（持续 4 s），取样期间 23 阀回流，避免未处理水排出。</li>
+<li><strong>测量池清洗与自检</strong>：点击测量池左下角的<strong>红色手柄</strong>可在&quot;工艺水 ⇄ 淡水（清洁水）&quot;通道间切换。控制器会先发出回流指令（23 阀断电回流），淡水进入测量池后读数约 2 s 内降到 0.03～0.05 ppm，用于人工校验与调零；切回工艺水通道后由 PPM 值重新判断排放或回流。</li>
+</ol>
+<h2>三、油水分离器的起动步骤和时序</h2>
+<p><img src="docs-img/oily-water-separator-sequence.svg" alt="图 2 起动步骤与时序"></p>
+<ol>
+<li><strong>准备与上电</strong>：确认淡水进口阀、控制空气阀、吸入阀、舷外排放阀打开，将左上手动三通阀打到排舷外；MAIN SWITCH 打到 ON，RWO 控制器与 OMD-24 上电并自检（显示 RWO Water Technology / Version 1.8，约 1.6 s）。</li>
+<li><strong>选择运行方式</strong>：HAND-0-AUTO 转换开关转到 <strong>AUTO</strong>。AUTO 下泵的起停只取决于<strong>舱底水储存柜液位</strong>：液位高于 50 % 自动起动，低于 40 % 自动停止（仿真默认液位 70 %，运行时以 <strong>1 %/min</strong> 下降，约 30 min 才降到 40 %）；HAND 为手动运行，0 为停机待机。</li>
+<li><strong>注水排气（约 10 s）</strong>：阀 15、阀 4 打开、泵停，淡水注入分离器并把空气从顶部排出（STATUS 红，OIL DISCHARGE）。水到达水接触电极后本阶段结束。</li>
+<li><strong>一级反冲洗（约 10 s）</strong>：阀 5、阀 15 打开，阀 4 关闭，泵与加热器停止，冲洗分离柜内壁（STATUS 橙，FLUSHING）。</li>
+<li><strong>正常分离排水（WATER DISCHARGE）</strong>：阀 4/5/15 全关，分离泵启动，HEATER 开关打到 ON 后加热器投入，温度升至 60～75 ℃（控制器按温控指令加热，STATUS 绿）。58/57 阀按 AL1 自动切换吸附器，23 阀按 AL2 决定排放或回流。</li>
+<li><strong>自动排油</strong>：一级分离柜集油约 120 s 达到排油阈值 → 阀 4、阀 15 打开，泵与加热器停止，污油排往污油柜（约 10 s），排完进入一级反冲洗，再回到正常分离排水，如此循环。</li>
+<li><strong>停机</strong>：把手柄转到 0（或 AUTO 下液位低于 40 %）→ 泵停、阀全关、23 阀回流，控制器进入 STAND BY；停用期间装置保持满水。</li>
+</ol>
+<h2>四、OMD-24 的调零、测试和参数设置</h2>
+<p><img src="docs-img/oily-water-separator-omd24.svg" alt="图 3 OMD-24 调零、测试与参数设置"></p>
+<p><strong>面板按键</strong>：<code>ESC</code>、<code>−</code>、<code>+</code>、<code>OK</code>、<code>TEST</code>、<code>SET</code>、<code>ON</code>、<code>AL1</code>、<code>AL2</code>、<code>SYS</code>、<code>LOG</code> 及左右、快进、快退翻页键。</p>
+<p><strong>1. 调零（清水校准）</strong></p>
+<ul>
+<li>点击 OMD 测量池左下角的红色手柄，切到<strong>淡水（清洁水）通道</strong>；控制器先令 23 阀回流，LCD 显示 <code>CLEAN WATER MODE</code>。</li>
+<li>清水读数约 2 s 内降到 0.03～0.05 ppm（略有波动）。若读数不为 0，按 <strong>OK</strong> 自动调零：零点偏移（OFFSET）自动补偿，LCD 显示 <code>ZERO OK</code>，PPM 显示 0.00。</li>
+<li>也可用 <strong>+ / −</strong> 以 0.01 ppm 步进手动微调零点；非清水通道按 OK / + / − 会显示 <code>ZERO ERROR / CLEAN WATER ONLY</code>，不会改动零点。</li>
+<li>调零完成后再次点击红色手柄切回工艺水通道（LCD 显示 <code>PROCESS WATER</code>），仪表恢复工艺水测量，23 阀按 PPM 值重新判断排放/回流。</li>
+</ul>
+<p><strong>2. 报警测试（TEST）</strong></p>
+<ul>
+<li>按 <strong>TEST</strong> 进入 <code>SYSTEM TESTS</code> 画面（LCD：<code>ALARM TEST +/-</code>）。</li>
+<li>按 <strong>+</strong>（或 <strong>−</strong>）启动测试，倒计时 10 s，期间 <strong>AL1、AL2 指示灯同时点亮</strong>，用于检验显示与报警回路；测试不会触发 23 阀回流闭锁。</li>
+<li>倒计时结束指示灯自动复位，按 <strong>ESC</strong> 退出测试、恢复正常测量显示。</li>
+</ul>
+<p><strong>3. 参数设置</strong></p>
+<ul>
+<li>按 <strong>AL1</strong> / <strong>AL2</strong> 直接进入设定画面，用 <strong>+ / −</strong> 修改设定值（1～15 ppm），按 <strong>OK</strong> 确认。AL1 是吸附器切换阈值（默认 12 ppm），AL2 是排放限值报警阈值（默认 15 ppm）。</li>
+<li>按 <strong>SET</strong> 进入设置菜单，用 <strong>+ / −</strong> 选择项目、<strong>OK</strong> 进入编辑：<ul>
+<li><code>AL1 SET</code> 12 ppm、<code>AL1 DELAY</code> 2 s；</li>
+<li><code>AL2 SET</code> 15 ppm、<code>AL2 DELAY</code> 10 s；</li>
+<li><code>OFFSET</code> ±5 ppm（零点偏移）；</li>
+<li><code>SET DEFAULT</code> 恢复出厂默认值。</li>
+</ul>
+</li>
+<li>按 <strong>SYS</strong> 查看系统信息（型号 OMD-24、序列号、测量池温度/状态）；按 <strong>LOG</strong> 查看数据记录（每 15 s 记录一次 ppm 与报警状态，用左右键翻页）。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh5-4-2">油水分离器的功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：油水分离器的功能测试</footer>
+</body>
+</html>

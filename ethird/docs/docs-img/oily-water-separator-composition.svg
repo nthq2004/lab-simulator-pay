@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560">
+  <rect width="1060" height="560" fill="#ffffff"/>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1a1a1a; }
+    .t { font-size: 15px; }
+    .s { font-size: 13px; fill: #555; }
+    .box { fill: #f4f7fa; stroke: #3a6ea5; stroke-width: 1.6; rx: 8; }
+    .tank { fill: #eaf3fb; stroke: #2f6fa8; stroke-width: 1.8; rx: 6; }
+    .oil { fill: #f6d7a0; stroke: #b9852b; stroke-width: 1.4; rx: 6; }
+    .valve { fill: #e3f5e6; stroke: #2e8b45; stroke-width: 1.6; }
+    .line { stroke: #33608c; stroke-width: 2.4; fill: none; marker-end: url(#arr); }
+    .thin { stroke: #7fa7cc; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#33608c"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="32" style="font-size:19px;font-weight:bold">油水分离器（RWO SKIT/S-DEB + OMD-24）组成原理</text>
+  <text class="s" x="20" y="58">淡水（F.W. HYD. UNIT）经手动截止阀、单向阀、气动阀 15 进入分离柜</text>
+
+  <!-- 舱底水储存柜 -->
+  <rect class="tank" x="20" y="210" width="130" height="190"/>
+  <rect x="24" y="250" width="122" height="146" fill="#bfe0f7" rx="4"/>
+  <text class="t" x="32" y="200">舱底水储存柜</text>
+  <text class="s" x="34" y="268">液位 70%</text>
+  <text class="s" x="34" y="288">1%/min 下降</text>
+  <text class="s" x="34" y="308">高于 50% 起动</text>
+  <text class="s" x="34" y="328">低于 40% 停止</text>
+  <text class="s" x="34" y="348">AUTO 液位控制</text>
+
+  <!-- 吸入管路阀组 -->
+  <line class="line" x1="150" y1="292" x2="224" y2="292"/>
+  <rect class="valve" x="160" y="277" width="14" height="30" rx="3"/>
+  <text class="s" x="154" y="262">吸入手动阀</text>
+  <text class="s" x="154" y="332">入口单向阀</text>
+
+  <!-- 一级分离柜 -->
+  <rect class="tank" x="224" y="150" width="196" height="320"/>
+  <rect class="oil" x="228" y="154" width="188" height="50"/>
+  <text class="s" x="236" y="176">顶部集油层（油水界面电极）</text>
+  <text class="s" x="236" y="196">达阈值 → 自动排油</text>
+  <text class="s" x="236" y="232">水相（水接触电极）</text>
+  <line x1="236" y1="262" x2="404" y2="262" stroke="#d9822b" stroke-width="3"/>
+  <text class="s" x="236" y="288">电加热器 60～75 ℃</text>
+  <text class="t" x="284" y="360">一级分离柜</text>
+  <text class="s" x="236" y="396">重力分离 · 油上浮 / 水下沉</text>
+  <text class="s" x="236" y="420">集油达阈值 → 自动排油</text>
+
+  <!-- 淡水入口 15 -->
+  <rect class="valve" x="250" y="72" width="130" height="42"/>
+  <text class="t" x="262" y="99">淡水柜 → 阀 15</text>
+  <line class="line" x1="315" y1="114" x2="315" y2="150"/>
+
+  <!-- 反冲洗排水阀 5 -->
+  <rect class="valve" x="410" y="72" width="110" height="42"/>
+  <text class="s" x="420" y="98">反冲洗阀 5</text>
+  <line class="thin" x1="440" y1="114" x2="410" y2="150"/>
+
+  <!-- 控制空气 -->
+  <rect class="box" x="560" y="66" width="210" height="52"/>
+  <text class="s" x="570" y="88">控制空气 6～8 bar（电磁阀）</text>
+  <text class="s" x="570" y="108">驱动气动阀 4 / 15 / 23</text>
+
+  <!-- 排油阀 4 → 污油柜 -->
+  <line class="line" x1="420" y1="200" x2="446" y2="200"/>
+  <rect class="oil" x="446" y="178" width="112" height="44"/>
+  <text class="t" x="458" y="206">排油阀 4</text>
+  <line class="line" x1="558" y1="200" x2="600" y2="200"/>
+  <rect class="oil" x="600" y="164" width="104" height="76"/>
+  <text class="t" x="618" y="194">污油柜</text>
+  <text class="s" x="612" y="218">收集污油</text>
+
+  <!-- 分离泵 -->
+  <line class="line" x1="420" y1="320" x2="446" y2="320"/>
+  <rect class="box" x="446" y="286" width="104" height="70"/>
+  <text class="t" x="468" y="318">分离泵</text>
+  <text class="s" x="460" y="340">单螺杆容积泵</text>
+
+  <!-- 58 / 57 -->
+  <rect class="valve" x="586" y="250" width="126" height="34"/>
+  <text class="s" x="594" y="273">三通阀 58（旁通）</text>
+  <rect class="valve" x="586" y="300" width="126" height="34"/>
+  <text class="s" x="594" y="323">三通阀 57（取样）</text>
+  <line class="line" x1="550" y1="306" x2="584" y2="270"/>
+
+  <!-- 吸附器 -->
+  <rect class="tank" x="740" y="232" width="160" height="160"/>
+  <text class="t" x="768" y="268">二级吸附器</text>
+  <text class="s" x="752" y="296">聚合滤芯（聚结+吸附）</text>
+  <text class="s" x="756" y="318">α 进口 / β 出口</text>
+  <text class="s" x="756" y="342">α &gt; AL1 时投入</text>
+  <text class="s" x="756" y="366">β &gt; AL2 时回流</text>
+  <line class="line" x1="712" y1="267" x2="738" y2="267"/>
+  <line class="line" x1="712" y1="317" x2="738" y2="317"/>
+
+  <!-- 23 阀 -->
+  <rect class="valve" x="740" y="432" width="126" height="40"/>
+  <text class="t" x="750" y="458">三通折流阀 23</text>
+  <line class="line" x1="820" y1="392" x2="820" y2="430"/>
+
+  <!-- OMD-24 测量池 -->
+  <rect class="box" x="920" y="258" width="100" height="90"/>
+  <text class="t" x="936" y="290">OMD-24</text>
+  <text class="s" x="932" y="312">测量池</text>
+  <text class="s" x="932" y="332">AL1 / AL2</text>
+  <line class="line" x1="900" y1="300" x2="918" y2="300"/>
+
+  <!-- 舷外 / 回流 -->
+  <line class="line" x1="866" y1="452" x2="930" y2="452"/>
+  <text class="t" x="940" y="448">舷外排放</text>
+  <text class="s" x="940" y="468">（ppm ≤ 15）</text>
+  <line class="thin" x1="740" y1="452" x2="630" y2="452"/>
+  <text class="s" x="730" y="446" text-anchor="end">回流舱底水柜（ppm &gt; 15 或取样 / 清洗）</text>
+</svg>
