@@ -1,101 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Arial, 'Microsoft YaHei', sans-serif">
-  <rect width="960" height="560" fill="#ffffff"/>
-  <text x="20" y="30" font-size="20" font-weight="bold" fill="#0b3d91">中央冷却水（ENGARD）自动控制系统组成原理图</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7fd0"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e96"/>
+    </marker>
+    <marker id="arrCtrl" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#0b3d91"/>
+    </marker>
+    <marker id="arrBrown" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a4d00"/>
+    </marker>
+  </defs>
 
-  <!-- ===== LT 回路（低温淡水，蓝） ===== -->
-  <g fill="none" stroke="#2f7fd0" stroke-width="4" stroke-linecap="round">
-    <line x1="200" y1="94" x2="200" y2="238"/>
-    <line x1="400" y1="94" x2="400" y2="238"/>
-    <path d="M 128 470 L 128 94 L 200 94"/>
-    <path d="M 400 238 L 400 330 L 502 330"/>
-    <line x1="538" y1="330" x2="570" y2="330"/>
-    <path d="M 520 348 L 520 390 L 545 390"/>
-    <path d="M 640 358 L 640 390 L 545 390"/>
-    <path d="M 545 390 L 545 470 L 237 470"/>
-  </g>
+  <rect width="1160" height="760" fill="#ffffff"/>
+  <text x="20" y="34" font-size="21" font-weight="bold" fill="#0b3d91">中央冷却水（ENGARD）自动控制系统组成原理图</text>
 
-  <!-- LT 用户冷却器 -->
-  <g fill="#eef3f7" stroke="#2b2b2b" stroke-width="1.8">
-    <rect x="200" y="80" width="200" height="28" rx="3"/>
-    <rect x="200" y="116" width="200" height="28" rx="3"/>
-    <rect x="200" y="152" width="200" height="28" rx="3"/>
-    <rect x="200" y="188" width="200" height="28" rx="3"/>
-    <rect x="200" y="224" width="200" height="28" rx="3"/>
-  </g>
-  <g font-size="13" fill="#111111" text-anchor="middle">
-    <text x="300" y="99">缸套水冷却器</text>
-    <text x="300" y="135">M.E 空冷器</text>
-    <text x="300" y="171">M.E 滑油冷却器</text>
-    <text x="300" y="207">MISC.</text>
-    <text x="300" y="243">AUX. E. 冷却器</text>
-  </g>
+  <!-- 分区标题 -->
+  <text x="40" y="78" font-size="18" font-weight="bold" fill="#0b3d91">LT 低温淡水回路</text>
+  <text x="700" y="78" font-size="18" font-weight="bold" fill="#0f6f69">SW 海水回路</text>
 
-  <!-- 低温淡水泵 -->
-  <g>
-    <circle cx="150" cy="470" r="22" fill="#eaf6ff" stroke="#1f5fa8" stroke-width="2.5"/>
-    <polygon points="138,470 158,460 158,480" fill="#1f5fa8"/>
-    <circle cx="215" cy="470" r="22" fill="#eaf6ff" stroke="#1f5fa8" stroke-width="2.5"/>
-    <polygon points="203,470 223,460 223,480" fill="#1f5fa8"/>
-    <text x="150" y="510" font-size="13" fill="#0b3d91" font-weight="bold" text-anchor="middle">1#/2# 低温淡水泵</text>
-  </g>
+  <!-- ═══════ LT 回路 ═══════ -->
+  <!-- 冷却用户 -->
+  <rect x="40" y="100" width="330" height="96" rx="8" fill="#f2f8ff" stroke="#2f7fd0" stroke-width="2.2"/>
+  <text x="205" y="127" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b3d91">低温淡水冷却用户</text>
+  <text x="205" y="152" text-anchor="middle" font-size="13" fill="#173d6b">缸套水冷却器 / M.E 空气冷却器</text>
+  <text x="205" y="176" text-anchor="middle" font-size="13" fill="#173d6b">M.E 滑油冷却器 / AUX.E. 冷却器</text>
+
+  <line x1="205" y1="196" x2="205" y2="219" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
 
   <!-- TT1 -->
-  <circle cx="444" cy="330" r="13" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
-  <text x="444" y="362" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">TT1（T1）</text>
+  <rect x="75" y="225" width="260" height="62" rx="8" fill="#ffffff" stroke="#b34a4a" stroke-width="2.2"/>
+  <text x="205" y="251" text-anchor="middle" font-size="15" font-weight="bold" fill="#8e1616">TT1 温度传感器（测得 T1）</text>
+  <text x="205" y="273" text-anchor="middle" font-size="12.5" fill="#6b3b3b">装在低温淡水回水总管上</text>
 
-  <!-- 三通调节阀 V1 -->
-  <circle cx="520" cy="330" r="18" fill="#ffffff" stroke="#8a4b00" stroke-width="2.5"/>
-  <polygon points="526,320 546,330 526,340" fill="#cfe8f7" stroke="#8a4b00" stroke-width="1.5"/>
-  <polygon points="510,340 530,340 520,356" fill="#ffe3b0" stroke="#8a4b00" stroke-width="1.5"/>
-  <text x="505" y="382" font-size="12" fill="#8a4b00" font-weight="bold" text-anchor="end">V1 三通调节阀（旁通口 2～98%）</text>
+  <line x1="205" y1="287" x2="205" y2="313" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
 
-  <!-- 中央冷却器 -->
-  <rect x="570" y="302" width="190" height="56" rx="4" fill="#eef2f5" stroke="#2b2b2b" stroke-width="2.4"/>
-  <polyline points="584,330 600,316 616,334 632,316 648,334 664,316 680,334 696,316 712,334 728,320 744,328" fill="none" stroke="#2b2b2b" stroke-width="2"/>
-  <text x="665" y="352" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">中央冷却器</text>
+  <!-- V1 -->
+  <rect x="55" y="318" width="300" height="78" rx="8" fill="#fff8ec" stroke="#c05600" stroke-width="2.2"/>
+  <text x="205" y="345" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#8a3d00">三通调节阀 V1</text>
+  <text x="205" y="368" text-anchor="middle" font-size="13" fill="#8a3d00">旁通口开度 2%~98%</text>
+  <text x="205" y="387" text-anchor="middle" font-size="12" fill="#8a3d00">一路旁通 · 一路经中央冷却器</text>
 
-  <!-- ===== SW 回路（海水，青） ===== -->
-  <g fill="none" stroke="#1f9e96" stroke-width="4" stroke-linecap="round">
-    <path d="M 874 470 L 668 470 L 668 430"/>
-    <path d="M 668 400 L 668 358"/>
-    <path d="M 740 302 L 740 210 L 850 210"/>
-  </g>
-  <!-- 海水进口 -->
-  <circle cx="900" cy="470" r="26" fill="#ffffff" stroke="#0f6f69" stroke-width="2.5"/>
-  <text x="900" y="466" font-size="13" font-weight="bold" fill="#0f6f69" text-anchor="middle">海水</text>
-  <text x="900" y="483" font-size="13" font-weight="bold" fill="#0f6f69" text-anchor="middle">进口</text>
-  <!-- 1#~3# 海水泵 -->
-  <g>
-    <circle cx="810" cy="470" r="22" fill="#e8faf8" stroke="#0f6f69" stroke-width="2.5"/>
-    <polygon points="798,470 818,460 818,480" fill="#0f6f69"/>
-    <circle cx="750" cy="470" r="22" fill="#e8faf8" stroke="#0f6f69" stroke-width="2.5"/>
-    <polygon points="738,470 758,460 758,480" fill="#0f6f69"/>
-    <circle cx="690" cy="470" r="22" fill="#e8faf8" stroke="#0f6f69" stroke-width="2.5"/>
-    <polygon points="678,470 698,460 698,480" fill="#0f6f69"/>
-    <text x="740" y="510" font-size="13" fill="#0f6f69" font-weight="bold" text-anchor="middle">1#～3# 海水泵</text>
-  </g>
-  <!-- 海水滤器 -->
-  <rect x="620" y="400" width="96" height="30" fill="#e8f4f3" stroke="#0f6f69" stroke-width="1.6"/>
-  <text x="668" y="420" font-size="11.5" fill="#0f6f69" text-anchor="middle">海水滤器（双联）</text>
-  <!-- TT2 与到舷外 -->
-  <circle cx="740" cy="250" r="13" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
-  <text x="722" y="254" font-size="12" font-weight="bold" fill="#0f6f69" text-anchor="end">TT2（T2）</text>
-  <polygon points="850,202 872,210 850,218" fill="#1f9e96"/>
-  <text x="880" y="215" font-size="13" fill="#0f6f69" font-weight="bold">到舷外</text>
+  <!-- V1 两条支路 -->
+  <line x1="150" y1="396" x2="150" y2="421" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <line x1="280" y1="396" x2="280" y2="421" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
 
-  <!-- ===== ENGARD 控制单元 ===== -->
-  <rect x="690" y="36" width="246" height="90" rx="6" fill="#f3f7fb" stroke="#0b3d91" stroke-width="2.4"/>
-  <text x="813" y="64" font-size="15" font-weight="bold" fill="#0b3d91" text-anchor="middle">ENGARD</text>
-  <text x="813" y="86" font-size="13" fill="#0b3d91" text-anchor="middle">控制单元（PI 定值控制）</text>
-  <text x="813" y="108" font-size="11" fill="#455a64" text-anchor="middle">设定值 P1 / 阀位 % / 淡水温度 ℃</text>
+  <rect x="55" y="425" width="190" height="60" rx="8" fill="#fff8ec" stroke="#c05600" stroke-width="2"/>
+  <text x="150" y="450" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a3d00">旁通支路</text>
+  <text x="150" y="471" text-anchor="middle" font-size="12.5" fill="#8a3d00">不经中央冷却器</text>
+
+  <rect x="255" y="425" width="250" height="60" rx="8" fill="#eef7ff" stroke="#2f7fd0" stroke-width="2"/>
+  <text x="380" y="450" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b3d91">中央冷却器（LT 侧）</text>
+  <text x="380" y="471" text-anchor="middle" font-size="12.5" fill="#173d6b">被海水冷却降温</text>
+
+  <!-- 两路汇合 → 淡水泵 -->
+  <line x1="150" y1="485" x2="150" y2="510" stroke="#2f7fd0" stroke-width="3.2"/>
+  <line x1="380" y1="485" x2="380" y2="510" stroke="#2f7fd0" stroke-width="3.2"/>
+  <line x1="150" y1="510" x2="380" y2="510" stroke="#2f7fd0" stroke-width="3.2"/>
+  <line x1="265" y1="510" x2="265" y2="532" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+
+  <!-- 低温淡水泵 -->
+  <rect x="90" y="535" width="350" height="68" rx="8" fill="#eaf6ff" stroke="#1f5fa8" stroke-width="2.2"/>
+  <text x="265" y="562" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0b3d91">1# / 2# 低温淡水泵</text>
+  <text x="265" y="586" text-anchor="middle" font-size="12.5" fill="#173d6b">一用一备（本仿真 2# 为备用泵）</text>
+
+  <!-- 低温淡水供水回冷却用户（左侧回路） -->
+  <polyline points="90,569 16,569 16,148 37,148" fill="none" stroke="#2f7fd0" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <text x="32" y="360" font-size="12" fill="#2f7fd0" transform="rotate(-90 32 360)" text-anchor="middle">低温淡水供水</text>
+
+  <!-- ═══════ SW 回路 ═══════ -->
+  <rect x="700" y="100" width="220" height="54" rx="8" fill="#ffffff" stroke="#1f9e96" stroke-width="2.2"/>
+  <text x="810" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f6f69">海水进口（舷外）</text>
+  <line x1="810" y1="154" x2="810" y2="180" stroke="#1f9e96" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+
+  <rect x="700" y="185" width="220" height="50" rx="8" fill="#f0fbfa" stroke="#1f9e96" stroke-width="2"/>
+  <text x="810" y="216" text-anchor="middle" font-size="14.5" fill="#0f6f69">海水滤器</text>
+  <line x1="810" y1="235" x2="810" y2="262" stroke="#1f9e96" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+
+  <rect x="700" y="268" width="220" height="66" rx="8" fill="#e8faf8" stroke="#0f6f69" stroke-width="2.2"/>
+  <text x="810" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f6f69">1# ~ 3# 海水泵</text>
+  <text x="810" y="317" text-anchor="middle" font-size="12.5" fill="#0f6f69">A / B(C) / D(E)</text>
+  <line x1="810" y1="334" x2="810" y2="415" stroke="#1f9e96" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+
+  <rect x="690" y="420" width="310" height="70" rx="8" fill="#eef7ff" stroke="#0f6f69" stroke-width="2.2"/>
+  <text x="845" y="448" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b3d91">中央冷却器（SW 侧）</text>
+  <text x="845" y="471" text-anchor="middle" font-size="12.5" fill="#0f6f69">吸收低温淡水的热量</text>
+
+  <line x1="845" y1="490" x2="845" y2="511" stroke="#1f9e96" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+
+  <!-- TT2 -->
+  <rect x="720" y="515" width="250" height="58" rx="8" fill="#ffffff" stroke="#b34a4a" stroke-width="2.2"/>
+  <text x="845" y="540" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#8e1616">TT2 温度传感器</text>
+  <text x="845" y="561" text-anchor="middle" font-size="12.5" fill="#6b3b3b">测得中央冷却器后海水温度 T2</text>
+
+  <line x1="970" y1="544" x2="1020" y2="544" stroke="#1f9e96" stroke-width="3.2" marker-end="url(#arrTeal)"/>
+  <text x="1028" y="549" font-size="15" font-weight="bold" fill="#0f6f69">到舷外</text>
+
+  <!-- LT 与 SW 在中央冷却器换热 -->
+  <line x1="508" y1="455" x2="687" y2="455" stroke="#8a4d00" stroke-width="2.6" stroke-dasharray="7 5" marker-start="url(#arrBrown)" marker-end="url(#arrBrown)"/>
+  <text x="598" y="443" text-anchor="middle" font-size="13" font-weight="bold" fill="#8a4d00">换热 Q</text>
+
+  <!-- ═══════ ENGARD 控制单元 ═══════ -->
+  <rect x="455" y="100" width="215" height="96" rx="8" fill="#f3f7fb" stroke="#0b3d91" stroke-width="2.4"/>
+  <text x="562" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#0b3d91">ENGARD 控制单元</text>
+  <text x="562" y="146" text-anchor="middle" font-size="12.5" fill="#0b3d91">PI 定值控制（设定值 P1）</text>
+  <text x="562" y="164" text-anchor="middle" font-size="12" fill="#455a64">输出：V1 阀位 / 海水泵调度</text>
+  <text x="562" y="182" text-anchor="middle" font-size="12" fill="#455a64">显示 · 报警 · 参数整定</text>
+
   <!-- 控制/测量信号（虚线） -->
-  <g stroke="#0b3d91" stroke-width="1.8" stroke-dasharray="6 4" fill="none">
-    <path d="M 700 126 L 700 200 L 444 200 L 444 308"/>
-    <path d="M 520 200 L 520 302"/>
-  </g>
-  <polygon points="437,304 451,304 444,316" fill="#0b3d91"/>
-  <polygon points="513,296 527,296 520,308" fill="#0b3d91"/>
-  <text x="716" y="146" font-size="10.5" fill="#6b7280">虚线——ENGARD 控制 / 测量信号</text>
+  <polyline points="335,256 400,256 400,172 452,172" fill="none" stroke="#0b3d91" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arrCtrl)"/>
+  <text x="342" y="250" font-size="12" fill="#0b3d91">T1 测量</text>
 
-  <text x="20" y="540" font-size="11" fill="#607d8b">LT＝低温淡水回路　SW＝海水回路　ENGARD 按 TT1 温度 PI 调节 V1，并按 V1 阀位自动增减海水泵流量</text>
+  <polyline points="470,196 470,340 358,340" fill="none" stroke="#0b3d91" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arrCtrl)"/>
+  <text x="396" y="332" font-size="12" fill="#0b3d91">控制 V1</text>
+
+  <polyline points="720,544 650,544 650,199" fill="none" stroke="#0b3d91" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arrCtrl)"/>
+  <text x="658" y="528" font-size="12" fill="#0b3d91">T2 测量</text>
+
+  <!-- 图注 -->
+  <line x1="20" y1="680" x2="1140" y2="680" stroke="#e1e8ee" stroke-width="1.5"/>
+  <text x="20" y="707" font-size="12.5" fill="#5b6b73">LT＝低温淡水回路（蓝色管路，浅蓝色流体）　SW＝海水回路（绿色管路，深绿色流体）　TT1 / TT2＝温度传感器　V1＝三通调节阀</text>
+  <text x="20" y="731" font-size="12.5" fill="#5b6b73">ENGARD 按 T1 与设定值 P1 的偏差经 PI 调节 V1 旁通口开度，并按 V1 阀位自动增减海水泵流量，同时完成显示、报警与参数整定。</text>
 </svg>

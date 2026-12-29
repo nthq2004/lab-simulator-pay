@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>冷却水自动控制系统的功能测试</title>
-<meta name="description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
+<meta name="description" content="一、系统组成与仿真界面 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，采用 8032 单片微型计算机取代常规变送器与调节器，把低温淡水（LT）回路、海水（SW）回路的检测与控制集中在同一台控制器内（图 1）。…">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
@@ -44,12 +44,12 @@ footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size
 <meta property="og:site_name" content="自动控制仿真系统">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="冷却水自动控制系统的功能测试">
-<meta property="og:description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
+<meta property="og:description" content="一、系统组成与仿真界面 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，采用 8032 单片微型计算机取代常规变送器与调节器，把低温淡水（LT）回路、海水（SW）回路的检测与控制集中在同一台控制器内（图 1）。…">
 <meta property="og:url" content="https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="冷却水自动控制系统的功能测试">
-<meta name="twitter:description" content="一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "冷却水自动控制系统的功能测试", "item": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "冷却水自动控制系统的功能测试", "description": "一、系统组成 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由低温淡水（LT）回路和海水（SW）回路组成（图 1）。…", "url": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<meta name="twitter:description" content="一、系统组成与仿真界面 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，采用 8032 单片微型计算机取代常规变送器与调节器，把低温淡水（LT）回路、海水（SW）回路的检测与控制集中在同一台控制器内（图 1）。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "冷却水自动控制系统的功能测试", "item": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "冷却水自动控制系统的功能测试", "description": "一、系统组成与仿真界面 ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，采用 8032 单片微型计算机取代常规变送器与调节器，把低温淡水（LT）回路、海水（SW）回路的检测与控制集中在同一台控制器内（图 1）。…", "url": "https://wangaijun.click/ethird/docs/%E5%86%B7%E5%8D%B4%E6%B0%B4%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
 <script src="/visit.js" defer></script>
 <!-- seo:end -->
 </head>
@@ -61,58 +61,137 @@ footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size
 <main class="wrap">
   <article class="doc">
 <h1>冷却水自动控制系统的功能测试</h1>
-<h2>一、系统组成</h2>
-<p>ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，以 8032 单片机取代常规变送器与调节器，由<strong>低温淡水（LT）回路</strong>和<strong>海水（SW）回路</strong>组成（图 1）。</p>
+<h2>一、系统组成与仿真界面</h2>
+<p>ENGARD 中央冷却水温度控制系统由 Alfa Laval 生产，采用 8032 单片微型计算机取代常规变送器与调节器，把<strong>低温淡水（LT）回路</strong>、<strong>海水（SW）回路</strong>的检测与控制集中在同一台控制器内（图 1）。系统根据低温淡水温度 T1 与设定值 P1 的偏差，由 PI 调节器控制三通调节阀 V1 的旁通口开度，必要时自动增减海水泵的运行台数，使主机冷却水温度保持在设定值附近。</p>
 <p><img src="docs-img/central-cooling-system.svg" alt="图 1 中央冷却水（ENGARD）自动控制系统组成原理图"></p>
+<h3>1.1 低温淡水回路（LT 回路）</h3>
+<p>低温淡水由两台低温淡水泵（1#、2#）从回水总管吸入并加压，送入主机各冷却用户：缸套水冷却器、M.E 空气冷却器、M.E 滑油冷却器、AUX.E. 冷却器等。淡水吸收主机热量后温度升高，回水进入<strong>三通调节阀 V1</strong>：一路经<strong>中央冷却器</strong>被海水冷却，另一路经<strong>旁通支路</strong>直接回到泵进口。两路混合后由<strong>TT1 温度传感器</strong>测量低温淡水温度 T1，再回到低温淡水泵进口，形成闭环。</p>
+<p>三通调节阀 V1 的旁通口开度为 2%～98%：<strong>旁通开大 → 经中央冷却器的淡水量减少 → 冷却减弱 → T1 升高</strong>；<strong>旁通关小 → 经中央冷却器的淡水量增多 → 冷却增强 → T1 降低</strong>。在仿真 MIMIC 图中，低温淡水管路中的流体为<strong>浅蓝色</strong>，流动方向由箭头及流动虚线表示。</p>
+<h3>1.2 海水回路（SW 回路）</h3>
+<p>海水从舷外经海水进口截止阀进入，经过海水滤器后由三台海水泵（A＝1#、B(C)＝2#、D(E)＝3#）加压，送入<strong>中央冷却器</strong>的海水侧吸收低温淡水的热量，再经 TT2 测量中央冷却器后的海水温度 T2，最后经舷外排出阀排出舷外。在 MIMIC 图中，海水管路中的流体为<strong>深绿色</strong>；三台海水泵各有运行、备用状态，由 ENGARD 按海水流量档位自动调度，也可在泵控制面板上手动起停。</p>
+<h3>1.3 高温淡水回路与主机热负荷</h3>
+<p>仿真 MIMIC 图上方还画出了高温淡水（缸套水）回路（红色），它经缸套水冷却器把热量传给低温淡水。<strong>主机热负荷</strong>（20%～200%，每按一次「+」或「−」改变 10%）决定主机传给低温淡水的热量：负荷越大，T1 上升越快，ENGARD 就需要关小旁通阀或增加海水流量来维持 T1 稳定。</p>
+<h3>1.4 ENGARD 控制单元与仿真平台</h3>
+<p>ENGARD 控制单元采集 TT1 的 T1 与 TT2 的 T2，输出控制信号到三通调节阀的执行器 M；同时接收各台海水泵的运行反馈信号，对海水泵进行自动调度与故障监测。仿真平台同屏布置四个可操作设备（图 2）：</p>
 <ul>
-<li><strong>LT 回路</strong>：2 台低温淡水泵 → 缸套水冷却器、M.E 空冷却器、M.E 滑油冷却器、MISC.、AUX.E 冷却器等用户 → 回水经三通调节阀 V1（旁通口 2～98%）→ 中央冷却器（或旁通）→ 回到泵进口。TT1 测低温淡水温度 T1。</li>
-<li><strong>SW 回路</strong>：海水进口 → 3 台海水泵 → 海水滤器 → 中央冷却器（海水侧）→ TT2 测中央冷却器后海水温度 T2 → 到舷外。</li>
-<li><strong>ENGARD 控制单元</strong>：采集 T1、T2，按设定值 PI 控制 V1 旁通口开度，并按阀位（或 T1）自动增减海水泵流量，同时完成显示、报警与参数整定。</li>
+<li><strong>中央冷却水系统 MIMIC 图</strong>：显示 LT/SW/H.T. 三个回路、两台低温淡水泵、三台海水泵、V1 与执行器 M、TT1/TT2、中央冷却器、各冷却器、主机热负荷调节按钮、海水进出口手动阀等。</li>
+<li><strong>ENGARD 控制面板</strong>：电源开关、显示窗、指示灯、模式按钮 8、增减按钮 9/10、复位/试灯按钮 15、控制箱模式选择开关 L/P/R。</li>
+<li><strong>海水泵控制面板</strong>：1#～3# 海水泵三个选项页，每页有电源开关、MAN/AUT 转换开关、起动/停止按钮及指示灯。</li>
+<li><strong>低温淡水泵控制面板</strong>：1#、2# 两个选项页，每页同样有电源、转换开关、起动/停止按钮及指示灯。</li>
 </ul>
+<p><img src="docs-img/central-cooling-ui-running.jpg" alt="图 2 点击「起动系统」后的稳定运行工况（ENGARD 自动、1# 低温淡水泵与 1# 海水泵运行）"></p>
 <h2>二、ENGARD 控制器与操作面板</h2>
-<p>控制器采用比例积分（PI）定值控制，既可自动控制，也可转换为手动控制。海水泵手动时调节阀仍可自动，反之亦然。操作面板如图 2 所示。</p>
-<p><img src="docs-img/central-cooling-engard-panel.jpg" alt="图 2 ENGARD 操作面板"></p>
+<p><img src="docs-img/central-cooling-engard-panel.jpg" alt="图 3 ENGARD 操作面板参考图"></p>
 <ul>
-<li><strong>显示窗 11</strong>：正常时左边两位显示旁通阀开度（%），右边显示低温淡水温度（℃）；上电自检显示 <code>d PCU</code>。</li>
-<li><strong>指示灯</strong>：LED7 自动模式（绿）；LED6 海水泵手动模式（橙）；LED5 调节阀手动模式（橙）；LED12 备用泵运行（橙）；LED13 主报警（红）；红色排为报警输入指示灯，绿色排为控制输出指示灯。</li>
-<li><strong>按钮 8（模式）</strong>：循环切换 自动 → 海水泵手动 → 调节阀手动 → 自动。</li>
-<li><strong>按钮 9（＋）/ 10（−）</strong>：调节阀手动模式下开大/关小旁通口（升温/降温，每按一次改变 1%）；参数整定（P）模式下修改参数值。</li>
-<li><strong>按钮 15（报警复位/试灯）</strong>：短按——依次确认报警、复位报警显示；无报警时显示 F 参数（F0 海水温度；F1～F3 对应海水泵累计运行时间，数值×1000 为小时）；长按 3 s 以上——试灯。</li>
-<li><strong>控制箱模式选择开关 L / P / R</strong>：正常置于 R；置 P 时显示窗显示 P1～P5，按按钮 8 选参数、按钮 9/10 增减数值，改完拨回 R 生效。</li>
+<li><strong>电源旋钮</strong>（面板右上角）：接通后自检约 2.5 s，显示窗先显示 <code>d PCU</code>，随后进入正常显示。<strong>ENGARD 未通电时所有指示灯一律不亮</strong>——即使水泵已由泵面板手动运行，ENGARD 上的泵运行绿灯也不亮；上电后才按实际状态点亮。</li>
+<li><strong>显示窗 11</strong>：正常时左边两位显示旁通阀开度（%），右边显示低温淡水温度 T1（℃）；报警时显示报警代码；P 模式下显示 P1～P5 参数；无报警短按按钮 15 时显示 F0～F6 功能参数（15 s 后自动返回主界面）。</li>
+<li><strong>右侧 5 个指示灯</strong>：LED7 自动模式（绿）、LED6 海水泵手动模式（橙）、LED5 调节阀手动模式（橙）、LED12 备用泵运行（橙）、LED13 主报警（红）。</li>
+<li><strong>红色指示灯排（8 个，自左至右）</strong>：1～4 号为 1#～4# 海水泵反馈故障（F1）；5 号为淡水温度越限（T1）；6 号预留；7 号为扩展故障（TS 中央冷却器后海水温度高、PS 备用泵运行、海水泵电机过载等）；8 号为 A1～A6 类功能故障。<strong>绿色灯排</strong> 1～4 号为 1～4 号海水泵运行指示（5、6 号预留）。</li>
+<li><strong>按钮 8（模式）</strong>：循环切换 自动 → 海水泵手动 → 调节阀手动 → 自动；控制箱模式开关在 P（参数整定）时，按钮 8 循环选择 P1～P5。</li>
+<li><strong>按钮 9（＋）/ 10（−）</strong>：调节阀手动模式下开大/关小旁通口（每按一次改变 <strong>1%</strong>）；参数整定 P 模式下增减当前参数的数值。</li>
+<li><strong>按钮 15（报警复位 / 试灯）</strong>：短按——确认报警、复位报警显示、无报警时循环显示 F0～F6；长按约 3 s 以上——试灯，全部指示灯同时点亮，松开后恢复。</li>
+<li><strong>控制箱模式选择开关 L / P / R</strong>：正常置于 R；置 P 时进入参数整定，按按钮 8 选参数、按钮 9/10 改数值，改完拨回 R 生效。</li>
 </ul>
-<h2>三、工作原理</h2>
+<h2>三、控制原理</h2>
+<p><img src="docs-img/central-cooling-control-flow.svg" alt="图 4 ENGARD 低温淡水温度 PI 控制与海水泵自动切换原理"></p>
+<h3>3.1 低温淡水温度的 PI 定值控制</h3>
+<p>TT1 测得低温淡水温度 T1，与设定值 P1（厂家设定 36.0 ℃）比较得到偏差 <strong>EL＝T1−P1</strong>：</p>
+<ul>
+<li><strong>EL＞0（淡水偏热）</strong>：PI 调节器使旁通阀 V1 <strong>关小</strong>，更多淡水经中央冷却器放热，T1 下降；</li>
+<li><strong>EL＜0（淡水偏冷）</strong>：PI 调节器使旁通阀 V1 <strong>开大</strong>，经中央冷却器冷却的淡水量减少，T1 回升；</li>
+<li><strong>EL≈0</strong>：调节器输出稳定，旁通阀保持与当前热负荷相适应的开度。</li>
+</ul>
+<p>比例作用（P4＝1.0 %/℃）对偏差快速响应，积分作用（P5＝8.0 1/sec）消除稳态误差；积分项设有抗饱和限幅，防止阀位长期顶在 2% 或 98% 时积分继续累积。当负荷为 60%、1 台海水泵与 1 台淡水泵运行时，旁通阀开度约 40% 即可使 T1＝36.0 ℃。</p>
+<h3>3.2 海水泵的自动调度与备用泵逻辑</h3>
+<p>ENGARD 在自动模式（AUTO）下按<strong>海水流量档位 flowLevel</strong>（1～3 台）调度海水泵：</p>
+<ul>
+<li><strong>增泵（CHANGE-OVER）</strong>：阀位 ≤ 8% 且 T1 偏高（T1＞P1＋0.4 ℃）持续约 5 s → 流量档位 +1，自动起动下一台可用海水泵，最多 3 台；</li>
+<li><strong>减泵（CHANGE-DOWN）</strong>：阀位 ≥ 93% 持续约 6 s → 流量档位 −1，自动停止一台海水泵，最少保持 1 台；</li>
+<li><strong>可用条件</strong>：只有「电源 ON＋转换开关 AUT＋无过载＋反馈正常」的海水泵才参与自动调度；停止的自动位海水泵作为备用泵（STBY，备用灯亮）；</li>
+<li><strong>备用泵投入与“不自动换回”</strong>：运行泵故障被切除后，控制器按顺位（1→2→3）自动起动下一台备用泵；<strong>备用泵起动后，若原来的海水泵恢复正常，控制器不会自动替换回来</strong>——正在运行的备用泵继续运行，恢复的那台泵转为备用状态。这样可避免海水泵在临界状态下频繁切换；</li>
+<li><strong>反馈监测</strong>：海水泵起动后约 1.5 s 内收不到反馈信号（或运行中反馈消失），判为海水泵反馈信号故障（F1）。</li>
+</ul>
+<h3>3.3 运行模式与控制权</h3>
+<ul>
+<li><strong>AUTO 自动</strong>：调节阀自动 + 海水泵自动（正常运行模式）。</li>
+<li><strong>PUMP 海水泵手动</strong>：ENGARD 不再自动调度海水泵（由泵面板 MAN 位手动起停），但调节阀仍自动调节。</li>
+<li><strong>VALVE 调节阀手动</strong>：由按钮 9/10 手动开大/关小旁通口（每按一次 ±1%），海水泵仍按阀位自动调度。</li>
+<li><strong>P 参数整定</strong>：控制箱开关置 P，控制器输出保持不变（阀位冻结）；按钮 8 选 P1～P5，按钮 9/10 修改，拨回 R 后按新参数运行。</li>
+<li><strong>手动（MAN）起停泵</strong>：在海水泵/低温淡水泵面板上，只有该泵「电源 ON + 转换开关 MAN」时，按「起动」才能手动起动、按「停止」才能停止；转换开关拨到 AUT 后由自动逻辑（ENGARD 或低温淡水泵值班逻辑）控制。</li>
+</ul>
+<h3>3.4 报警与指示灯逻辑</h3>
+<p><img src="docs-img/central-cooling-alarm-flow.svg" alt="图 5 ENGARD 红色指示灯含义与报警确认 / 复位流程"></p>
+<ul>
+<li><strong>报警发生</strong>：显示窗显示报警代码（如有多个按顺序显示未确认报警），对应红色指示灯与主报警灯<strong>同时闪亮</strong>；</li>
+<li><strong>按按钮 15 一次（确认）</strong>：对应红灯与主报警灯由闪亮变为<strong>常亮</strong>，报警仍存在；</li>
+<li><strong>再按按钮 15 一次（复位显示）</strong>：显示窗恢复正常读数，<strong>主报警灯熄灭，但对应红灯保持点亮</strong>，直到故障消失才熄灭；</li>
+<li><strong>功能报警</strong>（A1～A6，如 A5-10 淡水温度传感器断路、A5-12 海水温度传感器断路、A6-1 读数异常、A3 Program 模式时间过长）：报警期间调节阀开度<strong>保持原位</strong>，不进行 PI 调节；</li>
+<li><strong>F 参数显示</strong>：无报警时短按按钮 15 显示 F0（海水温度）和 F1～F3（各海水泵累计运行时间，×1000 h），每组显示 15 s 后自动返回主界面。</li>
+</ul>
+<h3>3.5 默认状态与「起动系统」</h3>
+<p>系统初始为<strong>全部设备停止</strong>的冷态：ENGARD 电源 OFF（指示灯全灭），所有海水泵和低温淡水泵均为「MAN + 电源 OFF」，海水进出口阀打开，主机热负荷 60%，T1＝36.0 ℃，T2＝32.0 ℃。此时低温淡水泵未运行，主机热负荷不加热，T1 保持稳定。</p>
+<p>点击工具栏「<strong>起动系统</strong>」按钮，系统进入稳定运行状态：ENGARD 上电、自动模式（模式开关 R），三台海水泵与两台低温淡水泵的电源均为 ON、转换开关均为 AUT，其中 <strong>1# 低温淡水泵、1# 海水泵运行</strong>（2# 低温淡水泵、2#、3# 海水泵作为备用），旁通阀开度 40%，T1＝36.0 ℃，海水流量 1 档。</p>
+<h2>四、操作流程 1：海水泵与低温淡水泵的手动控制</h2>
+<p><strong>目的</strong>：熟悉泵控制面板的选项页切换、电源开关、MAN/AUT 转换开关与起动/停止按钮，掌握手动起停泵的方法，理解 ENGARD 上电与 AUT 位自动控制的先后关系。</p>
+<p><img src="docs-img/central-cooling-ui-default.jpg" alt="图 6 全部设备默认停止的冷态界面"></p>
 <ol>
-<li><strong>淡水温度 PI 控制</strong>：偏差 EL＝T1−TL（TL 为设定值 P1，厂家设定 36.0 ℃）。<ul>
-<li>EL＞0（淡水偏热）→ 旁通阀关小，更多淡水流经中央冷却器，T1 下降；</li>
-<li>EL＜0（淡水偏冷）→ 旁通阀开大，经中央冷却器的淡水量减小，T1 回升。
-T1 超过上限 P2（40 ℃）或低于下限 P3（25 ℃）发出越限报警。比例、积分常数由 P4、P5 整定。</li>
-</ul>
-</li>
-<li><strong>海水泵自动切换</strong>：热负荷增大时旁通阀关至下限，ENGARD 自动增开一台海水泵（CHANGE-OVER）；热负荷减小时旁通阀开至上限，自动减停一台海水泵（CHANGE-DOWN）。切换设延时与回差（开度变化 0～5% 或温度偏离 ≤0.5 ℃ 不调节），避免海水泵频繁起停。备用泵（STBY）最后投入，备用泵运行发出 PS 报警。泵起动后规定时间内收不到反馈信号，发海水泵反馈信号故障报警。</li>
-<li><strong>主要过程参数</strong>：P1 温度设定值 36.0 ℃；P2/P3 上、下限报警值 40.0/25.0 ℃；P4 比例常数 1.0；P5 积分常数 8.0；P25～P30 海水泵投入/退出（Off=0 退出）；P31 切换延时 ≥5 min；P32～P37 反馈报警延时 10 s。</li>
+<li><strong>手动起动 1# 低温淡水泵</strong>（第 1 步）：在低温淡水泵面板切到 1# 选项页，把电源开关拨到 ON；转换开关保持 MAN，按「起动」按钮。此时 <code>MAN</code> 位允许起动按钮置位手动运行指令，<code>lt1</code> 运行，MIMIC 中出现浅蓝色低温淡水流。</li>
+<li><strong>手动起动 1# 海水泵</strong>（第 2 步）：在海水泵面板切到 1# 选项页，电源开关拨 ON，MAN 位按「起动」，<code>sw1</code> 运行，MIMIC 中出现深绿色海水流。</li>
+<li><strong>手动停止 / 重新起动 1# 海水泵</strong>（第 3、4 步）：按「停止」→ <code>manualRun</code> 清零，<code>sw1</code> 停止、海水流动消失；再按「起动」→ 重新运行。手动位下泵的起停完全由起动/停止按钮决定。</li>
+<li><strong>手动停止 / 重新起动 1# 低温淡水泵</strong>（第 5、6 步）：同样用「停止」与「起动」按钮验证低温淡水泵的手动控制。</li>
+<li><strong>ENGARD 上电并切到自动</strong>（第 7 步）：按 ENGARD 电源开关，显示窗经历 <code>d PCU</code> 自检后显示阀开度与淡水温度。此时虽然两台泵已手动运行，但 ENGARD 未上电时面板指示灯全灭；上电后绿色泵运行指示灯点亮。把 1# 低温淡水泵与 1# 海水泵的转换开关拨到 <strong>AUT</strong>：低温淡水泵按值班逻辑（1# 为值班、2# 为备用）保持运行；海水泵则由 ENGARD 按海水流量 1 档自动调度 1# 海水泵运行。</li>
+<li><strong>投入备用泵</strong>（第 8 步）：低温淡水泵面板切到 2# 页，电源 ON、转换开关 AUT → 作为备用泵（不运行、备用灯亮）；海水泵面板切到 2#、3# 页，分别电源 ON、转换开关 AUT → 两台均处于备用状态（电源 ON + AUT + 未运行），因为当前海水流量档位为 1 档，只运行 1# 海水泵。</li>
 </ol>
-<h2>四、报警与显示</h2>
-<ul>
-<li><strong>过程报警</strong>：T1 淡水高温/低温；TS 中央冷却器后海水温度偏高；PS 备用泵运行；F1 海水泵反馈信号故障。</li>
-<li><strong>功能报警与故障代码</strong>：A1 通信故障；A2 控制单元故障；A3 Program mode 时间太长（&gt;10 min）；A4 电源故障；A5 外部传感器线路故障（A5-10 淡水温度传感器断路、A5-11 调节阀反馈断路、A5-12 海水温度传感器断路）；A6 传感器读数异常（如 A6-1 淡水温度 &lt;0 ℃）。</li>
-<li><strong>红色指示灯排（8 个）</strong>：1～4 号 = 1#～4# 海水泵反馈故障；5 号 = 淡水温度越限（T1）；7 号 = 扩展故障（海水温度高、备用泵运行、泵电机过载等）；8 号 = A1～A6 类功能故障（6 号预留）。</li>
-<li>报警时对应红灯与主报警灯闪亮，显示报警代码；按按钮 15 确认后对应红灯与主报警灯常亮；再按一次复位，主报警灯熄灭，对应红灯保持点亮直到故障消失。出现功能报警时调节阀开度保持原位。</li>
-</ul>
-<h2>五、功能测试操作要点</h2>
-<p>系统默认<strong>全部设备停止</strong>：ENGARD 控制器断电（指示灯全灭），海水泵与低温淡水泵均为「MAN + 电源 OFF」。点击工具栏「<strong>起动系统</strong>」按钮，系统进入稳定运行状态：ENGARD 自动、三台海水泵与两台低温淡水泵均切到 AUT，1# 低温淡水泵与 1# 海水泵运行（其余备用），T1 稳定在 36.0 ℃。</p>
+<p><img src="docs-img/central-cooling-ui-manual.jpg" alt="图 7 手动起动 1# 低温淡水泵与 1# 海水泵（ENGARD 未上电，指示灯不亮）"></p>
+<p><img src="docs-img/central-cooling-ui-manual-auto.jpg" alt="图 8 ENGARD 上电、两泵切到 AUT 后的自动运行状态（局部）"></p>
+<p><strong>原理要点</strong>：泵面板的「起动/停止」只在 MAN 位有效；AUT 位的泵由控制器（ENGARD 或低温淡水泵值班逻辑）给出运行指令。低温淡水泵有值班泵与备用泵之分（本仿真 2# 为备用选择）；海水泵在 AUT 位没有自身起动逻辑，必须等 ENGARD 上电并给出流量档位指令后才运行。</p>
+<h2>五、操作流程 2：低温淡水温度的自动控制功能测试</h2>
+<p><strong>目的</strong>：验证 ENGARD 的 PI 定值控制作用，以及旁通阀开到极限时海水泵的自动增减载功能。</p>
 <ol>
-<li><strong>手动控制</strong>：从全部停止开始，在海水泵/低温淡水泵面板选项页把对应泵电源拨 ON、转换开关保持 MAN，用起动/停止按钮手动起停；最后给 ENGARD 上电并把两台泵拨到 AUT；2# 低温淡水泵及 2#、3# 海水泵电源 ON + AUT 作为备用。</li>
-<li><strong>自动控温</strong>：点击「起动系统」后，在 MIMIC 图调整主机热负荷：负荷增大 → T1 升高 → V1 关小 → 自动增开第 2 台海水泵；负荷减小 → V1 开大 → 自动减泵，T1 回到设定值。</li>
-<li><strong>报警/复位/试灯</strong>：点击「起动系统」后，通过故障设置注入「1# 海水泵反馈信号故障」（F1，控制器自动起动备用泵 2#；故障修复后 2# 继续运行，1# 转为备用，不自动换回）与「低温淡水温度传感器断线」（A5-10，红灯 8），观察显示与指示灯，练习按钮 15 的确认、复位、长按试灯及 F0/F1 显示（F 参数显示 15 s 后自动返回主界面）。</li>
-<li><strong>调节阀手动操作与参数整定</strong>：点击「起动系统」后，按模式按钮 8 两次切到「调节阀手动」模式，用按钮 9（＋）把旁通阀开度由 40% 调到 50%（按钮 9/10 在手动模式下每按一次改变 1%），再按模式按钮 8 一次切回自动；模式开关拨 P，用按钮 9/10 把 P1 由 36.0 ℃ 调到 38.0 ℃，拨回 R 后 T1 稳定到新设定值。</li>
+<li><strong>进入稳定运行状态</strong>（第 1 步）：点击「起动系统」，ENGARD 自动（LED7 绿），1# 低温淡水泵、1# 海水泵运行，显示窗：旁通阀 40%、淡水温度 36.0 ℃；TT1 测量 T1＝36.0 ℃（＝P1），海水流量 1 档。</li>
+<li><strong>热负荷增大</strong>（第 2 步）：点击 MIMIC 图「主机热负荷」的「+」6 次（60% → 120%）。主机传给低温淡水的热量增大，T1 升高、EL＝T1−P1＞0，PI 输出使旁通阀 V1 关小（开度 ≤ 20%）；当阀位 ≤ 8% 且 T1 偏高持续 5 s，ENGARD 自动将海水流量档位由 1 档升至 2 档，起动 2# 海水泵。海水流量增大使中央冷却器换热量增加，T1 回落并重新稳定在 36.0 ℃ 附近。</li>
+<li><strong>热负荷减小</strong>（第 3 步）：点击「−」8 次（120% → 40%）。主机热负荷减小，T1 降低、EL＜0，PI 使旁通阀 V1 自动开大（减少经中央冷却器的淡水量）；当阀位 ≥ 93% 持续 6 s，ENGARD 自动减泵，停止 2# 海水泵，海水流量回到 1 档，T1 回到 36.0 ℃ 附近。</li>
+<li><strong>原理小结</strong>（第 4 步测验）：EL＞0 → 旁通关小，更多淡水经中央冷却器；EL＜0 → 旁通开大，减少经中央冷却器的淡水量。只有当阀位到达上下极限仍无法使温度回到设定值时，才按流量档位增减海水泵，避免水泵频繁起停。</li>
 </ol>
-<h2>六、故障分析要点</h2>
+<p><img src="docs-img/central-cooling-ui-auto-load.jpg" alt="图 9 负荷 120% 时自动增开 2# 海水泵（海水流量 2 档）"></p>
+<p><strong>原理要点</strong>：调节阀是连续调节器件，承担正常负荷变化下的精细温控；海水泵是分档投入的粗调，只在阀位到达极限时动作。仿真中增泵延时 5 s、减泵延时 6 s，用来模拟实际系统的切换延时与回差，防止短时扰动引起误动作。</p>
+<h2>六、操作流程 3：ENGARD 报警、确认复位及试灯功能测试</h2>
+<p><strong>目的</strong>：掌握报警代码显示、红色指示灯与主报警灯的闪烁/常亮/熄灭规则，按钮 15 的确认、复位、试灯与 F 参数显示，以及海水泵反馈故障时备用泵的投入与“不自动换回”原则。</p>
+<ol>
+<li><strong>1# 海水泵反馈故障（F1）</strong>（第 1 步）：点击「起动系统」进入稳定运行后，在「故障设置」勾选「1#海水泵反馈信号故障」并应用。1# 海水泵运行但反馈信号消失，约 1.5 s 后 ENGARD 显示报警代码 <strong>F1</strong>，第 1 个红灯与主报警灯闪亮；控制器判断 1# 海水泵不可用，自动停止 1# 并起动备用泵 2# 海水泵，T1 仍保持稳定。</li>
+<li><strong>确认报警</strong>（第 2 步）：短按按钮 15 一次，所有未确认报警被确认——第 1 个红灯与主报警灯由闪亮变为常亮，显示窗仍显示 F1（故障未消除）。</li>
+<li><strong>复位报警显示</strong>（第 3 步）：再短按按钮 15 一次，显示窗恢复正常读数（阀开度/淡水温度），主报警灯熄灭；但第 1 个红灯保持常亮，直到故障消失才熄灭。</li>
+<li><strong>故障修复与备用泵保持</strong>（第 4 步）：在「故障设置」取消勾选「1#海水泵反馈信号故障」并应用。1# 海水泵反馈恢复，F1 报警与第 1 个红灯熄灭；但备用泵 2# 继续运行，1# 海水泵转为备用状态，<strong>不自动换回</strong>。</li>
+<li><strong>A1～A6 类功能故障（A5-10）</strong>（第 5 步）：勾选「低温淡水温度传感器断线」并应用，ENGARD 显示 <strong>A5-10</strong>（A 类功能故障 → 第 8 个红灯与主报警灯闪亮），TT1 显示 <code>---</code>；由于功能报警时控制器保持输出，调节阀开度维持原位不变。</li>
+<li><strong>确认、复位并修复</strong>（第 6 步）：按按钮 15 两次——第一次确认（常亮），第二次复位显示（主报警灯熄灭、红灯 8 仍亮）；取消故障设置后红灯 8 熄灭，显示与 TT1 恢复正常。</li>
+<li><strong>试灯</strong>（第 7 步）：按住按钮 15 约 3 s 以上，ENGARD 面板全部指示灯同时点亮；松开后约 3 s 恢复实际状态。</li>
+<li><strong>F 参数显示</strong>（第 8 步）：无报警时短按按钮 15，显示窗先显示 <code>F0</code> 与海水温度 28.0 ℃，再按一次显示 <code>F1</code> 与 1# 海水泵累计运行时间（×1000 h）；每组显示 15 s 后自动返回主界面（阀开度与淡水温度）。</li>
+</ol>
+<p><img src="docs-img/central-cooling-ui-alarm-f1.jpg" alt="图 10 1# 海水泵反馈故障：显示 F1、第 1 个红灯与主报警灯闪亮，2# 海水泵自动投入"></p>
+<p><img src="docs-img/central-cooling-ui-alarm-f1-ack.jpg" alt="图 11 按按钮 15 确认后：对应红灯与主报警灯常亮（局部）"></p>
+<p><strong>原理要点</strong>：报警指示灯状态分为三级——未确认（对应红灯＋主报警灯闪亮）、已确认（常亮）、显示复位后（主报警灯灭、对应红灯仍亮直到故障消失）。海水泵自动调度中，故障泵被排除后由下一台可用备用泵接替；故障恢复的泵重新进入可用队列的末尾，成为备用泵，不取代正在运行的泵。</p>
+<h2>七、操作流程 4：ENGARD 调节阀手动操作与参数整定</h2>
+<p><strong>目的</strong>：掌握模式按钮 8 的三模式切换、调节阀手动增减（每按一次 1%）、控制箱模式选择开关 P 的参数整定方法，以及修改 P1 后 PI 控制的效果。</p>
+<ol>
+<li><strong>进入稳定运行</strong>（第 1 步）：点击「起动系统」，ENGARD 自动（LED7 亮），阀开度 40%、T1＝36.0 ℃。</li>
+<li><strong>切换到调节阀手动模式并手动开大阀</strong>（第 2 步）：按模式按钮 8 两次，模式经「海水泵手动（PUMP）」切换到「调节阀手动（VALVE）」——LED5 亮。此时阀位目标由按钮 9/10 直接控制：按按钮 9（＋）10 次，使旁通阀开度由 40% 逐次增大到 50%（每按一次改变 <strong>1%</strong>）；显示窗显示 50，执行器 M 将阀调至 50%，T1 因旁通量增加而略微上升。海水泵仍按原逻辑自动运行。</li>
+<li><strong>切回自动模式</strong>（第 3 步）：再按模式按钮 8 一次，由 VALVE 回到 AUTO（LED7 亮），旁通阀重新由 PI 调节器控制。</li>
+<li><strong>进入参数整定 P 模式</strong>（第 4 步）：把控制箱模式选择开关由 R 拨到 P，显示窗显示 <code>P1</code> 及低温淡水温度设定值 36.0 ℃；此时控制器输出保持不变。</li>
+<li><strong>修改 P1</strong>（第 5 步）：按按钮 9（＋）4 次，P1 由 36.0 ℃ 调到 38.0 ℃（步长 0.5 ℃）。在 P 模式下按按钮 8 可依次选择 P1～P5 各项参数，按钮 9/10 增减数值。</li>
+<li><strong>回到 R 模式验证</strong>（第 6 步）：把模式开关拨回 R，控制器按新设定值 38.0 ℃ 进行 PI 控制：T1 由 36.0 ℃ 逐渐上升并稳定到 38.0 ℃ 附近，旁通阀开度自动开大（约 45%～75%）以匹配新的稳态。</li>
+<li><strong>参数含义测验</strong>（第 7 步）：P1 低温淡水温度设定值 36.0 ℃；P2 温度上限报警值 40.0 ℃；P3 温度下限报警值 25.0 ℃；P4 比例（P）常数 1.0 %/℃；P5 积分（I）常数 8.0 1/sec。</li>
+</ol>
+<p><img src="docs-img/central-cooling-ui-valve-manual.jpg" alt="图 12 调节阀手动模式（VALVE）：按按钮 9（＋）10 次，开度 40%→50%（局部）"></p>
+<p><img src="docs-img/central-cooling-ui-param-p1.jpg" alt="图 13 参数整定 P 模式：显示窗显示 P1 38.0 ℃（局部）"></p>
+<p><strong>原理要点</strong>：阀手动模式（VALVE）只把调节阀切为手动，海水泵仍按流量档位自动调节；增减按钮每次 1% 便于精细调整。P 模式是参数整定状态，此时控制器冻结输出，避免调整参数时阀位跳变；离开 P 模式回到 R 后新参数才生效。</p>
+<h2>八、常见故障与排查要点</h2>
 <ul>
-<li><strong>淡水温度异常</strong>：检查手动操作、参数 P1/P2/P3、海水与淡水泵流量压力、中央冷却器脏堵、温度传感器及调节阀是否卡死（常见卡在 2～5% 开度）。</li>
-<li><strong>海水泵反馈信号故障</strong>：检查 P25～P30 设置（退出系统的泵应为 Off=0）及泵控制回路。</li>
-<li><strong>备用泵起动 / 备用泵运行报警</strong>：海水泵无反馈信号或备用泵控制电路故障，检查电源与接线。</li>
-<li><strong>TS 中央冷却器后海水温度偏高</strong>：海水流量不足、手动操作海水泵不当或柴油机负荷过高。</li>
-<li><strong>功能故障 A1～A6</strong>：按代码检查通信、控制单元、模式开关、电源、传感器线路及接线校准（A6-3/A6-4 为调节阀反馈 &lt;2%/&gt;98%，A6-7 为阀位校准错误）。</li>
+<li><strong>淡水温度异常</strong>：检查手动/自动模式是否正确、参数 P1/P2/P3 是否被误改、海水泵与低温淡水泵是否运行、中央冷却器是否脏堵、TT1 传感器及调节阀是否卡死（常见卡在 2%～5% 开度）。</li>
+<li><strong>海水泵反馈信号故障（F1）</strong>：检查泵是否运行、反馈回路接线及泵控制回路；控制器会自动投入备用泵，故障泵恢复后留在备用状态。</li>
+<li><strong>海水温度高（TS） / 备用泵运行（PS） / 泵电机过载</strong>：属于扩展故障（第 7 个红灯），分别检查海水流量、备用泵投入原因与电机过载保护。</li>
+<li><strong>功能故障 A1～A6</strong>：按代码排查——A3 为 P 模式停留时间过长，A5-10/A5-12 为淡水/海水温度传感器断路，A6-1 为读数异常；功能报警时控制器输出保持原位。</li>
+<li><strong>指示灯全灭</strong>：先检查 ENGARD 电源是否接通；未上电时即使泵已运行，指示灯也不亮。</li>
+<li><strong>按钮 9/10 不起作用</strong>：按钮 9/10 仅在「调节阀手动」模式（改阀位）或 P 模式（改参数）下有效，自动运行模式下不改变输出。</li>
 </ul>
 
   </article>

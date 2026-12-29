@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 810" width="1400" height="810">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5d7a"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1400" height="810" fill="#f7fbfd"/>
+
+  <g font-family="Microsoft YaHei, Arial, sans-serif">
+    <text x="700" y="46" text-anchor="middle" font-size="29" font-weight="bold" fill="#123c52">ENGARD 低温淡水温度 PI 控制与海水泵自动切换原理</text>
+
+    <!-- ── 一、PI 定值控制闭环 ── -->
+    <rect x="30" y="92" width="200" height="90" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="130" y="125" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#123c52">TT1 温度传感器</text>
+    <text x="130" y="153" text-anchor="middle" font-size="15" fill="#244b5e">测得淡水温度 T1</text>
+    <line x1="230" y1="137" x2="264" y2="137" stroke="#1f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="268" y="92" width="250" height="90" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="393" y="125" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#123c52">偏差计算</text>
+    <text x="393" y="153" text-anchor="middle" font-size="15" fill="#244b5e">EL ＝ T1 − P1（P1＝36.0 ℃）</text>
+    <line x1="518" y1="137" x2="552" y2="137" stroke="#1f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="556" y="92" width="256" height="90" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="684" y="125" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#123c52">PI 调节器</text>
+    <text x="684" y="153" text-anchor="middle" font-size="15" fill="#244b5e">比例 P4 / 积分 P5（带抗饱和）</text>
+    <line x1="812" y1="137" x2="846" y2="137" stroke="#1f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="850" y="92" width="320" height="90" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="1010" y="125" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#123c52">三通调节阀 V1</text>
+    <text x="1010" y="153" text-anchor="middle" font-size="15" fill="#244b5e">旁通口开度 2%~98%（手动时每按 ±1%）</text>
+
+    <!-- V1 → effect -->
+    <line x1="1010" y1="182" x2="1010" y2="222" stroke="#1f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="800" y="226" width="420" height="98" rx="12" fill="#fff8ec" stroke="#c05600" stroke-width="2.5"/>
+    <text x="1010" y="255" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#8a3d00">改变经中央冷却器的淡水流量</text>
+    <text x="1010" y="281" text-anchor="middle" font-size="15" fill="#8a3d00">旁通开大 → 冷却减少 → T1 升高</text>
+    <text x="1010" y="306" text-anchor="middle" font-size="15" fill="#8a3d00">旁通关小 → 冷却增加 → T1 降低</text>
+
+    <!-- effect → T1 change -->
+    <line x1="800" y1="275" x2="762" y2="275" stroke="#1f5d7a" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="480" y="226" width="280" height="98" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="620" y="258" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#123c52">回水温度 T1 变化</text>
+    <text x="620" y="286" text-anchor="middle" font-size="15" fill="#244b5e">再经 TT1 检测</text>
+    <text x="620" y="310" text-anchor="middle" font-size="15" fill="#244b5e">形成负反馈闭环</text>
+
+    <!-- 反馈线 -->
+    <polyline points="480,275 130,275 130,186" fill="none" stroke="#1f5d7a" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+    <text x="40" y="362" font-size="15.5" fill="#1f5d7a">调节方向：EL＞0（T1 偏热）→ 旁通阀关小，更多淡水流经中央冷却器 → T1 下降；EL＜0（偏冷）→ 旁通阀开大 → T1 回升。</text>
+
+    <!-- ── 二、海水泵自动切换 ── -->
+    <text x="40" y="414" font-size="21" font-weight="bold" fill="#123c52">海水泵流量档位自动切换（flowLevel＝1~3 台）</text>
+
+    <rect x="30" y="434" width="425" height="126" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="242" y="466" text-anchor="middle" font-size="18" font-weight="bold" fill="#123c52">增泵 CHANGE-OVER</text>
+    <text x="242" y="494" text-anchor="middle" font-size="15" fill="#244b5e">条件：阀位 ≤ 8% 且 T1 偏高</text>
+    <text x="242" y="519" text-anchor="middle" font-size="15" fill="#244b5e">延时 5 s → 流量档位 +1</text>
+    <text x="242" y="544" text-anchor="middle" font-size="15" fill="#244b5e">1 → 2 → 3 台（最多 3 台）</text>
+
+    <rect x="488" y="434" width="425" height="126" rx="12" fill="#ffffff" stroke="#2c6e8f" stroke-width="2.5"/>
+    <text x="700" y="466" text-anchor="middle" font-size="18" font-weight="bold" fill="#123c52">减泵 CHANGE-DOWN</text>
+    <text x="700" y="494" text-anchor="middle" font-size="15" fill="#244b5e">条件：阀位 ≥ 93%</text>
+    <text x="700" y="519" text-anchor="middle" font-size="15" fill="#244b5e">延时 6 s → 流量档位 −1</text>
+    <text x="700" y="544" text-anchor="middle" font-size="15" fill="#244b5e">3 → 2 → 1 台（最少保持 1 台）</text>
+
+    <rect x="945" y="434" width="425" height="126" rx="12" fill="#fff8ec" stroke="#c05600" stroke-width="2.5"/>
+    <text x="1157" y="466" text-anchor="middle" font-size="18" font-weight="bold" fill="#8a3d00">备用泵投入与“不自动换回”</text>
+    <text x="1157" y="494" text-anchor="middle" font-size="15" fill="#8a3d00">可用：电源 ON + AUT + 无过载 + 反馈正常</text>
+    <text x="1157" y="519" text-anchor="middle" font-size="15" fill="#8a3d00">故障泵切除 → 按顺位投入下一台泵</text>
+    <text x="1157" y="544" text-anchor="middle" font-size="15" fill="#8a3d00">原泵恢复后不自动换回，转为备用泵</text>
+
+    <!-- ── 三、运行模式与参数整定 ── -->
+    <text x="40" y="614" font-size="21" font-weight="bold" fill="#123c52">运行模式与参数整定</text>
+    <rect x="30" y="634" width="1340" height="128" rx="12" fill="#eef7fb" stroke="#7fb3c8" stroke-width="2"/>
+    <text x="56" y="668" font-size="15.5" fill="#123c52">模式按钮 8 循环：AUTO（调节阀自动 + 海水泵自动） → PUMP（海水泵手动、调节阀自动） → VALVE（调节阀手动 ±1%、海水泵仍自动）</text>
+    <text x="56" y="698" font-size="15.5" fill="#123c52">控制箱开关 P（参数整定）：控制器输出保持不变；按钮 8 选 P1~P5，按钮 9/10 改数值；拨回 R 后按新设定值控制</text>
+    <text x="56" y="728" font-size="15" fill="#5b6b73">P1 温度设定 36.0 ℃　P2 上限报警 40.0 ℃　P3 下限报警 25.0 ℃　P4 比例常数 1.0 %/℃　P5 积分常数 8.0 1/sec</text>
+    <text x="56" y="750" font-size="13.5" fill="#5b6b73">海水泵反馈异常（起动后 1.5 s 内无反馈或运行中反馈消失）→ F1 报警并切除该泵；备用泵投入后不自动换回。</text>
+  </g>
+</svg>
