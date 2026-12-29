@@ -21,7 +21,7 @@
   <line x1="430" y1="96" x2="740" y2="96" stroke="#90a4ae" stroke-width="1" stroke-dasharray="5 4"/>
   <text x="436" y="92" font-size="11" fill="#546e7a">1500</text>
   <line x1="430" y1="196" x2="740" y2="196" stroke="#90a4ae" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="436" y="192" font-size="11" fill="#546e7a">1425（稳态）</text>
+  <text x="738" y="214" font-size="11" fill="#546e7a" text-anchor="end">1425（稳态）</text>
   <path d="M430 96 L450 96 L472 246 L494 128 L518 212 L542 170 L568 200 L598 196 L740 196"
         fill="none" stroke="#1565c0" stroke-width="2.5"/>
   <circle cx="472" cy="246" r="4" fill="#c62828"/>
