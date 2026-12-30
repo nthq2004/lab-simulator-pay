@@ -27,13 +27,13 @@
   <circle cx="250" cy="205" r="8" fill="#c8a24a" stroke="#7a6028" stroke-width="2"/>
 
   <!-- 方位文字 -->
-  <text x="250" y="116" text-anchor="middle" font-size="14" fill="#0d47a1" font-weight="bold">12</text>
-  <text x="368" y="210" font-size="14" fill="#d02020" font-weight="bold">快</text>
-  <text x="120" y="210" font-size="14" fill="#1565c0" font-weight="bold">慢</text>
-  <text x="250" y="342" text-anchor="middle" font-size="13" fill="#1a252f">6</text>
+  <text x="250" y="72" text-anchor="middle" font-size="14" fill="#0d47a1" font-weight="bold">12</text>
+  <text x="322" y="212" font-size="14" fill="#d02020" font-weight="bold">快</text>
+  <text x="172" y="212" font-size="14" fill="#1565c0" font-weight="bold">慢</text>
+  <text x="250" y="354" text-anchor="middle" font-size="13" fill="#1a252f">6</text>
 
   <!-- 旋转方向弧 -->
-  <path d="M 250 55 A 150 150 0 0 1 400 205" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+  <path d="M 271 57 A 150 150 0 0 1 400 205" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
   <polygon points="400,205 392,193 406,193" fill="#2e7d32"/>
 
   <!-- 右侧说明 -->

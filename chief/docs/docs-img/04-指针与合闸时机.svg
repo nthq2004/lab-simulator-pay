@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="Microsoft YaHei, SimHei, sans-serif">
-  <rect width="780" height="340" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="780" height="360" fill="#ffffff"/>
   <text x="390" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a252f">图 4　同步表指针位置与合闸时机</text>
 
   <!-- 表盘 1：12 点 -->
@@ -26,8 +26,7 @@
   <text x="640" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">指针在 3 点附近</text>
   <text x="640" y="290" text-anchor="middle" font-size="12" fill="#333">相位差大，禁止合闸</text>
 
-  <rect x="60" y="306" width="660" height="26" rx="6" fill="#eaf4ff" stroke="#1565c0" stroke-width="1.2"/>
-  <text x="390" y="324" text-anchor="middle" font-size="12" fill="#0d47a1">
-    说明：断路器从发出合闸命令到主触头真正闭合有几十毫秒延时，因此实际在指针略早于 12 点（约 11 点）时发出合闸命令。
-  </text>
+  <rect x="60" y="304" width="660" height="48" rx="6" fill="#eaf4ff" stroke="#1565c0" stroke-width="1.2"/>
+  <text x="390" y="324" text-anchor="middle" font-size="12" fill="#0d47a1">说明：断路器从发出合闸命令到主触头真正闭合有几十毫秒延时，</text>
+  <text x="390" y="342" text-anchor="middle" font-size="12" fill="#0d47a1">因此实际在指针略早于 12 点（约 11 点）时发出合闸命令。</text>
 </svg>
