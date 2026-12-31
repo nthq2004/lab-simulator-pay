@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="580" viewBox="0 0 980 580" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e53935"/>
+    </marker>
+  </defs>
+  <rect width="980" height="580" fill="#f7f9fa"/>
+  <text x="490" y="30" font-size="21" font-weight="bold" text-anchor="middle" fill="#1f3b4d">四类火灾探测器件的种类、工作原理与适用场所</text>
+
+  <!-- 感烟 -->
+  <rect x="20" y="46" width="460" height="250" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="40" y="72" font-size="15" font-weight="bold" fill="#0d47a1">① 感烟探测器（光电散射式）</text>
+  <text x="40" y="90" font-size="10.5" fill="#546e7a">节点 #1 #3 #5 #7 ｜ 类型码 0x01 ｜ 波及 ZONE1~4</text>
+
+  <rect x="40" y="104" width="160" height="118" rx="8" fill="#eceff1" stroke="#607d8b"/>
+  <text x="120" y="121" font-size="10" fill="#455a64" text-anchor="middle">迷宫式光学暗室</text>
+  <rect x="54" y="146" width="22" height="12" rx="2" fill="#1565c0"/>
+  <rect x="164" y="146" width="22" height="12" rx="2" fill="#2e7d32"/>
+  <text x="65" y="176" font-size="8.5" fill="#1565c0" text-anchor="middle">红外LED</text>
+  <text x="175" y="176" font-size="8.5" fill="#2e7d32" text-anchor="middle">光敏管</text>
+  <circle cx="98" cy="136" r="4" fill="#9e9e9e"/>
+  <circle cx="118" cy="150" r="5" fill="#bdbdbd"/>
+  <circle cx="86" cy="152" r="3.5" fill="#9e9e9e"/>
+  <path d="M 76 146 L 112 138" stroke="#e53935" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <path d="M 122 142 L 162 150" stroke="#e53935" stroke-width="1.4" marker-end="url(#ar1)"/>
+  <text x="120" y="196" font-size="9" fill="#c62828" text-anchor="middle">烟雾粒子散射光线 → 光敏管受光</text>
+  <text x="120" y="212" font-size="9" fill="#c62828" text-anchor="middle">→ 超过阈值即判火警</text>
+
+  <g font-size="11">
+    <text x="216" y="124" fill="#263238" font-weight="bold">原理：</text>
+    <text x="256" y="124" fill="#555">烟雾散射红外光，光强随浓度增大</text>
+    <text x="216" y="148" fill="#263238" font-weight="bold">适用：</text>
+    <text x="256" y="148" fill="#555">舱室、走廊、控制室、电缆间</text>
+    <text x="216" y="172" fill="#263238" font-weight="bold">不适用：</text>
+    <text x="262" y="172" fill="#555">正常有烟尘处（厨房、锅炉间）</text>
+    <text x="216" y="196" fill="#263238" font-weight="bold">特点：</text>
+    <text x="256" y="196" fill="#555">应用最广，易受水汽 / 烟尘干扰</text>
+    <text x="216" y="220" fill="#263238" font-weight="bold">响应：</text>
+    <text x="256" y="220" fill="#555">较快（仿真中烟雾作用 5 s）</text>
+  </g>
+
+  <!-- 感光 -->
+  <rect x="500" y="46" width="460" height="250" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="520" y="72" font-size="15" font-weight="bold" fill="#6a1b9a">② 感光探测器（火焰探测器）</text>
+  <text x="520" y="90" font-size="10.5" fill="#546e7a">节点 #2 ｜ 类型码 0x02 ｜ LOOP1 · ZONE1 发电机</text>
+
+  <rect x="520" y="104" width="160" height="118" rx="8" fill="#f3e5f5" stroke="#8e24aa"/>
+  <text x="600" y="121" font-size="10" fill="#4a148c" text-anchor="middle">紫外 / 红外火焰探头</text>
+  <path d="M 560 200 Q 580 150 594 172 Q 602 142 612 170 Q 624 150 640 200 Z" fill="#ffb74d" stroke="#e65100"/>
+  <path d="M 588 200 Q 596 178 600 186 Q 606 168 614 200 Z" fill="#fff176"/>
+  <text x="600" y="214" font-size="9" fill="#6a1b9a" text-anchor="middle">火焰脉动辐射 → 探头发送信号</text>
+
+  <g font-size="11">
+    <text x="696" y="124" fill="#263238" font-weight="bold">原理：</text>
+    <text x="736" y="124" fill="#555">探测火焰的紫外 / 红外辐射</text>
+    <text x="696" y="148" fill="#263238" font-weight="bold">适用：</text>
+    <text x="736" y="148" fill="#555">燃油舱、机舱、油泵间等明火场所</text>
+    <text x="696" y="172" fill="#263238" font-weight="bold">注意：</text>
+    <text x="736" y="172" fill="#555">避免阳光直射、电焊弧光误触发</text>
+    <text x="696" y="196" fill="#263238" font-weight="bold">特点：</text>
+    <text x="736" y="196" fill="#555">三类探测器里响应最快（秒级）</text>
+    <text x="696" y="220" fill="#263238" font-weight="bold">响应：</text>
+    <text x="736" y="220" fill="#555">最快（仿真中打火机作用 3 s）</text>
+  </g>
+
+  <!-- 感温 -->
+  <rect x="20" y="310" width="460" height="250" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="40" y="336" font-size="15" font-weight="bold" fill="#bf360c">③ 感温探测器（定温 / 差温式）</text>
+  <text x="40" y="354" font-size="10.5" fill="#546e7a">节点 #6 ｜ 类型码 0x03 ｜ LOOP2 · ZONE3 锅炉</text>
+
+  <rect x="40" y="368" width="160" height="118" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+  <text x="120" y="385" font-size="10" fill="#bf360c" text-anchor="middle">双金属片 / 热敏电阻</text>
+  <path d="M 70 430 Q 120 400 170 430" fill="none" stroke="#455a64" stroke-width="4"/>
+  <path d="M 70 448 Q 120 478 170 448" fill="none" stroke="#8d6e63" stroke-width="4"/>
+  <circle cx="120" cy="440" r="6" fill="#e53935"/>
+  <text x="120" y="472" font-size="9" fill="#bf360c" text-anchor="middle">受热弯曲变形 → 触点闭合</text>
+
+  <g font-size="11">
+    <text x="216" y="388" fill="#263238" font-weight="bold">原理：</text>
+    <text x="256" y="388" fill="#555">感温元件受热变形或阻值突变</text>
+    <text x="216" y="412" fill="#263238" font-weight="bold">定温式：</text>
+    <text x="270" y="412" fill="#555">温度升到整定值（如 68 ℃）动作</text>
+    <text x="216" y="436" fill="#263238" font-weight="bold">差温式：</text>
+    <text x="270" y="436" fill="#555">温升速率超过限值即动作</text>
+    <text x="216" y="460" fill="#263238" font-weight="bold">适用：</text>
+    <text x="256" y="460" fill="#555">锅炉间、厨房、烘干间</text>
+    <text x="216" y="484" fill="#263238" font-weight="bold">特点：</text>
+    <text x="256" y="484" fill="#555">抗干扰强，响应最慢（仿真 8 s）</text>
+  </g>
+
+  <!-- 手报 -->
+  <rect x="500" y="310" width="460" height="250" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="520" y="336" font-size="15" font-weight="bold" fill="#00695c">④ 手动报警按钮（手报）</text>
+  <text x="520" y="354" font-size="10.5" fill="#546e7a">节点 #4 #8 ｜ 类型码 0x04 ｜ ZONE2 主机 · ZONE4 分油机</text>
+
+  <rect x="520" y="368" width="160" height="118" rx="8" fill="#e0f2f1" stroke="#00897b"/>
+  <rect x="560" y="388" width="80" height="60" rx="6" fill="#b71c1c" stroke="#7f0000" stroke-width="2"/>
+  <text x="600" y="424" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">按下</text>
+  <circle cx="600" cy="464" r="5" fill="#ffd54f"/>
+  <text x="600" y="480" font-size="9" fill="#00695c" text-anchor="middle">报警灯亮 · 立即上报</text>
+
+  <g font-size="11">
+    <text x="696" y="388" fill="#263238" font-weight="bold">原理：</text>
+    <text x="736" y="388" fill="#555">人工按下 / 击碎玻璃，触点闭合</text>
+    <text x="696" y="412" fill="#263238" font-weight="bold">适用：</text>
+    <text x="736" y="412" fill="#555">走廊、出口、逃生通道、梯口</text>
+    <text x="696" y="436" fill="#263238" font-weight="bold">特点：</text>
+    <text x="736" y="436" fill="#555">人工确认火灾，瞬时上报、无误报</text>
+    <text x="696" y="460" fill="#263238" font-weight="bold">复位：</text>
+    <text x="736" y="460" fill="#555">专用钥匙复位（仿真：再点测试部件）</text>
+    <text x="696" y="484" fill="#263238" font-weight="bold">响应：</text>
+    <text x="736" y="484" fill="#555">瞬时（无延时）</text>
+  </g>
+</svg>

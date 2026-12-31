@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="640" fill="#f7f9fa"/>
+  <text x="560" y="30" font-size="21" font-weight="bold" text-anchor="middle" fill="#1f3b4d">探测器测试 / 更换 · 控制器自检 / 复位 · 屏蔽（隔离）操作要点</text>
+
+  <!-- A 测试 -->
+  <rect x="20" y="48" width="530" height="270" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="40" y="74" font-size="15" font-weight="bold" fill="#0d47a1">A　火灾探测器的功能测试（页 1）</text>
+  <g font-size="11.5" fill="#37474f">
+    <text x="40" y="100">1. 工具栏「起动系统」→ 自动接线、合上控制器电源，等自检结束（≈7.2 s，RUN）</text>
+    <text x="40" y="124">2. 把对应工具拖到探头旁（有效距离 150 px），点击整机开始工作，进度到 100 % 即激励：</text>
+    <text x="64" y="148">• 烟雾发生器 → 感烟探测器（5 s）　　• 电吹风 → 感温探测器（8 s）</text>
+    <text x="64" y="170">• 专用打火机 → 感光探测器（3 s）　　• 手报：点击测试部件，瞬时报警</text>
+    <text x="40" y="196">3. 合格判据（三项同时满足）：探测器红灯闪烁并显示「火警」；控制器 LCD 出现</text>
+    <text x="64" y="218">FIRE 记录、FIRE 键闪红、对应防区灯亮；声光报警器响（MUTE 可消音）。</text>
+    <text x="40" y="244">4. 收尾：关闭工具 → 探测器自动恢复（绿灯）→ 按「RESET」清除控制器报警。</text>
+    <text x="40" y="276" fill="#c62828">⚠ RESET 只清除「条件已消失」的火警；火源仍在时按 RESET 无效（报警锁存）。</text>
+    <text x="40" y="298" fill="#c62828">⚠ 工具未对准（距离远 / 类型不匹配）时状态栏提示「工作中（未对准探头）」，不计时。</text>
+  </g>
+
+  <!-- B 更换 -->
+  <rect x="570" y="48" width="530" height="270" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="590" y="74" font-size="15" font-weight="bold" fill="#4a148c">B　火灾探测器的更换（地址写入器）</text>
+  <g font-size="11.5" fill="#37474f">
+    <text x="590" y="100">核心：新探测器必须写入旧探测器的「节点地址 + 回路 + 防区」，型号（类型）一致。</text>
+    <text x="590" y="124">1. 旧探测器接到地址写入器 rw_p/rw_n（与 can1p/can1n 实连），按「读地址」：</text>
+    <text x="614" y="146">LCD 显示 #n 及 LOOP/防区，记下（例如 #1 LOOP1 ZONE1 感烟）。</text>
+    <text x="590" y="172">2. 断开旧探测器，接入备用探测器（初始显示「未设地址」、不参与总线通信）。</text>
+    <text x="590" y="196">3. 按「写地址」→ 把读到的地址写入新件（LCD 显示 W#n）。</text>
+    <text x="590" y="220">4. 新探测器接回原总线连接器下方，确认绿灯正常、在线节点恢复 8/8。</text>
+    <text x="590" y="244">5. 按 A 的方法对新探测器做一次功能测试，确认报警文本与原地址一致。</text>
+    <text x="590" y="276" fill="#c62828">⚠ 同回路地址不得重复；更换前宜先隔离该点 / 该区，更换后恢复并 RESET。</text>
+    <text x="590" y="298" fill="#c62828">⚠ 严禁长期隔离或短接「顶替」故障探测器，作业须记入值班日志。</text>
+  </g>
+
+  <!-- C 自检复位 -->
+  <rect x="20" y="334" width="530" height="286" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="40" y="360" font-size="15" font-weight="bold" fill="#1b5e20">C　自检与复位操作（控制器面板）</text>
+  <g font-size="11.5" fill="#37474f">
+    <text x="40" y="386">1. 合上控制器内部电源开关 → 上电自检（三段顺序，约 7.2 s）：</text>
+    <text x="58" y="410">① 左侧 7 只状态灯依次闪烁 → ② 5 只带灯功能键依次闪烁 →</text>
+    <text x="58" y="432">③ 声光报警器短鸣一次 → 转入正常运行 RUN（此时才处理报警与巡检）。</text>
+    <text x="40" y="458">2. 故障/火警声响后按「MUTE」消音：只停声响与闪烁，报警指示与记录保留。</text>
+    <text x="40" y="482">3. 按「RESET」复位：仅清除条件已消失的火警/故障（火源撤除、主电恢复、</text>
+    <text x="58" y="504">探测器重新上线等）；条件仍在的项保持（锁存），复位后重新出现。</text>
+    <text x="40" y="530">4. 典型故障：主电失电 → FAS Main Power Failure；备电失电 → FAS Backup Power</text>
+    <text x="58" y="552">Failure（恢复供电后 RESET）；探测器断线 → LOOPn #m Comm Fault（接回后自动消失）。</text>
+    <text x="40" y="586" fill="#c62828">⚠ 上电自检完成前（RUN 之前）控制器不处理任何报警；断电再合闸即重新自检。</text>
+  </g>
+
+  <!-- D 隔离 -->
+  <rect x="570" y="334" width="530" height="286" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="590" y="360" font-size="15" font-weight="bold" fill="#bf360c">D　屏蔽（隔离 Disablements）操作</text>
+  <g font-size="11.5" fill="#37474f">
+    <text x="590" y="386">1. 按面板「Disablements」功能键（或 MENU → Disconnections）进入隔离列表。</text>
+    <text x="590" y="410">2. 列表项：External Alarm Device、ZONE1~4、8 个探测器件；上下键选择、</text>
+    <text x="614" y="432">OK 切换「隔离 / 解除隔离」，左右键整页翻页。</text>
+    <text x="590" y="458">3. 隔离效果：该探测器（或某分区内设备）的火警与故障都不再上报；</text>
+    <text x="614" y="480">器件指示灯转黄显示「已隔离」；外部报警设备隔离后仅「声光报警器」不响。</text>
+    <text x="590" y="506">4. 只要存在隔离，Disablements 键亮红；MENU → History 记录隔离/恢复事件。</text>
+    <text x="590" y="532">5. 解除隔离后，若该点仍处于报警条件，火警会立刻重新出现。</text>
+    <text x="590" y="562" fill="#c62828">⚠ 隔离 ≠ 复位：隔离是「不上报」，复位是「清除已消失的指示」，二者不可互代。</text>
+    <text x="590" y="586" fill="#c62828">⚠ 隔离属临时措施，须记录原因与恢复时间。</text>
+  </g>
+</svg>

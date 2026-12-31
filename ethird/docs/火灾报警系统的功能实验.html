@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火灾报警系统的功能实验</title>
+<meta name="description" content="本工程在船舶机舱仿真平台上复现火灾报警系统（FAS），多页结构：页 1 火灾报警控制器（控制器 + 两路 CAN 探测回路 + 8 个可寻址探测器件 + 声光报警器 + 主/备电源），页 2 火灾消防系统（消防控制面板 + 应急消防泵 + 分区电磁阀与喷头）。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E7%81%AB%E7%81%BE%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,火灾报警系统的功能实验">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="火灾报警系统的功能实验">
+<meta property="og:description" content="本工程在船舶机舱仿真平台上复现火灾报警系统（FAS），多页结构：页 1 火灾报警控制器（控制器 + 两路 CAN 探测回路 + 8 个可寻址探测器件 + 声光报警器 + 主/备电源），页 2 火灾消防系统（消防控制面板 + 应急消防泵 + 分区电磁阀与喷头）。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E7%81%AB%E7%81%BE%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="火灾报警系统的功能实验">
+<meta name="twitter:description" content="本工程在船舶机舱仿真平台上复现火灾报警系统（FAS），多页结构：页 1 火灾报警控制器（控制器 + 两路 CAN 探测回路 + 8 个可寻址探测器件 + 声光报警器 + 主/备电源），页 2 火灾消防系统（消防控制面板 + 应急消防泵 + 分区电磁阀与喷头）。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "火灾报警系统的功能实验", "item": "https://wangaijun.click/ethird/docs/%E7%81%AB%E7%81%BE%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C"}]}, {"@type": "Article", "headline": "火灾报警系统的功能实验", "description": "本工程在船舶机舱仿真平台上复现火灾报警系统（FAS），多页结构：页 1 火灾报警控制器（控制器 + 两路 CAN 探测回路 + 8 个可寻址探测器件 + 声光报警器 + 主/备电源），页 2 火灾消防系统（消防控制面板 + 应急消防泵 + 分区电磁阀与喷头）。…", "url": "https://wangaijun.click/ethird/docs/%E7%81%AB%E7%81%BE%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%8A%9F%E8%83%BD%E5%AE%9E%E9%AA%8C", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/ethird">电子员评估项目</a> › <span>火灾报警系统的功能实验</span></nav>
+  <a class="to-sim" href="../zdh7">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>火灾报警系统的功能实验</h1>
+<p>本工程在船舶机舱仿真平台上复现<strong>火灾报警系统（FAS）</strong>，多页结构：<strong>页 1 火灾报警控制器</strong>（控制器 + 两路 CAN 探测回路 + 8 个可寻址探测器件 + 声光报警器 + 主/备电源），<strong>页 2 火灾消防系统</strong>（消防控制面板 + 应急消防泵 + 分区电磁阀与喷头）。用于火灾探测、测试、更换、巡检、自检复位与隔离屏蔽等训练。</p>
+<p><img src="docs-img/fire-alarm-composition.svg" alt="图 1 火灾报警系统的组成与联动关系"></p>
+<hr>
+<h2>一、火灾传感器的种类和工作原理</h2>
+<p>火灾探测器把火灾产生的某种物理量转换为电信号，与阈值比较后输出报警判据。</p>
+<p><img src="docs-img/fire-alarm-detectors.svg" alt="图 2 四类火灾探测器件的种类、工作原理与适用场所"></p>
+<table>
+<thead>
+<tr>
+<th>器件</th>
+<th>敏感对象</th>
+<th>节点</th>
+<th>防区</th>
+<th>响应（仿真）</th>
+<th>适用场所</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>感烟探测器（光电散射式）</td>
+<td>烟雾</td>
+<td>#1 #3 #5 #7</td>
+<td>ZONE1～4</td>
+<td>5 s</td>
+<td>舱室、走廊、控制室、电缆间</td>
+</tr>
+<tr>
+<td>感光探测器（火焰）</td>
+<td>火焰辐射</td>
+<td>#2</td>
+<td>ZONE1 发电机</td>
+<td>3 s（最快）</td>
+<td>燃油舱、机舱、油泵间</td>
+</tr>
+<tr>
+<td>感温探测器（定温/差温）</td>
+<td>环境温度</td>
+<td>#6</td>
+<td>ZONE3 锅炉</td>
+<td>8 s（最慢）</td>
+<td>锅炉间、厨房、烘干间</td>
+</tr>
+<tr>
+<td>手动报警按钮</td>
+<td>人工操作</td>
+<td>#4 #8</td>
+<td>ZONE2 主机、ZONE4 分油机</td>
+<td>瞬时</td>
+<td>走廊、出口、逃生通道</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>感烟</strong>：暗室内红外 LED 的光照不到光敏管；烟雾粒子进入后产生<strong>散射光</strong>，光强超过阈值即判火警。应用最广，但厨房、锅炉间等有烟尘处不宜使用。</li>
+<li><strong>感光</strong>：探测火焰的紫外/红外辐射，响应最快；应避开阳光直射、电焊弧光以免误报。</li>
+<li><strong>感温</strong>：双金属片受热弯曲或热敏电阻阻值变化。<strong>定温式</strong>到整定温度动作，<strong>差温式</strong>按温升速率动作；抗干扰强但响应最慢。</li>
+<li><strong>手报</strong>：按下（或击碎玻璃）触点闭合，立即上报，需专用钥匙复位。</li>
+</ul>
+<h2>二、火灾传感器的测试</h2>
+<p>目的：验证「工具激励 → 探测器响应 → 控制器显示 → 声光报警」整条链路。测试前先「起动系统」，待自检结束（RUN）、8 个节点在线、LCD 无故障。</p>
+<p>页 1 底部有<strong>三件可拖拽工具</strong>：烟雾发生器（感烟 5 s）、电吹风（感温 8 s）、专用打火机（感光 3 s）。工具须拖到探头 <strong>150 px</strong> 有效距离内并点击整机开关才计时，状态栏显示进度百分比；中途移开则重新计时。</p>
+<p>测试方法与判据：</p>
+<ol>
+<li>把对应工具拖到目标探测器旁并对准开启，待进度达 100 %；</li>
+<li><strong>三项同时满足</strong>才算合格：探测器指示灯转红闪烁并显示「火警」；控制器 LCD 出现 <code>FIRE LOOPn … Alarm,地址号</code>、FIRE 键闪红、对应防区灯亮；声光报警器响（可按 MUTE 消音）；</li>
+<li>手动报警按钮无需工具，点击测试部件即报警；</li>
+<li>收尾：关闭工具 → 探测器自动恢复 → 按「RESET」清除控制器火警。</li>
+</ol>
+<p>排查：提示「未对准探头」多为距离过远或工具类型不匹配；探测器亮红灯而控制器无反应，多因总线未接、未进入 RUN 或节点离线。</p>
+<h2>三、火灾传感器的更换</h2>
+<p>更换的关键不是接线，而是<strong>把原地址搬到新探测器上</strong>——控制器按节点地址识别设备。要求：<strong>型号一致、地址沿用、先读后写</strong>；更换前先隔离受损防区，避免拆装产生虚假火警。</p>
+<p>页 1 左下角备有<strong>地址写入器</strong>与<strong>未设地址的备用感烟探测器</strong>（<code>nodeAddress = null</code>，显示「未设地址」，不参与总线通信）。</p>
+<p><img src="docs-img/fire-alarm-operation.svg" alt="图 3 探测器测试 / 更换、控制器自检 / 复位 / 隔离操作要点"></p>
+<ol>
+<li>旧探测器接到写入器接口 <code>rw_p/rw_n</code>（与探测器 <code>can1p/can1n</code> 必须实连，仅靠近不识别），按「读地址」，记下 <code>#地址 · LOOP · ZONE</code>；</li>
+<li>断开旧件，接入新探测器，按「写地址」，把原地址（含回路、防区）写入新件；</li>
+<li>新件接回原总线连接器下方端口，确认指示灯绿、在线节点恢复 8/8、无通信故障；</li>
+<li>按第二节方法对新件做一次功能测试，确认报警文本与地址一致，最后 RESET 收尾；</li>
+<li>同一回路<strong>地址不得重复</strong>；严禁长期隔离或短接「顶替」故障探测器；作业应记入值班日志。</li>
+</ol>
+<h2>四、火灾报警系统的组成和巡检工作原理</h2>
+<h3>4.1 组成</h3>
+<ul>
+<li><p><strong>火灾报警控制器（主站）</strong>：7 只状态灯、Status/Menu 页签、LCD 事件显示、FIRE/PreAlarm/Fault/Disablements/Shortcuts 带灯功能键、MUTE、RESET 与键盘；引出主/备电、CAN1/CAN2、报警输出端口。</p>
+</li>
+<li><p><strong>两路 CAN 探测回路</strong>：每路 4 个总线连接器链式互联（H/L 互联），末端一侧接 CAN 总线分析仪；每个连接器下挂 1 个探测器。<strong>探测器由总线供电</strong>，在线条件为控制器电源已合且 CANH/CANL 均接通。</p>
+</li>
+<li><p><strong>探测器件（从站）</strong>：8 个固定节点，回路 1：#1 感烟、#2 感光、#3 感烟、#4 手报；回路 2：#5 感烟、#6 感温、#7 感烟、#8 手报。</p>
+</li>
+<li><p><strong>声光报警器</strong>：由控制器报警输出干接点直接驱动（不经总线），隔离「外部报警设备」后不响。</p>
+</li>
+<li><p><strong>电源</strong>：220V 主电、备电各一路，失电分别报 <code>FAS Main Power Failure</code> / <code>FAS Backup Power Failure</code>。</p>
+</li>
+<li><p><strong>页 2 消防控制面板与喷淋系统</strong>：面板 4 台设备（主机 Z2、发电机 Z1、分油机 Z4、锅炉 Z3）对应 4 个防区。手动模式下由开阀/关阀、泵起停按钮操作；<strong>自动模式</strong>下某区火警 → 面板该区「火灾报警」灯亮 → 自动起动应急消防泵、打开该区喷淋电磁阀。用「易燃物」模拟起火时，区域内探测器按 5 s 感烟、10 s 感光、15 s 感温延时动作；喷水 10 s 火势减小、30 s 熄灭；复位后泵停、阀关。</p>
+</li>
+</ul>
+<h3>4.2 巡检工作原理</h3>
+<p>巡检即控制器对总线节点的<strong>周期性状态查询</strong>：</p>
+<ol>
+<li>自检完成进入 RUN 后，控制器广播 <strong>NMT START</strong>（并在运行中每 2 s 周期广播），使节点进入运行、开始上报；</li>
+<li>每个探测器<strong>每 200 ms 上报一帧</strong> CAN 报文（状态字节：bit0 火警、bit1 隔离、bit2 故障，另含回路、防区、类型）；</li>
+<li>控制器据此刷新节点表（火警/隔离/故障/最后收到时刻）：<ul>
+<li>节点由正常转火警 → 记录 LCD 火警、点亮 FIRE 与防区灯、驱动声光报警器（首次报警自动解除消音）；</li>
+<li><strong>超过 3 s 未收到上报</strong>（运行后前 3 s 为宽限）→ 判为离线，报 <code>LOOPn #m Comm Fault</code>；</li>
+<li>收到故障位（bit2）→ 报 <code>LOOPn #m &lt;类型&gt; Fault</code>；</li>
+<li>接回断线、节点恢复上报 → 通信故障<strong>自动清除</strong>，无需手工复位。</li>
+</ul>
+</li>
+</ol>
+<p>日常<strong>人工巡检</strong>：STATUS 页看在线节点数（8/8）与电源状态；MENU → Fire Alarms / Fault Alarms / Disconnections / History 查四类记录；周期逐点做功能测试（第二节）。</p>
+<h2>五、火灾报警系统的自检与复位操作</h2>
+<p><strong>上电自检</strong>：合上控制器内部电源开关即开始，三段<strong>顺序</strong>进行（不同时动作）：</p>
+<ol>
+<li>左侧 7 只状态灯以约 0.5 s 周期闪烁；</li>
+<li>5 只带灯功能键（FIRE/PreAlarm/Fault/Disablements/Shortcuts）依次闪烁；</li>
+<li>触发外部声光报警器短鸣一次。</li>
+</ol>
+<p>全程约 <strong>7.2 s</strong>，结束后转入正常运行 RUN；此前控制器<strong>不处理任何报警</strong>。断电再合闸将重新自检，不复现断电前页面。</p>
+<p><strong>消音（MUTE）</strong>：按后停止声响与闪烁，但 FIRE/Fault 等指示与记录保留；再来新火警时重新响起。</p>
+<p><strong>复位（RESET）</strong>：只清除<strong>条件已消失</strong>的项——例如移开火源后探测器恢复正常、主电恢复供电、探测器重新上线；若报警源仍处于火警/故障条件则保持（<strong>锁存</strong>），复位后依然存在或再次出现。复位同时恢复防区灯与消音状态。</p>
+<p><strong>复位收尾顺序</strong>：撤除激励 → 等探测器转绿 → 按 RESET → 确认 LCD 无火警、Fault 灯灭、Disablements 无隔离。</p>
+<h2>六、火灾报警系统的屏蔽操作</h2>
+<p>屏蔽在本系统中称<strong>隔离（Disablements / Isolations）</strong>，操作入口：面板「Disablements」功能键，或 <code>MENU → Disconnections</code>。</p>
+<ol>
+<li>列表包含 <strong>External Alarm Device</strong>、<strong>ZONE1～4</strong> 及全部 <strong>8 个探测器件</strong>（超一屏时按左右键整页翻页）；</li>
+<li>上下键选择、按 OK 切换「隔离 / 解除隔离」；只要存在任一隔离项，Disablements 键亮红；</li>
+<li>隔离<strong>改变系统实际报警行为</strong>：<ul>
+<li>隔离某探测器或手报：该点无论火警还是故障都不上报，器件指示灯转黄显示「已隔离」；</li>
+<li>隔离某分区（ZONE）：区内全部设备（如 ZONE1 的 #1、#2）一律不上报；</li>
+<li>隔离外部报警设备：控制器仍显示火警，仅声光报警器不动作；</li>
+</ul>
+</li>
+<li>已隔离节点的通信故障同样不上报；解除隔离后若报警条件仍在，火警<strong>立即重新出现</strong>；</li>
+<li>隔离/恢复写入历史记录。<strong>隔离 ≠ 复位</strong>：隔离是「不上报」，复位是「清除已消失的指示」，二者不可互代，解除隔离后仍需 RESET 清除记录。</li>
+</ol>
+<blockquote>
+<p>隔离只是临时措施，作业期间必须记录屏蔽范围、原因与恢复时间，结束后及时恢复并观察确认。</p>
+</blockquote>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh7">火灾报警系统的功能实验（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：火灾报警系统的功能实验</footer>
+</body>
+</html>
