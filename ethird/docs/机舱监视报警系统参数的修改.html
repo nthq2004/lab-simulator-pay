@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机舱监视报警系统参数的修改</title>
+<meta name="description" content="一、实训目标 掌握 K-Chief 600 机舱监视报警系统测点参数的修改方法与作用（限值、回差、延时）；理解压力继电器给定值、幅差与动作值、复位值的换算；掌握值班呼叫与值班交接操作；理解轮机员安全系统（Dead Man）的原理并完成其报警的功能验证。…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E5%8F%82%E6%95%B0%E7%9A%84%E4%BF%AE%E6%94%B9">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,机舱监视报警系统参数的修改">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="机舱监视报警系统参数的修改">
+<meta property="og:description" content="一、实训目标 掌握 K-Chief 600 机舱监视报警系统测点参数的修改方法与作用（限值、回差、延时）；理解压力继电器给定值、幅差与动作值、复位值的换算；掌握值班呼叫与值班交接操作；理解轮机员安全系统（Dead Man）的原理并完成其报警的功能验证。…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E5%8F%82%E6%95%B0%E7%9A%84%E4%BF%AE%E6%94%B9">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="机舱监视报警系统参数的修改">
+<meta name="twitter:description" content="一、实训目标 掌握 K-Chief 600 机舱监视报警系统测点参数的修改方法与作用（限值、回差、延时）；理解压力继电器给定值、幅差与动作值、复位值的换算；掌握值班呼叫与值班交接操作；理解轮机员安全系统（Dead Man）的原理并完成其报警的功能验证。…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "机舱监视报警系统参数的修改", "item": "https://wangaijun.click/ethird/docs/%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E5%8F%82%E6%95%B0%E7%9A%84%E4%BF%AE%E6%94%B9"}]}, {"@type": "Article", "headline": "机舱监视报警系统参数的修改", "description": "一、实训目标 掌握 K-Chief 600 机舱监视报警系统测点参数的修改方法与作用（限值、回差、延时）；理解压力继电器给定值、幅差与动作值、复位值的换算；掌握值班呼叫与值班交接操作；理解轮机员安全系统（Dead Man）的原理并完成其报警的功能验证。…", "url": "https://wangaijun.click/ethird/docs/%E6%9C%BA%E8%88%B1%E7%9B%91%E8%A7%86%E6%8A%A5%E8%AD%A6%E7%B3%BB%E7%BB%9F%E5%8F%82%E6%95%B0%E7%9A%84%E4%BF%AE%E6%94%B9", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/ethird">电子员评估项目</a> › <span>机舱监视报警系统参数的修改</span></nav>
+  <a class="to-sim" href="../zdh6">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>机舱监视报警系统参数的修改</h1>
+<h2>一、实训目标</h2>
+<p>掌握 K-Chief 600 机舱监视报警系统测点参数的修改方法与作用（限值、回差、延时）；理解压力继电器给定值、幅差与动作值、复位值的换算；掌握值班呼叫与值班交接操作；理解轮机员安全系统（Dead Man）的原理并完成其报警的功能验证。</p>
+<h2>二、系统组成</h2>
+<p>本工程为多页工程（页 0 索引 + 15 个装置页），4 条流程涉及的页面与组件如下（图 1）：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>组件（id）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 8 页 报警系统主界面</td>
+<td><code>kchief</code></td>
+<td>报警操作站：左列 Dock 报警组、表格视图、确认 ACK、ECR watch、测点参数界面</td>
+</tr>
+<tr>
+<td>第 9 页 延伸报警单元</td>
+<td><code>extunit</code></td>
+<td>六块值班面板（驾驶台 / 轮机长 / 大管轮 / 二管轮 / 三管轮 / 电机员）</td>
+</tr>
+<tr>
+<td>第 11 页 轮机员安全系统</td>
+<td><code>deadman</code></td>
+<td>集控室操作面板 + 机舱入口左右面板</td>
+</tr>
+<tr>
+<td>第 14 页 主机滑油系统 MIMIC</td>
+<td><code>lomimic</code>、<code>psw1</code></td>
+<td>三通阀、手摇泵、PT-101 压力变送器、YT1226 压力继电器</td>
+</tr>
+</tbody></table>
+<p><img src="docs-img/alarm-param-modify-overview.svg" alt="图 1 本工程页面组成与 4 条操作流程的对应关系"></p>
+<h2>三、工作原理</h2>
+<h3>1. 报警测点与报警参数</h3>
+<p><img src="docs-img/alarm-param-modify-param.svg" alt="图 2 模拟量/开关量报警参数与压力继电器的换算关系"></p>
+<ul>
+<li><strong>模拟量测点</strong>（如 <code>ME-LO-P</code> 主机滑油进机压力）：有低限（默认 0.25 MPa）、回差（默认 0.02 MPa）、延时（默认 3 s）、优先级、报警组。<strong>实测越过限值且持续超过延时才报警</strong>；<strong>恢复正常必须反向越过「限值±回差」</strong>，落在回差带内保持原状态，避免在限值附近反复抖动误报。改小回差会更容易恢复正常，改大回差则需要更大的反向偏差。</li>
+<li><strong>开关量测点</strong>（如 <code>ME-LO-PR-SW</code> 滑油低压开关）：<strong>动作即报警</strong>，没有设定值与回差，参数界面只有 Is Alarm / Is Inhibit / Delay Time / 优先级 / 报警组。本例改为 10 s 后，触点须持续动作超过 10 s 才报警。</li>
+<li><strong>手摇泵模拟回路</strong>：第 14 页三通阀 <code>cv3b</code>（PT-101 通道）、<code>cv3c</code>（压力开关通道）把测量管路从工艺管路切到手摇泵，手摇泵压力用「−」「+」每点 0.01 MPa 改变，从而在主机正常运行时模拟压力越限。</li>
+<li><strong>压力继电器 YT1226 换算</strong>（量程 0～0.5 MPa）：压力下限 <code>lowSet = 0.5 × 给定值%</code>；压力上限 <code>highSet = 下限 + 0.02 + 0.10 × 幅差%</code>。给定值、幅差各拧一格为 2 %。默认 30 % / 30 % → 0.15 / 0.20 MPa；给定值 36 %、幅差 10 % → 0.18 / 0.21 MPa。<strong>压力低于下限触点闭合（开关量动作＝1），高于上限才复位（0）</strong>。</li>
+</ul>
+<h3>2. 报警状态机与失职（Repeat）报警</h3>
+<p><img src="docs-img/alarm-param-modify-alarm.svg" alt="图 3 报警的产生、确认、恢复正常与失职报警"></p>
+<p>报警：越限持续超过延时 → <strong>未确认</strong>（红闪 + 蜂鸣）；按 <strong>确认 ACK</strong> → <strong>已确认</strong>（常亮、消声），故障消失后自动清除并记入报警历史；未确认时故障先恢复 → <strong>已恢复正常（RTN，黄色，Value 显示 NORMAL）</strong>，按 ACK 才清除；RTN 期间再次越限回到未确认。</p>
+<p><strong>失职报警</strong>：报警（或被值班面板 Sound off 消声）后 <code>repeatDelay</code> 秒内主站未确认（默认 180 s，可在参数界面修改）→ 驾驶台与轮机长面板显示闪烁红底 <strong>REPEAT</strong>，必须由主站「确认 ACK」才消失。延伸面板的扬声器 / Sound off 只做本面板消音，主站报警仍需主站确认；只有当班轮机员面板才有红色报警区。流程 1、2 的报警产生后若不及时确认也会触发失职报警。</p>
+<h3>3. 值班呼叫与值班交接</h3>
+<p>第 8 页顶部 <strong>ECR watch</strong> 调出值班呼叫对话框（Engine duty 五位轮机员、Engine watch、Accept / Reject）。被呼叫者按下值班面板<strong>扬声器</strong>即应答：<strong>无人值班</strong>→ 直接成为当班（首次值班，<code>dutyPanel</code>）；<strong>已有人值班</strong>→ 进入「待接班」（<code>pendingDuty</code>），<strong>必须由原值班者再按一次自己的按钮</strong>（<code>releaseDuty</code>）才完成交接、由接班者当班。</p>
+<h3>4. 轮机员安全系统（Dead Man）</h3>
+<p>三块面板：集控室（关｜开 旋钮、复位按钮、蜂鸣器、时间设置）与机舱入口左右（复位按钮板）。旋钮为<strong>自复位型</strong>：按住右半「开」系统运行并计时，松手回中位状态保持。计时达到<strong>预警时间</strong>（默认 27 min，最小 1 min）→ 机舱蜂鸣器闪烁；再经过<strong>报警时间</strong>（默认 3 min）→ 主站产生 A 级 <strong>DEADMAN</strong> 报警，并延伸到驾驶台与轮机长面板。按任意复位按钮：计时清零并清除报警。<strong>DEADMAN 报警只能由安全系统复位按钮清除</strong>，主站 ACK 只能让闪烁停下。时间设置对话框为非模态，改完须点右上角 × 关闭。</p>
+<h2>四、操作流程 1：模拟量参数的修改</h2>
+<p><img src="docs-img/alarm-param-modify-flow1.svg" alt="图 4 操作流程 1：模拟量参数的修改"></p>
+<ol>
+<li>第 8 页点报警组 <strong>M/E LO SYSTEM</strong>，查看该组测点；</li>
+<li>双击 <strong>ME-LO-P 主机滑油进机压力</strong>信息条，打开参数界面；</li>
+<li>双击 <strong>Low Limit</strong> 改 0.22、<strong>Deadband</strong> 改 0.06，点「保存」；</li>
+<li>第 14 页点 PT-101 下方三通阀，测量管路转接手摇泵；</li>
+<li>点「−」把压力降到 0.21 MPa，回主界面等 3 s 延时后出现 ME-LO-P 报警；</li>
+<li>回第 14 页点「+」把压力升到 0.29 MPa（越过 0.22＋0.06＝0.28）；</li>
+<li>回主界面：报警转「已恢复正常（未确认）」，按「确认 ACK」复位。</li>
+</ol>
+<h2>五、操作流程 2：开关量参数的修改</h2>
+<p><img src="docs-img/alarm-param-modify-flow2.svg" alt="图 5 操作流程 2：开关量参数的修改"></p>
+<ol>
+<li>第 8 页点报警组 <strong>M/E LO SYSTEM</strong>；</li>
+<li>双击 <strong>ME-LO-PR-SW 滑油低压开关</strong>信息条，打开参数界面；</li>
+<li>双击 <strong>Delay Time</strong> 改 10，点「保存」；</li>
+<li>第 14 页在压力继电器 YT1226 上点右键 →「参数设置」，查看压力下限 0.15、压力上限 0.20 MPa；</li>
+<li>点「取消」关闭；拧「给定值」螺钉 3 格（30 %→36 %，下限 0.18），拧「幅差」螺钉 −10 格（30 %→10 %，上限 0.21）；</li>
+<li>点压力开关下方三通阀把测量管路转接手摇泵，压力降到 0.17 MPa，回主界面等 10 s 延时后报警；</li>
+<li>回第 14 页点「+」把压力升到 0.22 MPa（越过上限 0.21），触点复位；</li>
+<li>回主界面报警转「已恢复正常（未确认）」，按「确认 ACK」复位。该测点为 A 级且带 SHD 安保动作（6 s），演示中压力恢复要及时。</li>
+</ol>
+<h2>六、操作流程 3：值班切换</h2>
+<p><img src="docs-img/alarm-param-modify-duty.svg" alt="图 6 操作流程 3：值班切换"></p>
+<ol>
+<li>第 8 页点 <strong>ECR watch</strong>，调出值班呼叫对话框（复位为无人值班、无呼叫）；</li>
+<li>点 <strong>4TH ENG.</strong>，呼叫三管轮；</li>
+<li>第 9 页三管轮按扬声器（消声）应答 → 三管轮成为当班；</li>
+<li>回第 8 页点 <strong>3RD ENG.</strong>，呼叫二管轮接班；</li>
+<li>第 9 页二管轮按扬声器应答 → 进入待接班（pendingDuty）；</li>
+<li>回第 8 页点 <strong>4TH ENG.</strong>：三管轮退班、二管轮接班。</li>
+</ol>
+<h2>七、操作流程 4：轮机员安全报警的功能验证</h2>
+<p><img src="docs-img/alarm-param-modify-deadman.svg" alt="图 7 操作流程 4：轮机员安全报警的功能验证"></p>
+<ol>
+<li>第 11 页按住集控台旋钮右半「开」，松手回中位，系统启动计时；</li>
+<li>点「时间设置」，弹出时间设置界面；</li>
+<li>预警时间改 1 min、报警时间改 0.5 min；</li>
+<li>按集控台「复位」按钮，计时清零重新计时；</li>
+<li>等 1 min 预警时间到：机舱蜂鸣器报警（暂不复位）；</li>
+<li>切到第 8 页再等 30 s：主站出现 A 级 DEADMAN 报警；</li>
+<li>回第 11 页按「复位」，清除 DEADMAN 报警与蜂鸣器。</li>
+</ol>
+<h2>八、小结</h2>
+<ul>
+<li>参数修改一律在测点参数界面里「双击数值 → 输入 → 保存」，点「取消」不生效；</li>
+<li>限值决定何时报警，回差决定何时恢复正常，延时决定越限持续多久才报警，三者配合可防误报与抖动；</li>
+<li>压力开关的下限与上限由给定值、幅差两颗螺钉决定，每格 2 %；</li>
+<li>值班交接必须「被呼叫人应答 + 原值班者再按自己按钮」两步完成；DEADMAN 报警只能由安全系统复位按钮清除。</li>
+</ul>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh6">机舱监视报警系统参数的修改（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：机舱监视报警系统参数的修改</footer>
+</body>
+</html>

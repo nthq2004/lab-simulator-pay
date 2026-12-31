@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e88e5"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="620" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 1  本工程页面组成与 4 条操作流程的对应关系</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">多页工程（页 0 索引 + 15 个装置页）：参数的修改与验证集中在第 8 / 9 / 11 / 14 页，页面之间自动切换</text>
+  <rect x="40" y="100" width="560" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="100" width="10" height="200" rx="5" fill="#1e88e5"/>
+    <text x="68" y="134" font-size="17" font-weight="700" fill="#0f172a">第 8 页  报警系统主界面（kchief）</text>
+    <rect x="440" y="114" width="146" height="28" rx="14" fill="#1e88e5"/>
+    <text x="513" y="133" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">流程 1 · 2 · 3 · 4</text><circle cx="76" cy="168" r="3.5" fill="#1e88e5"/>
+      <text x="90" y="173" font-size="13.5" fill="#334155">ROS1 操作站（K-Chief 600）</text><circle cx="76" cy="200" r="3.5" fill="#1e88e5"/>
+      <text x="90" y="205" font-size="13.5" fill="#334155">左列 Dock 报警组计数 / 表格视图</text><circle cx="76" cy="232" r="3.5" fill="#1e88e5"/>
+      <text x="90" y="237" font-size="13.5" fill="#334155">工具栏：确认 ACK · 消音 · 主页</text><circle cx="76" cy="264" r="3.5" fill="#1e88e5"/>
+      <text x="90" y="269" font-size="13.5" fill="#334155">ECR watch 值班呼叫 / 测点参数界面</text><rect x="640" y="100" width="560" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="640" y="100" width="10" height="200" rx="5" fill="#00897b"/>
+    <text x="668" y="134" font-size="17" font-weight="700" fill="#0f172a">第 9 页  延伸报警单元（extunit）</text>
+    <rect x="1040" y="114" width="146" height="28" rx="14" fill="#00897b"/>
+    <text x="1113" y="133" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">流程 3</text><circle cx="676" cy="168" r="3.5" fill="#00897b"/>
+      <text x="690" y="173" font-size="13.5" fill="#334155">驾驶室 / 轮机长 / 大管轮 / 二管轮 /</text><circle cx="676" cy="200" r="3.5" fill="#00897b"/>
+      <text x="690" y="205" font-size="13.5" fill="#334155">三管轮 / 电机员 六块值班面板</text><circle cx="676" cy="232" r="3.5" fill="#00897b"/>
+      <text x="690" y="237" font-size="13.5" fill="#334155">状态栏扬声器（呼叫应答 / 本地消音）</text><circle cx="676" cy="264" r="3.5" fill="#00897b"/>
+      <text x="690" y="269" font-size="13.5" fill="#334155">红色报警区 + Sound off（仅值班面板）</text><rect x="40" y="340" width="560" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="340" width="10" height="200" rx="5" fill="#ef6c00"/>
+    <text x="68" y="374" font-size="17" font-weight="700" fill="#0f172a">第 11 页  轮机员安全系统（deadman）</text>
+    <rect x="440" y="354" width="146" height="28" rx="14" fill="#ef6c00"/>
+    <text x="513" y="373" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">流程 4</text><circle cx="76" cy="408" r="3.5" fill="#ef6c00"/>
+      <text x="90" y="413" font-size="13.5" fill="#334155">集控室操作面板 + 机舱左右入口面板</text><circle cx="76" cy="440" r="3.5" fill="#ef6c00"/>
+      <text x="90" y="445" font-size="13.5" fill="#334155">集控台旋钮「关｜开」（自复位）</text><circle cx="76" cy="472" r="3.5" fill="#ef6c00"/>
+      <text x="90" y="477" font-size="13.5" fill="#334155">复位按钮 / 时间设置 / 蜂鸣器</text><circle cx="76" cy="504" r="3.5" fill="#ef6c00"/>
+      <text x="90" y="509" font-size="13.5" fill="#334155">超过预警+报警时间 → DEADMAN 报警</text><rect x="640" y="340" width="560" height="200" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="640" y="340" width="10" height="200" rx="5" fill="#5e35b1"/>
+    <text x="668" y="374" font-size="17" font-weight="700" fill="#0f172a">第 14 页  主机滑油系统 MIMIC</text>
+    <rect x="1040" y="354" width="146" height="28" rx="14" fill="#5e35b1"/>
+    <text x="1113" y="373" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">流程 1 · 2</text><circle cx="676" cy="408" r="3.5" fill="#5e35b1"/>
+      <text x="690" y="413" font-size="13.5" fill="#334155">三通阀 cv3b / cv3c：工艺管路 ⇄ 手摇泵</text><circle cx="676" cy="440" r="3.5" fill="#5e35b1"/>
+      <text x="690" y="445" font-size="13.5" fill="#334155">手摇泵压力 −/+ 每点 0.01 MPa</text><circle cx="676" cy="472" r="3.5" fill="#5e35b1"/>
+      <text x="690" y="477" font-size="13.5" fill="#334155">压力继电器 YT1226：给定值 / 幅差螺钉</text><circle cx="676" cy="504" r="3.5" fill="#5e35b1"/>
+      <text x="690" y="509" font-size="13.5" fill="#334155">PT-101 压力变送器、YT1226 压力开关</text><line x1="604" y1="180" x2="636" y2="180" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="636" y1="220" x2="604" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="604" y1="420" x2="636" y2="420" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="636" y1="460" x2="604" y2="460" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="320" y1="304" x2="320" y2="336" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="920" y1="304" x2="920" y2="336" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

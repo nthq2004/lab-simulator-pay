@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e88e5"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="800" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 6  操作流程 3：值班切换（原理 + 操作步骤）</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">第 8 页值班呼叫对话框 ⇄ 第 9 页延伸报警单元：呼叫 → 应答 → 交班待确认 → 完成交接</text>
+  <rect x="40" y="96" width="1160" height="204" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="124" font-size="16.5" font-weight="700" fill="#0f172a">原理：值班呼叫（Watch calling）与值班交接状态</text><rect x="64" y="150" width="170" height="66" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.7"/>
+    <text x="149" y="178" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">无人值班</text>
+    <text x="149" y="200" font-size="12.2" fill="#334155" text-anchor="middle">dutyPanel = null</text><rect x="290" y="150" width="190" height="66" rx="11" fill="#fee2e2" stroke="#c62828" stroke-width="1.7"/>
+    <text x="385" y="178" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">呼叫中 callTarget</text>
+    <text x="385" y="200" font-size="12.2" fill="#334155" text-anchor="middle">被呼叫面板扬声器闪</text><rect x="540" y="150" width="200" height="66" rx="11" fill="#dcfce7" stroke="#2e7d32" stroke-width="1.7"/>
+    <text x="640" y="178" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">当班 dutyPanel</text>
+    <text x="640" y="200" font-size="12.2" fill="#334155" text-anchor="middle">首次值班 / 原值班者</text><rect x="820" y="150" width="220" height="66" rx="11" fill="#fff7cc" stroke="#a16207" stroke-width="1.7"/>
+    <text x="930" y="178" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">待接班 pendingDuty</text>
+    <text x="930" y="200" font-size="12.2" fill="#334155" text-anchor="middle">原值班者仍为当班</text><line x1="234" y1="183" x2="286" y2="183" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="260" y="142" font-size="11.5" fill="#334155" text-anchor="middle">点按钮呼叫</text>
+  <line x1="480" y1="168" x2="536" y2="168" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="508" y="142" font-size="11.5" fill="#2e7d32" text-anchor="middle">无人值班应答</text>
+  <line x1="740" y1="183" x2="816" y2="183" stroke="#a16207" stroke-width="2" marker-end="url(#arrO)"/>
+  <text x="778" y="142" font-size="11.5" fill="#a16207" text-anchor="middle">有人值班时应答</text>
+  <path d="M 900 150 C 860 112, 660 112, 640 146" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="770" y="112" font-size="11.5" fill="#2e7d32" text-anchor="middle">原值班者再按自己的按钮 → 被呼叫者接班</text>
+  <text x="64" y="252" font-size="12.5" fill="#475569">· 顶部「ECR watch」调出值班呼叫对话框：Engine duty 五位轮机员按钮（再次点击同一按钮＝取消呼叫）+ Engine watch（驾驶台/集控室）+ Accept / Reject</text>
+  <text x="64" y="274" font-size="12.5" fill="#475569">· 值班面板扬声器：呼叫中按下＝应答（acceptCall）；报警中按下＝本面板消音（extMuted）；只有「当班轮机员」面板有红色报警区与 Sound off</text><rect x="40" y="316" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="347" r="17" fill="#00897b"/>
+    <text x="78" y="353" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="108" y="342" font-size="15.5" font-weight="700" fill="#0f172a">点顶部「ECR watch」，调出值班切换对话框</text>
+    <text x="108" y="364" font-size="12.8" fill="#475569">复位为干净状态（无人值班、无呼叫、无报警），图中对话框列出五位轮机员</text>
+    <rect x="1022" y="330" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="352" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 8 页</text><line x1="78" y1="378" x2="78" y2="388" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="390" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="421" r="17" fill="#00897b"/>
+    <text x="78" y="427" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="108" y="416" font-size="15.5" font-weight="700" fill="#0f172a">点「4TH ENG.」，呼叫三管轮</text>
+    <text x="108" y="438" font-size="12.8" fill="#475569">callTarget = third：三管轮值班面板顶部扬声器闪烁并鸣响（被呼叫）</text>
+    <rect x="1022" y="404" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="426" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 8 页</text><line x1="78" y1="452" x2="78" y2="462" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="464" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="495" r="17" fill="#00897b"/>
+    <text x="78" y="501" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="108" y="490" font-size="15.5" font-weight="700" fill="#0f172a">三管轮按扬声器（消声）应答呼叫，进入三管轮值班</text>
+    <text x="108" y="512" font-size="12.8" fill="#475569">原无人值班 → dutyPanel = third（首次值班，黄色面板成为「当班轮机员」）</text>
+    <rect x="1022" y="478" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="500" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 9 页</text><line x1="78" y1="526" x2="78" y2="536" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="538" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="569" r="17" fill="#00897b"/>
+    <text x="78" y="575" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="108" y="564" font-size="15.5" font-weight="700" fill="#0f172a">回报警系统页，点「3RD ENG.」，呼叫二管轮接班</text>
+    <text x="108" y="586" font-size="12.8" fill="#475569">callTarget = second：二管轮值班面板扬声器闪烁；原值班三管轮仍值班</text>
+    <rect x="1022" y="552" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="574" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 8 页</text><line x1="78" y1="600" x2="78" y2="610" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="612" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="643" r="17" fill="#00897b"/>
+    <text x="78" y="649" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="108" y="638" font-size="15.5" font-weight="700" fill="#0f172a">二管轮按扬声器应答 → 进入交班状态（待接班）</text>
+    <text x="108" y="660" font-size="12.8" fill="#475569">pendingDuty = second：交接中，三管轮仍为当班者，尚未完成交接</text>
+    <rect x="1022" y="626" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="648" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 9 页</text><line x1="78" y1="674" x2="78" y2="684" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="686" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="717" r="17" fill="#00897b"/>
+    <text x="78" y="723" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+    <text x="108" y="712" font-size="15.5" font-weight="700" fill="#0f172a">点「4TH ENG.」，三管轮退班、二管轮接班</text>
+    <text x="108" y="734" font-size="12.8" fill="#475569">原值班者点自己的按钮 → releaseDuty：dutyPanel = second、pendingDuty 清空，交接完成</text>
+    <rect x="1022" y="700" width="158" height="34" rx="17" fill="#ffffff" stroke="#00897b" stroke-width="1.5"/>
+    <text x="1101" y="722" font-size="13" font-weight="700" fill="#00897b" text-anchor="middle">第 8 页</text><text x="40" y="778" font-size="12.5" fill="#64748b">要点：呼叫的是「谁接班」，谁来按扬声器谁进入待接班；交班必须由原值班者再按一次自己的按钮完成。按钮名称：4TH ENG.＝三管轮、3RD ENG.＝二管轮。</text>
+</svg>

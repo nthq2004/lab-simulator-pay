@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="734" viewBox="0 0 1240 734" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e88e5"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="734" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 5  操作流程 2：开关量参数的修改</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">第 8 页改 ME-LO-PR-SW 的报警延时 → 第 14 页拧压力继电器螺钉改下限/上限 → 手摇泵给压 → 报警与恢复正常 → 确认 ACK</text>
+  <rect x="40" y="96" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="127" r="17" fill="#ef6c00"/>
+    <text x="78" y="133" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="108" y="122" font-size="15.5" font-weight="700" fill="#0f172a">点左侧报警组「M/E LO SYSTEM」，查看该组监测参数</text>
+    <text x="108" y="144" font-size="12.8" fill="#475569">报警组页列出全部测点，含开关量测点 ME-LO-PR-SW</text><rect x="1022" y="110" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="132" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 8 页</text><line x1="78" y1="158" x2="78" y2="168" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="170" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="201" r="17" fill="#ef6c00"/>
+    <text x="78" y="207" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="108" y="196" font-size="15.5" font-weight="700" fill="#0f172a">双击「ME-LO-PR-SW 滑油低压开关」信息条，打开参数界面</text>
+    <text x="108" y="218" font-size="12.8" fill="#475569">开关量参数界面只有 Is Alarm / Is Inhibit / Delay Time，没有 Limit 与 Deadband</text><rect x="1022" y="184" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="206" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 8 页</text><line x1="78" y1="232" x2="78" y2="242" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="244" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="275" r="17" fill="#ef6c00"/>
+    <text x="78" y="281" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="108" y="270" font-size="15.5" font-weight="700" fill="#0f172a">双击「Delay Time」改为 10，点「保存」</text>
+    <text x="108" y="292" font-size="12.8" fill="#475569">默认 0 s（触点动作立即报警）；改为 10 s 后触点需持续动作超过 10 s 才报警</text><rect x="1022" y="258" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="280" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 8 页</text><line x1="78" y1="306" x2="78" y2="316" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="318" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="349" r="17" fill="#ef6c00"/>
+    <text x="78" y="355" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="108" y="344" font-size="15.5" font-weight="700" fill="#0f172a">在压力继电器 YT1226 上点右键 →「参数设置」，查看压力下限 / 压力上限</text>
+    <text x="108" y="366" font-size="12.8" fill="#475569">默认给定值 30 % → 下限 0.15 MPa；幅差 30 % → 上限 0.20 MPa（只读显示）</text><rect x="1022" y="332" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="354" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 14 页</text><line x1="78" y1="380" x2="78" y2="390" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="392" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="423" r="17" fill="#ef6c00"/>
+    <text x="78" y="429" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="108" y="418" font-size="15.5" font-weight="700" fill="#0f172a">点「取消」关闭；拧「给定值」螺钉 3 格、拧「幅差」螺钉 −10 格</text>
+    <text x="108" y="440" font-size="12.8" fill="#475569">每格 2 %：给定值 30 %→36 % ⇒ 下限 0.18 MPa；幅差 30 %→10 % ⇒ 上限 0.21 MPa</text><rect x="1022" y="406" width="158" height="34" rx="17" fill="#ffffff" stroke="#5e35b1" stroke-width="1.5"/>
+      <text x="1101" y="428" font-size="13" font-weight="700" fill="#5e35b1" text-anchor="middle">第 14 页</text><line x1="78" y1="454" x2="78" y2="464" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="466" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="497" r="17" fill="#ef6c00"/>
+    <text x="78" y="503" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+    <text x="108" y="492" font-size="15.5" font-weight="700" fill="#0f172a">点压力开关下方三通阀转接手摇泵，压力降到 0.17 MPa，回主界面等报警</text>
+    <text x="108" y="514" font-size="12.8" fill="#475569">低于下限 0.18 MPa → 触点闭合（开关量＝1），持续 10 s 延时后出现 ME-LO-PR-SW 报警</text><rect x="1022" y="480" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="502" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 14→8 页</text><line x1="78" y1="528" x2="78" y2="538" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="540" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="571" r="17" fill="#ef6c00"/>
+    <text x="78" y="577" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+    <text x="108" y="566" font-size="15.5" font-weight="700" fill="#0f172a">点「+」把压力升到 0.22 MPa</text>
+    <text x="108" y="588" font-size="12.8" fill="#475569">高于上限 0.21 MPa 才能越过幅差让触点复位（上半区/下半区由幅差决定）</text><rect x="1022" y="554" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="576" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 14 页</text><line x1="78" y1="602" x2="78" y2="612" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/><rect x="40" y="614" width="1160" height="62" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="78" cy="645" r="17" fill="#ef6c00"/>
+    <text x="78" y="651" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+    <text x="108" y="640" font-size="15.5" font-weight="700" fill="#0f172a">报警转「已恢复正常（未确认）」，按「确认 ACK」复位</text>
+    <text x="108" y="662" font-size="12.8" fill="#475569">⚠ 该测点为 A 级且带安保动作（SHD），演示中压力恢复要及时，避免误动作</text><rect x="1022" y="628" width="158" height="34" rx="17" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+      <text x="1101" y="650" font-size="13" font-weight="700" fill="#ef6c00" text-anchor="middle">第 8 页</text><text x="40" y="718" font-size="12.5" fill="#64748b">要点：开关量「动作即报警」，改的是延时、优先级、报警组、闭锁；压力开关的下限与上限由机身上的给定值/幅差螺钉决定。</text>
+</svg>

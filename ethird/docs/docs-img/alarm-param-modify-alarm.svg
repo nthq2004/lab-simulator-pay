@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="730" viewBox="0 0 1240 730" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e88e5"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="730" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 3  报警的产生、确认、恢复正常与失职（Repeat）报警</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">K-Chief 600 报警状态机：未确认（闪+鸣）→ 已确认 → 恢复正常 → 清除；超时未确认触发失职报警</text>
+  <rect x="40" y="96" width="1160" height="410" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="128" font-size="16.5" font-weight="700" fill="#0f172a">报警状态机（主站 / 当前报警页）</text><rect x="64" y="212" width="150" height="72" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="139" y="244" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">正常</text>
+  <text x="139" y="266" font-size="12.5" fill="#475569" text-anchor="middle">实测在限值内</text><rect x="270" y="164" width="196" height="92" rx="12" fill="#fee2e2" stroke="#c62828" stroke-width="1.8"/>
+    <text x="368" y="194" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">未确认 UNACK</text>
+    <text x="368" y="218" font-size="12.5" fill="#334155" text-anchor="middle">红色闪烁 + 蜂鸣</text>
+    <text x="368" y="240" font-size="12.5" fill="#334155" text-anchor="middle">列表 A 块闪</text><rect x="530" y="164" width="196" height="92" rx="12" fill="#fef3c7" stroke="#ef6c00" stroke-width="1.8"/>
+    <text x="628" y="194" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">已确认 ACK</text>
+    <text x="628" y="218" font-size="12.5" fill="#334155" text-anchor="middle">常亮 + 消声</text>
+    <text x="628" y="240" font-size="12.5" fill="#334155" text-anchor="middle">列表 ✓ + A</text><rect x="790" y="164" width="200" height="92" rx="12" fill="#fff7cc" stroke="#a16207" stroke-width="1.8"/>
+    <text x="890" y="194" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">已恢复正常 RTN</text>
+    <text x="890" y="218" font-size="12.5" fill="#334155" text-anchor="middle">黄色、待确认</text>
+    <text x="890" y="240" font-size="12.5" fill="#334155" text-anchor="middle">Value 显示 NORMAL</text><rect x="1020" y="232" width="160" height="72" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="1100" y="262" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">清除</text>
+    <text x="1100" y="286" font-size="12.5" fill="#334155" text-anchor="middle">记入报警历史</text>
+    <text x="1100" y="308" font-size="12.5" fill="#334155" text-anchor="middle"></text><line x1="214" y1="248" x2="264" y2="222" stroke="#c62828" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="64" y="196" font-size="12" fill="#c62828">越限且持续 ＞ 延时</text><line x1="466" y1="210" x2="526" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="496" y="198" font-size="12" fill="#334155" text-anchor="middle">按 ACK</text><path d="M 628 256 C 700 420, 1080 420, 1122 310" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="900" y="446" font-size="12" fill="#2e7d32" text-anchor="middle">故障消失（已确认 → 直接清除，无需第二次 ACK）</text><path d="M 330 256 C 360 322, 760 330, 850 262" fill="none" stroke="#a16207" stroke-width="2" marker-end="url(#arrO)"/>
+  <text x="574" y="330" font-size="12" fill="#a16207" text-anchor="middle">未确认时故障消失 → 已恢复正常（RTN）</text><line x1="990" y1="236" x2="1018" y2="258" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="1076" y="220" font-size="11.5" fill="#2e7d32" text-anchor="middle">再按 ACK → 清除</text><path d="M 860 164 C 800 118, 430 122, 372 160" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+  <text x="600" y="132" font-size="12" fill="#c62828" text-anchor="middle">RTN 期间再次越限 → 回到未确认</text><text x="64" y="470" font-size="12.5" fill="#475569">· ACK 把「未确认 → 已确认」；对「已恢复正常（RTN）」的条目再按 ACK → 直接清除并记入报警历史（状态 RTN）</text>
+  <text x="64" y="492" font-size="12.5" fill="#475569">· 已确认的报警在故障消失后自动清除；主站顶栏「未确认报警计数」= 未确认 + 已恢复正常 的条目数</text><rect x="40" y="522" width="1160" height="190" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="522" width="10" height="190" rx="5" fill="#c62828"/>
+  <text x="70" y="554" font-size="16" font-weight="700" fill="#0f172a">失职（重复 Repeat）报警与值班消声</text>
+  <text x="70" y="582" font-size="13" fill="#334155">① 报警产生后计时；值班面板在 repeatDelay（默认 180 s，可改 10~600 s）内未确认，或面板按 Sound off 消声后主站仍未确认 → repeatActive</text>
+  <text x="70" y="606" font-size="13" fill="#334155">② 驾驶台与轮机长面板状态栏出现闪烁红底「REPEAT」；按扬声器可消声但 REPEAT 保留，必须由主站「确认 ACK」才消失</text>
+  <text x="70" y="630" font-size="13" fill="#334155">③ 延伸面板的 Sound off / 扬声器只做「本面板消音」，主站报警仍需主站 ACK；当班轮机员面板才有红色报警区</text>
+  <text x="70" y="654" font-size="13" fill="#334155">④ 主站顶栏显示「未确认报警计数」，未确认时蜂鸣器/报警铃响；按「确认 ACK」一次性确认全部未确认并清除已恢复项</text>
+  <text x="70" y="682" font-size="12.2" fill="#64748b">注：本工程流程 1 / 2 的报警在压力越限后 3 s（模拟量）或 10 s（开关量，已改延时）才产生，超时未确认同样会触发失职报警</text>
+</svg>

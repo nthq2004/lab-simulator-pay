@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e88e5"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="720" fill="#f4f7fb"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0f172a">图 2  模拟量 / 开关量报警参数与压力继电器的换算关系</text>
+  <text x="40" y="74" font-size="14" fill="#64748b">K-Chief 测点参数 + YT1226 压力继电器：限值、回差、延时共同决定何时报警、何时恢复正常</text>
+  <rect x="40" y="96" width="560" height="600" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="130" font-size="16.5" font-weight="700" fill="#0f172a">报警测点参数界面（双击测点信息条打开）</text>
+  <text x="64" y="154" font-size="12.5" fill="#64748b">标题「序号 - 英文描述」；右侧数值双击进入编辑（输入框），改完点「保存」或「取消」</text><rect x="64" y="170" width="512" height="250" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="82" y="198" font-size="15" font-weight="700" fill="#0b4f8a">模拟量测点（如 ME-LO-P 主机滑油进机压力）</text><text x="82" y="228" font-size="13.5" font-weight="700" fill="#0f172a">Is Alarm / Is Inhibit</text>
+    <text x="82" y="246" font-size="12.2" fill="#475569">是否报警 / 是否闭锁（闭锁后不判报警）</text><text x="82" y="272" font-size="13.5" font-weight="700" fill="#0f172a">Low Limit 报警下限</text>
+    <text x="82" y="290" font-size="12.2" fill="#475569">默认 0.25 MPa —— 低于此值判越限</text><text x="82" y="316" font-size="13.5" font-weight="700" fill="#0f172a">Deadband 回差（死区）</text>
+    <text x="82" y="334" font-size="12.2" fill="#475569">默认 0.02 MPa —— 高于 限值＋回差 才消警</text><text x="82" y="360" font-size="13.5" font-weight="700" fill="#0f172a">Delay Time 报警延时</text>
+    <text x="82" y="378" font-size="12.2" fill="#475569">默认 3 s —— 越限持续超过延时才报警</text><text x="82" y="410" font-size="12.5" fill="#0b4f8a">报警逻辑：实测 ＜ 下限 且持续 ＞ 延时 → 报警；实测 ＞ 下限＋回差 → 恢复正常</text><rect x="64" y="436" width="512" height="220" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="82" y="464" font-size="15" font-weight="700" fill="#8a4b00">开关量测点（如 ME-LO-PR-SW 滑油低压开关）</text><text x="82" y="494" font-size="13.5" font-weight="700" fill="#0f172a">Is Alarm / Is Inhibit</text>
+    <text x="82" y="512" font-size="12.2" fill="#475569">是否报警 / 是否闭锁</text><text x="82" y="534" font-size="13.5" font-weight="700" fill="#0f172a">Delay Time 报警延时</text>
+    <text x="82" y="552" font-size="12.2" fill="#475569">默认 0 s —— 改为 10 s 后触点持续动作 10 s 才报警</text><text x="82" y="574" font-size="13.5" font-weight="700" fill="#0f172a">无 Limit / Deadband</text>
+    <text x="82" y="592" font-size="12.2" fill="#475569">开关量「动作即报警」，没有设定值与回差</text><text x="82" y="614" font-size="13.5" font-weight="700" fill="#0f172a">优先级 / 报警组</text>
+    <text x="82" y="632" font-size="12.2" fill="#475569">A 级 + SHD 安保动作（6 s 延时后自动停车）</text><rect x="620" y="96" width="580" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="644" y="128" font-size="16" font-weight="700" fill="#0f172a">限值 · 回差 · 延时（模拟量报警判据）</text><rect x="670" y="152" width="500" height="216" fill="#f8fafc" stroke="#cbd5e1"/><line x1="670" y1="281.6" x2="1170" y2="281.6" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="1164" y="298.6" font-size="12" font-weight="700" fill="#c62828" text-anchor="end">Low Limit 0.22 MPa</text>
+  <line x1="670" y1="238.4" x2="1170" y2="238.4" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="1164" y="262" font-size="12" font-weight="700" fill="#2e7d32" text-anchor="end">下限＋回差 0.28 MPa</text>
+  <rect x="670" y="238.4" width="500" height="43.20000000000002" fill="#fde68a" opacity="0.55"/>
+  <text x="776" y="253" font-size="12" fill="#92400e">回差带：停在带内时</text><text x="776" y="270" font-size="12" fill="#92400e">保持原状态</text><path d="M670.0,224.0 L750.0,224.0 L770.0,288.8 L790.0,296.0 L890.0,292.4 L910.0,288.8 L940.0,252.8 L970.0,224.0 L1170.0,224.0" fill="none" stroke="#1e88e5" stroke-width="2.6"/><rect x="770" y="281.6" width="110" height="86.39999999999998" fill="#fca5a5" opacity="0.35"/>
+  <text x="775" y="390" font-size="12.5" font-weight="700" fill="#7f1d1d">越限持续 3 s（Delay Time）→ 报警</text>
+  <text x="930" y="232" font-size="11.5" font-weight="700" fill="#2e7d32" text-anchor="end">越过回差 → 恢复正常</text>
+  <circle cx="940" cy="252.8" r="4.5" fill="#2e7d32"/><text x="670" y="410" font-size="12" fill="#64748b">时间 t →（曲线为手摇泵压力示意）</text><rect x="620" y="440" width="580" height="256" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="644" y="472" font-size="16" font-weight="700" fill="#0f172a">压力继电器 YT1226 的螺钉换算（量程 0~0.5 MPa）</text><text x="644" y="502" font-size="13.5" font-weight="700" fill="#0f172a">压力下限（动作值）</text>
+    <text x="790" y="502" font-size="13" fill="#1e293b">lowSet = 0.50 × 给定值% </text>
+    <text x="644" y="520" font-size="12.2" fill="#64748b">默认 30 % → 0.15 MPa ；36 % → 0.18 MPa</text><text x="644" y="554" font-size="13.5" font-weight="700" fill="#0f172a">压力上限（复位值）</text>
+    <text x="790" y="554" font-size="13" fill="#1e293b">highSet = 下限 + 0.02 + 0.10 × 幅差%</text>
+    <text x="644" y="572" font-size="12.2" fill="#64748b">默认 30 % → 0.20 MPa ；10 % → 0.21 MPa</text><text x="644" y="606" font-size="13.5" font-weight="700" fill="#0f172a">调节螺钉</text>
+    <text x="790" y="606" font-size="13" fill="#1e293b">每拧一格 = 2 %</text>
+    <text x="644" y="624" font-size="12.2" fill="#64748b">给定值螺钉顺时针升 +2 %；幅差螺钉逆时针降 −2 %</text><text x="644" y="678" font-size="12.5" fill="#475569">压力 ＜ 下限 → 触点闭合（开关量动作＝1）；压力 ＞ 上限 → 触点复位（正常＝0）</text>
+</svg>
