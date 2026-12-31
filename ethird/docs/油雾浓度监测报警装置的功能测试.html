@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油雾浓度监测报警装置的功能测试</title>
+<meta name="description" content="一、Mk 6 油雾浓度监测报警装置的组成与工作原理 1. 组成 控制面板（Graviner Mk 6 OMD）：LCD 显示屏、功能键/数字键/光标键、状态指示灯（ALARM、FAULT、POWER ON、COMMS FAULT 等）、每台发动机的 ALARM…">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ee;color:#333a42;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;line-height:1.9}
+a{color:#21618c}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid #e0d8c0;padding:10px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+.crumb{color:#8a8270}
+.crumb a{color:#1a5276;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.to-sim{background:#27ae60;color:#fff!important;text-decoration:none;padding:6px 16px;border-radius:6px;font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 60px}
+.doc h1{color:#1a5276;border-bottom:3px solid #d4a937;padding-bottom:12px;margin:0 0 24px;font-size:26px;line-height:1.5}
+.doc h2{color:#1c6e5a;border-bottom:1px solid #cdc19c;padding-bottom:8px;margin:36px 0 14px;font-size:21px}
+.doc h3{color:#7d6608;margin:24px 0 10px;font-size:17px}
+.doc p{margin:12px 0;font-size:15px}
+.doc img{max-width:100%;border-radius:8px;margin:16px 0;border:1px solid #e2d9bd;background:#fff}
+.doc strong{color:#a04000}
+.doc code{background:#efe9d8;color:#7d3a1c;padding:2px 6px;border-radius:4px;font-size:13px}
+.doc pre{background:#f2ecdb;border:1px solid #e0d8b6;padding:16px;border-radius:8px;overflow:auto}
+.doc pre code{background:transparent;padding:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0}
+.doc td,.doc th{border:1px solid #d5cdb8;padding:10px 14px;text-align:left;font-size:14px}
+.doc th{background:#efe9da;color:#4a4a3a;font-weight:600}
+.doc ul,.doc ol{padding-left:26px;margin:12px 0}
+.doc li{margin:6px 0}
+.doc blockquote{border-left:4px solid #c8a95c;padding:12px 20px;background:#f3ecdb;border-radius:0 8px 8px 0;margin:16px 0;color:#5c5542}
+.doc hr{border:none;border-top:1px solid #e0d8c0;margin:28px 0}
+.related{margin-top:44px;padding-top:18px;border-top:1px solid #e0d8c0}
+.related h2{font-size:18px;color:#1a5276;margin:0 0 10px}
+.related ul{padding-left:22px;margin:0}
+.related li{margin:6px 0;font-size:14px}
+footer{max-width:920px;margin:0 auto;padding:0 22px 40px;color:#8a8270;font-size:13px}
+</style>
+<link rel="canonical" href="https://wangaijun.click/ethird/docs/%E6%B2%B9%E9%9B%BE%E6%B5%93%E5%BA%A6%E7%9B%91%E6%B5%8B%E6%8A%A5%E8%AD%A6%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<!-- seo:start -->
+<meta name="keywords" content="海事,轮机工程,船舶电气,自动化,仿真教学,电子电气员,船舶电气,配电板,适任评估,油雾浓度监测报警装置的功能测试">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="自动控制仿真系统">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="油雾浓度监测报警装置的功能测试">
+<meta property="og:description" content="一、Mk 6 油雾浓度监测报警装置的组成与工作原理 1. 组成 控制面板（Graviner Mk 6 OMD）：LCD 显示屏、功能键/数字键/光标键、状态指示灯（ALARM、FAULT、POWER ON、COMMS FAULT 等）、每台发动机的 ALARM…">
+<meta property="og:url" content="https://wangaijun.click/ethird/docs/%E6%B2%B9%E9%9B%BE%E6%B5%93%E5%BA%A6%E7%9B%91%E6%B5%8B%E6%8A%A5%E8%AD%A6%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="油雾浓度监测报警装置的功能测试">
+<meta name="twitter:description" content="一、Mk 6 油雾浓度监测报警装置的组成与工作原理 1. 组成 控制面板（Graviner Mk 6 OMD）：LCD 显示屏、功能键/数字键/光标键、状态指示灯（ALARM、FAULT、POWER ON、COMMS FAULT 等）、每台发动机的 ALARM…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "自动控制仿真系统", "item": "https://wangaijun.click/"}, {"@type": "ListItem", "position": 2, "name": "电子员评估项目", "item": "https://wangaijun.click/topics/ethird"}, {"@type": "ListItem", "position": 3, "name": "油雾浓度监测报警装置的功能测试", "item": "https://wangaijun.click/ethird/docs/%E6%B2%B9%E9%9B%BE%E6%B5%93%E5%BA%A6%E7%9B%91%E6%B5%8B%E6%8A%A5%E8%AD%A6%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95"}]}, {"@type": "Article", "headline": "油雾浓度监测报警装置的功能测试", "description": "一、Mk 6 油雾浓度监测报警装置的组成与工作原理 1. 组成 控制面板（Graviner Mk 6 OMD）：LCD 显示屏、功能键/数字键/光标键、状态指示灯（ALARM、FAULT、POWER ON、COMMS FAULT 等）、每台发动机的 ALARM…", "url": "https://wangaijun.click/ethird/docs/%E6%B2%B9%E9%9B%BE%E6%B5%93%E5%BA%A6%E7%9B%91%E6%B5%8B%E6%8A%A5%E8%AD%A6%E8%A3%85%E7%BD%AE%E7%9A%84%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95", "inLanguage": "zh-CN", "articleSection": "电子电气评估项目", "isPartOf": {"@type": "WebSite", "name": "自动控制仿真系统", "url": "https://wangaijun.click/"}}]}</script>
+<script src="/visit.js" defer></script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumb"><a href="../../">自动控制仿真系统</a> › <a href="../../topics/ethird">电子员评估项目</a> › <span>油雾浓度监测报警装置的功能测试</span></nav>
+  <a class="to-sim" href="../zdh5-9">▶ 打开对应仿真</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+<h1>油雾浓度监测报警装置的功能测试</h1>
+<h2>一、Mk 6 油雾浓度监测报警装置的组成与工作原理</h2>
+<h3>1. 组成</h3>
+<p><img src="docs-img/oil-mist-alarm-composition.png" alt="图 1 Mk 6 油雾浓度监测报警装置组成"></p>
+<ul>
+<li><strong>控制面板（Graviner Mk 6 OMD）</strong>：LCD 显示屏、功能键/数字键/光标键、状态指示灯（ALARM、FAULT、POWER ON、COMMS FAULT 等）、每台发动机的 ALARM/FAULT/ISOLATE 指示灯；下方接线板含两路 24V 电源输入和 4 组继电器接口（发动机 1/2 减速继电器、公共报警继电器、公共故障继电器，均为 NO/COM/NC 无源触点）。</li>
+<li><strong>1 号接线箱</strong>：探测器接线端子（含 C- IN/C- OUT、C+ IN/C+ OUT、AL BCK UP、0V、+24V）、24V 电源与通信（C+、C-、ABU）输入接口、EOL 终端电阻，以及后备报警继电器。</li>
+<li><strong>探测器</strong>：安装在各曲轴箱上，每台发动机最多 14 只（本装置主机 8 只）。面板上的两只十进制旋钮用于设定其地址（ADDR 01～99），底座带 TEST 测试口。</li>
+<li><strong>24V 直流电源</strong>与<strong>烟雾测试器</strong>（油绳式，用于模拟油雾报警）。</li>
+</ul>
+<h3>2. 工作原理</h3>
+<p>24V 电源经控制面板送至接线箱，再由 24V 母排给各探测器供电。各探测器连续检测曲轴箱油雾浓度，并经 C-/C+ 通信环线（20mA 电流环）把读数传回控制面板。面板循环扫描并计算每台发动机的<strong>平均油雾浓度</strong>：</p>
+<ul>
+<li><strong>平均报警</strong>：发动机平均值超过平均报警限（默认 0.70 mg/L）；</li>
+<li><strong>偏差报警</strong>：单只探测器读数超过发动机平均值＋偏差报警限（默认 0.30 mg/L）。</li>
+</ul>
+<p>平均或偏差报警均动作<strong>公共报警继电器</strong>和<strong>该台发动机的减速/停车继电器</strong>（继电器被隔离时不动作），探测器 ALARM 红灯亮，面板 ALARM 灯闪、蜂鸣器响；按 <strong>ACCEPT</strong> 消音（公共报警继电器失电），按 <strong>RESET</strong> 复位报警。</p>
+<p><strong>后备报警</strong>是独立硬线：任一探测器油雾浓度 ≥ 1.6 mg/L（或其 AL BCK UP 端子对地短接），就把 AL BCK UP 拉低，动作接线箱后备报警继电器和面板公共报警继电器；后备报警<strong>不动作</strong>减速/停车继电器，且报警期间 ACCEPT 无效，须等油雾浓度降低后才能确认复位。<strong>故障继电器</strong>（如探测器通信故障）常态励磁，故障时释放。</p>
+<h2>二、探测器的工作原理、5 个接线与报警测试方法</h2>
+<h3>1. 探测器工作原理</h3>
+<p>探测器采用<strong>光散射式</strong>原理：内置风扇把曲轴箱油雾吸入取样室，光源照射油雾颗粒，光电二极管检测散射光强度并换算为油雾浓度（mg/L），再以数字信号经通信线送到控制面板。面板上有三只指示灯：<strong>绿色 PWR</strong>（通电）、<strong>红色 ALM</strong>（报警）、<strong>琥珀色 FLT</strong>（故障）。探测器还能自检风扇、光源、光电管污染、CPU 等故障。</p>
+<p><img src="docs-img/oil-mist-alarm-detector.png" alt="图 2 探测器与烟雾测试器"></p>
+<h3>2. 探测器电缆的 5 个接线</h3>
+<p>探测器电缆为 5 个接线端＋中心屏蔽层：</p>
+<table>
+<thead>
+<tr>
+<th>接线端</th>
+<th>导线颜色</th>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 脚</td>
+<td>白 / 粉</td>
+<td>通信 C- IN / C- OUT</td>
+<td>白色接面板来的 C-，粉色接下一只探测器 C-；末台接 EOL-</td>
+</tr>
+<tr>
+<td>2 脚</td>
+<td>黄 / 棕</td>
+<td>通信 C+ IN / C+ OUT</td>
+<td>黄色接面板来的 C+，棕色接下一只探测器 C+；末台接 EOL+</td>
+</tr>
+<tr>
+<td>3 脚</td>
+<td>灰</td>
+<td>AL BCK UP</td>
+<td>后备报警硬线，经接线箱 ABU 接端子</td>
+</tr>
+<tr>
+<td>5 脚</td>
+<td>蓝</td>
+<td>0V</td>
+<td>24V 电源负极</td>
+</tr>
+<tr>
+<td>6 脚</td>
+<td>红</td>
+<td>+24V</td>
+<td>24V 电源正极</td>
+</tr>
+<tr>
+<td>中心</td>
+<td>屏蔽层</td>
+<td>Screen</td>
+<td>经 EMC 电缆密封接头一点接地</td>
+</tr>
+</tbody></table>
+<p>末台探测器的 C- OUT、C+ OUT 接接线箱 EOL 端子（内含 120Ω 终端电阻），以保持通信环线阻抗匹配。</p>
+<h3>3. 报警测试方法（烟雾测试器）</h3>
+<p><img src="docs-img/oil-mist-alarm-smoke-test.png" alt="图 3 烟雾测试器触发探测器报警"></p>
+<ol>
+<li>把约 30 mm 油绳装入油绳座，尼龙管插入探测器底座 <strong>TEST</strong> 接口；</li>
+<li>点燃油绳并吹灭，使其保持阴燃；</li>
+<li>按住滴管球约 2 s，把烟雾压入探测器取样室；</li>
+<li>烟雾使该探测器读数迅速超过报警阈值：探测器 <strong>ALARM 红灯亮</strong>，控制面板报警，公共报警继电器动作；</li>
+<li>松开滴管球，烟雾散去、读数恢复，报警保持到面板 <strong>ACCEPT</strong>（消音）和 <strong>RESET</strong>（复位）。</li>
+</ol>
+<p>单缸烟雾试验只升高该缸读数，属偏差报警，<strong>不动作发动机减速继电器</strong>；面板菜单 <code>7. Detector Alarm</code> 可做电子报警试验，同样只动作公共报警继电器。测试前应隔离减速/停车继电器，以免误动作。</p>
+<h2>三、Mk 6 油雾浓度监测报警装置的常见故障与分析</h2>
+<table>
+<thead>
+<tr>
+<th>故障现象</th>
+<th>可能原因</th>
+<th>分析与处理方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整机不上电、LCD 黑屏</td>
+<td>24V 电源未开、电源 1/2 无 24V、端子松脱</td>
+<td>检查 24V 电源开关与两极电源输入，测控制面板电源 1/2 的 +24V/0V</td>
+</tr>
+<tr>
+<td>单只探测器电源灯灭、控制器显示该探头 COMMS FAULT，其他探头正常</td>
+<td>该探测器内部电源故障</td>
+<td>测接线箱内该探头 +24V/0V 仍为 24V，则判定探测器本体故障，更换探头</td>
+</tr>
+<tr>
+<td>某只探测器及其后多只（如 2～8 号）全部通信故障，但电源灯均正常</td>
+<td>接线箱内部通信线接错/断线或 EOL 虚接</td>
+<td>检查 1→2 及后续 C-、C+、EOL 端子接线与屏蔽层，修复后 RESET</td>
+</tr>
+<tr>
+<td>全部探测器通信故障</td>
+<td>面板与接线箱间 C+/C- 断线、接线箱失电、通信环线开路</td>
+<td>检查 C+、C- 电缆、接线箱电源与串接顺序</td>
+</tr>
+<tr>
+<td>烟雾测试不报警</td>
+<td>探测器未通电、测试管未插紧、油绳熄灭、按压不足 2 s</td>
+<td>先确认电源已接通；重新点燃油绳并压入烟雾至读数超过报警限</td>
+</tr>
+<tr>
+<td>读数偏高/漂移或误报</td>
+<td>取样室油污（LED/Optics 故障）、风扇不转、取样管堵塞、屏蔽接地不良</td>
+<td>做 Optics 测试与清洁；检查风扇、取样管与电缆屏蔽</td>
+</tr>
+<tr>
+<td>后备报警（ABU 电压 &lt;0.8V）</td>
+<td>某探测器油雾 ≥1.6 mg/L 或 AL BCK UP 对地短接</td>
+<td>该报警不动作减速继电器且 ACK 无效；消除油雾或短接后 ACCEPT、RESET</td>
+</tr>
+<tr>
+<td>减速/停车继电器不动作</td>
+<td>继电器被隔离、已按 ACCEPT 消音、NO/COM 端子未接或线圈失电</td>
+<td>查看面板继电器隔离状态与触点接线，用面板 <code>8. Shutdown Relay</code> 测试继电器动作</td>
+</tr>
+</tbody></table>
+<p><strong>故障处理原则</strong>：先看面板 LCD 与指示灯确定故障类型（报警/故障/通信），再测 24V 供电，然后测通信环线与接线箱端子，区分“电源、接线、探测器本体”三类原因；修复后按 ACCEPT、RESET 恢复系统。检修前应隔离相应探测器与减速/停车继电器，严禁带电拆接线。</p>
+
+  </article>
+  <aside class="related">
+    <h2>相关仿真与文档</h2>
+    <ul>
+      <li><a href="../zdh5-9">油雾浓度监测报警装置的功能测试（交互式仿真）</a></li>
+      <li><a href="./PLC%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">PLC仿真系统</a></li>
+      <li><a href="./PT100%E7%9A%84%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%8E%A5%E7%BA%BF">PT100的测试与接线</a></li>
+      <li><a href="./T568B%E7%BD%91%E7%BA%BF%E5%88%B6%E4%BD%9C%E4%BB%BF%E7%9C%9F%E7%B3%BB%E7%BB%9F">T568B网线制作仿真系统</a></li>
+      <li><a href="./UPS%E8%AE%BE%E7%BD%AE%E5%92%8C%E7%BB%B4%E6%8A%A4">UPS设置和维护</a></li>
+    </ul>
+  </aside>
+</main>
+<footer>自动控制仿真系统 · 海事电气与自动化仿真教学平台 · 本文档对应交互式仿真：油雾浓度监测报警装置的功能测试</footer>
+</body>
+</html>
