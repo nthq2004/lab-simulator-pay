@@ -181,7 +181,8 @@ ${html}
 </html>
 `;
   fs.writeFileSync(path.join(ROOT, outRel), page, 'utf8');
-  map[stem] = html;
+  map[zone + '|' + stem] = html;
+  if (!(stem in map)) map[stem] = html;
   made++;
 }
 

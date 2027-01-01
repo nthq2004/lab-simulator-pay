@@ -54,19 +54,19 @@
     <circle cx="306" cy="272" r="26" fill="#dff0df" stroke="#2e7d32" stroke-width="2"/>
     <text x="306" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">G1</text>
     <line x1="306" y1="246" x2="306" y2="212" stroke="#2e7d32" stroke-width="3"/>
-    <text x="306" y="320" text-anchor="middle" font-size="12" fill="#333">1# 发电机 1000kW/450V/60Hz</text>
+    <text x="306" y="320" text-anchor="middle" font-size="12" fill="#333">1# 发电机</text>
   </g>
   <g>
     <circle cx="530" cy="272" r="26" fill="#dff0df" stroke="#2e7d32" stroke-width="2"/>
     <text x="530" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">G2</text>
     <line x1="530" y1="246" x2="530" y2="212" stroke="#2e7d32" stroke-width="3"/>
-    <text x="530" y="320" text-anchor="middle" font-size="12" fill="#333">2# 发电机 1000kW/450V/60Hz</text>
+    <text x="530" y="320" text-anchor="middle" font-size="12" fill="#333">2# 发电机</text>
   </g>
   <g>
     <circle cx="642" cy="272" r="26" fill="#dff0df" stroke="#2e7d32" stroke-width="2"/>
     <text x="642" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">G3</text>
     <line x1="642" y1="246" x2="642" y2="212" stroke="#2e7d32" stroke-width="3"/>
-    <text x="642" y="320" text-anchor="middle" font-size="12" fill="#333">3# 发电机 1000kW/450V/60Hz</text>
+    <text x="642" y="320" text-anchor="middle" font-size="12" fill="#333">3# 发电机</text>
   </g>
 
   <!-- 主开关标注 -->
@@ -75,5 +75,5 @@
     <rect x="520" y="196" width="20" height="16" fill="#fff" stroke="#c0392b"/>
     <rect x="632" y="196" width="20" height="16" fill="#fff" stroke="#c0392b"/>
   </g>
-  <text x="490" y="360" text-anchor="middle" font-size="12" fill="#555">每台发电机组经主开关（框架式空气断路器 ACB）接入汇流排；组合起动屏经 SQ 顺序自动起动船用辅机</text>
+  <text x="490" y="360" text-anchor="middle" font-size="12" fill="#555">每台发电机组 1000kW / 450V / 60Hz，经主开关（框架式空气断路器 ACB）接入汇流排；组合起动屏经 SQ 顺序自动起动船用辅机</text>
 </svg>

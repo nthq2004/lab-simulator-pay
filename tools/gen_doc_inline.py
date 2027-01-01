@@ -111,16 +111,16 @@ def main():
         if not m:
             continue
         title = m.group(1).strip()
-        if title not in rendered:
+        zone = rel.split("/")[0] if "/" in rel else ""
+        rkey = zone + "|" + title
+        if rkey not in rendered and title not in rendered:
             skipped.append(rel)
             continue
-
-        zone = rel.split("/")[0] if "/" in rel else ""
         topic_file, topic_name = TOPIC.get(zone, ("index", "专题"))
         depth = rel.count("/")
 
         # 处理文档图片路径：与 docview JS 的改写保持一致（docs-img/ → docs/docs-img/）
-        body = rendered[title]
+        body = rendered.get(rkey, rendered.get(title))
         body = body.replace('src="docs-img/', 'src="docs/docs-img/').replace(
             "src='docs-img/", "src='docs/docs-img/"
         )
