@@ -25,8 +25,9 @@
   </g>
 
   <!-- 原动机保护 -->
-  <rect x="40" y="162" width="840" height="26" rx="6" fill="#fff4e6" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="460" y="180" text-anchor="middle" font-size="12.5" fill="#8a4b00">原动机保护：冷却水温高 / 滑油压力低 / 超速 → 柴油机立即停机、主开关失压跳闸</text>
+  <rect x="40" y="160" width="840" height="36" rx="6" fill="#fff4e6" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="150" y="176" font-size="11.5" fill="#8a4b00">原动机保护：冷却水温高 / 滑油压力低 / 超速</text>
+  <text x="150" y="191" font-size="11.5" fill="#8a4b00">→ 柴油机立即停机、主开关失压跳闸</text>
 
   <!-- 箭头 发电机→主开关 -->
   <line x1="140" y1="144" x2="140" y2="212" stroke="#4a5a66" stroke-width="1.6" marker-end="url(#ar)"/>
@@ -48,8 +49,9 @@
   </g>
 
   <!-- 短路保护 -->
-  <rect x="40" y="278" width="840" height="26" rx="6" fill="#fdecea" stroke="#d02020" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="460" y="296" text-anchor="middle" font-size="12.5" fill="#8a1a1a">短路保护：I &gt; 5Ie 瞬时跳闸 / I &gt; 2Ie 延时 0.4s 跳闸（汇流排短路 → 主开关瞬时跳闸）</text>
+  <rect x="40" y="276" width="840" height="36" rx="6" fill="#fdecea" stroke="#d02020" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="150" y="292" font-size="11.5" fill="#8a1a1a">短路保护：I &gt; 5Ie 瞬时跳闸 / I &gt; 2Ie 延时 0.4s 跳闸</text>
+  <text x="150" y="307" font-size="11.5" fill="#8a1a1a">（汇流排短路 → 主开关瞬时跳闸）</text>
 
   <!-- 箭头 主开关→汇流排 -->
   <line x1="140" y1="266" x2="140" y2="330" stroke="#4a5a66" stroke-width="1.6" marker-end="url(#ar)"/>
